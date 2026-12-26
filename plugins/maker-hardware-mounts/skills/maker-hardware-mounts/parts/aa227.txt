@@ -1,0 +1,46 @@
+=== facts.json ===
+{
+ "code": "AA227",
+ "name": "M3x30 full-thread rod",
+ "category": "Pins, studs and plungers",
+ "about": "`_cut` is a clearance hole at 3.5 mm. `_cut_thread` is a 2.5 mm hole the thread cuts into. Both are 20 mm deep; scale Z. It has no head: hold it with nuts, or join it to a rod end (PJ001).",
+ "files": {"cut": {"part": "aa227_cut", "use": "hole for the part", "tested": false}, "cut_thread": {"part": "aa227_cut_thread", "use": "tighter hole that the thread cuts into", "tested": false}},
+ "buy": [{"id": "AA227", "name": "M3x30 full-thread rod", "part": "aa227", "pack": 6, "page": "https://us.store.bambulab.com/products/m3-aluminum-rod-end-ball-joint"}],
+ "outline_mm": {"x": [-1.5, 1.5], "y": [-1.5, 1.5], "z": [-15.0, 15.0]}
+}
+=== aa227_cut.part.txt ===
+partdown 3
+// AA227 M3x30 full-thread rod: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AA227 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 3.5 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa227_cut_thread.part.txt ===
+partdown 3
+// AA227 M3x30 full-thread rod: thread hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AA227 thread hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 2.5 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa227.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AA227 M3x30 full-thread rod" {
+  bought
+  designation "Bambu Lab AA227 M3x30 full-thread rod"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-15 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 30 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

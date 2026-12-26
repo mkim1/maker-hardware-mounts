@@ -1,0 +1,109 @@
+=== facts.json ===
+{
+ "code": "IA002",
+ "name": "USB Speed Controller",
+ "category": "Batteries and power",
+ "about": "Drop-in pocket, 0.2 mm clearance each side.",
+ "files": {"mount": {"part": "ia002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "IA002", "name": "USB Speed Controller", "part": "ia002", "pack": 1, "page": "https://us.store.bambulab.com/products/usb-speed-controller-compatible-with-tt-motor"}],
+ "outline_mm": {"x": [-35.55, 35.55], "y": [-13.23, 13.24], "z": [1.6, 15.11]},
+ "what_is_where_mm": ["navy: x -20.7..35.6, y -11.8..13.2, z 1.6..2.4", "navy: x -20.7..35.6, y -11.8..13.2, z 2.4..15.1", "dark: x -20.7..35.6, y -13.2..12, z 5.4..13.2", "nickel: x -35.5..-20.7, y -5.3..6.7, z 5.4..9"]
+}
+=== ia002_mount.part.txt ===
+partdown 3
+// IA002 USB Speed Controller. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "IA002 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-37.875 mm, 7.019 mm], [-37.869 mm, -5.571 mm], [-37.283 mm, -6.984 mm], [-35.87 mm, -7.57 mm], [-22.978 mm, -7.573 mm], [-22.974 mm, -8.908 mm], [-22.388 mm, -10.316 mm], [-19.197 mm, -13.506 mm], [-17.782 mm, -14.092 mm], [12.006 mm, -14.07 mm], [12.843 mm, -14.576 mm], [14.537 mm, -15.223 mm], [16.319 mm, -15.556 mm], [17.794 mm, -15.556 mm], [21.089 mm, -14.639 mm], [22.091 mm, -14.071 mm], [34.096 mm, -14.094 mm], [34.738 mm, -13.989 mm], [35.718 mm, -13.659 mm], [36.611 mm, -13.049 mm], [37.294 mm, -12.236 mm], [37.763 mm, -10.96 mm], [37.878 mm, 11.773 mm], [37.443 mm, 13.402 mm], [36.834 mm, 14.295 mm], [36.02 mm, 14.979 mm], [34.738 mm, 15.447 mm], [-17.768 mm, 15.562 mm], [-19.185 mm, 14.978 mm], [-22.386 mm, 11.787 mm], [-22.974 mm, 10.376 mm], [-22.978 mm, 9.039 mm], [-35.878 mm, 9.02 mm], [-37.291 mm, 8.433 mm]]) }
+  body_2 = extrude(outline_1, 10.6 mm)
+  sketch outline_3 on xy(10.1 mm) { shape = offset(polygon([[-35.875 mm, 7.02 mm], [-35.869 mm, -5.57 mm], [-20.984 mm, -5.574 mm], [-20.974 mm, -8.902 mm], [-17.783 mm, -12.092 mm], [12.609 mm, -12.07 mm], [13.587 mm, -12.72 mm], [14.95 mm, -13.267 mm], [16.319 mm, -13.556 mm], [17.793 mm, -13.556 mm], [20.504 mm, -12.726 mm], [21.486 mm, -12.07 mm], [34.1 mm, -12.094 mm], [35.08 mm, -11.763 mm], [35.763 mm, -10.95 mm], [35.878 mm, 11.783 mm], [35.547 mm, 12.764 mm], [34.734 mm, 13.447 mm], [-17.773 mm, 13.562 mm], [-20.974 mm, 10.37 mm], [-20.984 mm, 7.042 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 8.5 mm)
+  sketch outline_5 on xy(10.1 mm) { shape = rect(19 mm + fit, 15 mm + fit, center: [-29.05 mm, 0]) }
+  cut_6 = cut(outline_5, depth: 8.5 mm)
+  sketch outline_7 on xy(10.1 mm) { shape = rect(5 mm + fit, 18 mm + fit, center: [37.05 mm, 0]) }
+  cut_8 = cut(outline_7, depth: 8.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ia002.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "IA002 USB Speed Controller" {
+  bought
+  designation "Bambu Lab IA002 USB Speed Controller"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#22253a"
+  sketch outline_1 on xy(2.41 mm) { shape = polygon([[-20.652 mm, -8.768 mm], [-17.652 mm, -11.764 mm], [34.616 mm, -11.656 mm], [35.304 mm, -11.092 mm], [35.552 mm, -10.295 mm], [35.436 mm, 12.316 mm], [34.876 mm, 12.988 mm], [34.051 mm, 13.236 mm], [-17.652 mm, 13.236 mm], [-20.648 mm, 10.236 mm]]) }
+  body_2 = extrude(outline_1, 3 mm)
+  sketch outline_3 on xy(13.2 mm) { shape = rect(22.404 mm, 14 mm, center: [-2.65 mm, -4.764 mm]) }
+  body_4 = extrude(outline_3, 0.21 mm)
+  sketch outline_5 on xy(5.41 mm) { shape = rect(22.404 mm, 14 mm, center: [-2.65 mm, -4.764 mm]) }
+  body_6 = extrude(outline_5, 7.79 mm)
+  sketch outline_7 on xy(5.41 mm) { shape = rect(14.848 mm, 12 mm, center: [-28.124 mm, 0.736 mm]) }
+  body_8 = extrude(outline_7, 1.91 mm)
+  sketch outline_9 on xy(5.41 mm) { shape = rect(3.952 mm, 12 mm, center: [-18.724 mm, 0.736 mm]) }
+  body_10 = extrude(outline_9, 1.91 mm)
+  sketch outline_11 on xy(5.41 mm) { shape = polygon([[10.336 mm, -8.24 mm], [11.252 mm, -10.192 mm], [12.769 mm, -11.8 mm], [15.075 mm, -12.984 mm], [17.723 mm, -13.232 mm], [20.176 mm, -12.52 mm], [21.4 mm, -11.756 mm], [22.848 mm, -10.192 mm], [23.764 mm, -8.24 mm], [22.716 mm, -8.24 mm], [21.553 mm, -10.234 mm], [20.737 mm, -10.99 mm], [19.832 mm, -9.865 mm], [21.652 mm, -9 mm], [21.652 mm, -1.264 mm], [12.453 mm, -1.264 mm], [12.452 mm, -9 mm], [14.221 mm, -9.856 mm], [13.321 mm, -10.958 mm], [11.887 mm, -9.318 mm], [11.388 mm, -8.24 mm]]) }
+  body_12 = extrude(outline_11, 3.2 mm)
+  sketch outline_13 on xy(5.41 mm) { shape = circle(d: 3.606 mm, center: [1.179 mm, 9.745 mm]) }
+  body_14 = extrude(outline_13, 4.4 mm)
+  sketch outline_15 on xy(5.41 mm) { shape = circle(d: 3.606 mm, center: [-7.235 mm, 9.745 mm]) }
+  body_16 = extrude(outline_15, 4.4 mm)
+  sketch outline_17 on xy(13.2 mm) { shape = circle(d: 2.991 mm, center: [-16.35 mm, 10.534 mm]) }
+  body_18 = extrude(outline_17, 0.21 mm)
+  sketch outline_19 on xy(5.41 mm) { shape = circle(d: 2.991 mm, center: [-16.35 mm, 10.534 mm]) }
+  body_20 = extrude(outline_19, 7.79 mm)
+  sketch outline_21 on xy(13.2 mm) { shape = circle(d: 2.991 mm, center: [32.851 mm, -9.065 mm]) }
+  body_22 = extrude(outline_21, 0.21 mm)
+  sketch outline_23 on xy(5.41 mm) { shape = circle(d: 2.991 mm, center: [32.851 mm, -9.065 mm]) }
+  body_24 = extrude(outline_23, 7.79 mm)
+  sketch outline_25 on xy(5.61 mm) { shape = rect(10 mm, 13.2 mm, center: [30.552 mm, 0.736 mm]) }
+  body_26 = extrude(outline_25, 0.4 mm)
+  sketch outline_27 on xy(6.01 mm) { shape = polygon([[25.552 mm, -5.864 mm], [35.552 mm, -5.864 mm], [35.551 mm, -5.664 mm], [26.555 mm, -5.646 mm], [26.548 mm, 7.096 mm], [35.551 mm, 7.136 mm], [35.552 mm, 7.336 mm], [25.552 mm, 7.336 mm]]) }
+  body_28 = extrude(outline_27, 3.8 mm)
+  sketch outline_29 on xy(13.2 mm) { shape = circle(d: 2.99 mm, center: [32.786 mm, 10.535 mm]) }
+  body_30 = extrude(outline_29, 0.21 mm)
+  sketch outline_31 on xy(6.01 mm) { shape = circle(d: 2.99 mm, center: [32.786 mm, 10.535 mm]) }
+  body_32 = extrude(outline_31, 7.19 mm)
+  sketch outline_33 on xy(7.32 mm) { shape = polygon([[-35.547 mm, -4.996 mm], [-35.548 mm, -5.264 mm], [-20.7 mm, -5.264 mm], [-20.7 mm, 6.736 mm], [-35.548 mm, 6.736 mm], [-35.547 mm, 6.52 mm], [-26.557 mm, 6.505 mm], [-26.548 mm, -4.956 mm]]) }
+  body_34 = extrude(outline_33, 1.29 mm)
+  sketch outline_35 on xy(7.32 mm) { shape = rect(3.952 mm, 12 mm, center: [-18.724 mm, 0.736 mm]) }
+  body_36 = extrude(outline_35, 1.29 mm)
+  sketch outline_37 on xy(8.61 mm) { shape = rect(14.848 mm, 12 mm, center: [-28.124 mm, 0.736 mm]) }
+  body_38 = extrude(outline_37, 0.4 mm)
+  sketch outline_39 on xy(8.61 mm) { shape = rect(3.952 mm, 12 mm, center: [-18.724 mm, 0.736 mm]) }
+  body_40 = extrude(outline_39, 0.4 mm)
+  sketch outline_41 on xy(9.81 mm) { shape = polygon([[25.552 mm, -5.864 mm], [35.552 mm, -5.864 mm], [35.551 mm, -5.664 mm], [26.555 mm, -5.646 mm], [26.584 mm, -4.712 mm], [35.352 mm, -4.712 mm], [35.352 mm, 6.187 mm], [26.584 mm, 6.188 mm], [26.548 mm, 7.096 mm], [35.551 mm, 7.136 mm], [35.552 mm, 7.336 mm], [25.552 mm, 7.336 mm]]) }
+  body_42 = extrude(outline_41, 1.8 mm)
+  sketch outline_43 on xy(11.61 mm) { shape = polygon([[25.552 mm, -5.864 mm], [35.552 mm, -5.864 mm], [35.551 mm, -5.664 mm], [26.555 mm, -5.646 mm], [26.548 mm, 7.096 mm], [35.551 mm, 7.136 mm], [35.552 mm, 7.336 mm], [25.552 mm, 7.336 mm]]) }
+  body_44 = extrude(outline_43, 0.9 mm)
+  sketch outline_45 on xy(13.41 mm) { shape = polygon([[-20.652 mm, -8.768 mm], [-17.652 mm, -11.764 mm], [34.62 mm, -11.656 mm], [35.304 mm, -11.092 mm], [35.552 mm, -10.263 mm], [35.436 mm, 12.316 mm], [34.876 mm, 12.988 mm], [34.051 mm, 13.236 mm], [-17.652 mm, 13.236 mm], [-20.648 mm, 10.236 mm]]) }
+  body_46 = extrude(outline_45, 1.7 mm)
+  sketch outline_47 on xy(1.6 mm) { shape = polygon([[-20.652 mm, -8.768 mm], [-17.652 mm, -11.764 mm], [34.62 mm, -11.656 mm], [35.304 mm, -11.092 mm], [35.552 mm, -10.263 mm], [35.436 mm, 12.316 mm], [34.876 mm, 12.988 mm], [34.051 mm, 13.236 mm], [-17.652 mm, 13.236 mm], [-20.648 mm, 10.236 mm]]) }
+  body_48 = extrude(outline_47, 0.8 mm)
+  sketch outline_49 on xy(5.37 mm) { shape = rect(7.982 mm, 10.56 mm, center: [30.541 mm, 0.736 mm]) }
+  body_50 = extrude(outline_49, 0.54 mm)
+  sketch outline_51 on xy(2.1 mm) { shape = rect(44.963 mm, 20 mm, center: [7.45 mm, 0.736 mm]) }
+  body_52 = extrude(outline_51, 0.36 mm)
+  color body_6 "#33363d"
+  color body_10 "#33363d"
+  color body_12 "#33363d"
+  color body_14 "#33363d"
+  color body_16 "#33363d"
+  color body_20 "#33363d"
+  color body_24 "#33363d"
+  color body_26 "#33363d"
+  color body_28 "#33363d"
+  color body_32 "#33363d"
+  color body_36 "#33363d"
+  color body_40 "#33363d"
+  color body_42 "#33363d"
+  color body_44 "#33363d"
+  color body_50 "#33363d"
+  color body_8 "#c9ccd0"
+  color body_34 "#c9ccd0"
+  color body_38 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

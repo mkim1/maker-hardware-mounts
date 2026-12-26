@@ -1,0 +1,97 @@
+=== facts.json ===
+{
+ "code": "LA024",
+ "name": "030 Micro DC Motor",
+ "category": "Motors and motion",
+ "about": "Cradle plus separate strap, 2 x BT2x6 screws.",
+ "files": {"mount": {"part": "la024_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "strap": {"part": "la024_strap", "use": "strap over the part", "tested": false}},
+ "buy": [{"id": "LA024", "name": "030 Micro DC Motor", "part": "la024", "pack": 2, "page": "https://us.store.bambulab.com/products/030-micro-dc-motor-with-sh1-0"}],
+ "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
+ "outline_mm": {"x": [-7.73, 7.73], "y": [-18.4, 9.3], "z": [1.6, 13.6]},
+ "what_is_where_mm": ["nickel: x -7.7..7.7, y -10..7.6, z 1.6..13.6", "black: x -7.7..7.7, y 7.6..9.3, z 1.6..13.6", "steel: x -2.3..2.3, y -18.4..-10, z 5.3..9.9"]
+}
+=== la024_mount.part.txt ===
+partdown 3
+// LA024 030 Micro DC Motor. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "LA024 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(19.734 mm, 14 mm) }
+  body_2 = extrude(outline_1, 8.6 mm)
+  sketch outline_3 on xy(-1 mm) { shape = circle(d: 6 mm, center: [-12.867 mm, 0]) }
+  body_4 = extrude(outline_3, 8.6 mm)
+  sketch outline_5 on xy(-1 mm) { shape = rect(5 mm, 4 mm, center: [-10.367 mm, 0]) }
+  body_6 = extrude(outline_5, 8.6 mm)
+  sketch outline_7 on xy(-1 mm) { shape = circle(d: 6 mm, center: [12.867 mm, 0]) }
+  body_8 = extrude(outline_7, 8.6 mm)
+  sketch outline_9 on xy(-1 mm) { shape = rect(5 mm, 4 mm, center: [10.367 mm, 0]) }
+  body_10 = extrude(outline_9, 8.6 mm)
+  frame place_13 = place(origin: [0, -8 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_11 on place_13 { shape = offset(polygon([[-4.997 mm, 1.451 mm], [-4.986 mm, 1.442 mm], [-4.974 mm, 1.433 mm], [-4.961 mm, 1.425 mm], [-4.948 mm, 1.419 mm], [-4.934 mm, 1.414 mm], [-4.92 mm, 1.411 mm], [-4.905 mm, 1.408 mm], [-4.891 mm, 1.408 mm], [4.891 mm, 1.408 mm], [4.906 mm, 1.409 mm], [4.92 mm, 1.411 mm], [4.934 mm, 1.415 mm], [4.948 mm, 1.419 mm], [4.961 mm, 1.426 mm], [4.974 mm, 1.433 mm], [4.986 mm, 1.442 mm], [4.997 mm, 1.452 mm], [6.132 mm, 2.582 mm], [6.142 mm, 2.593 mm], [6.151 mm, 2.606 mm], [6.995 mm, 3.878 mm], [7.003 mm, 3.891 mm], [7.009 mm, 3.904 mm], [7.588 mm, 5.318 mm], [7.593 mm, 5.331 mm], [7.596 mm, 5.346 mm], [7.887 mm, 6.845 mm], [7.889 mm, 6.859 mm], [7.89 mm, 6.873 mm], [7.89 mm, 8.327 mm], [7.889 mm, 8.341 mm], [7.887 mm, 8.355 mm], [7.596 mm, 9.854 mm], [7.593 mm, 9.869 mm], [7.588 mm, 9.882 mm], [7.009 mm, 11.296 mm], [7.003 mm, 11.309 mm], [6.995 mm, 11.322 mm], [6.151 mm, 12.594 mm], [6.143 mm, 12.606 mm], [6.133 mm, 12.617 mm], [5.041 mm, 13.725 mm], [5.03 mm, 13.735 mm], [5.018 mm, 13.744 mm], [5.005 mm, 13.752 mm], [4.992 mm, 13.758 mm], [4.978 mm, 13.763 mm], [4.964 mm, 13.767 mm], [4.949 mm, 13.769 mm], [4.934 mm, 13.77 mm], [-4.89 mm, 13.792 mm], [-4.904 mm, 13.791 mm], [-4.919 mm, 13.789 mm], [-4.933 mm, 13.786 mm], [-4.947 mm, 13.781 mm], [-4.96 mm, 13.774 mm], [-4.973 mm, 13.767 mm], [-4.985 mm, 13.758 mm], [-4.996 mm, 13.748 mm], [-6.131 mm, 12.618 mm], [-6.141 mm, 12.607 mm], [-6.15 mm, 12.594 mm], [-6.994 mm, 11.322 mm], [-7.002 mm, 11.309 mm], [-7.008 mm, 11.296 mm], [-7.587 mm, 9.882 mm], [-7.592 mm, 9.869 mm], [-7.595 mm, 9.854 mm], [-7.887 mm, 8.355 mm], [-7.889 mm, 8.341 mm], [-7.889 mm, 8.327 mm], [-7.889 mm, 6.873 mm], [-7.889 mm, 6.859 mm], [-7.887 mm, 6.845 mm], [-7.595 mm, 5.346 mm], [-7.592 mm, 5.331 mm], [-7.587 mm, 5.318 mm], [-7.008 mm, 3.904 mm], [-7.002 mm, 3.891 mm], [-6.994 mm, 3.878 mm], [-6.15 mm, 2.606 mm], [-6.141 mm, 2.593 mm], [-6.131 mm, 2.582 mm]]), fit / 2) }
+  cut_12 = cut(outline_11, depth: 16 mm)
+  sketch outline_14 on xy(16.6 mm) { shape = rect(15.734 mm + fit, 16 mm + fit) }
+  cut_15 = cut(outline_14, depth: 9 mm)
+  sketch outline_16 on xy(8.1 mm) { shape = circle(d: 1.8 mm, center: [-12.867 mm, 0]) }
+  cut_17 = cut(outline_16, depth: 6.7 mm)
+  sketch outline_18 on xy(8.1 mm) { shape = circle(d: 1.8 mm, center: [12.867 mm, 0]) }
+  cut_19 = cut(outline_18, depth: 6.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la024_strap.part.txt ===
+partdown 3
+// LA024 030 Micro DC Motor: strap that holds it down. A separate print, in place as it is fitted.
+part "LA024 strap" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  sketch outline_1 on xy(7.8 mm) { shape = rect(31.734 mm, 6 mm) }
+  body_2 = extrude(outline_1, 2 mm)
+  sketch outline_3 on xy(7.8 mm) { shape = rect(20.134 mm, 6 mm) }
+  body_4 = extrude(outline_3, 7.8 mm)
+  frame place_7 = place(origin: [0, -4 mm, -0.15 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_5 on place_7 { shape = polygon([[-4.997 mm, 1.451 mm], [-4.986 mm, 1.442 mm], [-4.974 mm, 1.433 mm], [-4.961 mm, 1.425 mm], [-4.948 mm, 1.419 mm], [-4.934 mm, 1.414 mm], [-4.92 mm, 1.411 mm], [-4.905 mm, 1.408 mm], [-4.891 mm, 1.408 mm], [4.891 mm, 1.408 mm], [4.906 mm, 1.409 mm], [4.92 mm, 1.411 mm], [4.934 mm, 1.415 mm], [4.948 mm, 1.419 mm], [4.961 mm, 1.426 mm], [4.974 mm, 1.433 mm], [4.986 mm, 1.442 mm], [4.997 mm, 1.452 mm], [6.132 mm, 2.582 mm], [6.142 mm, 2.593 mm], [6.151 mm, 2.606 mm], [6.995 mm, 3.878 mm], [7.003 mm, 3.891 mm], [7.009 mm, 3.904 mm], [7.588 mm, 5.318 mm], [7.593 mm, 5.331 mm], [7.596 mm, 5.346 mm], [7.887 mm, 6.845 mm], [7.889 mm, 6.859 mm], [7.89 mm, 6.873 mm], [7.89 mm, 8.327 mm], [7.889 mm, 8.341 mm], [7.887 mm, 8.355 mm], [7.596 mm, 9.854 mm], [7.593 mm, 9.869 mm], [7.588 mm, 9.882 mm], [7.009 mm, 11.296 mm], [7.003 mm, 11.309 mm], [6.995 mm, 11.322 mm], [6.151 mm, 12.594 mm], [6.143 mm, 12.606 mm], [6.133 mm, 12.617 mm], [5.041 mm, 13.725 mm], [5.03 mm, 13.735 mm], [5.018 mm, 13.744 mm], [5.005 mm, 13.752 mm], [4.992 mm, 13.758 mm], [4.978 mm, 13.763 mm], [4.964 mm, 13.767 mm], [4.949 mm, 13.769 mm], [4.934 mm, 13.77 mm], [-4.89 mm, 13.792 mm], [-4.904 mm, 13.791 mm], [-4.919 mm, 13.789 mm], [-4.933 mm, 13.786 mm], [-4.947 mm, 13.781 mm], [-4.96 mm, 13.774 mm], [-4.973 mm, 13.767 mm], [-4.985 mm, 13.758 mm], [-4.996 mm, 13.748 mm], [-6.131 mm, 12.618 mm], [-6.141 mm, 12.607 mm], [-6.15 mm, 12.594 mm], [-6.994 mm, 11.322 mm], [-7.002 mm, 11.309 mm], [-7.008 mm, 11.296 mm], [-7.587 mm, 9.882 mm], [-7.592 mm, 9.869 mm], [-7.595 mm, 9.854 mm], [-7.887 mm, 8.355 mm], [-7.889 mm, 8.341 mm], [-7.889 mm, 8.327 mm], [-7.889 mm, 6.873 mm], [-7.889 mm, 6.859 mm], [-7.887 mm, 6.845 mm], [-7.595 mm, 5.346 mm], [-7.592 mm, 5.331 mm], [-7.587 mm, 5.318 mm], [-7.008 mm, 3.904 mm], [-7.002 mm, 3.891 mm], [-6.994 mm, 3.878 mm], [-6.15 mm, 2.606 mm], [-6.141 mm, 2.593 mm], [-6.131 mm, 2.582 mm]]) }
+  cut_6 = cut(outline_5, depth: 8 mm)
+  sketch outline_8 on xy(7.45 mm) { shape = rect(15.734 mm, 8 mm) }
+  cut_9 = cut(outline_8, depth: 3 mm)
+  sketch outline_10 on xy(12.6 mm) { shape = circle(d: 2.4 mm, center: [-12.867 mm, 0]) }
+  cut_11 = cut(outline_10, depth: 6 mm)
+  sketch outline_12 on xy(12.6 mm) { shape = circle(d: 2.4 mm, center: [12.867 mm, 0]) }
+  cut_13 = cut(outline_12, depth: 6 mm)
+  sketch outline_14 on xy(17.8 mm) { shape = circle(d: 4 mm, center: [-12.867 mm, 0]) }
+  cut_15 = cut(outline_14, depth: 8 mm)
+  sketch outline_16 on xy(17.8 mm) { shape = circle(d: 4 mm, center: [12.867 mm, 0]) }
+  cut_17 = cut(outline_16, depth: 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-12.867 mm, 0, 9.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [12.867 mm, 0, 9.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la024.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA024 030 Micro DC Motor" {
+  bought
+  designation "Bambu Lab LA024 030 Micro DC Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  frame place_3 = place(origin: [0, -18.4 mm, 7.601 mm], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_1 on place_3 { shape = circle(d: 1.494 mm) }
+  body_2 = extrude(outline_1, 6.9 mm)
+  frame place_6 = place(origin: [0, -11.5 mm, 7.6 mm], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_4 on place_6 { shape = circle(d: 4.684 mm) }
+  body_5 = extrude(outline_4, 1.5 mm)
+  frame place_9 = place(origin: [0, -10 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_7 on place_9 { shape = polygon([[1.596 mm, 4.906 mm], [1.598 mm, -4.906 mm], [2.672 mm, -5.98 mm], [3.944 mm, -6.834 mm], [5.342 mm, -7.414 mm], [6.838 mm, -7.714 mm], [8.362 mm, -7.714 mm], [11.251 mm, -6.834 mm], [12.519 mm, -5.99 mm], [13.602 mm, -4.904 mm], [13.598 mm, 4.907 mm], [12.53 mm, 5.979 mm], [9.855 mm, 7.418 mm], [6.831 mm, 7.714 mm], [3.943 mm, 6.832 mm]]) }
+  body_8 = extrude(outline_7, 17.6 mm)
+  frame place_12 = place(origin: [0, 7.6 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_10 on place_12 { shape = polygon([[1.598 mm, -4.904 mm], [4.828 mm, -7.208 mm], [8.164 mm, -7.73 mm], [5.463 mm, -1.314 mm], [8.668 mm, -2.258 mm], [10.72 mm, -7.094 mm], [12.692 mm, -5.842 mm], [13.598 mm, -1.95 mm], [11.502 mm, -1.95 mm], [11.502 mm, 0.002 mm], [13.598 mm, 0.002 mm], [13.602 mm, 4.904 mm], [10.372 mm, 7.208 mm], [7.036 mm, 7.73 mm], [9.734 mm, 1.323 mm], [6.531 mm, 2.262 mm], [4.48 mm, 7.092 mm], [2.508 mm, 5.842 mm], [1.598 mm, 1.95 mm], [3.702 mm, 1.95 mm], [3.702 mm, 0.002 mm], [1.598 mm, 0.002 mm]]) }
+  body_11 = extrude(outline_10, 0.9 mm)
+  frame place_15 = place(origin: [0, 8.5 mm, 7.6 mm], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_13 on place_15 { shape = circle(d: 4.988 mm) }
+  body_14 = extrude(outline_13, 0.8 mm)
+  color body_2 "#9ea3aa"
+  color body_5 "#9ea3aa"
+  color body_11 "#1d1e21"
+  color body_14 "#1d1e21"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,33 @@
+=== facts.json ===
+{
+ "code": "CD003",
+ "name": "50x50x1.5 magnetic sticker",
+ "category": "Magnets",
+ "about": "Pocket 50.4 x 50.4 x 1.6 mm deep.",
+ "files": {"cut": {"part": "cd003_cut", "use": "glue socket", "tested": false}},
+ "buy": [{"id": "CD003", "name": "50x50x1.5 magnetic sticker", "part": "cd003", "pack": 5, "page": "https://us.store.bambulab.com/products/rectangular-magnetic-stickers"}],
+ "outline_mm": {"x": [-25.0, 25.0], "y": [-25.0, 25.0], "z": [-1.6, -0.1]}
+}
+=== cd003_cut.part.txt ===
+partdown 3
+// CD003 50x50x1.5 magnetic sticker: glue.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CD003 glue cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1.6 mm) { shape = offset(polygon([[25.2 mm, -25.2 mm], [25.2 mm, 25.2 mm], [-25.2 mm, 25.2 mm], [-25.2 mm, -25.2 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 2.1 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== cd003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "CD003 50x50x1.5 magnetic sticker" {
+  bought
+  designation "Bambu Lab CD003 50x50x1.5 magnetic sticker"
+  material "NdFeB magnet" (density: 7500 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-1.6 mm) { shape = polygon([[25 mm, -25 mm], [25 mm, 25 mm], [-25 mm, 25 mm], [-25 mm, -25 mm]]) }
+  body_2 = extrude(outline_1, 1.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

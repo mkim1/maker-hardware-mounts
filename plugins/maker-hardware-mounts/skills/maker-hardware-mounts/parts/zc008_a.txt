@@ -1,0 +1,77 @@
+=== facts.json ===
+{
+ "code": "ZC008-A",
+ "name": "Magnetic Levitation Base",
+ "category": "Motors and motion",
+ "about": "Four posts, 8 mm high, with cups for the screw heads under its corners; a cover from above holds it down. The coil unit is 75 x 75 x 23 mm, and iron plates stick out 9 mm on each side: they get warm, so plastic may not touch them. Leave 95 x 95 mm inside the case, holes for air below and at the sides, and a flat cover on top, at most 2 mm thick. Runs on the 12 V 2 A adapter from the box; it has the touch board ZC008-C and the power socket ZC008-D on wires of about 100 and 110 mm. The floating part ZC008-B hangs best with its underside 14.6 mm above the unit. It carries about 80 g, at most 200 g. Keep magnets, iron screws and other metal 20 cm away while it floats; screws near it have to be stainless 316 or nylon.",
+ "files": {"mount": {"part": "zc008_a_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "ZC008", "name": "Magnetic Levitation DIY Kit", "part": "zc008_a", "page": "https://us.store.bambulab.com/products/magnetic-levitation-diy-kit"}],
+ "outline_mm": {"x": [-46.4, 46.4], "y": [-46.4, 46.4], "z": [5.0, 25.0]}
+}
+=== zc008_a_mount.part.txt ===
+partdown 3
+// ZC008-A Magnetic Levitation Base. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "ZC008-A mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = circle(d: 13 mm, center: [-29.34 mm, -29.34 mm]) }
+  body_2 = extrude(outline_1, 9 mm)
+  sketch outline_3 on xy(-1 mm) { shape = circle(d: 13 mm, center: [-29.34 mm, 29.34 mm]) }
+  body_4 = extrude(outline_3, 9 mm)
+  sketch outline_5 on xy(-1 mm) { shape = circle(d: 13 mm, center: [29.34 mm, -29.34 mm]) }
+  body_6 = extrude(outline_5, 9 mm)
+  sketch outline_7 on xy(-1 mm) { shape = circle(d: 13 mm, center: [29.34 mm, 29.34 mm]) }
+  body_8 = extrude(outline_7, 9 mm)
+  sketch outline_9 on xy(8.5 mm) { shape = circle(d: 8.4 mm + fit, center: [-29.34 mm, -29.34 mm]) }
+  cut_10 = cut(outline_9, depth: 3.7 mm)
+  sketch outline_11 on xy(8.5 mm) { shape = circle(d: 8.4 mm + fit, center: [-29.34 mm, 29.34 mm]) }
+  cut_12 = cut(outline_11, depth: 3.7 mm)
+  sketch outline_13 on xy(8.5 mm) { shape = circle(d: 8.4 mm + fit, center: [29.34 mm, -29.34 mm]) }
+  cut_14 = cut(outline_13, depth: 3.7 mm)
+  sketch outline_15 on xy(8.5 mm) { shape = circle(d: 8.4 mm + fit, center: [29.34 mm, 29.34 mm]) }
+  cut_16 = cut(outline_15, depth: 3.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc008_a.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC008-A Magnetic Levitation Base" {
+  bought
+  designation "Bambu Lab ZC008-A Magnetic Levitation Base"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(22.4 mm) { shape = polygon([[37.5 mm, -27.554 mm], [37.5 mm, 27.554 mm], [27.554 mm, 37.5 mm], [-27.554 mm, 37.5 mm], [-37.5 mm, 27.554 mm], [-37.5 mm, -27.554 mm], [-27.554 mm, -37.5 mm], [27.554 mm, -37.5 mm]]) }
+  body_2 = extrude(outline_1, 2.6 mm)
+  sketch outline_3 on xy(29 mm) { shape = circle(d: 46 mm) }
+  cut_4 = cut(outline_3, depth: 9 mm)
+  sketch outline_5 on xy(5 mm) { shape = circle(d: 7.8 mm, center: [-29.34 mm, -29.34 mm]) }
+  body_6 = extrude(outline_5, 3.3 mm)
+  sketch outline_7 on xy(5 mm) { shape = circle(d: 7.8 mm, center: [-29.34 mm, 29.34 mm]) }
+  body_8 = extrude(outline_7, 3.3 mm)
+  sketch outline_9 on xy(5 mm) { shape = circle(d: 7.8 mm, center: [29.34 mm, -29.34 mm]) }
+  body_10 = extrude(outline_9, 3.3 mm)
+  sketch outline_11 on xy(5 mm) { shape = circle(d: 7.8 mm, center: [29.34 mm, 29.34 mm]) }
+  body_12 = extrude(outline_11, 3.3 mm)
+  sketch outline_13 on xy(8 mm) { shape = polygon([[37.5 mm, -27.554 mm], [37.5 mm, 27.554 mm], [27.554 mm, 37.5 mm], [-27.554 mm, 37.5 mm], [-37.5 mm, 27.554 mm], [-37.5 mm, -27.554 mm], [-27.554 mm, -37.5 mm], [27.554 mm, -37.5 mm]]) }
+  body_14 = extrude(outline_13, 2 mm)
+  sketch outline_15 on xy(9.9 mm) { shape = polygon([[34.5 mm, -26.311 mm], [34.5 mm, 26.311 mm], [26.311 mm, 34.5 mm], [-26.311 mm, 34.5 mm], [-34.5 mm, 26.311 mm], [-34.5 mm, -26.311 mm], [-26.311 mm, -34.5 mm], [26.311 mm, -34.5 mm]]) }
+  body_16 = extrude(outline_15, 12.6 mm)
+  sketch outline_17 on xy(9.8 mm) { shape = circle(d: 46.6 mm) }
+  body_18 = extrude(outline_17, 14 mm)
+  sketch outline_19 on xy(15 mm) { shape = rect(40 mm, 92.8 mm) }
+  body_20 = extrude(outline_19, 0.9 mm)
+  sketch outline_21 on xy(15 mm) { shape = rect(92.8 mm, 40 mm) }
+  body_22 = extrude(outline_21, 0.9 mm)
+  color body_2 "#6b7078"
+  color body_6 "#c9ccd0"
+  color body_8 "#c9ccd0"
+  color body_10 "#c9ccd0"
+  color body_12 "#c9ccd0"
+  color body_20 "#c9ccd0"
+  color body_22 "#c9ccd0"
+  color body_14 "#33363d"
+  color body_18 "#c98463"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,46 @@
+=== facts.json ===
+{
+ "code": "K012-C",
+ "name": "Wireless Charger Switch Board",
+ "category": "Batteries and power",
+ "about": "Drop-in pocket, 0.15 mm clearance each side. The button faces up, 4.9 mm above the board. Glue or tape the board in.",
+ "files": {"mount": {"part": "k012_c_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "K012", "name": "Wireless Charger Kit", "part": "k012_c", "page": "https://us.store.bambulab.com/products/wireless-charger-kit-k012"}],
+ "outline_mm": {"x": [-6.6, 6.6], "y": [-7.6, 7.6], "z": [1.6, 7.5]},
+ "what_is_where_mm": ["board_green: x -6.6..6.6, y -7.6..7.6, z 1.6..2.6", "dark: x -3..3, y -1.4..4.6, z 2.6..6.1", "socket (ivory): x -1.9..2, y -7.1..-4.4, z 2.6..5.6", "black: x -1.7..1.7, y -0.1..3.3, z 6.1..7.5"]
+}
+=== k012_c_mount.part.txt ===
+partdown 3
+// K012-C Wireless Charger Switch Board. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "K012-C mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-6.854 mm, -9.834 mm], [6.854 mm, -9.834 mm], [8.269 mm, -9.247 mm], [8.854 mm, -7.831 mm], [8.834 mm, 7.857 mm], [8.246 mm, 9.271 mm], [6.831 mm, 9.854 mm], [-6.857 mm, 9.834 mm], [-8.269 mm, 9.247 mm], [-8.854 mm, 7.834 mm], [-8.854 mm, -7.834 mm], [-8.268 mm, -9.248 mm]]) }
+  body_2 = extrude(outline_1, 3.6 mm)
+  sketch outline_3 on xy(3.1 mm) { shape = offset(polygon([[-6.854 mm, -7.834 mm], [6.854 mm, -7.834 mm], [6.834 mm, 7.854 mm], [-6.854 mm, 7.834 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 1.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== k012_c.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "K012-C Wireless Charger Switch Board" {
+  bought
+  designation "Bambu Lab K012-C Wireless Charger Switch Board"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#12804a"
+  sketch outline_1 on xy(1.6 mm) { shape = rect(13.196 mm, 15.196 mm) }
+  body_2 = extrude(outline_1, 1 mm)
+  sketch outline_3 on xy(2.6 mm) { shape = rect(6 mm, 5.996 mm, center: [0.004 mm, 1.602 mm]) }
+  body_4 = extrude(outline_3, 3.5 mm)
+  sketch outline_5 on xy(2.6 mm) { shape = polygon([[-1.948 mm, -4.401 mm], [-1.948 mm, -7.096 mm], [-1.3 mm, -7.096 mm], [-1.282 mm, -5.103 mm], [1.264 mm, -5.096 mm], [1.304 mm, -7.096 mm], [1.952 mm, -7.096 mm], [1.952 mm, -4.4 mm]]) }
+  body_6 = extrude(outline_5, 3 mm)
+  sketch outline_7 on xy(6.1 mm) { shape = circle(d: 3.491 mm, center: [0.001 mm, 1.6 mm]) }
+  body_8 = extrude(outline_7, 1.4 mm)
+  color body_4 "#33363d"
+  color body_6 "#efe6cf"
+  color body_8 "#1d1e21"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

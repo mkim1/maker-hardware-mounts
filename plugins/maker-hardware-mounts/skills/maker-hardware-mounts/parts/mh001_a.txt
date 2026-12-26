@@ -1,0 +1,56 @@
+=== facts.json ===
+{
+ "code": "MH001-A",
+ "name": "LED Lamp Kit Light Puck, set in",
+ "category": "Lights and displays",
+ "about": "The white USB cable is fixed to it: 705 mm to the switch, 1490 mm to the plug. Warm white, 5 V. The seat is 60.0 mm wide and 8 mm deep, as in Bambu's own lamp base, so the ring ends flush. The cable goes into a 2.7 mm slot that grips it; under the puck the slot is wider and reaches the middle. Two openings of 18 x 17.5 mm below the puck let its heat out: keep them open to the air, for example with feet or a raised rim. Two ways to hold it: the round tape from the box (40 mm; then 2 mm of floor is enough), or the two BT3x12 screws from the box. For the screws the front of the puck comes off its back plate, they go in from inside, 28 mm apart, and the floor needs 12 mm.",
+ "files": {"cut": {"part": "mh001_a_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "MH001", "name": "LED Lamp Kit (1PCS)", "part": "mh001_a", "pack": 1, "page": "https://us.store.bambulab.com/products/led-lamp-kit-001"}],
+ "outline_mm": {"x": [-29.8, 29.8], "y": [-44.0, 29.8], "z": [-8.0, -0.0]}
+}
+=== mh001_a_cut.part.txt ===
+partdown 3
+// MH001-A LED Lamp Kit Light Puck, set in: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "MH001-A hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-8 mm) { shape = circle(d: 60 mm + fit) }
+  body_2 = extrude(outline_1, 8.5 mm)
+  sketch outline_3 on xy(-11.2 mm) { shape = rect(2.7 mm + fit, 16.5 mm + fit, center: [0, -37.75 mm]) }
+  body_4 = extrude(outline_3, 11.7 mm)
+  sketch outline_5 on xy(-11.2 mm) { shape = rect(3.6 mm + fit, 32 mm + fit, center: [0, -14 mm]) }
+  body_6 = extrude(outline_5, 3.3 mm)
+  sketch outline_7 on xy(-20.6 mm) { shape = rect(18 mm + fit, 17.5 mm + fit, center: [0, 18.25 mm]) }
+  body_8 = extrude(outline_7, 12.7 mm)
+  sketch outline_9 on xy(-20.6 mm) { shape = rect(18 mm + fit, 17.5 mm + fit, center: [0, -18.25 mm]) }
+  body_10 = extrude(outline_9, 12.7 mm)
+  sketch outline_11 on xy(-18.5 mm) { shape = circle(d: 2.57 mm, center: [-14 mm, 0]) }
+  body_12 = extrude(outline_11, 11 mm)
+  sketch outline_13 on xy(-18.5 mm) { shape = circle(d: 2.57 mm, center: [14 mm, 0]) }
+  body_14 = extrude(outline_13, 11 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== mh001_a.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "MH001-A LED Lamp Kit Light Puck, set in" {
+  bought
+  designation "Bambu Lab MH001-A LED Lamp Kit Light Puck, set in"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f3f3f0"
+  sketch outline_1 on xy(-1.2 mm) { shape = circle(d: 59.6 mm) }
+  body_2 = extrude(outline_1, 1.2 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 47 mm) }
+  cut_4 = cut(outline_3, depth: 3 mm)
+  sketch outline_5 on xy(-8 mm) { shape = circle(d: 59.6 mm) }
+  body_6 = extrude(outline_5, 6.9 mm)
+  sketch outline_7 on xy(-1.2 mm) { shape = circle(d: 47.2 mm) }
+  body_8 = extrude(outline_7, 0.2 mm)
+  frame place_11 = place(origin: [0, -44 mm, -6.55 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_9 on place_11 { shape = circle(d: 2.6 mm) }
+  body_10 = extrude(outline_9, 15 mm)
+  color body_2 "#c9ccd0"
+  color body_8 "#e4e9ee"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

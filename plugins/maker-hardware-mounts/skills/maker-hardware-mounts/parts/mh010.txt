@@ -1,0 +1,72 @@
+=== facts.json ===
+{
+ "code": "MH010",
+ "name": "Wind-Up Boat Motor",
+ "category": "Motors and motion",
+ "about": "It hooks over the top edge of the boat's back wall. Z = 0 is that edge. The clip fits a wall 3 mm thick, so the two recesses, 18 mm wide and 12.4 mm deep, thin a thicker wall to 3 mm there. The motor hangs on the -Y side of the wall, the hook is on the +Y side, inside the boat. The propeller is 21.6 mm below the edge and 19.5 mm wide: it has to be under water when the boat floats, so check the float line. The white knob on top winds the spring; leave 20 mm of room above it for fingers. The clip is a spring: it opens about 0.5 mm for this wall. The motor turns in it, so it also steers.",
+ "files": {"cut": {"part": "mh010_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "MH010", "name": "Wind-Up Boat Motor", "part": "mh010", "page": "https://us.store.bambulab.com/products/boat-model-components-kit-010"}],
+ "outline_mm": {"x": [-13.3, 13.3], "y": [-41.42, 4.38], "z": [-31.3, 43.8]}
+}
+=== mh010_cut.part.txt ===
+partdown 3
+// MH010 Wind-Up Boat Motor: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "MH010 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-12.4 mm) { shape = rect(18 mm + fit, 12.5 mm + fit, center: [0, 7.75 mm]) }
+  body_2 = extrude(outline_1, 12.9 mm)
+  sketch outline_3 on xy(-12.4 mm) { shape = rect(18 mm + fit, 12.5 mm + fit, center: [0, -7.75 mm]) }
+  body_4 = extrude(outline_3, 12.9 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== mh010.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "MH010 Wind-Up Boat Motor" {
+  bought
+  designation "Bambu Lab MH010 Wind-Up Boat Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#33363d"
+  sketch outline_1 on xy(3.7 mm) { shape = rect(26.6 mm, 29 mm, center: [0, -18.32 mm]) }
+  body_2 = extrude(outline_1, 24 mm)
+  sketch outline_3 on xy(7.7 mm) { shape = rect(18 mm, 8.1 mm, center: [0, 0.13 mm]) }
+  body_4 = extrude(outline_3, 15 mm)
+  sketch outline_5 on xy(5.7 mm) { shape = rect(20 mm, 6.9 mm, center: [0, -36.17 mm]) }
+  body_6 = extrude(outline_5, 17 mm)
+  sketch outline_7 on xy(-12.3 mm) { shape = rect(10 mm, 15.4 mm, center: [0, -23.12 mm]) }
+  body_8 = extrude(outline_7, 16.1 mm)
+  sketch outline_9 on xy(-9.9 mm) { shape = rect(13.2 mm, 31.4 mm, center: [0, -24.12 mm]) }
+  body_10 = extrude(outline_9, 3.4 mm)
+  sketch outline_11 on xy(-26.3 mm) { shape = rect(12 mm, 16.5 mm, center: [0, -24.07 mm]) }
+  body_12 = extrude(outline_11, 16.5 mm)
+  sketch outline_13 on xy(-11.6 mm) { shape = rect(16.2 mm, 2.1 mm, center: [0, 3.33 mm]) }
+  body_14 = extrude(outline_13, 13.1 mm)
+  sketch outline_15 on xy(0.05 mm) { shape = rect(16.2 mm, 16.9 mm, center: [0, -4.07 mm]) }
+  body_16 = extrude(outline_15, 1.65 mm)
+  sketch outline_17 on xy(-10.5 mm) { shape = rect(16.2 mm, 1.9 mm, center: [0, -2.47 mm]) }
+  body_18 = extrude(outline_17, 10.6 mm)
+  sketch outline_19 on xy(-4.8 mm) { shape = rect(8 mm, 9.2 mm, center: [0, -7.92 mm]) }
+  body_20 = extrude(outline_19, 4.9 mm)
+  sketch outline_21 on xy(-9.3 mm) { shape = rect(2 mm, 2 mm, center: [0, -12.22 mm]) }
+  body_22 = extrude(outline_21, 16 mm)
+  sketch outline_23 on xy(-23.1 mm) { shape = rect(3 mm, 8.6 mm, center: [0, -36.52 mm]) }
+  body_24 = extrude(outline_23, 3.1 mm)
+  sketch outline_25 on xy(-31.3 mm) { shape = rect(3.2 mm, 2 mm, center: [0, -40.42 mm]) }
+  body_26 = extrude(outline_25, 19.4 mm)
+  sketch outline_27 on xy(24 mm) { shape = circle(d: 2 mm, center: [0, -12.2 mm]) }
+  body_28 = extrude(outline_27, 10 mm)
+  sketch outline_29 on xy(33.8 mm) { shape = circle(d: 7.8 mm, center: [0, -12.2 mm]) }
+  body_30 = extrude(outline_29, 10 mm)
+  color body_14 "#1d1e21"
+  color body_16 "#1d1e21"
+  color body_18 "#1d1e21"
+  color body_20 "#1d1e21"
+  color body_24 "#1d1e21"
+  color body_26 "#1d1e21"
+  color body_22 "#c9ccd0"
+  color body_28 "#c9ccd0"
+  color body_30 "#f3f3f0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

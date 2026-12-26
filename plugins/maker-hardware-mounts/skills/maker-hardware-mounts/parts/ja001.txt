@@ -1,0 +1,61 @@
+=== facts.json ===
+{
+ "code": "JA001",
+ "name": "2510 5V DC Fan",
+ "category": "Motors and motion",
+ "about": "4 x BT2.5x16 screws. Board sits 7 mm up.",
+ "files": {"mount": {"part": "ja001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "JA001", "name": "2510 5V DC Fan", "part": "ja001", "pack": 1, "page": "https://us.store.bambulab.com/products/2510-5v-dc-fan-with-sh1-0-connector"}],
+ "screws": {"size": "BT2.5x16", "count": 4, "ids": {"BHCS": "AA138", "SHCS": "AA103"}, "set": true},
+ "board_height_mm": 7.0,
+ "board_thickness_mm": 10.2,
+ "outline_mm": {"x": [-12.7, 12.7], "y": [-12.7, 12.7], "z": [7.0, 17.2]},
+ "what_is_where_mm": ["dark: x -11.6..11.6, y -11.6..11.6, z 7..17.2", "black: x -12.7..12.7, y -12.7..12.7, z 7..17.2"]
+}
+=== ja001_mount.part.txt ===
+partdown 3
+// JA001 2510 5V DC Fan. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "JA001 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param seat = 7 mm in 7..37 mm "Board height above the surface"
+  param post_d = 6 mm in 5..8 mm "Post width"
+  param thread_d = 2.17 mm in 1.87..2.77 mm "Thread hole"
+  let screws = [[-10.2 mm, 10.2 mm], [10.2 mm, 10.2 mm], [-10.2 mm, -10.2 mm], [10.2 mm, -10.2 mm]]
+  sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
+  posts = extrude(post_outline, seat + 1 mm)
+  // BT2.5x16 self-tapping screws cut their own thread here.
+  sketch thread_outline on xy(seat) { holes = repeat(circle(d: thread_d), at: screws) }
+  thread_holes = cut(thread_outline, depth: 6.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ja001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "JA001 2510 5V DC Fan" {
+  bought
+  designation "Bambu Lab JA001 2510 5V DC Fan"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(7 mm) { shape = polygon([[11.032 mm, -3.585 mm], [11.6 mm, 0], [11.032 mm, 3.585 mm], [9.385 mm, 6.818 mm], [6.818 mm, 9.385 mm], [3.585 mm, 11.032 mm], [0, 11.6 mm], [-3.585 mm, 11.032 mm], [-6.818 mm, 9.385 mm], [-9.385 mm, 6.818 mm], [-11.032 mm, 3.585 mm], [-11.6 mm, 0], [-11.032 mm, -3.585 mm], [-9.385 mm, -6.818 mm], [-6.818 mm, -9.385 mm], [-3.585 mm, -11.032 mm], [0, -11.6 mm], [3.585 mm, -11.032 mm], [6.818 mm, -9.385 mm], [9.385 mm, -6.818 mm]]) }
+  body_2 = extrude(outline_1, 10.2 mm)
+  sketch outline_3 on xy(7 mm) { shape = polygon([[-12.508 mm, 11.168 mm], [-12.696 mm, 10.227 mm], [-12.696 mm, -10.195 mm], [-12.504 mm, -11.168 mm], [-11.964 mm, -11.968 mm], [-11.16 mm, -12.508 mm], [-10.227 mm, -12.696 mm], [10.199 mm, -12.696 mm], [11.168 mm, -12.504 mm], [11.98 mm, -11.956 mm], [12.516 mm, -11.148 mm], [12.7 mm, -10.227 mm], [12.7 mm, 10.199 mm], [12.508 mm, 11.164 mm], [11.964 mm, 11.968 mm], [11.168 mm, 12.508 mm], [10.227 mm, 12.7 mm], [-10.196 mm, 12.7 mm], [-11.168 mm, 12.508 mm], [-11.956 mm, 11.98 mm]]) }
+  body_4 = extrude(outline_3, 10.2 mm)
+  sketch outline_5 on xy(30 mm) { shape = circle(d: 2.6 mm, center: [-10.2 mm, 10.2 mm]) }
+  cut_6 = cut(outline_5, depth: 60 mm)
+  sketch outline_7 on xy(30 mm) { shape = circle(d: 2.6 mm, center: [10.2 mm, 10.2 mm]) }
+  cut_8 = cut(outline_7, depth: 60 mm)
+  sketch outline_9 on xy(30 mm) { shape = circle(d: 2.6 mm, center: [-10.2 mm, -10.2 mm]) }
+  cut_10 = cut(outline_9, depth: 60 mm)
+  sketch outline_11 on xy(30 mm) { shape = circle(d: 2.6 mm, center: [10.2 mm, -10.2 mm]) }
+  cut_12 = cut(outline_11, depth: 60 mm)
+  color body_2 "#33363d"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-10.2 mm, 10.2 mm, 17.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [10.2 mm, 10.2 mm, 17.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_3 = place(origin: [-10.2 mm, -10.2 mm, 17.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_4 = place(origin: [10.2 mm, -10.2 mm, 17.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(cut_6 + cut_8 + cut_10 + cut_12, at: body_2.end)
+}

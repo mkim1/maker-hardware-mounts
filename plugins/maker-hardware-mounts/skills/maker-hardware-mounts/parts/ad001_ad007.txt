@@ -1,0 +1,119 @@
+=== facts.json ===
+{
+ "code": "AD001-AD007",
+ "name": "M2 knurled brass stud",
+ "category": "Pins, studs and plungers",
+ "about": "Hole 2.7 mm x 6 mm deep for the 3 mm stud. The 0.3 mm press fit is my choice. Lengths sold: 6 to 30 mm; scale Z.",
+ "files": {"cut": {"part": "ad001_ad007_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "AD001", "name": "M2x6 Double-pass Knurled Brass Stud", "part": "ad001", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD002", "name": "M2x8 Double-pass Knurled Brass Stud", "part": "ad002", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD003", "name": "M2x12 Double-pass Knurled Brass Stud", "part": "ad003", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD004", "name": "M2x16 Double-pass Knurled Brass Stud", "part": "ad004", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD005", "name": "M2x20 Double-pass Knurled Brass Stud", "part": "ad005", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD006", "name": "M2x25 Double-pass Knurled Brass Stud", "part": "ad006", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD007", "name": "M2x30 Double-pass Knurled Brass Stud", "part": "ad007", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}],
+ "outline_mm": {"x": [-1.5, 1.5], "y": [-1.5, 1.5], "z": [-6.0, 4.0]}
+}
+=== ad001_ad007_cut.part.txt ===
+partdown 3
+// AD001-AD007 M2 knurled brass stud: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AD001-AD007 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 2.7 mm + fit) }
+  body_2 = extrude(outline_1, 6.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ad001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AD001 M2x6 Double-pass Knurled Brass Stud" {
+  bought
+  designation "Bambu Lab AD001 M2x6 Double-pass Knurled Brass Stud"
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a14a"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(5 mm) { shape = circle(d: 1.9 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ad002.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AD002 M2x8 Double-pass Knurled Brass Stud" {
+  bought
+  designation "Bambu Lab AD002 M2x8 Double-pass Knurled Brass Stud"
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a14a"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(5 mm) { shape = circle(d: 1.9 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ad003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AD003 M2x12 Double-pass Knurled Brass Stud" {
+  bought
+  designation "Bambu Lab AD003 M2x12 Double-pass Knurled Brass Stud"
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a14a"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(5 mm) { shape = circle(d: 1.9 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ad004.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AD004 M2x16 Double-pass Knurled Brass Stud" {
+  bought
+  designation "Bambu Lab AD004 M2x16 Double-pass Knurled Brass Stud"
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a14a"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(5 mm) { shape = circle(d: 1.9 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ad005.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AD005 M2x20 Double-pass Knurled Brass Stud" {
+  bought
+  designation "Bambu Lab AD005 M2x20 Double-pass Knurled Brass Stud"
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a14a"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(5 mm) { shape = circle(d: 1.9 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ad006.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AD006 M2x25 Double-pass Knurled Brass Stud" {
+  bought
+  designation "Bambu Lab AD006 M2x25 Double-pass Knurled Brass Stud"
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a14a"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(5 mm) { shape = circle(d: 1.9 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ad007.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AD007 M2x30 Double-pass Knurled Brass Stud" {
+  bought
+  designation "Bambu Lab AD007 M2x30 Double-pass Knurled Brass Stud"
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a14a"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(5 mm) { shape = circle(d: 1.9 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

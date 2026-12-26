@@ -1,0 +1,147 @@
+=== facts.json ===
+{
+ "code": "BB004-BB015",
+ "name": "0.4x5 and 0.5x5 compression spring",
+ "category": "Springs",
+ "about": "Seat 5.5 mm wide x 4 mm deep. Covers BB004, 6, 7 and BB010 to 15.",
+ "files": {"cut": {"part": "bb004_bb015_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "BB004", "name": "0.5x5x25 compression spring", "part": "bb004", "pack": 5, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB006", "name": "0.4x5x20 compression spring", "part": "bb006", "pack": 10, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB007", "name": "0.5x5x20 compression spring", "part": "bb007", "pack": 10, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB010", "name": "0.4x5x15 compression spring", "part": "bb010", "pack": 10, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB011", "name": "0.4x5x25 compression spring", "part": "bb011", "pack": 5, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB012", "name": "0.4x5x30 compression spring", "part": "bb012", "pack": 5, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB013", "name": "0.4x5x40 compression spring", "part": "bb013", "pack": 5, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB014", "name": "0.5x5x15 compression spring", "part": "bb014", "pack": 10, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB015", "name": "0.5x5x30 compression spring", "part": "bb015", "pack": 5, "page": "https://us.store.bambulab.com/products/compression-spring"}],
+ "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [-4.0, 6.0]}
+}
+=== bb004_bb015_cut.part.txt ===
+partdown 3
+// BB004-BB015 0.4x5 and 0.5x5 compression spring: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BB004-BB015 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5.5 mm + fit) }
+  body_2 = extrude(outline_1, 4.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb004.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB004 0.5x5x25 compression spring" {
+  bought
+  designation "Bambu Lab BB004 0.5x5x25 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb006.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB006 0.4x5x20 compression spring" {
+  bought
+  designation "Bambu Lab BB006 0.4x5x20 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb007.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB007 0.5x5x20 compression spring" {
+  bought
+  designation "Bambu Lab BB007 0.5x5x20 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb010.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB010 0.4x5x15 compression spring" {
+  bought
+  designation "Bambu Lab BB010 0.4x5x15 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb011.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB011 0.4x5x25 compression spring" {
+  bought
+  designation "Bambu Lab BB011 0.4x5x25 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb012.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB012 0.4x5x30 compression spring" {
+  bought
+  designation "Bambu Lab BB012 0.4x5x30 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb013.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB013 0.4x5x40 compression spring" {
+  bought
+  designation "Bambu Lab BB013 0.4x5x40 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb014.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB014 0.5x5x15 compression spring" {
+  bought
+  designation "Bambu Lab BB014 0.5x5x15 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb015.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB015 0.5x5x30 compression spring" {
+  bought
+  designation "Bambu Lab BB015 0.5x5x30 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

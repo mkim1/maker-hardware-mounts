@@ -1,0 +1,33 @@
+=== facts.json ===
+{
+ "code": "CD015",
+ "name": "A4x0.5 magnetic whiteboard",
+ "category": "Magnets",
+ "about": "Pocket 210.6 x 297.6 x 0.6 mm deep.",
+ "files": {"cut": {"part": "cd015_cut", "use": "glue socket", "tested": false}},
+ "buy": [{"id": "CD015", "name": "A4x0.5 magnetic whiteboard", "part": "cd015", "pack": 2, "page": "https://us.store.bambulab.com/products/flexible-magnetic-whiteboard"}],
+ "outline_mm": {"x": [-105.0, 105.0], "y": [-148.5, 148.5], "z": [-0.6, -0.1]}
+}
+=== cd015_cut.part.txt ===
+partdown 3
+// CD015 A4x0.5 magnetic whiteboard: glue.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CD015 glue cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-0.6 mm) { shape = offset(polygon([[105.3 mm, -148.8 mm], [105.3 mm, 148.8 mm], [-105.3 mm, 148.8 mm], [-105.3 mm, -148.8 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 1.1 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== cd015.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "CD015 A4x0.5 magnetic whiteboard" {
+  bought
+  designation "Bambu Lab CD015 A4x0.5 magnetic whiteboard"
+  material "NdFeB magnet" (density: 7500 kg/m3)
+  color "#f3f3f0"
+  sketch outline_1 on xy(-0.6 mm) { shape = polygon([[105 mm, -148.5 mm], [105 mm, 148.5 mm], [-105 mm, 148.5 mm], [-105 mm, -148.5 mm]]) }
+  body_2 = extrude(outline_1, 0.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

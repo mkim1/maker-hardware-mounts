@@ -1,0 +1,39 @@
+=== facts.json ===
+{
+ "code": "RC003",
+ "name": "8 mm silicone tube",
+ "category": "Tubes, fittings and seals",
+ "about": "Snap-in clip, 8 mm long, opening 7.4 mm for the 8 mm tube.",
+ "files": {"mount": {"part": "rc003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "RC003", "name": "8 mm silicone tube", "part": "rc003", "pack": 1, "page": "https://us.store.bambulab.com/products/silicone-tube"}],
+ "outline_mm": {"x": [-4.0, 4.0], "y": [-15.0, 15.0], "z": [1.3, 9.3]}
+}
+=== rc003_mount.part.txt ===
+partdown 3
+// RC003 8 mm silicone tube. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "RC003 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  frame place_3 = place(origin: [0, 4 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[6.1 mm, -1 mm], [6.1 mm, 7.06 mm], [-6.1 mm, 7.06 mm], [-6.1 mm, -1 mm]]) }
+  body_2 = extrude(outline_1, 8 mm)
+  frame place_6 = place(origin: [0, -5 mm, 5.3 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_4 on place_6 { shape = circle(d: 8.2 mm + fit) }
+  cut_5 = cut(outline_4, depth: 10 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== rc003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "RC003 8 mm silicone tube" {
+  bought
+  designation "Bambu Lab RC003 8 mm silicone tube"
+  material "Plastic" (density: 1200 kg/m3)
+  color "#e4e9ee"
+  frame place_3 = place(origin: [0, 15 mm, 5.3 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = circle(d: 8 mm) }
+  body_2 = extrude(outline_1, 30 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

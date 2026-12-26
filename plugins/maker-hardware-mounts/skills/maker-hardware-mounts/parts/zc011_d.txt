@@ -1,0 +1,36 @@
+=== facts.json ===
+{
+ "code": "ZC011-D",
+ "name": "Li-ion Pack 3S for the Vacuum",
+ "category": "Batteries and power",
+ "about": "Upright sleeve for the pack of three cells, 40 x 42 x 67.5 mm; it holds the lower 15 mm. The pack is wrapped and its outline is not exact, so the sleeve has 0.5 mm of room: line it with foam tape. The lead is 180 mm long with a yellow plug. Never clamp the pack hard and never let a screw point at it.",
+ "files": {"mount": {"part": "zc011_d_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "ZC011", "name": "Handheld Vacuum Cleaner Kit", "part": "zc011_d", "page": "https://us.store.bambulab.com/products/handheld-vacuum-cleaner-kit"}],
+ "outline_mm": {"x": [-20.0, 20.0], "y": [-21.5, 20.4], "z": [1.6, 69.1]}
+}
+=== zc011_d_mount.part.txt ===
+partdown 3
+// ZC011-D Li-ion Pack 3S for the Vacuum. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "ZC011-D mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-22.55 mm, 5.622 mm], [-21.798 mm, 0.857 mm], [-10.771 mm, -18.415 mm], [-8.204 mm, -21.593 mm], [-4.093 mm, -23.649 mm], [0, -24.01 mm], [4.093 mm, -23.649 mm], [8.204 mm, -21.593 mm], [10.771 mm, -18.415 mm], [21.798 mm, 0.857 mm], [22.55 mm, 5.622 mm], [21.509 mm, 9.656 mm], [19.259 mm, 12.907 mm], [8.203 mm, 22.049 mm], [5.367 mm, 22.9 mm], [-5.367 mm, 22.9 mm], [-8.203 mm, 22.049 mm], [-19.259 mm, 12.907 mm], [-21.509 mm, 9.656 mm]]) }
+  body_2 = extrude(outline_1, 17.6 mm)
+  sketch outline_3 on xy(17.1 mm) { shape = offset(polygon([[-20.51 mm, 5.524 mm], [-19.88 mm, 1.531 mm], [-9.114 mm, -17.283 mm], [-6.921 mm, -19.999 mm], [-3.539 mm, -21.69 mm], [0, -22.002 mm], [3.539 mm, -21.69 mm], [6.921 mm, -19.999 mm], [9.114 mm, -17.283 mm], [19.88 mm, 1.531 mm], [20.51 mm, 5.524 mm], [19.662 mm, 8.811 mm], [17.772 mm, 11.541 mm], [7.241 mm, 20.25 mm], [5.073 mm, 20.9 mm], [-5.073 mm, 20.9 mm], [-7.241 mm, 20.25 mm], [-17.772 mm, 11.541 mm], [-19.662 mm, 8.811 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 15.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc011_d.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC011-D Li-ion Pack 3S for the Vacuum" {
+  bought
+  designation "Bambu Lab ZC011-D Li-ion Pack 3S for the Vacuum"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1f78e0"
+  sketch outline_1 on xy(1.6 mm) { shape = polygon([[-20 mm, 5.5 mm], [-19.4 mm, 1.7 mm], [-8.7 mm, -17 mm], [-6.6 mm, -19.6 mm], [-3.4 mm, -21.2 mm], [0, -21.5 mm], [3.4 mm, -21.2 mm], [6.6 mm, -19.6 mm], [8.7 mm, -17 mm], [19.4 mm, 1.7 mm], [20 mm, 5.5 mm], [19.2 mm, 8.6 mm], [17.4 mm, 11.2 mm], [7 mm, 19.8 mm], [5 mm, 20.4 mm], [-5 mm, 20.4 mm], [-7 mm, 19.8 mm], [-17.4 mm, 11.2 mm], [-19.2 mm, 8.6 mm]]) }
+  body_2 = extrude(outline_1, 67.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

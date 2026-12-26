@@ -1,0 +1,72 @@
+=== facts.json ===
+{
+ "code": "ZC006-B",
+ "name": "Microswitch with Lever",
+ "category": "Batteries and power",
+ "about": "Lies flat on a 2 mm pad, held by two BT2x12 screws through its holes, 9.5 mm apart. No official model: 19.8 x 10.2 x 6.4 mm is the usual size of this switch, and it matches the photo within 1 mm. Check it before you print. The lever moves about 3 mm toward the body. It comes with leads in the kits ZC004, ZC005 and ZC006.",
+ "files": {"mount": {"part": "zc006_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "zc006_b_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "buy": [{"id": "ZC006", "name": "Electric Bubble Maker Kit 01", "part": "zc006_b", "page": "https://us.store.bambulab.com/products/electric-bubble-maker-kit-01"}],
+ "outline_mm": {"x": [-9.9, 9.9], "y": [-6.6, 8.7], "z": [2.0, 8.4]}
+}
+=== zc006_b_mount.part.txt ===
+partdown 3
+// ZC006-B Microswitch with Lever. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "ZC006-B mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  sketch outline_1 on xy(-1 mm) { shape = rect(20.8 mm, 10.4 mm, center: [0, 2 mm]) }
+  body_2 = extrude(outline_1, 3 mm)
+  sketch outline_3 on xy(-1 mm) { shape = circle(d: 5.4 mm, center: [-4.75 mm, 0]) }
+  body_4 = extrude(outline_3, 3 mm)
+  sketch outline_5 on xy(-1 mm) { shape = circle(d: 5.4 mm, center: [4.75 mm, 0]) }
+  body_6 = extrude(outline_5, 3 mm)
+  sketch outline_7 on xy(2.5 mm) { shape = circle(d: 1.8 mm, center: [-4.75 mm, 0]) }
+  cut_8 = cut(outline_7, depth: 7 mm)
+  sketch outline_9 on xy(2.5 mm) { shape = circle(d: 1.8 mm, center: [4.75 mm, 0]) }
+  cut_10 = cut(outline_9, depth: 7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc006_b_cut.part.txt ===
+partdown 3
+// ZC006-B Microswitch with Lever: openings that go on into your part. Cut them after importing the mount.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC006-B openings" {
+  material "PLA"
+  sketch outline_1 on xy(-4.5 mm) { shape = circle(d: 1.8 mm, center: [-4.75 mm, 0]) }
+  body_2 = extrude(outline_1, 7 mm)
+  sketch outline_3 on xy(-4.5 mm) { shape = circle(d: 1.8 mm, center: [4.75 mm, 0]) }
+  body_4 = extrude(outline_3, 7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc006_b.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC006-B Microswitch with Lever" {
+  bought
+  designation "Bambu Lab ZC006-B Microswitch with Lever"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(2 mm) { shape = rect(19.8 mm, 10.2 mm, center: [0, 2.3 mm]) }
+  body_2 = extrude(outline_1, 6.4 mm)
+  sketch outline_3 on xy(3.6 mm) { shape = rect(0.7 mm, 3.9 mm, center: [-8.25 mm, -4.65 mm]) }
+  body_4 = extrude(outline_3, 3.2 mm)
+  sketch outline_5 on xy(3.6 mm) { shape = rect(0.8 mm, 3.9 mm, center: [0, -4.65 mm]) }
+  body_6 = extrude(outline_5, 3.2 mm)
+  sketch outline_7 on xy(3.6 mm) { shape = rect(0.7 mm, 3.9 mm, center: [8.25 mm, -4.65 mm]) }
+  body_8 = extrude(outline_7, 3.2 mm)
+  sketch outline_9 on xy(3.7 mm) { shape = rect(1.6 mm, 1.1 mm, center: [-3.7 mm, 7.85 mm]) }
+  body_10 = extrude(outline_9, 3 mm)
+  sketch outline_11 on xy(3.2 mm) { shape = rect(17 mm, 0.4 mm, center: [-0.5 mm, 8.5 mm]) }
+  body_12 = extrude(outline_11, 4 mm)
+  sketch outline_13 on xy(18 mm) { shape = circle(d: 2.4 mm, center: [-4.75 mm, 0]) }
+  cut_14 = cut(outline_13, depth: 20 mm)
+  sketch outline_15 on xy(18 mm) { shape = circle(d: 2.4 mm, center: [4.75 mm, 0]) }
+  cut_16 = cut(outline_15, depth: 20 mm)
+  color body_4 "#c9ccd0"
+  color body_6 "#c9ccd0"
+  color body_8 "#c9ccd0"
+  color body_12 "#c9ccd0"
+  color body_10 "#c4262e"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

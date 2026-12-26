@@ -1,0 +1,125 @@
+=== facts.json ===
+{
+ "code": "KA011-KA017",
+ "name": "COB LED Strip 300 mm, Wireless Lighting Kit",
+ "category": "Lights and displays",
+ "about": "Press-fit groove, 2.37 mm wide and 2.08 mm deep, 50 mm long, read from LED holders that work with these strips. For another length or a curve, sweep the outline along the path (reference/fits.md). One side has a leaning lip that holds the LED. `_rail` is the same groove as a thin rail. Print it lying along the path of the LED, flat side (the open side) down. The LED itself was not measured: it is drawn the size of the groove.",
+ "files": {"cut": {"part": "ka011_ka017_cut", "use": "hole for the part", "tested": false}, "rail": {"part": "ka011_ka017_rail", "use": "the groove as a thin rail to add to your part, or a print of its own", "tested": true}},
+ "buy": [{"id": "KA011", "name": "COB LED Strip 300 mm, Wireless Lighting Kit", "part": "ka011", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KA012", "name": "COB LED Strip 300 mm, Wireless Lighting Kit", "part": "ka012", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KA013", "name": "COB LED Strip 300 mm, Wireless Lighting Kit", "part": "ka013", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KA014", "name": "COB LED Strip 300 mm, Wireless Lighting Kit", "part": "ka014", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KA015", "name": "COB LED Strip 300 mm, Wireless Lighting Kit", "part": "ka015", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KA016", "name": "COB LED Strip 300 mm, Wireless Lighting Kit", "part": "ka016", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KA017", "name": "COB LED Strip 300 mm, Wireless Lighting Kit", "part": "ka017", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}],
+ "outline_mm": {"x": [-1.18, 1.18], "y": [-25.0, 25.0], "z": [-2.07, -0.01]}
+}
+=== ka011_ka017_cut.part.txt ===
+partdown 3
+// KA011-KA017 COB LED Strip 300 mm, Wireless Lighting Kit: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "KA011-KA017 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  frame place_3 = place(origin: [0, -26 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = offset(polygon([[1.189 mm, -0.614 mm], [0.67 mm, -0.01 mm], [1.091 mm, 0.5 mm], [-1.189 mm, 0.5 mm], [-1.189 mm, -0.776 mm], [-1.166 mm, -1.029 mm], [-1.099 mm, -1.273 mm], [-0.989 mm, -1.498 mm], [-0.842 mm, -1.695 mm], [-0.662 mm, -1.857 mm], [-0.456 mm, -1.977 mm], [-0.234 mm, -2.051 mm], [0, -2.076 mm], [0.234 mm, -2.051 mm], [0.456 mm, -1.977 mm], [0.662 mm, -1.857 mm], [0.842 mm, -1.695 mm], [0.989 mm, -1.498 mm], [1.099 mm, -1.273 mm], [1.166 mm, -1.029 mm], [1.189 mm, -0.776 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 52 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka011_ka017_rail.part.txt ===
+partdown 3
+// KA011-KA017 COB LED Strip 300 mm, Wireless Lighting Kit: the groove as a thin rail, 50 mm long, for import(...).
+// Print it lying along the path of the LED, with the flat open side down.
+part "KA011-KA017 rail" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[1.698 mm, -0.21 mm], [1.567 mm, 0], [0.678 mm, 0], [0.67 mm, -0.01 mm], [1.189 mm, -0.614 mm], [1.189 mm, -0.776 mm], [1.166 mm, -1.029 mm], [1.099 mm, -1.273 mm], [0.989 mm, -1.498 mm], [0.842 mm, -1.695 mm], [0.662 mm, -1.857 mm], [0.456 mm, -1.977 mm], [0.234 mm, -2.051 mm], [0, -2.076 mm], [-0.234 mm, -2.051 mm], [-0.456 mm, -1.977 mm], [-0.662 mm, -1.857 mm], [-0.842 mm, -1.695 mm], [-0.989 mm, -1.498 mm], [-1.099 mm, -1.273 mm], [-1.166 mm, -1.029 mm], [-1.189 mm, -0.776 mm], [-1.189 mm, -0.01 mm], [-1.189 mm, 0], [-1.802 mm, 0], [-1.802 mm, -0.555 mm], [-1.837 mm, -0.913 mm], [-1.802 mm, -1.272 mm], [-1.698 mm, -1.616 mm], [-1.528 mm, -1.934 mm], [-1.299 mm, -2.213 mm], [-1.021 mm, -2.441 mm], [-0.703 mm, -2.611 mm], [-0.358 mm, -2.715 mm], [0, -2.751 mm], [0.358 mm, -2.715 mm], [0.703 mm, -2.611 mm], [1.021 mm, -2.441 mm], [1.299 mm, -2.213 mm], [1.528 mm, -1.934 mm], [1.698 mm, -1.616 mm], [1.802 mm, -1.272 mm], [1.837 mm, -0.913 mm], [1.802 mm, -0.555 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka011.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA011 COB LED Strip 300 mm, Wireless Lighting Kit" {
+  bought
+  designation "Bambu Lab KA011 COB LED Strip 300 mm, Wireless Lighting Kit"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f2a51f"
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[0.656 mm, -0.01 mm], [-1.179 mm, -0.01 mm], [-1.179 mm, -0.776 mm], [-1.156 mm, -1.027 mm], [-1.09 mm, -1.269 mm], [-0.98 mm, -1.493 mm], [-0.835 mm, -1.688 mm], [-0.656 mm, -1.849 mm], [-0.452 mm, -1.968 mm], [-0.232 mm, -2.041 mm], [0, -2.066 mm], [0.232 mm, -2.041 mm], [0.452 mm, -1.968 mm], [0.656 mm, -1.849 mm], [0.835 mm, -1.688 mm], [0.98 mm, -1.493 mm], [1.09 mm, -1.269 mm], [1.156 mm, -1.027 mm], [1.179 mm, -0.776 mm], [1.179 mm, -0.618 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka012.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA012 COB LED Strip 300 mm, Wireless Lighting Kit" {
+  bought
+  designation "Bambu Lab KA012 COB LED Strip 300 mm, Wireless Lighting Kit"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f2a51f"
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[0.656 mm, -0.01 mm], [-1.179 mm, -0.01 mm], [-1.179 mm, -0.776 mm], [-1.156 mm, -1.027 mm], [-1.09 mm, -1.269 mm], [-0.98 mm, -1.493 mm], [-0.835 mm, -1.688 mm], [-0.656 mm, -1.849 mm], [-0.452 mm, -1.968 mm], [-0.232 mm, -2.041 mm], [0, -2.066 mm], [0.232 mm, -2.041 mm], [0.452 mm, -1.968 mm], [0.656 mm, -1.849 mm], [0.835 mm, -1.688 mm], [0.98 mm, -1.493 mm], [1.09 mm, -1.269 mm], [1.156 mm, -1.027 mm], [1.179 mm, -0.776 mm], [1.179 mm, -0.618 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka013.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA013 COB LED Strip 300 mm, Wireless Lighting Kit" {
+  bought
+  designation "Bambu Lab KA013 COB LED Strip 300 mm, Wireless Lighting Kit"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f2a51f"
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[0.656 mm, -0.01 mm], [-1.179 mm, -0.01 mm], [-1.179 mm, -0.776 mm], [-1.156 mm, -1.027 mm], [-1.09 mm, -1.269 mm], [-0.98 mm, -1.493 mm], [-0.835 mm, -1.688 mm], [-0.656 mm, -1.849 mm], [-0.452 mm, -1.968 mm], [-0.232 mm, -2.041 mm], [0, -2.066 mm], [0.232 mm, -2.041 mm], [0.452 mm, -1.968 mm], [0.656 mm, -1.849 mm], [0.835 mm, -1.688 mm], [0.98 mm, -1.493 mm], [1.09 mm, -1.269 mm], [1.156 mm, -1.027 mm], [1.179 mm, -0.776 mm], [1.179 mm, -0.618 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka014.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA014 COB LED Strip 300 mm, Wireless Lighting Kit" {
+  bought
+  designation "Bambu Lab KA014 COB LED Strip 300 mm, Wireless Lighting Kit"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f2a51f"
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[0.656 mm, -0.01 mm], [-1.179 mm, -0.01 mm], [-1.179 mm, -0.776 mm], [-1.156 mm, -1.027 mm], [-1.09 mm, -1.269 mm], [-0.98 mm, -1.493 mm], [-0.835 mm, -1.688 mm], [-0.656 mm, -1.849 mm], [-0.452 mm, -1.968 mm], [-0.232 mm, -2.041 mm], [0, -2.066 mm], [0.232 mm, -2.041 mm], [0.452 mm, -1.968 mm], [0.656 mm, -1.849 mm], [0.835 mm, -1.688 mm], [0.98 mm, -1.493 mm], [1.09 mm, -1.269 mm], [1.156 mm, -1.027 mm], [1.179 mm, -0.776 mm], [1.179 mm, -0.618 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka015.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA015 COB LED Strip 300 mm, Wireless Lighting Kit" {
+  bought
+  designation "Bambu Lab KA015 COB LED Strip 300 mm, Wireless Lighting Kit"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f2a51f"
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[0.656 mm, -0.01 mm], [-1.179 mm, -0.01 mm], [-1.179 mm, -0.776 mm], [-1.156 mm, -1.027 mm], [-1.09 mm, -1.269 mm], [-0.98 mm, -1.493 mm], [-0.835 mm, -1.688 mm], [-0.656 mm, -1.849 mm], [-0.452 mm, -1.968 mm], [-0.232 mm, -2.041 mm], [0, -2.066 mm], [0.232 mm, -2.041 mm], [0.452 mm, -1.968 mm], [0.656 mm, -1.849 mm], [0.835 mm, -1.688 mm], [0.98 mm, -1.493 mm], [1.09 mm, -1.269 mm], [1.156 mm, -1.027 mm], [1.179 mm, -0.776 mm], [1.179 mm, -0.618 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka016.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA016 COB LED Strip 300 mm, Wireless Lighting Kit" {
+  bought
+  designation "Bambu Lab KA016 COB LED Strip 300 mm, Wireless Lighting Kit"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f2a51f"
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[0.656 mm, -0.01 mm], [-1.179 mm, -0.01 mm], [-1.179 mm, -0.776 mm], [-1.156 mm, -1.027 mm], [-1.09 mm, -1.269 mm], [-0.98 mm, -1.493 mm], [-0.835 mm, -1.688 mm], [-0.656 mm, -1.849 mm], [-0.452 mm, -1.968 mm], [-0.232 mm, -2.041 mm], [0, -2.066 mm], [0.232 mm, -2.041 mm], [0.452 mm, -1.968 mm], [0.656 mm, -1.849 mm], [0.835 mm, -1.688 mm], [0.98 mm, -1.493 mm], [1.09 mm, -1.269 mm], [1.156 mm, -1.027 mm], [1.179 mm, -0.776 mm], [1.179 mm, -0.618 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka017.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA017 COB LED Strip 300 mm, Wireless Lighting Kit" {
+  bought
+  designation "Bambu Lab KA017 COB LED Strip 300 mm, Wireless Lighting Kit"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f2a51f"
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[0.656 mm, -0.01 mm], [-1.179 mm, -0.01 mm], [-1.179 mm, -0.776 mm], [-1.156 mm, -1.027 mm], [-1.09 mm, -1.269 mm], [-0.98 mm, -1.493 mm], [-0.835 mm, -1.688 mm], [-0.656 mm, -1.849 mm], [-0.452 mm, -1.968 mm], [-0.232 mm, -2.041 mm], [0, -2.066 mm], [0.232 mm, -2.041 mm], [0.452 mm, -1.968 mm], [0.656 mm, -1.849 mm], [0.835 mm, -1.688 mm], [0.98 mm, -1.493 mm], [1.09 mm, -1.269 mm], [1.156 mm, -1.027 mm], [1.179 mm, -0.776 mm], [1.179 mm, -0.618 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

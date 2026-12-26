@@ -1,0 +1,38 @@
+=== facts.json ===
+{
+ "code": "RB007",
+ "name": "14x25x3 rubber gasket",
+ "category": "Tubes, fittings and seals",
+ "about": "Seat 25.4 mm x 2 mm deep so the gasket stands 1 mm proud, 14 mm through hole.",
+ "files": {"cut": {"part": "rb007_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "RB007", "name": "14x25x3 rubber gasket", "part": "rb007", "pack": 10, "page": "https://us.store.bambulab.com/products/rubber-gasket-seal-ring"}],
+ "outline_mm": {"x": [-12.5, 12.5], "y": [-12.5, 12.5], "z": [-2.0, 1.0]}
+}
+=== rb007_cut.part.txt ===
+partdown 3
+// RB007 14x25x3 rubber gasket: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "RB007 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-2 mm) { shape = circle(d: 25.4 mm + fit) }
+  body_2 = extrude(outline_1, 2.5 mm)
+  sketch outline_3 on xy { shape = circle(d: 14 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== rb007.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "RB007 14x25x3 rubber gasket" {
+  bought
+  designation "Bambu Lab RB007 14x25x3 rubber gasket"
+  material "Plastic" (density: 1200 kg/m3)
+  color "#e4e9ee"
+  sketch outline_1 on xy(-2 mm) { shape = circle(d: 25 mm) }
+  body_2 = extrude(outline_1, 3 mm)
+  sketch outline_3 on xy(2 mm) { shape = circle(d: 14 mm) }
+  cut_4 = cut(outline_3, depth: 5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

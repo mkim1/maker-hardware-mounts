@@ -1,0 +1,29 @@
+{
+ "about": "Closed, single-sided timing belts. pitch_mm: from tooth to tooth. pld_mm: the cords run this far outside the rim of a toothed pulley. back_mm: belt without teeth. tooth_mm: height of a tooth. outline: [depth from the root, width] of one belt tooth. Tooth sizes were measured on the official models; pld is the usual value for the belt type. least: the fewest teeth a pulley should have.",
+ "room_mm": 0.1,
+ "types": {
+  "MXL": {"least": 14, "pitch": 2.032, "pld": 0.254, "back": 0.6, "tooth": 0.5, "outline": [[0, 1.32], [0.125, 1.13], [0.25, 1.01], [0.375, 0.89], [0.5, 0.7]]},
+  "XL": {"least": 10, "pitch": 5.08, "pld": 0.254, "back": 1.05, "tooth": 1.22, "outline": [[0, 3.22], [0.305, 2.67], [0.61, 2.31], [0.915, 1.95], [1.22, 1.42]]},
+  "HTD 2M": {"least": 14, "pitch": 2, "pld": 0.254, "back": 0.66, "tooth": 0.7, "outline": [[0, 1.59], [0.175, 1.34], [0.35, 1.14], [0.525, 0.91], [0.64, 0.62], [0.7, 0.3]]},
+  "HTD 3M": {"least": 12, "pitch": 3, "pld": 0.381, "back": 1.23, "tooth": 1.12, "outline": [[0, 2.19], [0.28, 1.87], [0.56, 1.74], [0.84, 1.39], [1.03, 0.93], [1.12, 0.45]]},
+  "HTD 5M": {"least": 14, "pitch": 5, "pld": 0.5715, "back": 1.77, "tooth": 1.97, "outline": [[0, 3.75], [0.49, 3.23], [0.985, 3.01], [1.48, 2.41], [1.8, 1.6], [1.97, 0.8]]},
+  "GT2 2M": {"least": 14, "pitch": 2, "pld": 0.254, "back": 0.63, "tooth": 0.75, "outline": [[0, 1.4], [0.19, 1.18], [0.375, 1.06], [0.56, 0.83], [0.69, 0.5], [0.75, 0.2]]}
+ },
+ "belts": {
+  "RD001": {"type": "MXL", "teeth": 53, "width_mm": 3, "length_mm": 107.7},
+  "RD002": {"type": "MXL", "teeth": 69, "width_mm": 3, "length_mm": 140.2},
+  "RD003": {"type": "XL", "teeth": 30, "width_mm": 6.35, "length_mm": 152.4},
+  "RD004": {"type": "XL", "teeth": 40, "width_mm": 6.35, "length_mm": 203.2},
+  "RD005": {"type": "HTD 2M", "teeth": 33, "width_mm": 3, "length_mm": 66},
+  "RD006": {"type": "HTD 3M", "teeth": 44, "width_mm": 4, "length_mm": 132},
+  "RD007": {"type": "HTD 2M", "teeth": 70, "width_mm": 6, "length_mm": 140},
+  "RD008": {"type": "HTD 3M", "teeth": 48, "width_mm": 6, "length_mm": 144},
+  "RD009": {"type": "HTD 3M", "teeth": 59, "width_mm": 6, "length_mm": 177},
+  "RD010": {"type": "HTD 5M", "teeth": 42, "width_mm": 8, "length_mm": 210},
+  "RD011": {"type": "HTD 5M", "teeth": 51, "width_mm": 8, "length_mm": 255},
+  "RD012": {"type": "HTD 3M", "teeth": 104, "width_mm": 6, "length_mm": 312},
+  "RD013": {"type": "HTD 3M", "teeth": 120, "width_mm": 10, "length_mm": 360},
+  "RD014": {"type": "HTD 3M", "teeth": 136, "width_mm": 10, "length_mm": 408},
+  "RD015": {"type": "GT2 2M", "teeth": 270, "width_mm": 6, "length_mm": 540}
+ }
+}

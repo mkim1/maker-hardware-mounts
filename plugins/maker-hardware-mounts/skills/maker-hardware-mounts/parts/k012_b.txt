@@ -1,0 +1,44 @@
+=== facts.json ===
+{
+ "code": "K012-B",
+ "name": "Wireless Charger Coil, 50 mm",
+ "category": "Batteries and power",
+ "about": "Drop-in pocket, 0.3 mm clearance each side. The winding faces up, toward the phone; the dark ferrite side goes down. One side is open for the wires. Cover it with a flat plate and keep that plate thin: the charger loses power with distance. Keep metal and magnets away from it.",
+ "files": {"mount": {"part": "k012_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "K012", "name": "Wireless Charger Kit", "part": "k012_b", "page": "https://us.store.bambulab.com/products/wireless-charger-kit-k012"}],
+ "outline_mm": {"x": [-24.75, 24.75], "y": [-24.75, 24.75], "z": [1.6, 3.8]}
+}
+=== k012_b_mount.part.txt ===
+partdown 3
+// K012-B Wireless Charger Coil, 50 mm. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "K012-B mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-26.831 mm, 4.513 mm], [-27.204 mm, -0.175 mm], [-26.756 mm, -4.936 mm], [-25.493 mm, -9.507 mm], [-23.63 mm, -13.486 mm], [-20.955 mm, -17.376 mm], [-17.383 mm, -20.931 mm], [-13.462 mm, -23.641 mm], [-9.139 mm, -25.648 mm], [-4.571 mm, -26.821 mm], [0.174 mm, -27.204 mm], [4.936 mm, -26.756 mm], [9.469 mm, -25.503 mm], [13.743 mm, -23.479 mm], [17.357 mm, -20.978 mm], [20.719 mm, -17.645 mm], [23.631 mm, -13.485 mm], [25.623 mm, -9.142 mm], [26.833 mm, -4.519 mm], [27.21 mm, 0.141 mm], [26.821 mm, 4.554 mm], [25.614 mm, 9.176 mm], [23.654 mm, 13.474 mm], [20.945 mm, 17.361 mm], [17.6 mm, 20.751 mm], [13.748 mm, 23.475 mm], [9.121 mm, 25.637 mm], [4.551 mm, 26.844 mm], [-0.138 mm, 27.207 mm], [-4.551 mm, 26.821 mm], [-9.11 mm, 25.64 mm], [-13.451 mm, 23.646 mm], [-17.348 mm, 20.981 mm], [-20.734 mm, 17.613 mm], [-23.636 mm, 13.481 mm], [-25.623 mm, 9.14 mm]]) }
+  body_2 = extrude(outline_1, 4.8 mm)
+  sketch outline_3 on xy(4.3 mm) { shape = offset(polygon([[-24.838 mm, 4.342 mm], [-25.212 mm, 0], [-24.825 mm, -4.416 mm], [-23.682 mm, -8.659 mm], [-21.819 mm, -12.638 mm], [-19.314 mm, -16.233 mm], [-16.236 mm, -19.292 mm], [-12.607 mm, -21.833 mm], [-8.629 mm, -23.714 mm], [-4.397 mm, -24.829 mm], [0, -25.212 mm], [4.416 mm, -24.825 mm], [8.624 mm, -23.691 mm], [12.605 mm, -21.834 mm], [16.219 mm, -19.334 mm], [19.301 mm, -16.234 mm], [21.818 mm, -12.64 mm], [23.691 mm, -8.623 mm], [24.841 mm, -4.345 mm], [25.218 mm, -0.035 mm], [24.829 mm, 4.378 mm], [23.682 mm, 8.659 mm], [21.84 mm, 12.634 mm], [19.313 mm, 16.206 mm], [16.185 mm, 19.338 mm], [12.605 mm, 21.835 mm], [8.597 mm, 23.707 mm], [4.384 mm, 24.851 mm], [0.036 mm, 25.215 mm], [-4.376 mm, 24.829 mm], [-8.596 mm, 23.707 mm], [-12.605 mm, 21.834 mm], [-16.21 mm, 19.337 mm], [-19.314 mm, 16.205 mm], [-21.823 mm, 12.637 mm], [-23.691 mm, 8.623 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 2.7 mm)
+  sketch outline_5 on xy(4.3 mm) { shape = rect(12 mm + fit, 7 mm + fit, center: [0, -25.25 mm]) }
+  cut_6 = cut(outline_5, depth: 2.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== k012_b.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "K012-B Wireless Charger Coil, 50 mm" {
+  bought
+  designation "Bambu Lab K012-B Wireless Charger Coil, 50 mm"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#33363d"
+  sketch outline_1 on xy(1.6 mm) { shape = circle(d: 49.5 mm) }
+  body_2 = extrude(outline_1, 1 mm)
+  sketch outline_3 on xy(2.6 mm) { shape = (polygon([[22.727 mm, -9.414 mm], [24.127 mm, -4.799 mm], [24.6 mm, 0], [24.127 mm, 4.799 mm], [22.727 mm, 9.414 mm], [20.454 mm, 13.667 mm], [17.395 mm, 17.395 mm], [13.667 mm, 20.454 mm], [9.414 mm, 22.727 mm], [4.799 mm, 24.127 mm], [0, 24.6 mm], [-4.799 mm, 24.127 mm], [-9.414 mm, 22.727 mm], [-13.667 mm, 20.454 mm], [-17.395 mm, 17.395 mm], [-20.454 mm, 13.667 mm], [-22.727 mm, 9.414 mm], [-24.127 mm, 4.799 mm], [-24.6 mm, 0], [-24.127 mm, -4.799 mm], [-22.727 mm, -9.414 mm], [-20.454 mm, -13.667 mm], [-17.395 mm, -17.395 mm], [-13.667 mm, -20.454 mm], [-9.414 mm, -22.727 mm], [-4.799 mm, -24.127 mm], [0, -24.6 mm], [4.799 mm, -24.127 mm], [9.414 mm, -22.727 mm], [13.667 mm, -20.454 mm], [17.395 mm, -17.395 mm], [20.454 mm, -13.667 mm]]) - polygon([[9.873 mm, 5.7 mm], [11.012 mm, 2.951 mm], [11.4 mm, 0], [11.012 mm, -2.951 mm], [9.873 mm, -5.7 mm], [8.061 mm, -8.061 mm], [5.7 mm, -9.873 mm], [2.951 mm, -11.012 mm], [0, -11.4 mm], [-2.951 mm, -11.012 mm], [-5.7 mm, -9.873 mm], [-8.061 mm, -8.061 mm], [-9.873 mm, -5.7 mm], [-11.012 mm, -2.951 mm], [-11.4 mm, 0], [-11.012 mm, 2.951 mm], [-9.873 mm, 5.7 mm], [-8.061 mm, 8.061 mm], [-5.7 mm, 9.873 mm], [-2.951 mm, 11.012 mm], [0, 11.4 mm], [2.951 mm, 11.012 mm], [5.7 mm, 9.873 mm], [8.061 mm, 8.061 mm]]) - polygon([[-4.2 mm, -24.086 mm], [-4.2 mm, -11.6 mm], [4.2 mm, -11.6 mm], [4.2 mm, -24.086 mm], [0, -24.5 mm]])) }
+  body_4 = extrude(outline_3, 1.2 mm)
+  sketch outline_5 on xy(2.6 mm) { shape = polygon([[-4.2 mm, -11.6 mm], [-4.2 mm, -24.086 mm], [0, -24.5 mm], [4.2 mm, -24.086 mm], [4.2 mm, -11.6 mm]]) }
+  body_6 = extrude(outline_5, 1.2 mm)
+  color body_4 "#e6cbbd"
+  color body_6 "#f2b705"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

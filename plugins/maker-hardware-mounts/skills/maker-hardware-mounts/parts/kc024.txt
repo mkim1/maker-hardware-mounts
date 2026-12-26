@@ -1,0 +1,81 @@
+=== facts.json ===
+{
+ "code": "KC024",
+ "name": "Wireless Lighting Receiver Coil, 50 mm",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.3 mm clearance each side. The winding faces down, the two sockets up. Drives up to two LED strips. Keep the winding 10 mm or more above the transmitter coil, parallel to it, and do not let two receivers touch.",
+ "files": {"mount": {"part": "kc024_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KC024", "name": "Wireless Lighting Receiver Coil, 50 mm", "part": "kc024", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}],
+ "outline_mm": {"x": [-24.98, 24.98], "y": [-24.98, 24.98], "z": [1.6, 7.78]},
+ "what_is_where_mm": ["copper: x -25..25, y -25..25, z 1.6..2.4", "board (black): x -25..25, y -25..25, z 2.4..3.4", "socket (ivory): x -2.2..2.2, y -22.5..-19.4, z 3.5..7.8", "socket (ivory): x -2.2..2.2, y 19.1..22.1, z 3.5..7.8"],
+ "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [0.0, -20.95, 7.78], "faces": "+z"}, {"frame": "socket_2", "kind": "SH1.0, 2 pins", "at": [0.0, 20.59, 7.78], "faces": "+z"}]
+}
+=== kc024_mount.part.txt ===
+partdown 3
+// KC024 Wireless Lighting Receiver Coil, 50 mm. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KC024 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-27.473 mm, -0.178 mm], [-26.911 mm, -5.537 mm], [-25.313 mm, -10.68 mm], [-22.743 mm, -15.414 mm], [-19.299 mm, -19.554 mm], [-15.114 mm, -22.944 mm], [-10.347 mm, -25.451 mm], [-5.183 mm, -26.981 mm], [0.18 mm, -27.474 mm], [5.537 mm, -26.911 mm], [10.68 mm, -25.313 mm], [15.414 mm, -22.743 mm], [19.554 mm, -19.299 mm], [22.944 mm, -15.114 mm], [25.451 mm, -10.347 mm], [26.981 mm, -5.183 mm], [27.474 mm, 0.18 mm], [26.911 mm, 5.537 mm], [25.313 mm, 10.68 mm], [22.743 mm, 15.414 mm], [19.299 mm, 19.554 mm], [15.114 mm, 22.944 mm], [10.347 mm, 25.451 mm], [5.183 mm, 26.981 mm], [-0.18 mm, 27.474 mm], [-5.537 mm, 26.911 mm], [-10.68 mm, 25.313 mm], [-15.414 mm, 22.743 mm], [-19.554 mm, 19.299 mm], [-22.944 mm, 15.114 mm], [-25.451 mm, 10.347 mm], [-26.981 mm, 5.183 mm]]) }
+  body_2 = extrude(outline_1, 4.4 mm)
+  sketch outline_3 on xy(3.9 mm) { shape = offset(polygon([[-25.483 mm, 0.017 mm], [-24.996 mm, -4.957 mm], [-23.549 mm, -9.739 mm], [-21.197 mm, -14.146 mm], [-18.03 mm, -18.009 mm], [-14.17 mm, -21.18 mm], [-9.765 mm, -23.538 mm], [-4.986 mm, -24.991 mm], [-0.014 mm, -25.483 mm], [4.957 mm, -24.996 mm], [9.739 mm, -23.549 mm], [14.146 mm, -21.197 mm], [18.009 mm, -18.03 mm], [21.18 mm, -14.17 mm], [23.538 mm, -9.765 mm], [24.991 mm, -4.986 mm], [25.483 mm, -0.014 mm], [24.996 mm, 4.957 mm], [23.549 mm, 9.739 mm], [21.197 mm, 14.146 mm], [18.03 mm, 18.009 mm], [14.17 mm, 21.18 mm], [9.765 mm, 23.538 mm], [4.986 mm, 24.991 mm], [0.014 mm, 25.483 mm], [-4.957 mm, 24.996 mm], [-9.739 mm, 23.549 mm], [-14.146 mm, 21.197 mm], [-18.009 mm, 18.03 mm], [-21.18 mm, 14.17 mm], [-23.538 mm, 9.765 mm], [-24.991 mm, 4.986 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kc024.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KC024 Wireless Lighting Receiver Coil, 50 mm" {
+  bought
+  designation "Bambu Lab KC024 Wireless Lighting Receiver Coil, 50 mm"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#1f2127"
+  sketch outline_1 on xy(2.35 mm) { shape = circle(d: 49.96 mm) }
+  body_2 = extrude(outline_1, 1 mm)
+  sketch outline_3 on xy(1.6 mm) { shape = circle(d: 49.96 mm) }
+  body_4 = extrude(outline_3, 0.75 mm)
+  frame place_7 = place(origin: [0, -22.47 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_5 on place_7 { shape = polygon([[3.478 mm, -1.398 mm], [7.446 mm, -1.399 mm], [7.442 mm, -1.602 mm], [4.026 mm, -1.602 mm], [4.026 mm, -2.174 mm], [7.778 mm, -2.174 mm], [7.778 mm, 2.174 mm], [4.026 mm, 2.174 mm], [4.026 mm, 1.602 mm], [7.477 mm, 1.43 mm], [3.478 mm, 1.398 mm]]) }
+  body_6 = extrude(outline_5, 0.3 mm)
+  frame place_10 = place(origin: [0, -22.17 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_8 on place_10 { shape = polygon([[3.478 mm, -0.7 mm], [3.478 mm, -1.398 mm], [7.478 mm, -1.398 mm], [7.478 mm, -1.602 mm], [4.026 mm, -1.602 mm], [4.026 mm, -2.174 mm], [7.778 mm, -2.174 mm], [7.676 mm, -1.098 mm], [4.778 mm, -1.102 mm], [4.778 mm, 1.102 mm], [7.68 mm, 1.102 mm], [7.778 mm, 2.174 mm], [4.026 mm, 2.174 mm], [4.026 mm, 1.602 mm], [7.478 mm, 1.602 mm], [7.478 mm, 1.398 mm], [3.478 mm, 1.398 mm], [3.476 mm, 0.698 mm], [3.778 mm, 0.402 mm], [3.478 mm, 0.304 mm], [3.478 mm, -0.304 mm], [3.778 mm, -0.602 mm]]) }
+  body_9 = extrude(outline_8, 0.53 mm)
+  frame place_13 = place(origin: [0, -21.64 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_11 on place_13 { shape = polygon([[3.478 mm, -1.398 mm], [7.477 mm, -1.43 mm], [4.026 mm, -1.602 mm], [4.026 mm, -2.174 mm], [7.778 mm, -2.174 mm], [7.678 mm, -1.35 mm], [4.787 mm, -1.335 mm], [4.796 mm, -0.609 mm], [6.074 mm, -0.602 mm], [6.074 mm, -0.403 mm], [4.796 mm, -0.395 mm], [4.785 mm, 0.384 mm], [6.074 mm, 0.402 mm], [6.074 mm, 0.601 mm], [4.799 mm, 0.607 mm], [4.778 mm, 1.31 mm], [7.678 mm, 1.35 mm], [7.778 mm, 2.174 mm], [4.026 mm, 2.174 mm], [4.026 mm, 1.602 mm], [7.477 mm, 1.43 mm], [3.478 mm, 1.398 mm]]) }
+  body_12 = extrude(outline_11, 0.6 mm)
+  frame place_16 = place(origin: [0, -21.04 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_14 on place_16 { shape = polygon([[3.478 mm, -1.398 mm], [7.477 mm, -1.43 mm], [4.026 mm, -1.602 mm], [4.026 mm, -2.174 mm], [7.778 mm, -2.174 mm], [7.676 mm, -1.098 mm], [4.79 mm, -1.09 mm], [4.778 mm, 1.062 mm], [7.68 mm, 1.102 mm], [7.778 mm, 2.174 mm], [4.026 mm, 2.174 mm], [4.026 mm, 1.602 mm], [7.477 mm, 1.43 mm], [3.478 mm, 1.398 mm]]) }
+  body_15 = extrude(outline_14, 1.62 mm)
+  sketch outline_17 on xy(4.026 mm) { shape = rect(1.07 mm, 2.3 mm, center: [-1.635 mm, 20.964 mm]) }
+  body_18 = extrude(outline_17, 3.752 mm)
+  frame place_21 = place(origin: [-1.1 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_19 on place_21 { shape = polygon([[19.062 mm, 7.777 mm], [19.062 mm, 3.959 mm], [19.259 mm, 3.933 mm], [19.262 mm, 3.478 mm], [22.114 mm, 3.478 mm], [22.114 mm, 7.778 mm], [21.814 mm, 7.68 mm], [21.774 mm, 4.778 mm], [19.371 mm, 4.793 mm], [19.362 mm, 7.68 mm]]) }
+  body_20 = extrude(outline_19, 2.2 mm)
+  frame place_24 = place(origin: [1.1 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_22 on place_24 { shape = polygon([[19.062 mm, 3.958 mm], [19.259 mm, 3.933 mm], [19.262 mm, 3.478 mm], [22.114 mm, 3.478 mm], [22.114 mm, 7.778 mm], [21.214 mm, 7.681 mm], [21.214 mm, 4.814 mm], [20.806 mm, 4.778 mm], [20.766 mm, 7.678 mm], [19.062 mm, 7.778 mm]]) }
+  body_23 = extrude(outline_22, 0.5 mm)
+  sketch outline_25 on xy(4.026 mm) { shape = rect(0.57 mm, 2.3 mm, center: [1.885 mm, 20.964 mm]) }
+  body_26 = extrude(outline_25, 3.752 mm)
+  sketch outline_27 on xy(3.298 mm) { shape = rect(2.16 mm, 2.282 mm, center: [0.25 mm, 20.688 mm]) }
+  body_28 = extrude(outline_27, 0.48 mm)
+  sketch outline_29 on xy(3.296 mm) { shape = rect(2.237 mm, 2.44 mm, center: [0, -20.945 mm]) }
+  body_30 = extrude(outline_29, 0.48 mm)
+  sketch outline_31 on xy(30 mm) { shape = circle(d: 20 mm) }
+  cut_32 = cut(outline_31, depth: 60 mm)
+  color body_4 "#b8734a"
+  color body_6 "#efe6cf"
+  color body_9 "#efe6cf"
+  color body_12 "#efe6cf"
+  color body_15 "#efe6cf"
+  color body_18 "#efe6cf"
+  color body_20 "#efe6cf"
+  color body_23 "#efe6cf"
+  color body_26 "#efe6cf"
+  color body_28 "#efe6cf"
+  color body_30 "#efe6cf"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame socket_1 = place(origin: [0, -20.95 mm, 7.78 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame socket_2 = place(origin: [0, 20.59 mm, 7.78 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

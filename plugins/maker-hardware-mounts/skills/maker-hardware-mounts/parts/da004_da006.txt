@@ -1,0 +1,83 @@
+=== facts.json ===
+{
+ "code": "DA004-DA006",
+ "name": "D2 brass dowel pin",
+ "category": "Pins, studs and plungers",
+ "about": "`_cut` is a push fit at 2.05 mm, 10 mm deep. `_cut_loose` is a turning fit at 2.3 mm. Lengths sold: 13, 22, 32 mm. `_cut_ribs` holds a pin for good: the hole is 0.3 mm wider than the pin and three crush ribs squeeze it, which works across printers and filaments; press the pin in straight, for example in a vice.",
+ "files": {"cut": {"part": "da004_da006_cut", "use": "hole for the part", "tested": false}, "cut_loose": {"part": "da004_da006_cut_loose", "use": "loose hole that lets it turn", "tested": false}, "cut_ribs": {"part": "da004_da006_cut_ribs", "use": "hole with three crush ribs that hold it for good", "tested": false}},
+ "buy": [{"id": "DA004", "name": "2x13 brass dowel pin", "part": "da004", "pack": 20, "page": "https://us.store.bambulab.com/products/brass-dowel-pin"}, {"id": "DA005", "name": "2x22 brass dowel pin", "part": "da005", "pack": 20, "page": "https://us.store.bambulab.com/products/brass-dowel-pin"}, {"id": "DA006", "name": "2x33 brass dowel pin", "part": "da006", "pack": 10, "page": "https://us.store.bambulab.com/products/brass-dowel-pin"}],
+ "outline_mm": {"x": [-1.0, 1.0], "y": [-1.0, 1.0], "z": [-10.0, 10.0]}
+}
+=== da004_da006_cut.part.txt ===
+partdown 3
+// DA004-DA006 D2 brass dowel pin: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "DA004-DA006 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2.05 mm + fit) }
+  body_2 = extrude(outline_1, 10.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da004_da006_cut_loose.part.txt ===
+partdown 3
+// DA004-DA006 D2 brass dowel pin: loose.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "DA004-DA006 loose cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2.3 mm + fit) }
+  body_2 = extrude(outline_1, 10.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da004_da006_cut_ribs.part.txt ===
+partdown 3
+// DA004-DA006 D2 brass dowel pin: crush ribs.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "DA004-DA006 crush ribs cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = circle(d: 2.3 mm + fit) }
+  body_2 = extrude(outline_1, 1.5 mm)
+  sketch outline_3 on xy(-2.51 mm) { shape = offset(polygon([[1.12 mm, -0.3 mm], [1.16 mm, 0], [1.12 mm, 0.3 mm], [1.005 mm, 0.58 mm], [0.82 mm, 0.82 mm], [0.58 mm, 1.005 mm], [0.3 mm, 1.12 mm], [0.238 mm, 1.129 mm], [0.15 mm, 1.04 mm], [0, 1 mm], [-0.15 mm, 1.04 mm], [-0.238 mm, 1.129 mm], [-0.3 mm, 1.12 mm], [-0.58 mm, 1.005 mm], [-0.82 mm, 0.82 mm], [-1.005 mm, 0.58 mm], [-1.12 mm, 0.3 mm], [-1.16 mm, 0], [-1.12 mm, -0.3 mm], [-1.097 mm, -0.358 mm], [-0.976 mm, -0.39 mm], [-0.866 mm, -0.5 mm], [-0.826 mm, -0.65 mm], [-0.858 mm, -0.771 mm], [-0.82 mm, -0.82 mm], [-0.58 mm, -1.005 mm], [-0.3 mm, -1.12 mm], [0, -1.16 mm], [0.3 mm, -1.12 mm], [0.58 mm, -1.005 mm], [0.82 mm, -0.82 mm], [0.858 mm, -0.771 mm], [0.826 mm, -0.65 mm], [0.866 mm, -0.5 mm], [0.976 mm, -0.39 mm], [1.097 mm, -0.358 mm]]), fit / 2) }
+  body_4 = extrude(outline_3, 1.52 mm)
+  sketch outline_5 on xy(-10 mm) { shape = offset(polygon([[1.12 mm, -0.3 mm], [1.16 mm, 0], [1.12 mm, 0.3 mm], [1.005 mm, 0.58 mm], [0.82 mm, 0.82 mm], [0.58 mm, 1.005 mm], [0.3 mm, 1.12 mm], [0.279 mm, 1.123 mm], [0.26 mm, 1.05 mm], [0.15 mm, 0.94 mm], [0, 0.9 mm], [-0.15 mm, 0.94 mm], [-0.26 mm, 1.05 mm], [-0.279 mm, 1.123 mm], [-0.3 mm, 1.12 mm], [-0.58 mm, 1.005 mm], [-0.82 mm, 0.82 mm], [-1.005 mm, 0.58 mm], [-1.12 mm, 0.3 mm], [-1.16 mm, 0], [-1.12 mm, -0.3 mm], [-1.112 mm, -0.32 mm], [-1.039 mm, -0.3 mm], [-0.889 mm, -0.34 mm], [-0.779 mm, -0.45 mm], [-0.739 mm, -0.6 mm], [-0.779 mm, -0.75 mm], [-0.833 mm, -0.804 mm], [-0.82 mm, -0.82 mm], [-0.58 mm, -1.005 mm], [-0.3 mm, -1.12 mm], [0, -1.16 mm], [0.3 mm, -1.12 mm], [0.58 mm, -1.005 mm], [0.82 mm, -0.82 mm], [0.833 mm, -0.804 mm], [0.779 mm, -0.75 mm], [0.739 mm, -0.6 mm], [0.779 mm, -0.45 mm], [0.889 mm, -0.34 mm], [1.039 mm, -0.3 mm], [1.112 mm, -0.32 mm]]), fit / 2) }
+  body_6 = extrude(outline_5, 7.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da004.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA004 2x13 dowel pin" {
+  bought
+  designation "Bambu Lab DA004 2x13 dowel pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 13 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da005.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA005 2x22 dowel pin" {
+  bought
+  designation "Bambu Lab DA005 2x22 dowel pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da006.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA006 2x33 dowel pin" {
+  bought
+  designation "Bambu Lab DA006 2x33 dowel pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 33 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

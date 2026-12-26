@@ -1,0 +1,37 @@
+=== facts.json ===
+{
+ "code": "FC001",
+ "name": "PC4-M6 tube connector",
+ "category": "Tubes, fittings and seals",
+ "about": "5.4 mm hole x 8 mm deep that the M6 thread cuts into. The wrench hex is 10 mm across; leave room for it.",
+ "files": {"cut": {"part": "fc001_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "FC001", "name": "PC4-M6 tube connector", "part": "fc001", "pack": 5, "page": "https://us.store.bambulab.com/products/pc4-m6-pneumatic-connector-for-ptfe-tube"}],
+ "outline_mm": {"x": [-5.77, 5.77], "y": [-5.2, 5.2], "z": [-7.2, 12.8]}
+}
+=== fc001_cut.part.txt ===
+partdown 3
+// FC001 PC4-M6 tube connector: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "FC001 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-8 mm) { shape = circle(d: 5.4 mm + fit) }
+  body_2 = extrude(outline_1, 8.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== fc001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "FC001 PC4-M6 tube connector" {
+  bought
+  designation "Bambu Lab FC001 PC4-M6 tube connector"
+  material "Plastic" (density: 1200 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy { shape = polygon([[5.77 mm, 0], [2.885 mm, 4.997 mm], [-2.885 mm, 4.997 mm], [-5.77 mm, 0], [-2.885 mm, -4.997 mm], [2.885 mm, -4.997 mm]]) }
+  body_2 = extrude(outline_1, 6.8 mm)
+  sketch outline_3 on xy(-7.2 mm) { shape = circle(d: 5.9 mm) }
+  body_4 = extrude(outline_3, 7.2 mm)
+  sketch outline_5 on xy(6.8 mm) { shape = circle(d: 10.4 mm) }
+  body_6 = extrude(outline_5, 6 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

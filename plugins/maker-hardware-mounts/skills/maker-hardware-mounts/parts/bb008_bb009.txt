@@ -1,0 +1,49 @@
+=== facts.json ===
+{
+ "code": "BB008-BB009",
+ "name": "0.3x4 compression spring",
+ "category": "Springs",
+ "about": "Seat 4.5 mm wide x 4 mm deep.",
+ "files": {"cut": {"part": "bb008_bb009_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "BB008", "name": "0.3x4x15 compression spring", "part": "bb008", "pack": 20, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB009", "name": "0.3x4x20 compression spring", "part": "bb009", "pack": 10, "page": "https://us.store.bambulab.com/products/compression-spring"}],
+ "outline_mm": {"x": [-2.0, 2.0], "y": [-2.0, 2.0], "z": [-4.0, 6.0]}
+}
+=== bb008_bb009_cut.part.txt ===
+partdown 3
+// BB008-BB009 0.3x4 compression spring: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BB008-BB009 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 4.5 mm + fit) }
+  body_2 = extrude(outline_1, 4.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb008.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB008 0.3x4x15 compression spring" {
+  bought
+  designation "Bambu Lab BB008 0.3x4x15 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 4 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 3.2 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb009.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB009 0.3x4x20 compression spring" {
+  bought
+  designation "Bambu Lab BB009 0.3x4x20 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 4 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 3.2 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

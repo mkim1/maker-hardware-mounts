@@ -1,0 +1,1213 @@
+{
+"checked": "2026-12-25",
+"why": [
+"A complete project kit. Its page lists the loose parts inside; look those up by their own IDs.",
+"Bike saddle rail.",
+"Decoration, sheet or bag. Nothing to mount, or cut to any shape.",
+"A coffee tool. Its electronics are here as ZC003-A and ZC003-B, its motor as LA002; look up the bearing and the screws by their own IDs.",
+"LED strip bent in an S shape. No model or drawing; the 10 mm channel of KA001 does not fit it.",
+"Remote and receiver for LED strips. No model or drawing.",
+"Rubber band, cord or strap. No fixed shape.",
+"Adhesive tape or Dual Lock. It needs a flat face of its size, no hole.",
+"Jumper caps for pin headers. Nothing to mount.",
+"A tool.",
+"USB or battery charger. It stays outside the design.",
+"Clip-on corner for LED strips. No model or drawing.",
+"Its pump is a gearbox made for a toy pistol: left out. The cell PC001, the silicone tube RC021 and the switch ZC006-B in the box are here.",
+"The button \"Add All To Cart\" of a page with several sizes, not a product. The sizes themselves are here: look them up by their own IDs."
+],
+"items": {
+"DY001": [
+"Battery Pack BOX HLD AAAx4 6V SWT",
+0
+],
+"DY002": [
+"Halloween Classic Carved Pumpkin Lantern",
+0
+],
+"DY003": [
+"Monster Tree Light",
+0
+],
+"DY005": [
+"Halloween Skull Tear Pumpkin Lantern",
+0
+],
+"DY006": [
+"Halloween Ghost Night Light",
+0
+],
+"DY007": [
+"SPILLPROOF AMS Desiccant Box",
+0
+],
+"DY008": [
+"Halloween Cute Creepy Candle Holder",
+0
+],
+"DY009": [
+"Halloween Ghost",
+0
+],
+"DY010": [
+"Halloween Ghost Light",
+0
+],
+"DY011": [
+"Cauldron Light",
+0
+],
+"DY012": [
+"Halloween Pumpkin Light",
+0
+],
+"DY013": [
+"Cute Witch's Cauldron Tea Light",
+0
+],
+"DY014": [
+"Jack Skellington & Oogie Boogie Pumpkin TheeLights",
+0
+],
+"DY015": [
+"Reading Ghost Halloween Tea Light Decor",
+0
+],
+"FC013": [
+"Bike Saddle Rail (1PCS)",
+1
+],
+"HB001": [
+"Plastic Button Ornaments For Shoe Charms, 12x10x3.5 (50pcs)",
+2
+],
+"HK001": [
+"Reactor for LED Lamp Kit",
+0
+],
+"HK002": [
+"Moon Globe for LED Lamp Kit",
+0
+],
+"HK003": [
+"Lampshade for LED Lamp Kit",
+0
+],
+"HK004": [
+"Easter Bunny Egg Lamp for LED Lamp Kit",
+0
+],
+"HK005": [
+"Cozy Lantern for LED Lamp Kit",
+0
+],
+"HK007": [
+"Car Model Mouse",
+0
+],
+"HK008": [
+"Spaceship Model Mouse",
+0
+],
+"HK009": [
+"Ergo Mouse - Snake Edition",
+0
+],
+"HK011": [
+"3D Printable Turbojet Engine",
+0
+],
+"HK012": [
+"Thunder Boat Kit 010",
+0
+],
+"HK014": [
+"DSV Bambu Kit 010 Submarine",
+0
+],
+"HK015": [
+"SillyGoose Speed Boat Model Components Kit",
+0
+],
+"HK016": [
+"ERGONOMIC + Easy click wireless mouse cover",
+0
+],
+"HK017": [
+"Ergo Vertical Mouse V2 Left and Right Handed",
+0
+],
+"K013": [
+"Electric Coffee WDT Tool Kit",
+3
+],
+"K016": [
+"Endless Loop Express Kit (1pcs)",
+0
+],
+"KA002": [
+"S-shape LED Strip Light (1pcs)",
+4
+],
+"KC019": [
+"LED Light Strip Remote Controller",
+5
+],
+"MA001": [
+"25mm Silver Keychain (10pcs)",
+2
+],
+"MB001": [
+"350ml Water Bladder (1PCS)",
+2
+],
+"MF001": [
+"0.6mmx5m（1PCS）",
+6
+],
+"MF002": [
+"Adjustable Hand Wrist Strap - Green (1PCS)",
+6
+],
+"MF003": [
+"Adjustable Hand Wrist Strap - Black (1PCS)",
+6
+],
+"MF004": [
+"Round Shoelace - Reflective (2 Pairs)",
+6
+],
+"MF005": [
+"Round Shoelace - Normal (2 Pairs)",
+6
+],
+"MG001": [
+"Bambu Lab Stickers",
+2
+],
+"MH003": [
+"Marble Run Components Kit (1pcs)",
+0
+],
+"MH004": [
+"Toy Shooter Components Kit (1pcs)",
+0
+],
+"MH005": [
+"Engine Model Components Kit (1pcs)",
+0
+],
+"MH006": [
+"Jet Engine Model Components Kit (1pcs)",
+0
+],
+"MH007": [
+"Triple-axis Tourbillon Model Components Kit (1pcs)",
+0
+],
+"NB001": [
+"Rectangular Double Sided Foam Tape, 20x20mm (10PCS)",
+7
+],
+"NB002": [
+"Rectangular Double Sided Foam Tape, 40x40mm (10PCS)",
+7
+],
+"NB003": [
+"Rectangular Double Sided Foam Tape, 50x30mm (10PCS)",
+7
+],
+"NB004": [
+"Rectangular Double Sided Foam Tape, 40x20mm (10PCS)",
+7
+],
+"NB005": [
+"Round Double Sided Foam Tape, D20mm (10PCS)",
+7
+],
+"NB006": [
+"Round Double Sided Foam Tape, D30mm (10PCS)",
+7
+],
+"NB007": [
+"Round Double Sided Foam Tape, D40mm (10PCS)",
+7
+],
+"NB008": [
+"Rectangular Transparent Double-Sided Adhesive, 35x15 mm (10PCS)",
+7
+],
+"NC001": [
+"Rectangle 25.4x100mm 3M SJ3550 (4pcs)",
+7
+],
+"NC002": [
+"Round 20mm 3M SJ3550 (4pcs)",
+7
+],
+"NC003": [
+"Round 30mm 3M SJ3550 (4pcs)",
+7
+],
+"NC004": [
+"Round 40mm 3M SJ3550 (4pcs)",
+7
+],
+"NC005": [
+"Adhesive Foam Sponge Strip Roll, 20x0.5mm-5m (1PCS)",
+7
+],
+"PJ002": [
+"Easy-Grip Jumper Shunt(10PCS)",
+8
+],
+"QA005": [
+"LiPo Battery Fireproof Storage Bag (1PCS)",
+9
+],
+"QA006": [
+"L Type H2.5 Hex Wrench (2PCS)",
+9
+],
+"QA007": [
+"L Type H4 Hex Wrench (2PCS)",
+9
+],
+"QA020": [
+"Screwdriver Bits - H0.9 (2PCS)",
+9
+],
+"QA021": [
+"Screwdriver Bits - H1.3 (2PCS)",
+9
+],
+"QA022": [
+"Screwdriver Bits - H1.5 (2PCS)",
+9
+],
+"QA023": [
+"Screwdriver Bits - H2.0 (2PCS)",
+9
+],
+"QA024": [
+"Screwdriver Bits - PH00 (2PCS)",
+9
+],
+"RA001": [
+"1.4x16mm Basic (100PCS)",
+6
+],
+"RA002": [
+"1.4x20mm Basic (100PCS)",
+6
+],
+"RA003": [
+"1.4x28mm Basic (100PCS)",
+6
+],
+"RA004": [
+"1.4x35mm Basic (100PCS)",
+6
+],
+"RA005": [
+"1.4x40mm Basic (100PCS)",
+6
+],
+"RA006": [
+"1.4x45mm Basic (100PCS)",
+6
+],
+"RA007": [
+"1.4x50mm Basic (100PCS)",
+6
+],
+"RA008": [
+"1.4x60mm Basic (100PCS)",
+6
+],
+"RA009": [
+"1.4x70mm Basic (100PCS)",
+6
+],
+"RA010": [
+"0.9x16mm Black (100PCS)",
+6
+],
+"RA011": [
+"1.4x20mm Black (100PCS)",
+6
+],
+"RA012": [
+"1.4x28mm Black (100PCS)",
+6
+],
+"RA013": [
+"1.4x40mm Black (100PCS)",
+6
+],
+"RA014": [
+"4x25mm Wide (50PCS)",
+6
+],
+"RA015": [
+"5x38mm Wide (50PCS)",
+6
+],
+"RA016": [
+"5x50mm Wide (50PCS)",
+6
+],
+"RA017": [
+"5x60mm Wide (50PCS)",
+6
+],
+"RA018": [
+"5x70mm Wide (50PCS)",
+6
+],
+"XB001": [
+"3.7V Battery Charger with PH2.0 Connector (1PCS)",
+10
+],
+"XB002": [
+"7.4V Battery Charger with PH2.0 Connector (1PCS)",
+10
+],
+"XB003": [
+"Battery Charger with XH2.54 Connector (1PCS)",
+10
+],
+"XB004": [
+"12V 2A AC to DC Power Adapter (1PCS)",
+10
+],
+"XB005": [
+"24V 2A AC to DC Power Adapter (1PCS)",
+10
+],
+"XB006": [
+"20W Dual Port Fast Charger (1PCS)",
+10
+],
+"XE001": [
+"3-pin 10mm L-shaped LED Strip Connectors (10PCS)",
+11
+],
+"XE002": [
+"2 Pin 8mm L Shape For White LED (10PCS)",
+11
+],
+"YF001": [
+"0.3mm Transparent PVC Sheet",
+2
+],
+"ZC001": [
+"Maker's Essential Kit A",
+0
+],
+"ZC002": [
+"Maker's Beginner Kit",
+0
+],
+"ZC005": [
+"Electric Water Spray Kit 02",
+12
+],
+"ZC009": [
+"Cipher Helmet Lock Kit",
+0
+],
+"ZC012": [
+"360˚ Rotating Marble Run Kit",
+0
+],
+"ZH001": [
+"Endless Loop Express",
+0
+],
+"ZH003": [
+"Mini Motorized Basketball Game",
+0
+],
+"ZH004": [
+"STEMFIE Infinity Gears",
+0
+],
+"ZH007": [
+"Compact Multi-Use Case",
+0
+],
+"ZH008": [
+"Card Shuffler",
+0
+],
+"ZH009": [
+"Running Dinosaur Automaton",
+0
+],
+"ZH010": [
+"Push Opener (bottle opener)",
+0
+],
+"ZH011": [
+"BreezeBuddy",
+0
+],
+"ZH013": [
+"TEC-9 Disc Shooter",
+0
+],
+"ZH014": [
+"STEMFIE Bambu Lab DIY Electronics Demo",
+0
+],
+"ZH018": [
+"Apex Legends Wingman with Reload Mechanics",
+0
+],
+"ZH019": [
+"Cute Flame Devil Lights",
+0
+],
+"ZH020": [
+"Watch Stand For Apple/Samsung Galaxy",
+0
+],
+"ZH022": [
+"Pocket Rubber Band Racer",
+0
+],
+"ZH023": [
+"Cute Flexi Pets Pig (Keychain & Magnet)",
+0
+],
+"ZH024": [
+"Cute Flexi Pets Hippo (Keychain & Magnet)",
+0
+],
+"ZH025": [
+"Cute Flexi Pets Fox (Keychain & Magnet)",
+0
+],
+"ZH026": [
+"Cute Flexi Goldfish (Keychain & Magnet)",
+0
+],
+"ZH027": [
+"Cute Flexi Pets Chameleon (Keychain & Magnet)",
+0
+],
+"ZH028": [
+"Cute Flexi Pets Triceratops (Keychain & Magnet)",
+0
+],
+"ZH029": [
+"Cute Flexi Pets Raccoon ( + Keychain Version)",
+0
+],
+"ZH034": [
+"Ultimate Filament Spool Enclosure for AMS Lite",
+0
+],
+"ZH035": [
+"Standby Mode Dock for iPhone",
+0
+],
+"ZH036": [
+"6500K White LED Light Strip Bundle",
+0
+],
+"ZH038": [
+"Maker's Supply Electronics Bundle",
+0
+],
+"ZH039": [
+"PrintMon Maker Edition",
+0
+],
+"ZH041": [
+"Catmaw AFV - Model Car For SCX10",
+0
+],
+"ZH042": [
+"Flaming Fox V8 Engine",
+0
+],
+"ZH043": [
+"Turntable Kits",
+0
+],
+"ZH045": [
+"Fastener Kit",
+0
+],
+"ZH046": [
+"Dynamic Installation Art Kit",
+0
+],
+"ZH047": [
+"Desktop Ornament Components Kit",
+0
+],
+"ZH048": [
+"Workshop Modification Kit",
+0
+],
+"ZH049": [
+"Precision Shaft System Kit",
+0
+],
+"ZH050": [
+"Multi Ratio Motorized System Kit",
+0
+],
+"ZH051": [
+"Filament Protection Kit",
+0
+],
+"ZH052": [
+"Easy Mounting Kit",
+0
+],
+"ZH053": [
+"Hexagon Twist Fidget (V2)",
+0
+],
+"ZH054": [
+"T-10 Water Toy Gun",
+0
+],
+"ZH058": [
+"Foldable Key Phone Stand",
+0
+],
+"ZH061": [
+"AMS Dry Pods Lrg Sml Hygro Trays & Funnel V7",
+0
+],
+"ZH062": [
+"Wankel engine - motorized",
+0
+],
+"ZH063": [
+"Custom Name Keyring",
+0
+],
+"ZH064": [
+"P1S/X1 Door Hinge 180/270° - V3 Adjustable",
+0
+],
+"ZH068": [
+"Japanese Kumiko Large Lamp for LED Kit",
+0
+],
+"ZH069": [
+"Plant-like Lamp for LED Kit",
+0
+],
+"ZH070": [
+"SnapaTrack",
+0
+],
+"ZH071": [
+"The Limit of Possibility (no electronics)",
+0
+],
+"ZH072": [
+"MOCA Mobile Phone Cage Kit",
+0
+],
+"ZH074": [
+"With 260mm 4 Pin Cable",
+0
+],
+"ZH075": [
+"With 510mm 6 Pin Cable",
+0
+],
+"ZH076": [
+"AMS Flipper - better access to the P1S/X1C/P2S",
+0
+],
+"ZH077": [
+"Add All To Cart",
+13
+],
+"ZH078": [
+"Add All To Cart",
+13
+],
+"ZH079": [
+"Add All To Cart",
+13
+],
+"ZH080": [
+"Add All To Cart",
+13
+],
+"ZH081": [
+"Add All To Cart",
+13
+],
+"ZH082": [
+"Add All To Cart",
+13
+],
+"ZH083": [
+"Add All To Cart",
+13
+],
+"ZH084": [
+"Add All To Cart",
+13
+],
+"ZH086": [
+"Add All To Cart",
+13
+],
+"ZH087": [
+"Add All To Cart",
+13
+],
+"ZH088": [
+"Add All To Cart",
+13
+],
+"ZH089": [
+"Add All To Cart",
+13
+],
+"ZH093": [
+"Levitation Energy Reactor",
+0
+],
+"ZH095": [
+"Rotating dial clock",
+0
+],
+"ZH096": [
+"Duel Bumper Car #Cyberbrick",
+0
+],
+"ZH097": [
+"CyberBrick Tank",
+0
+],
+"ZH098": [
+"DodgeBot for CyberBrick",
+0
+],
+"ZH099": [
+"BLV - AMS / AMS 2 Riser for X1C / P1S",
+0
+],
+"ZH101": [
+"Flexi Skeleton – Fun and Spooky Articulated Fidget",
+0
+],
+"ZH102": [
+"Poop Chute & Basket/Outlet for X1C/P1S/P2S",
+0
+],
+"ZH104": [
+"Retracting Spool Holder",
+0
+],
+"ZH105": [
+"H2D / H2S / H2C Toolbox",
+0
+],
+"ZH108": [
+"Inertia Drifting Car Ornament for Car Interior",
+0
+],
+"ZH111": [
+"1:16 scale Formula One Model Car, F1",
+0
+],
+"ZH112": [
+"Helicopter Kit",
+0
+],
+"ZH114": [
+"Gravity Hanger - Towel Hook/Hanger",
+0
+],
+"ZH115": [
+"Double laptop stand with a drawer organiser",
+0
+],
+"ZH116": [
+"Chest of Superior Tracking - Dwarven Theme",
+0
+],
+"ZH125": [
+"AeroVac - Sleek Handheld Vacuum",
+0
+],
+"ZH126": [
+"Gridfinity Storage Box V2",
+0
+],
+"ZH127": [
+"Darksaber - Sound & Light Props Kit",
+0
+],
+"ZH128": [
+"AMS drawer stacker",
+0
+],
+"ZH129": [
+"Haunted House — A Halloween Scene",
+0
+],
+"ZH130": [
+"DIY Framework for AMS Lite - Non-Enclosure Version",
+0
+],
+"ZH131": [
+"Victorian Clock Tower - A Book Nook Timepiece",
+0
+],
+"ZH132": [
+"AquaPulse – Sci‑Fi Water Blaster",
+0
+],
+"ZH133": [
+"Manta ray automato",
+0
+],
+"ZH134": [
+"Quadruped Robot – Articulated & RGB LED",
+0
+],
+"ZH135": [
+"OMMO Dartboard ring for Autodarts",
+0
+],
+"ZH136": [
+"Future City Style Geodesic Sphere Ambient Light",
+0
+],
+"ZH138": [
+"Flip Flop Dual AMS Stacker",
+0
+],
+"ZH139": [
+"Cyberpunk Dice Tower 2024 version",
+0
+],
+"ZH140": [
+"Mount 4-in-1 PTFE Adapter for H2 Series Printers",
+0
+],
+"ZH141": [
+"Filament Spool Roller",
+0
+],
+"ZH142": [
+"Waveform Modern Clock",
+0
+],
+"ZH143": [
+"Coffee Dispenser",
+0
+],
+"ZH144": [
+"Balloon Wind Spinner - LED VAWT",
+0
+],
+"ZH145": [
+"Design Lamp - The Wave",
+0
+],
+"ZH146": [
+"H2D / H2S / H2C Cutting Module Hardware Kit",
+0
+],
+"ZH148": [
+"Orbitails Egg Vending Machine",
+0
+],
+"ZH150": [
+"Motorized Card Shuffler",
+0
+],
+"ZH151": [
+"Mechanical Phone Holder Desk",
+0
+],
+"ZH152": [
+"Oil City Memory Pumping unit，surface unit",
+0
+],
+"ZH153": [
+"Electric Train",
+0
+],
+"ZH154": [
+"P2S / X2D Door hinge 180/270° - Adjustable",
+0
+],
+"ZH155": [
+"Motorized USB Solder Dispenser",
+0
+],
+"ZH157": [
+"Cyberpunk Dice Tower 2026 version",
+0
+],
+"ZH158": [
+"Sunflower Windmill",
+0
+],
+"ZH159": [
+"360° Rotating Lamp",
+0
+],
+"ZH161": [
+"Bonsai Desk Lamp",
+0
+],
+"ZH162": [
+"The Machine Core - Mechanical Puzzle Box",
+0
+],
+"ZH163": [
+"Wind-powered Pumping Station",
+0
+],
+"ZH164": [
+"USB Motorized Butterfly Figurine",
+0
+],
+"ZH165": [
+"M&M`s Treat - dropping Chick",
+0
+],
+"ZH166": [
+"Royal POP - Wall Clock",
+0
+],
+"ZH168": [
+"Minka Skyland - Levitating Island",
+0
+],
+"ZH169": [
+"Vega 30",
+0
+],
+"ZH170": [
+"Mini Bird Bath Fountain for Budgies",
+0
+],
+"ZH171": [
+"Press-to-Spin Squishy Ball",
+0
+],
+"ZH172": [
+"Moonlight Clock",
+0
+],
+"ZH173": [
+"Exploding Dice Tower with Light-Up Dice",
+0
+],
+"ZH174": [
+"AMS Drawer for X/P-Series with Printed Slides",
+0
+],
+"ZH175": [
+"Painting Light Arch",
+0
+],
+"ZH177": [
+"DIY Framework for AMS Lite - Enclosure Version",
+0
+],
+"ZH178": [
+"Filament Respooler Winder",
+0
+],
+"ZH179": [
+"The Alchemist's Study",
+0
+],
+"ZH180": [
+"Chewing Gum Spiral Dispenser",
+0
+],
+"ZH181": [
+"Dual Inputs for your X2D or P2S",
+0
+],
+"ZH182": [
+"Modern Desktop Clock",
+0
+],
+"ZH183": [
+"The Modular Lantern",
+0
+],
+"ZH184": [
+"Magic Night Cat Pumpkin Lantern",
+0
+],
+"ZH185": [
+"Ascension Spiral",
+0
+],
+"ZH186": [
+"Kinetic Manta Ray (USB Edition)",
+0
+],
+"ZH187": [
+"Kinetic Manta Ray (Battery Edition)",
+0
+],
+"ZH188": [
+"Lantern of the Undead",
+0
+],
+"ZH189": [
+"Birthday Cake Set",
+0
+],
+"ZH190": [
+"PopTop Pro",
+0
+],
+"ZH191": [
+"Lighted Haunted House",
+0
+],
+"ZH194": [
+"Ghost with Balloon",
+0
+],
+"ZH197": [
+"Garden Windmill",
+0
+],
+"ZH198": [
+"Mechanical Punch Press Model",
+0
+],
+"ZH199": [
+"Printer Hotend-Style LED Neon Sign",
+0
+],
+"ZH202": [
+"Color-Blocked Modular Wall Organizer",
+0
+],
+"ZK003": [
+"Ultimate Hardware Kit (2 Vehicles 2 Remotes)",
+0
+],
+"ZK004": [
+"Beginner Hardware Kit (1 Vehicle 1 Remote)",
+0
+],
+"ZK005": [
+"Kit without cable",
+0
+],
+"ZK006": [
+"CyberBrick Standard Car Kit (1 Vehicle)",
+0
+],
+"ZK007": [
+"CyberBrick Remote Control Kit (1 Remote)",
+0
+],
+"ZK012": [
+"Mini SUV - CyberBrick RC (1 Car 1 Remote)",
+0
+],
+"ZL001": [
+"CyberBrick Mini Tank (2 Cars 2 Remotes)",
+0
+],
+"ZL002": [
+"CyberBrick Mini Tank (1 Car 1 Remote)",
+0
+],
+"ZL003": [
+"Extra Rechargeable Battery Upgrade Kit",
+0
+],
+"ZL004": [
+"CyberBrick Official SoccerBot (2 Cars 2 Remotes)",
+0
+],
+"ZL006": [
+"Bulldozer - CyberBrick RC (1 Car 1 Remote)",
+0
+],
+"ZL007": [
+"Snowcat - CyberBrick RC (1 Car 1 Remote)",
+0
+],
+"ZL009": [
+"All-in-One Fast Charging Kit for CyberBrick",
+0
+],
+"ZL010": [
+"CB Official Lift and Load Combo (2 Cars 2 Remotes)",
+0
+],
+"ZL011": [
+"CyberBrick Official Truck (1 Car 1 Remote)",
+0
+],
+"ZL012": [
+"CyberBrick Official Forklift (1 Car 1 Remote)",
+0
+],
+"ZL013": [
+"Relic Rush Board Game (CyberBrick RC Version)",
+0
+],
+"ZL014": [
+"Relic Rush Board Game (Wired Version)",
+0
+],
+"ZL015": [
+"Arctic Snowcat - CyberBrick RC",
+0
+],
+"ZL016": [
+"WS2812 Multi-LED Dual-Interface Combo",
+0
+],
+"ZL017": [
+"4x4 Mini Off-Roader - CyberBrick RC",
+0
+],
+"ZL018": [
+"Water Turret - CyberBrick RC",
+0
+],
+"ZL019": [
+"The Crazy Factory - CyberBrick RC",
+0
+],
+"ZL020": [
+"Garden Races — CyberBrick 4×4 RC Truck",
+0
+],
+"ZL022": [
+"Cryptatrope Adventure",
+0
+],
+"ZL023": [
+"L-ONE Desktop Robotic Arm - Remote control included",
+0
+],
+"ZL025": [
+"Excalibur - The Puzzle",
+0
+],
+"ZL026": [
+"Robot CUBY - Remote included",
+0
+],
+"ZL026-1": [
+"Robot CUBY - Remote not included",
+0
+],
+"ZL027": [
+"CyberTipper",
+0
+],
+"ZL028": [
+"CyberHauler",
+0
+],
+"ZL029": [
+"CyberPlow",
+0
+],
+"ZL030": [
+"CyberFreight",
+0
+],
+"ZL031": [
+"Omnidirectional forklift - Remote included",
+0
+],
+"ZL031-1": [
+"Omnidirectional forklift - Remote not included",
+0
+],
+"ZL032": [
+"Mk20 & 1A4 Waffenträger - Remote included",
+0
+],
+"ZL032-1": [
+"Mk20 & 1A4 Waffenträger -Remote not included",
+0
+],
+"ZL033": [
+"Willy´s CyberBrick RC Jeep - Remote included",
+0
+],
+"ZL033-1": [
+"Willy´s CyberBrick RC Jeep - Remote not included",
+0
+],
+"ZL034": [
+"Cyberbrick RC Wheel Loader - Remote included",
+0
+],
+"ZL034-1": [
+"Cyberbrick RC Wheel Loader - Remote not Included",
+0
+],
+"ZL035": [
+"Tractor Version - Remote Control included",
+0
+],
+"ZL035-1": [
+"Tractor Version - Remote Control not included",
+0
+],
+"ZL036": [
+"Rigid Version - Remote Control included",
+0
+],
+"ZL036-1": [
+"Rigid Version - Remote Control not included",
+0
+],
+"ZL037": [
+"CyberBrick 4WD Car - Remote included",
+0
+],
+"ZL037-1": [
+"CyberBrick 4WD Car - Remote not included",
+0
+],
+"ZL038": [
+"CyberBrick RC Ghost - Remote included",
+0
+],
+"ZL038-1": [
+"CyberBrick RC Ghost - Remote not included",
+0
+],
+"ZL039": [
+"CyberBrick RC Pumpkin - Remote included",
+0
+],
+"ZL039-1": [
+"CyberBrick RC Pumpkin - Remote not included",
+0
+],
+"ZL040": [
+"CyberBrick Tower Crane - Remote included",
+0
+]
+}
+}

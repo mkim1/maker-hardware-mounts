@@ -1,0 +1,35 @@
+=== facts.json ===
+{
+ "code": "BB020",
+ "name": "0.3x3x5 compression spring",
+ "category": "Springs",
+ "about": "Seat 4.3 mm wide x 4 mm deep. Listing says 3 mm wide, the model is 3.8; sized for the model.",
+ "files": {"cut": {"part": "bb020_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "BB020", "name": "0.3x3x5 compression spring", "part": "bb020", "pack": 20, "page": "https://us.store.bambulab.com/products/compression-spring"}],
+ "outline_mm": {"x": [-1.9, 1.9], "y": [-1.9, 1.9], "z": [-4.0, 6.0]}
+}
+=== bb020_cut.part.txt ===
+partdown 3
+// BB020 0.3x3x5 compression spring: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BB020 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 4.3 mm + fit) }
+  body_2 = extrude(outline_1, 4.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bb020.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BB020 0.3x3x5 compression spring" {
+  bought
+  designation "Bambu Lab BB020 0.3x3x5 compression spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 3.8 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(7 mm) { shape = circle(d: 3.04 mm) }
+  cut_4 = cut(outline_3, depth: 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

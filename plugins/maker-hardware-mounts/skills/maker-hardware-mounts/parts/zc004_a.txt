@@ -1,0 +1,71 @@
+=== facts.json ===
+{
+ "code": "ZC004-A",
+ "name": "Mini Water Pump",
+ "category": "Motors and motion",
+ "about": "Cradle for the round motor of the membrane pump; a strap or cable tie, 4.4 mm wide, goes around it through the tunnel, which needs 5 mm of plastic below the surface. No official model: the motor is of the usual 24.4 mm size, and the pump head, about 29 x 26 x 24 mm, and the total length of 65 mm come from a photo. Measure yours before you print. Two hose nozzles point forward, one in, one out; the 5 mm silicone tube RC021 is meant for them. Runs on 7.4 V (PC002). Put the pump lower than the tank, and electronics where a leak cannot reach them.",
+ "files": {"mount": {"part": "zc004_a_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "zc004_a_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "buy": [{"id": "ZC004", "name": "Electric Water Spray Kit 01", "part": "zc004_a", "page": "https://us.store.bambulab.com/products/electric-water-spray-kit-01"}],
+ "outline_mm": {"x": [-14.5, 14.5], "y": [-34.0, 31.0], "z": [4.1, 30.1]}
+}
+=== zc004_a_mount.part.txt ===
+partdown 3
+// ZC004-A Mini Water Pump. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "ZC004-A mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(29.6 mm, 26 mm, center: [0, -19 mm]) }
+  body_2 = extrude(outline_1, 18.1 mm)
+  frame place_5 = place(origin: [0, -39 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_3 on place_5 { shape = offset(polygon([[12.418 mm, 14.63 mm], [12.661 mm, 17.1 mm], [12.6 mm, 17.719 mm], [12.6 mm, 31.1 mm], [-12.6 mm, 31.1 mm], [-12.6 mm, 17.719 mm], [-12.661 mm, 17.1 mm], [-12.418 mm, 14.63 mm], [-11.697 mm, 12.255 mm], [-10.527 mm, 10.066 mm], [-8.953 mm, 8.147 mm], [-7.034 mm, 6.573 mm], [-4.845 mm, 5.403 mm], [-2.47 mm, 4.682 mm], [0, 4.439 mm], [2.47 mm, 4.682 mm], [4.845 mm, 5.403 mm], [7.034 mm, 6.573 mm], [8.953 mm, 8.147 mm], [10.527 mm, 10.066 mm], [11.697 mm, 12.255 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 40 mm)
+  sketch outline_6 on xy(-1.4 mm) { shape = rect(37.2 mm + fit, 4.4 mm + fit, center: [0, -19 mm]) }
+  cut_7 = cut(outline_6, depth: 1.8 mm)
+  sketch outline_8 on xy(18.1 mm) { shape = rect(3.81 mm + fit, 4.4 mm + fit, center: [-16.695 mm, -19 mm]) }
+  cut_9 = cut(outline_8, depth: 21.3 mm)
+  sketch outline_10 on xy(18.1 mm) { shape = rect(3.81 mm + fit, 4.4 mm + fit, center: [16.695 mm, -19 mm]) }
+  cut_11 = cut(outline_10, depth: 21.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc004_a_cut.part.txt ===
+partdown 3
+// ZC004-A Mini Water Pump: openings that go on into your part. Cut them after importing the mount.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC004-A openings" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  frame place_3 = place(origin: [0, 1 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = offset(polygon([[12.418 mm, 14.63 mm], [12.661 mm, 17.1 mm], [12.6 mm, 17.719 mm], [12.6 mm, 31.1 mm], [-12.6 mm, 31.1 mm], [-12.6 mm, 17.719 mm], [-12.661 mm, 17.1 mm], [-12.418 mm, 14.63 mm], [-11.697 mm, 12.255 mm], [-10.527 mm, 10.066 mm], [-8.953 mm, 8.147 mm], [-7.034 mm, 6.573 mm], [-4.845 mm, 5.403 mm], [-2.47 mm, 4.682 mm], [0, 4.439 mm], [2.47 mm, 4.682 mm], [4.845 mm, 5.403 mm], [7.034 mm, 6.573 mm], [8.953 mm, 8.147 mm], [10.527 mm, 10.066 mm], [11.697 mm, 12.255 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 40 mm)
+  sketch outline_4 on xy(-3.2 mm) { shape = rect(37.2 mm + fit, 4.4 mm + fit, center: [0, -19 mm]) }
+  body_5 = extrude(outline_4, 1.8 mm)
+  sketch outline_6 on xy(-3.2 mm) { shape = rect(3.81 mm + fit, 4.4 mm + fit, center: [-16.695 mm, -19 mm]) }
+  body_7 = extrude(outline_6, 21.3 mm)
+  sketch outline_8 on xy(-3.2 mm) { shape = rect(3.81 mm + fit, 4.4 mm + fit, center: [16.695 mm, -19 mm]) }
+  body_9 = extrude(outline_8, 21.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc004_a.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC004-A Mini Water Pump" {
+  bought
+  designation "Bambu Lab ZC004-A Mini Water Pump"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#e4e9ee"
+  frame place_3 = place(origin: [0, -34 mm, 17.1 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = circle(d: 24.4 mm) }
+  body_2 = extrude(outline_1, 32 mm)
+  sketch outline_4 on xy(4.1 mm) { shape = rect(29 mm, 24.1 mm, center: [0, 9.95 mm]) }
+  body_5 = extrude(outline_4, 26 mm)
+  frame place_8 = place(origin: [-5 mm, 21.9 mm, 21.1 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_6 on place_8 { shape = circle(d: 4.4 mm) }
+  body_7 = extrude(outline_6, 9.1 mm)
+  frame place_11 = place(origin: [5 mm, 21.9 mm, 21.1 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_9 on place_11 { shape = circle(d: 4.4 mm) }
+  body_10 = extrude(outline_9, 9.1 mm)
+  color body_2 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,76 @@
+=== facts.json ===
+{
+ "code": "ZC007-C",
+ "name": "Speaker 24 mm",
+ "category": "Boards and modules",
+ "about": "A ring on the inside of the front wall. The speaker goes in with its front toward the wall; seven 2.6 mm holes let the sound out. Ring 24.0 mm wide and 7 mm high, with a notch for the two thin wires. A drop of glue at the rim holds it; keep glue off the cone. A closed space behind the speaker makes it louder.",
+ "files": {"mount": {"part": "zc007_c_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "zc007_c_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "buy": [{"id": "ZC007", "name": "Motion-Activated Sound and Light Props Kit - 01", "part": "zc007_c", "page": "https://us.store.bambulab.com/products/motion-activated-sound-and-light-props-kit"}],
+ "outline_mm": {"x": [-11.8, 11.8], "y": [-11.8, 11.8], "z": [0.0, 10.0]}
+}
+=== zc007_c_mount.part.txt ===
+partdown 3
+// ZC007-C Speaker 24 mm. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "ZC007-C mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[13.358 mm, -3.579 mm], [13.474 mm, -3 mm], [11.638 mm, -3 mm], [11.616 mm, -3.112 mm], [11.11 mm, -4.602 mm], [10.415 mm, -6.013 mm], [9.541 mm, -7.321 mm], [8.503 mm, -8.503 mm], [7.321 mm, -9.541 mm], [6.013 mm, -10.415 mm], [4.602 mm, -11.11 mm], [3.112 mm, -11.616 mm], [1.57 mm, -11.923 mm], [0, -12.026 mm], [-1.57 mm, -11.923 mm], [-3.112 mm, -11.616 mm], [-4.602 mm, -11.11 mm], [-6.013 mm, -10.415 mm], [-7.321 mm, -9.541 mm], [-8.503 mm, -8.503 mm], [-9.541 mm, -7.321 mm], [-10.415 mm, -6.013 mm], [-11.11 mm, -4.602 mm], [-11.616 mm, -3.112 mm], [-11.923 mm, -1.57 mm], [-12.026 mm, 0], [-11.923 mm, 1.57 mm], [-11.616 mm, 3.112 mm], [-11.11 mm, 4.602 mm], [-10.415 mm, 6.013 mm], [-9.541 mm, 7.321 mm], [-8.503 mm, 8.503 mm], [-7.321 mm, 9.541 mm], [-6.013 mm, 10.415 mm], [-4.602 mm, 11.11 mm], [-3.112 mm, 11.616 mm], [-1.57 mm, 11.923 mm], [0, 12.026 mm], [1.57 mm, 11.923 mm], [3.112 mm, 11.616 mm], [4.602 mm, 11.11 mm], [6.013 mm, 10.415 mm], [7.321 mm, 9.541 mm], [8.503 mm, 8.503 mm], [9.541 mm, 7.321 mm], [10.415 mm, 6.013 mm], [11.11 mm, 4.602 mm], [11.616 mm, 3.112 mm], [11.638 mm, 3 mm], [13.474 mm, 3 mm], [13.358 mm, 3.579 mm], [12.777 mm, 5.292 mm], [11.977 mm, 6.915 mm], [10.972 mm, 8.419 mm], [9.779 mm, 9.779 mm], [8.419 mm, 10.972 mm], [6.915 mm, 11.977 mm], [5.292 mm, 12.777 mm], [3.579 mm, 13.358 mm], [1.805 mm, 13.711 mm], [0, 13.83 mm], [-1.805 mm, 13.711 mm], [-3.579 mm, 13.358 mm], [-5.292 mm, 12.777 mm], [-6.915 mm, 11.977 mm], [-8.419 mm, 10.972 mm], [-9.779 mm, 9.779 mm], [-10.972 mm, 8.419 mm], [-11.977 mm, 6.915 mm], [-12.777 mm, 5.292 mm], [-13.358 mm, 3.579 mm], [-13.711 mm, 1.805 mm], [-13.83 mm, 0], [-13.711 mm, -1.805 mm], [-13.358 mm, -3.579 mm], [-12.777 mm, -5.292 mm], [-11.977 mm, -6.915 mm], [-10.972 mm, -8.419 mm], [-9.779 mm, -9.779 mm], [-8.419 mm, -10.972 mm], [-6.915 mm, -11.977 mm], [-5.292 mm, -12.777 mm], [-3.579 mm, -13.358 mm], [-1.805 mm, -13.711 mm], [0, -13.83 mm], [1.805 mm, -13.711 mm], [3.579 mm, -13.358 mm], [5.292 mm, -12.777 mm], [6.915 mm, -11.977 mm], [8.419 mm, -10.972 mm], [9.779 mm, -9.779 mm], [10.972 mm, -8.419 mm], [11.977 mm, -6.915 mm], [12.777 mm, -5.292 mm]]) }
+  body_2 = extrude(outline_1, 8 mm)
+  sketch outline_3 on xy(0.6 mm) { shape = circle(d: 2.6 mm + fit, center: [7 mm, 0]) }
+  cut_4 = cut(outline_3, depth: 8 mm)
+  sketch outline_5 on xy(0.6 mm) { shape = circle(d: 2.6 mm + fit, center: [3.5 mm, 6.062 mm]) }
+  cut_6 = cut(outline_5, depth: 8 mm)
+  sketch outline_7 on xy(0.6 mm) { shape = circle(d: 2.6 mm + fit, center: [-3.5 mm, 6.062 mm]) }
+  cut_8 = cut(outline_7, depth: 8 mm)
+  sketch outline_9 on xy(0.6 mm) { shape = circle(d: 2.6 mm + fit, center: [-7 mm, 0]) }
+  cut_10 = cut(outline_9, depth: 8 mm)
+  sketch outline_11 on xy(0.6 mm) { shape = circle(d: 2.6 mm + fit, center: [-3.5 mm, -6.062 mm]) }
+  cut_12 = cut(outline_11, depth: 8 mm)
+  sketch outline_13 on xy(0.6 mm) { shape = circle(d: 2.6 mm + fit, center: [3.5 mm, -6.062 mm]) }
+  cut_14 = cut(outline_13, depth: 8 mm)
+  sketch outline_15 on xy(0.6 mm) { shape = circle(d: 2.6 mm + fit) }
+  cut_16 = cut(outline_15, depth: 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc007_c_cut.part.txt ===
+partdown 3
+// ZC007-C Speaker 24 mm: openings that go on into your part. Cut them after importing the mount.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC007-C openings" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-7.4 mm) { shape = circle(d: 2.6 mm + fit, center: [7 mm, 0]) }
+  body_2 = extrude(outline_1, 8 mm)
+  sketch outline_3 on xy(-7.4 mm) { shape = circle(d: 2.6 mm + fit, center: [3.5 mm, 6.062 mm]) }
+  body_4 = extrude(outline_3, 8 mm)
+  sketch outline_5 on xy(-7.4 mm) { shape = circle(d: 2.6 mm + fit, center: [-3.5 mm, 6.062 mm]) }
+  body_6 = extrude(outline_5, 8 mm)
+  sketch outline_7 on xy(-7.4 mm) { shape = circle(d: 2.6 mm + fit, center: [-7 mm, 0]) }
+  body_8 = extrude(outline_7, 8 mm)
+  sketch outline_9 on xy(-7.4 mm) { shape = circle(d: 2.6 mm + fit, center: [-3.5 mm, -6.062 mm]) }
+  body_10 = extrude(outline_9, 8 mm)
+  sketch outline_11 on xy(-7.4 mm) { shape = circle(d: 2.6 mm + fit, center: [3.5 mm, -6.062 mm]) }
+  body_12 = extrude(outline_11, 8 mm)
+  sketch outline_13 on xy(-7.4 mm) { shape = circle(d: 2.6 mm + fit) }
+  body_14 = extrude(outline_13, 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc007_c.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC007-C Speaker 24 mm" {
+  bought
+  designation "Bambu Lab ZC007-C Speaker 24 mm"
+  material "Circuit board" (density: 1850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy { shape = circle(d: 23.6 mm) }
+  body_2 = extrude(outline_1, 7.2 mm)
+  sketch outline_3 on xy(0.7 mm) { shape = circle(d: 18 mm) }
+  cut_4 = cut(outline_3, depth: 1.2 mm)
+  sketch outline_5 on xy(7.1 mm) { shape = circle(d: 17 mm) }
+  body_6 = extrude(outline_5, 2.9 mm)
+  color body_6 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

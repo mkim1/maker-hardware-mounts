@@ -1,0 +1,38 @@
+=== facts.json ===
+{
+ "code": "AC004",
+ "name": "M3 washer",
+ "category": "Nuts, inserts and washers",
+ "about": "Recess 6.3 mm x 0.5 mm deep, 3.5 mm hole.",
+ "files": {"cut": {"part": "ac004_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "AC004", "name": "M3 washer", "part": "ac004", "pack": 100, "page": "https://us.store.bambulab.com/products/m2-m3-carbon-steel-flat-washer"}],
+ "outline_mm": {"x": [-2.95, 2.95], "y": [-2.95, 2.95], "z": [-0.5, 0.0]}
+}
+=== ac004_cut.part.txt ===
+partdown 3
+// AC004 M3 washer: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AC004 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-0.5 mm) { shape = circle(d: 6.3 mm + fit) }
+  body_2 = extrude(outline_1, 1 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ac004.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AC004 M3 washer" {
+  bought
+  designation "Bambu Lab AC004 M3 washer"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-0.5 mm) { shape = circle(d: 5.9 mm) }
+  body_2 = extrude(outline_1, 0.5 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 3.15 mm) }
+  cut_4 = cut(outline_3, depth: 2.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

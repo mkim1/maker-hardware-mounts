@@ -1,0 +1,167 @@
+=== facts.json ===
+{
+ "code": "DA026-DA035",
+ "name": "D5 dowel pin",
+ "category": "Pins, studs and plungers",
+ "about": "`_cut` is a push fit at 5.05 mm, 10 mm deep. `_cut_loose` is a turning fit at 5.3 mm. Lengths sold: 6 to 40 mm. `_cut_ribs` holds a pin for good: the hole is 0.3 mm wider than the pin and three crush ribs squeeze it, which works across printers and filaments; press the pin in straight, for example in a vice.",
+ "files": {"cut": {"part": "da026_da035_cut", "use": "hole for the part", "tested": false}, "cut_loose": {"part": "da026_da035_cut_loose", "use": "loose hole that lets it turn", "tested": false}, "cut_ribs": {"part": "da026_da035_cut_ribs", "use": "hole with three crush ribs that hold it for good", "tested": false}},
+ "buy": [{"id": "DA026", "name": "5x6 mm Stainless Steel Dowel Pin", "part": "da026", "pack": 10, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA027", "name": "5x8 mm Stainless Steel Dowel Pin", "part": "da027", "pack": 10, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA028", "name": "5x10 mm Stainless Steel Dowel Pin", "part": "da028", "pack": 10, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA029", "name": "5x12 mm Stainless Steel Dowel Pin", "part": "da029", "pack": 10, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA030", "name": "5x16 mm Stainless Steel Dowel Pin", "part": "da030", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA031", "name": "5x20 mm Stainless Steel Dowel Pin", "part": "da031", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA032", "name": "5x25 mm Stainless Steel Dowel Pin", "part": "da032", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA033", "name": "5x30 mm Stainless Steel Dowel Pin", "part": "da033", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA034", "name": "5x35 mm Stainless Steel Dowel Pin", "part": "da034", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA035", "name": "5x40 mm Stainless Steel Dowel Pin", "part": "da035", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}],
+ "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [-10.0, 10.0]}
+}
+=== da026_da035_cut.part.txt ===
+partdown 3
+// DA026-DA035 D5 dowel pin: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "DA026-DA035 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5.05 mm + fit) }
+  body_2 = extrude(outline_1, 10.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da026_da035_cut_loose.part.txt ===
+partdown 3
+// DA026-DA035 D5 dowel pin: loose.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "DA026-DA035 loose cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5.3 mm + fit) }
+  body_2 = extrude(outline_1, 10.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da026_da035_cut_ribs.part.txt ===
+partdown 3
+// DA026-DA035 D5 dowel pin: crush ribs.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "DA026-DA035 crush ribs cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = circle(d: 5.3 mm + fit) }
+  body_2 = extrude(outline_1, 1.5 mm)
+  sketch outline_3 on xy(-2.51 mm) { shape = offset(polygon([[2.582 mm, -0.692 mm], [2.673 mm, 0], [2.582 mm, 0.692 mm], [2.315 mm, 1.336 mm], [1.89 mm, 1.89 mm], [1.336 mm, 2.315 mm], [0.692 mm, 2.582 mm], [0.282 mm, 2.636 mm], [0.2 mm, 2.554 mm], [0, 2.5 mm], [-0.2 mm, 2.554 mm], [-0.282 mm, 2.636 mm], [-0.692 mm, 2.582 mm], [-1.336 mm, 2.315 mm], [-1.89 mm, 1.89 mm], [-2.315 mm, 1.336 mm], [-2.582 mm, 0.692 mm], [-2.673 mm, 0], [-2.582 mm, -0.692 mm], [-2.424 mm, -1.074 mm], [-2.311 mm, -1.104 mm], [-2.165 mm, -1.25 mm], [-2.111 mm, -1.45 mm], [-2.142 mm, -1.562 mm], [-1.89 mm, -1.89 mm], [-1.336 mm, -2.315 mm], [-0.692 mm, -2.582 mm], [0, -2.673 mm], [0.692 mm, -2.582 mm], [1.336 mm, -2.315 mm], [1.89 mm, -1.89 mm], [2.142 mm, -1.562 mm], [2.111 mm, -1.45 mm], [2.165 mm, -1.25 mm], [2.311 mm, -1.104 mm], [2.424 mm, -1.074 mm]]), fit / 2) }
+  body_4 = extrude(outline_3, 1.52 mm)
+  sketch outline_5 on xy(-10 mm) { shape = offset(polygon([[2.582 mm, -0.692 mm], [2.673 mm, 0], [2.582 mm, 0.692 mm], [2.315 mm, 1.336 mm], [1.89 mm, 1.89 mm], [1.336 mm, 2.315 mm], [0.692 mm, 2.582 mm], [0.353 mm, 2.626 mm], [0.346 mm, 2.6 mm], [0.2 mm, 2.454 mm], [0, 2.4 mm], [-0.2 mm, 2.454 mm], [-0.346 mm, 2.6 mm], [-0.353 mm, 2.626 mm], [-0.692 mm, 2.582 mm], [-1.336 mm, 2.315 mm], [-1.89 mm, 1.89 mm], [-2.315 mm, 1.336 mm], [-2.582 mm, 0.692 mm], [-2.673 mm, 0], [-2.582 mm, -0.692 mm], [-2.451 mm, -1.007 mm], [-2.425 mm, -1 mm], [-2.225 mm, -1.054 mm], [-2.078 mm, -1.2 mm], [-2.025 mm, -1.4 mm], [-2.078 mm, -1.6 mm], [-2.098 mm, -1.619 mm], [-1.89 mm, -1.89 mm], [-1.336 mm, -2.315 mm], [-0.692 mm, -2.582 mm], [0, -2.673 mm], [0.692 mm, -2.582 mm], [1.336 mm, -2.315 mm], [1.89 mm, -1.89 mm], [2.098 mm, -1.619 mm], [2.078 mm, -1.6 mm], [2.025 mm, -1.4 mm], [2.078 mm, -1.2 mm], [2.225 mm, -1.054 mm], [2.425 mm, -1 mm], [2.451 mm, -1.007 mm]]), fit / 2) }
+  body_6 = extrude(outline_5, 7.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da026.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA026 5x6 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA026 5x6 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 6 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da027.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA027 5x8 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA027 5x8 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-8 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da028.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA028 5x10 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA028 5x10 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da029.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA029 5x12 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA029 5x12 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da030.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA030 5x16 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA030 5x16 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 16 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da031.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA031 5x20 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA031 5x20 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 20 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da032.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA032 5x25 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA032 5x25 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 25 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da033.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA033 5x30 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA033 5x30 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 30 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da034.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA034 5x35 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA034 5x35 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 35 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== da035.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "DA035 5x40 mm Stainless Steel Dowel Pin" {
+  bought
+  designation "Bambu Lab DA035 5x40 mm Stainless Steel Dowel Pin"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 40 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

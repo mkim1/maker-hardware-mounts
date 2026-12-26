@@ -1,0 +1,59 @@
+=== facts.json ===
+{
+ "code": "KB002",
+ "name": "3030 5V LED Board, 1 LED",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.15 mm clearance each side. The wire leaves at the end that the socket faces.",
+ "files": {"mount": {"part": "kb002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KB002", "name": "3030 5V LED Board, 1 LED", "part": "kb002", "pack": 2, "page": "https://us.store.bambulab.com/products/3030-5v-led-board-with-sh1-0-connector"}],
+ "outline_mm": {"x": [-2.5, 2.5], "y": [-3.0, 3.0], "z": [1.6, 6.61]},
+ "what_is_where_mm": ["socket (ivory): x -2..2, y -2.7..2.5, z 1.6..4.4", "board (black): x -2.5..2.5, y -3..3, z 4.5..5.5", "led: x -1.6..1.6, y -1.5..1.5, z 5.5..6.6"],
+ "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [-0.0, 2.5, 2.98], "faces": "+y"}]
+}
+=== kb002_mount.part.txt ===
+partdown 3
+// KB002 3030 5V LED Board, 1 LED. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KB002 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-4.754 mm, 2.05 mm], [-4.666 mm, -2.623 mm], [-4.459 mm, -3.301 mm], [-3.694 mm, -4.353 mm], [-2.958 mm, -4.868 mm], [-1.825 mm, -5.23 mm], [1.535 mm, -5.254 mm], [3.166 mm, -4.748 mm], [4.247 mm, -3.667 mm], [4.754 mm, -2.045 mm], [4.754 mm, 2.05 mm], [4.248 mm, 3.666 mm], [3.167 mm, 4.747 mm], [1.545 mm, 5.254 mm], [-1.55 mm, 5.254 mm], [-2.317 mm, 5.101 mm], [-3.166 mm, 4.748 mm], [-4.245 mm, 3.671 mm]]) }
+  body_2 = extrude(outline_1, 6.51 mm)
+  sketch outline_3 on xy(4.51 mm) { shape = offset(polygon([[-2.276 mm, 2.728 mm], [-2.274 mm, -1.332 mm], [-1.962 mm, -1.363 mm], [-1.98 mm, -2.177 mm], [-0.892 mm, -2.011 mm], [-0.868 mm, -2.954 mm], [-0.128 mm, -2.954 mm], [-0.119 mm, -1.977 mm], [0.102 mm, -1.971 mm], [0.133 mm, -2.954 mm], [0.871 mm, -2.954 mm], [0.882 mm, -2.019 mm], [1.961 mm, -2.193 mm], [1.962 mm, -1.363 mm], [2.274 mm, -1.332 mm], [2.274 mm, 2.755 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 2.91 mm)
+  sketch outline_5 on xy(6.01 mm) { shape = offset(polygon([[-2.754 mm, 2.05 mm], [-2.754 mm, -2.037 mm], [-2.546 mm, -2.715 mm], [-1.81 mm, -3.23 mm], [1.549 mm, -3.254 mm], [2.399 mm, -2.901 mm], [2.754 mm, -2.045 mm], [2.754 mm, 2.05 mm], [2.401 mm, 2.899 mm], [1.545 mm, 3.254 mm], [-1.55 mm, 3.254 mm], [-2.399 mm, 2.901 mm]]), fit / 2) }
+  cut_6 = cut(outline_5, depth: 1.51 mm)
+  sketch outline_7 on xy(6.01 mm) { shape = rect(4.4 mm + fit, 5 mm + fit, center: [0, 3.5 mm]) }
+  cut_8 = cut(outline_7, depth: 4.41 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kb002.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KB002 3030 5V LED Board, 1 LED" {
+  bought
+  designation "Bambu Lab KB002 3030 5V LED Board, 1 LED"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#efe6cf"
+  sketch outline_1 on xy(1.6 mm) { shape = polygon([[-2.002 mm, -1.098 mm], [-1.705 mm, -1.123 mm], [-1.702 mm, -1.898 mm], [-0.81 mm, -1.804 mm], [-0.574 mm, -1.198 mm], [-0.192 mm, -1.802 mm], [0.188 mm, -1.802 mm], [0.57 mm, -1.198 mm], [0.808 mm, -1.802 mm], [1.698 mm, -1.898 mm], [1.701 mm, -1.123 mm], [1.998 mm, -1.098 mm], [1.998 mm, 2.502 mm], [-2.002 mm, 2.502 mm]]) }
+  body_2 = extrude(outline_1, 0.39 mm)
+  sketch outline_3 on xy(1.99 mm) { shape = polygon([[-1.702 mm, -1.098 mm], [-1.702 mm, -1.898 mm], [0.598 mm, -1.588 mm], [1.698 mm, -1.898 mm], [1.698 mm, -1.098 mm], [1.998 mm, -1.098 mm], [1.998 mm, 2.502 mm], [1.05 mm, 2.352 mm], [1.05 mm, -0.498 mm], [0.598 mm, -0.498 mm], [0.453 mm, 1.45 mm], [0.398 mm, -0.498 mm], [-0.402 mm, -0.498 mm], [-0.542 mm, 1.45 mm], [-0.602 mm, -0.498 mm], [-1.05 mm, -0.498 mm], [-1.05 mm, 2.352 mm], [-2.002 mm, 2.502 mm], [-2.002 mm, -1.098 mm]]) }
+  body_4 = extrude(outline_3, 0.46 mm)
+  sketch outline_5 on xy(2.45 mm) { shape = polygon([[-2.002 mm, -1.098 mm], [-1.705 mm, -1.123 mm], [-1.702 mm, -1.898 mm], [0.638 mm, -1.644 mm], [1.698 mm, -1.898 mm], [1.701 mm, -1.123 mm], [1.998 mm, -1.098 mm], [1.998 mm, 2.502 mm], [1.55 mm, 2.352 mm], [1.538 mm, -0.086 mm], [1.05 mm, -0.098 mm], [1.018 mm, -0.497 mm], [-1.01 mm, -0.498 mm], [-1.05 mm, -0.098 mm], [-1.549 mm, -0.066 mm], [-1.548 mm, 2.349 mm], [-2.002 mm, 2.502 mm]]) }
+  body_6 = extrude(outline_5, 0.67 mm)
+  sketch outline_7 on xy(3.12 mm) { shape = polygon([[-2.002 mm, -1.098 mm], [-1.702 mm, -1.098 mm], [-1.502 mm, -1.798 mm], [-0.602 mm, -1.592 mm], [-0.602 mm, -1.854 mm], [-0.402 mm, -1.588 mm], [-0.192 mm, -1.802 mm], [0.398 mm, -1.592 mm], [0.398 mm, -1.854 mm], [0.598 mm, -1.593 mm], [0.81 mm, -1.8 mm], [1.698 mm, -1.698 mm], [1.698 mm, -1.098 mm], [1.998 mm, -1.098 mm], [1.998 mm, 2.502 mm], [1.048 mm, 2.349 mm], [1.05 mm, -0.498 mm], [-1.05 mm, -0.498 mm], [-1.05 mm, 2.352 mm], [-2.002 mm, 2.502 mm]]) }
+  body_8 = extrude(outline_7, 1.02 mm)
+  sketch outline_9 on xy(4.14 mm) { shape = polygon([[-1.702 mm, 2.381 mm], [-1.702 mm, -1.658 mm], [-0.617 mm, -1.657 mm], [-0.602 mm, -2.678 mm], [-0.403 mm, -2.678 mm], [-0.393 mm, -1.659 mm], [0.373 mm, -1.651 mm], [0.398 mm, -2.678 mm], [0.598 mm, -2.678 mm], [0.61 mm, -1.656 mm], [1.698 mm, -1.658 mm], [1.698 mm, 2.382 mm]]) }
+  body_10 = extrude(outline_9, 0.22 mm)
+  sketch outline_11 on xy(4.51 mm) { shape = polygon([[-2.304 mm, -2.59 mm], [-1.683 mm, -2.986 mm], [1.531 mm, -2.998 mm], [2.21 mm, -2.703 mm], [2.502 mm, -1.998 mm], [2.502 mm, 1.997 mm], [2.203 mm, 2.71 mm], [1.502 mm, 3.002 mm], [-1.504 mm, 3.002 mm], [-2.209 mm, 2.704 mm], [-2.498 mm, 2.027 mm]]) }
+  body_12 = extrude(outline_11, 1 mm)
+  sketch outline_13 on xy(5.51 mm) { shape = rect(3.2 mm, 2.94 mm) }
+  body_14 = extrude(outline_13, 1.1 mm)
+  sketch outline_15 on xy(4.06 mm) { shape = rect(1.7 mm, 2.53 mm, center: [-0.002 mm, -0.148 mm]) }
+  body_16 = extrude(outline_15, 0.48 mm)
+  color body_12 "#1f2127"
+  color body_14 "#f3ee86"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame socket_1 = place(origin: [0, 2.5 mm, 2.98 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,62 @@
+=== facts.json ===
+{
+ "code": "LA026",
+ "name": "Plastic Differential Gear Kit",
+ "category": "Motors and motion",
+ "about": "Half-housing. Cut the same shape from a lid to close it. Runs on the 4.9 mm shaft journals.",
+ "files": {"mount": {"part": "la026_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "LA026", "name": "Plastic Differential Gear Kit", "part": "la026", "pack": 1, "page": "https://us.store.bambulab.com/products/plastic-differential-gear-kit-1pcs"}],
+ "outline_mm": {"x": [-11.2, 11.2], "y": [-26.4, 38.6], "z": [1.3, 23.7]}
+}
+=== la026_mount.part.txt ===
+partdown 3
+// LA026 Plastic Differential Gear Kit. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "LA026 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(29 mm, 40.4 mm, center: [0, 6 mm]) }
+  body_2 = extrude(outline_1, 13.5 mm)
+  frame place_5 = place(origin: [0, 22.9 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_3 on place_5 { shape = circle(d: 23.8 mm + fit) }
+  cut_4 = cut(outline_3, depth: 33.6 mm)
+  frame place_8 = place(origin: [0, 44 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_6 on place_8 { shape = circle(d: 5.2 mm + fit) }
+  cut_7 = cut(outline_6, depth: 60 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la026.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA026 Plastic Differential Gear Kit" {
+  bought
+  designation "Bambu Lab LA026 Plastic Differential Gear Kit"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#f3f3f0"
+  frame place_3 = place(origin: [0, -14.4 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = circle(d: 4.9 mm) }
+  body_2 = extrude(outline_1, 4.2 mm)
+  frame place_6 = place(origin: [0, -26.4 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_4 on place_6 { shape = circle(d: 5.6 mm) }
+  body_5 = extrude(outline_4, 12.2 mm)
+  frame place_9 = place(origin: [0, -10.2 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_7 on place_9 { shape = circle(d: 13 mm) }
+  body_8 = extrude(outline_7, 3.8 mm)
+  frame place_12 = place(origin: [0, -6.4 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_10 on place_12 { shape = circle(d: 20.8 mm) }
+  body_11 = extrude(outline_10, 8.4 mm)
+  frame place_15 = place(origin: [0, 2 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_13 on place_15 { shape = circle(d: 22.4 mm) }
+  body_14 = extrude(outline_13, 11.6 mm)
+  frame place_18 = place(origin: [0, 13.6 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_16 on place_18 { shape = circle(d: 20.8 mm) }
+  body_17 = extrude(outline_16, 8.75 mm)
+  frame place_21 = place(origin: [0, 22.35 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_19 on place_21 { shape = circle(d: 4.9 mm) }
+  body_20 = extrude(outline_19, 4.1 mm)
+  frame place_24 = place(origin: [0, 26.4 mm, 12.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_22 on place_24 { shape = circle(d: 5.6 mm) }
+  body_23 = extrude(outline_22, 12.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

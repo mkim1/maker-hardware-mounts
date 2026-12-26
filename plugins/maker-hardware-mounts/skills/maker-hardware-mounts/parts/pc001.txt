@@ -1,0 +1,78 @@
+=== facts.json ===
+{
+ "code": "PC001",
+ "name": "18650 Cell 3.7V 2600mAh",
+ "category": "Batteries and power",
+ "about": "Cradle for the blue cell with its protection board, 18.5 x 68.5 mm. The size is from the listing of a kit that has the same cell (ZC007). Two tunnels for a strap or cable tie, 4.4 mm wide, run under the cradle: they need 5 mm of plastic below the surface. The lead leaves through a notch at one end. Leave the cell away from motors that get hot, and reachable for charging. The kits ZC005, ZC006, ZC007 and ZC010 have the same cell.",
+ "files": {"mount": {"part": "pc001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "pc001_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "buy": [{"id": "PC001", "name": "18650 Cell 3.7V 2600mAh", "part": "pc001", "pack": 1, "page": "https://us.store.bambulab.com/products/li-ion-rechargeable-battery-lithium-battery-charger-with-ph2-0-connector"}],
+ "outline_mm": {"x": [-9.29, 9.29], "y": [-34.25, 34.25], "z": [1.86, 20.44]}
+}
+=== pc001_mount.part.txt ===
+partdown 3
+// PC001 18650 Cell 3.7V 2600mAh. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "PC001 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(23.1 mm, 73.3 mm) }
+  body_2 = extrude(outline_1, 12.15 mm)
+  frame place_5 = place(origin: [0, -34.65 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_3 on place_5 { shape = offset(polygon([[9.412 mm, 9.278 mm], [9.596 mm, 11.15 mm], [9.55 mm, 11.619 mm], [9.55 mm, 23.15 mm], [-9.55 mm, 23.15 mm], [-9.55 mm, 11.619 mm], [-9.596 mm, 11.15 mm], [-9.412 mm, 9.278 mm], [-8.866 mm, 7.478 mm], [-7.979 mm, 5.819 mm], [-6.786 mm, 4.364 mm], [-5.331 mm, 3.171 mm], [-3.672 mm, 2.284 mm], [-1.872 mm, 1.738 mm], [0, 1.554 mm], [1.872 mm, 1.738 mm], [3.672 mm, 2.284 mm], [5.331 mm, 3.171 mm], [6.786 mm, 4.364 mm], [7.979 mm, 5.819 mm], [8.866 mm, 7.478 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 69.3 mm)
+  sketch outline_6 on xy(12.15 mm) { shape = rect(8 mm + fit, 5 mm + fit, center: [0, 35.75 mm]) }
+  cut_7 = cut(outline_6, depth: 6.55 mm)
+  sketch outline_8 on xy(-1.4 mm) { shape = rect(30.5 mm + fit, 4.4 mm + fit, center: [0, -20 mm]) }
+  cut_9 = cut(outline_8, depth: 1.8 mm)
+  sketch outline_10 on xy(12.15 mm) { shape = rect(3.71 mm + fit, 4.4 mm + fit, center: [-13.395 mm, -20 mm]) }
+  cut_11 = cut(outline_10, depth: 15.35 mm)
+  sketch outline_12 on xy(12.15 mm) { shape = rect(3.71 mm + fit, 4.4 mm + fit, center: [13.395 mm, -20 mm]) }
+  cut_13 = cut(outline_12, depth: 15.35 mm)
+  sketch outline_14 on xy(-1.4 mm) { shape = rect(30.5 mm + fit, 4.4 mm + fit, center: [0, 20 mm]) }
+  cut_15 = cut(outline_14, depth: 1.8 mm)
+  sketch outline_16 on xy(12.15 mm) { shape = rect(3.71 mm + fit, 4.4 mm + fit, center: [-13.395 mm, 20 mm]) }
+  cut_17 = cut(outline_16, depth: 15.35 mm)
+  sketch outline_18 on xy(12.15 mm) { shape = rect(3.71 mm + fit, 4.4 mm + fit, center: [13.395 mm, 20 mm]) }
+  cut_19 = cut(outline_18, depth: 15.35 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== pc001_cut.part.txt ===
+partdown 3
+// PC001 18650 Cell 3.7V 2600mAh: openings that go on into your part. Cut them after importing the mount.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "PC001 openings" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  frame place_3 = place(origin: [0, 34.65 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = offset(polygon([[9.412 mm, 9.278 mm], [9.596 mm, 11.15 mm], [9.55 mm, 11.619 mm], [9.55 mm, 23.15 mm], [-9.55 mm, 23.15 mm], [-9.55 mm, 11.619 mm], [-9.596 mm, 11.15 mm], [-9.412 mm, 9.278 mm], [-8.866 mm, 7.478 mm], [-7.979 mm, 5.819 mm], [-6.786 mm, 4.364 mm], [-5.331 mm, 3.171 mm], [-3.672 mm, 2.284 mm], [-1.872 mm, 1.738 mm], [0, 1.554 mm], [1.872 mm, 1.738 mm], [3.672 mm, 2.284 mm], [5.331 mm, 3.171 mm], [6.786 mm, 4.364 mm], [7.979 mm, 5.819 mm], [8.866 mm, 7.478 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 69.3 mm)
+  sketch outline_4 on xy(5.6 mm) { shape = rect(8 mm + fit, 5 mm + fit, center: [0, 35.75 mm]) }
+  body_5 = extrude(outline_4, 6.55 mm)
+  sketch outline_6 on xy(-3.2 mm) { shape = rect(30.5 mm + fit, 4.4 mm + fit, center: [0, -20 mm]) }
+  body_7 = extrude(outline_6, 1.8 mm)
+  sketch outline_8 on xy(-3.2 mm) { shape = rect(3.71 mm + fit, 4.4 mm + fit, center: [-13.395 mm, -20 mm]) }
+  body_9 = extrude(outline_8, 15.35 mm)
+  sketch outline_10 on xy(-3.2 mm) { shape = rect(3.71 mm + fit, 4.4 mm + fit, center: [13.395 mm, -20 mm]) }
+  body_11 = extrude(outline_10, 15.35 mm)
+  sketch outline_12 on xy(-3.2 mm) { shape = rect(30.5 mm + fit, 4.4 mm + fit, center: [0, 20 mm]) }
+  body_13 = extrude(outline_12, 1.8 mm)
+  sketch outline_14 on xy(-3.2 mm) { shape = rect(3.71 mm + fit, 4.4 mm + fit, center: [-13.395 mm, 20 mm]) }
+  body_15 = extrude(outline_14, 15.35 mm)
+  sketch outline_16 on xy(-3.2 mm) { shape = rect(3.71 mm + fit, 4.4 mm + fit, center: [13.395 mm, 20 mm]) }
+  body_17 = extrude(outline_16, 15.35 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== pc001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "PC001 18650 Cell 3.7V 2600mAh" {
+  bought
+  designation "Bambu Lab PC001 18650 Cell 3.7V 2600mAh"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1f78e0"
+  frame place_3 = place(origin: [0, 34.25 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[9.295 mm, 11.15 mm], [9.116 mm, 12.963 mm], [8.587 mm, 14.707 mm], [7.728 mm, 16.314 mm], [6.572 mm, 17.722 mm], [5.164 mm, 18.878 mm], [3.557 mm, 19.737 mm], [1.813 mm, 20.266 mm], [0, 20.445 mm], [-1.813 mm, 20.266 mm], [-3.557 mm, 19.737 mm], [-5.164 mm, 18.878 mm], [-6.572 mm, 17.722 mm], [-7.728 mm, 16.314 mm], [-8.587 mm, 14.707 mm], [-9.116 mm, 12.963 mm], [-9.295 mm, 11.15 mm], [-9.116 mm, 9.337 mm], [-8.587 mm, 7.593 mm], [-7.728 mm, 5.986 mm], [-6.572 mm, 4.578 mm], [-5.164 mm, 3.422 mm], [-3.557 mm, 2.563 mm], [-1.813 mm, 2.034 mm], [0, 1.855 mm], [1.813 mm, 2.034 mm], [3.557 mm, 2.563 mm], [5.164 mm, 3.422 mm], [6.572 mm, 4.578 mm], [7.728 mm, 5.986 mm], [8.587 mm, 7.593 mm], [9.116 mm, 9.337 mm]]) }
+  body_2 = extrude(outline_1, 68.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

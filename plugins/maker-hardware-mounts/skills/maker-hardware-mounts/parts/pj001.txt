@@ -1,0 +1,93 @@
+=== facts.json ===
+{
+ "code": "PJ001",
+ "name": "M3 Aluminum Rod End Ball Joint",
+ "category": "Motors and motion",
+ "about": "Hinge bracket: a BT3x16 screw goes through the ball, and the slim collars beside it leave the rod free to tilt. The other end takes an M3 screw or a full-thread rod (AA226, AA227).",
+ "files": {"mount": {"part": "pj001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "PJ001", "name": "M3 Aluminum Rod End Ball Joint", "part": "pj001", "pack": 12, "page": "https://us.store.bambulab.com/products/m3-aluminum-rod-end-ball-joint"}],
+ "screws": {"size": "BT3x16", "count": 1, "ids": {"BHCS": "AA145", "SHCS": "AA110"}, "set": false},
+ "outline_mm": {"x": [-13.5, 4.47], "y": [-2.4, 2.4], "z": [5.04, 13.96]},
+ "what_is_where_mm": ["nickel: x -13.5..4.5, y -2.4..2.4, z 5..14", "steel: x -2.8..2.8, y -2.4..2.1, z 6.7..12.3"]
+}
+=== pj001_mount.part.txt ===
+partdown 3
+// PJ001 M3 Aluminum Rod End Ball Joint. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "PJ001 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(9 mm, 3 mm, center: [0, -7 mm]) }
+  body_2 = extrude(outline_1, 15 mm)
+  sketch outline_3 on xy(-1 mm) { shape = rect(9 mm, 3 mm, center: [0, 7 mm]) }
+  body_4 = extrude(outline_3, 15 mm)
+  frame place_7 = place(origin: [0, -5.55 mm, 9.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_5 on place_7 { shape = circle(d: 4.2 mm) }
+  body_6 = extrude(outline_5, 3.1 mm)
+  frame place_10 = place(origin: [0, 2.45 mm, 9.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_8 on place_10 { shape = circle(d: 4.2 mm) }
+  body_9 = extrude(outline_8, 3.1 mm)
+  frame place_13 = place(origin: [0, -1.5 mm, 9.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_11 on place_13 { shape = circle(d: 3.4 mm + fit) }
+  cut_12 = cut(outline_11, depth: 7.5 mm)
+  frame place_16 = place(origin: [0, 10.2 mm, 9.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_14 on place_16 { shape = circle(d: 2.57 mm) }
+  cut_15 = cut(outline_14, depth: 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== pj001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "PJ001 M3 Aluminum Rod End Ball Joint" {
+  bought
+  designation "Bambu Lab PJ001 M3 Aluminum Rod End Ball Joint"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(8.774 mm) { shape = rect(8.904 mm, 0.22 mm, center: [-9.046 mm, -2.29 mm]) }
+  body_2 = extrude(outline_1, 1.452 mm)
+  sketch outline_3 on xy(8.278 mm) { shape = rect(9.13 mm, 0.45 mm, center: [-8.935 mm, -1.955 mm]) }
+  body_4 = extrude(outline_3, 2.444 mm)
+  sketch outline_5 on xy(7.726 mm) { shape = rect(9.582 mm, 0.23 mm, center: [-8.709 mm, -1.615 mm]) }
+  body_6 = extrude(outline_5, 3.548 mm)
+  frame place_9 = place(origin: [0, -1.5 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_7 on place_9 { shape = polygon([[5.228 mm, -0.324 mm], [5.984 mm, -2.452 mm], [7.535 mm, -3.824 mm], [7.536 mm, -13.5 mm], [8.904 mm, -13.5 mm], [8.945 mm, -4.246 mm], [10.096 mm, -4.282 mm], [10.096 mm, -13.5 mm], [11.468 mm, -13.5 mm], [11.468 mm, -3.825 mm], [12.78 mm, -2.756 mm], [13.548 mm, -1.393 mm], [13.772 mm, 0.332 mm], [13.368 mm, 1.828 mm], [12.511 mm, 3.049 mm], [11.208 mm, 3.932 mm], [9.764 mm, 4.276 mm], [8.369 mm, 4.132 mm], [7.016 mm, 3.492 mm], [5.992 mm, 2.464 mm], [5.4 mm, 1.235 mm]]) }
+  body_8 = extrude(outline_7, 0.25 mm)
+  frame place_12 = place(origin: [0, -1.25 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_10 on place_12 { shape = polygon([[5.18 mm, 0.516 mm], [5.22 mm, -0.799 mm], [5.62 mm, -1.979 mm], [6.397 mm, -3.057 mm], [7.383 mm, -3.824 mm], [7.384 mm, -13.5 mm], [8.512 mm, -13.5 mm], [8.514 mm, -4.281 mm], [10.453 mm, -4.251 mm], [10.492 mm, -13.5 mm], [11.62 mm, -13.5 mm], [11.62 mm, -3.827 mm], [13.003 mm, -2.585 mm], [13.684 mm, -1.213 mm], [13.836 mm, 0.416 mm], [13.46 mm, 1.808 mm], [12.588 mm, 3.076 mm], [11.433 mm, 3.904 mm], [10.208 mm, 4.3 mm], [8.76 mm, 4.296 mm], [7.349 mm, 3.788 mm], [6.265 mm, 2.917 mm], [5.465 mm, 1.645 mm]]) }
+  body_11 = extrude(outline_10, 0.5 mm)
+  frame place_15 = place(origin: [0, -0.75 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_13 on place_15 { shape = polygon([[5.036 mm, -0.35 mm], [5.672 mm, -2.336 mm], [7.131 mm, -3.818 mm], [7.136 mm, -13.5 mm], [8.048 mm, -13.5 mm], [8.055 mm, -4.284 mm], [9.535 mm, -4.484 mm], [10.912 mm, -4.255 mm], [10.952 mm, -13.5 mm], [11.868 mm, -13.5 mm], [11.872 mm, -3.821 mm], [13.1 mm, -2.676 mm], [13.816 mm, -1.211 mm], [13.964 mm, 0.441 mm], [13.492 mm, 2.044 mm], [12.521 mm, 3.311 mm], [11.412 mm, 4.056 mm], [9.841 mm, 4.472 mm], [8.269 mm, 4.312 mm], [6.816 mm, 3.592 mm], [5.689 mm, 2.365 mm], [5.1 mm, 0.872 mm]]) }
+  body_14 = extrude(outline_13, 2.24 mm)
+  sketch outline_16 on xy(7.678 mm) { shape = rect(9.632 mm, 0.46 mm, center: [-8.682 mm, 1.72 mm]) }
+  body_17 = extrude(outline_16, 3.644 mm)
+  sketch outline_18 on xy(8.27 mm) { shape = rect(9.132 mm, 0.22 mm, center: [-8.932 mm, 2.06 mm]) }
+  body_19 = extrude(outline_18, 2.46 mm)
+  sketch outline_20 on xy(8.65 mm) { shape = rect(8.95 mm, 0.23 mm, center: [-9.025 mm, 2.285 mm]) }
+  body_21 = extrude(outline_20, 1.7 mm)
+  frame place_24 = place(origin: [0.001 mm, -2.35 mm, 9.501 mm], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_22 on place_24 { shape = circle(d: 3.543 mm) }
+  body_23 = extrude(outline_22, 0.49 mm)
+  frame place_27 = place(origin: [0.002 mm, -1.86 mm, 9.501 mm], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_25 on place_27 { shape = circle(d: 4.515 mm) }
+  body_26 = extrude(outline_25, 0.25 mm)
+  frame place_30 = place(origin: [0, -1.61 mm, 9.502 mm], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_28 on place_30 { shape = circle(d: 5.125 mm) }
+  body_29 = extrude(outline_28, 0.5 mm)
+  frame place_33 = place(origin: [0.001 mm, -1.11 mm, 9.5 mm], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_31 on place_33 { shape = circle(d: 5.605 mm) }
+  body_32 = extrude(outline_31, 2.72 mm)
+  frame place_36 = place(origin: [0.001 mm, 1.61 mm, 9.499 mm], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_34 on place_36 { shape = circle(d: 4.516 mm) }
+  body_35 = extrude(outline_34, 0.49 mm)
+  frame place_39 = place(origin: [0, 10 mm, 9.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_37 on place_39 { shape = circle(d: 3.04 mm) }
+  cut_38 = cut(outline_37, depth: 20 mm)
+  color body_23 "#9ea3aa"
+  color body_26 "#9ea3aa"
+  color body_29 "#9ea3aa"
+  color body_32 "#9ea3aa"
+  color body_35 "#9ea3aa"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [0, -8.5 mm, 9.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

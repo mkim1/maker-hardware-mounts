@@ -1,0 +1,38 @@
+=== facts.json ===
+{
+ "code": "AB027",
+ "name": "M6 self-locking nut",
+ "category": "Nuts, inserts and washers",
+ "about": "Pocket 10.2 mm across flats x 6.2 mm deep, 6.5 mm bolt hole.",
+ "files": {"cut": {"part": "ab027_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "AB027", "name": "M6 self-locking nut", "part": "ab027", "pack": 5, "page": "https://us.store.bambulab.com/products/self-locking-hex-nut"}],
+ "outline_mm": {"x": [-5.77, 5.77], "y": [-5.0, 5.0], "z": [-6.1, -0.1]}
+}
+=== ab027_cut.part.txt ===
+partdown 3
+// AB027 M6 self-locking nut: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AB027 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-6.2 mm) { shape = offset(polygon([[5.889 mm, 0], [2.944 mm, 5.1 mm], [-2.944 mm, 5.1 mm], [-5.889 mm, 0], [-2.944 mm, -5.1 mm], [2.944 mm, -5.1 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 6.7 mm)
+  sketch outline_3 on xy { shape = circle(d: 6.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ab027.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AB027 M6 self-locking nut" {
+  bought
+  designation "Bambu Lab AB027 M6 self-locking nut"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-6.1 mm) { shape = polygon([[5.774 mm, 0], [2.887 mm, 5 mm], [-2.887 mm, 5 mm], [-5.774 mm, 0], [-2.887 mm, -5 mm], [2.887 mm, -5 mm]]) }
+  body_2 = extrude(outline_1, 6 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 6 mm) }
+  cut_4 = cut(outline_3, depth: 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

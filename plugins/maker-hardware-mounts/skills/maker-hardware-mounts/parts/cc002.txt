@@ -1,0 +1,54 @@
+=== facts.json ===
+{
+ "code": "CC002",
+ "name": "10x4x3 countersunk magnet",
+ "category": "Magnets",
+ "about": "Pocket 10.2 mm x 3.2 mm deep with a 0.4 mm chamfer, and a 2.57 mm pilot under the 4 mm hole for a BT3 screw. `_cut_side` has a 45 degree roof for a socket in a vertical wall: turn its +Y up as printed.",
+ "files": {"cut": {"part": "cc002_cut", "use": "glue socket", "tested": false}, "cut_side": {"part": "cc002_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": false}},
+ "buy": [{"id": "CC002", "name": "10x4x3 countersunk magnet", "part": "cc002", "pack": 5, "page": "https://us.store.bambulab.com/products/disc-countersunk-hole-magnet"}],
+ "outline_mm": {"x": [-5.0, 5.0], "y": [-5.0, 5.0], "z": [-3.2, -0.2]}
+}
+=== cc002_cut.part.txt ===
+partdown 3
+// CC002 10x4x3 countersunk magnet: glue.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CC002 glue cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = circle(d: 12 mm + fit) }
+  mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
+  sketch wall_outline on xy(-3.2 mm) { shape = circle(d: 10.2 mm + fit) }
+  walls = extrude(wall_outline, 2.8 mm)
+  sketch outline_1 on xy(-11 mm) { shape = circle(d: 2.57 mm) }
+  body_2 = extrude(outline_1, 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== cc002_cut_side.part.txt ===
+partdown 3
+// CC002 10x4x3 countersunk magnet: glue, sideways.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CC002 glue, sideways cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = circle(d: 12 mm + fit) + polygon([[0, 0], [0.7071 * (12 mm + fit) / 2, 0.7071 * (12 mm + fit) / 2], [0, 1.4142 * (12 mm + fit) / 2], [-0.7071 * (12 mm + fit) / 2, 0.7071 * (12 mm + fit) / 2]]) }
+  mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
+  sketch wall_outline on xy(-3.2 mm) { shape = circle(d: 10.2 mm + fit) + polygon([[0, 0], [0.7071 * (10.2 mm + fit) / 2, 0.7071 * (10.2 mm + fit) / 2], [0, 1.4142 * (10.2 mm + fit) / 2], [-0.7071 * (10.2 mm + fit) / 2, 0.7071 * (10.2 mm + fit) / 2]]) }
+  walls = extrude(wall_outline, 2.8 mm)
+  sketch outline_1 on xy(-11 mm) { shape = circle(d: 2.57 mm) }
+  body_2 = extrude(outline_1, 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== cc002.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "CC002 10x4x3 countersunk magnet" {
+  bought
+  designation "Bambu Lab CC002 10x4x3 countersunk magnet"
+  material "NdFeB magnet" (density: 7500 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-3.2 mm) { shape = circle(d: 10 mm) }
+  body_2 = extrude(outline_1, 3 mm)
+  sketch outline_3 on xy(0.8 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

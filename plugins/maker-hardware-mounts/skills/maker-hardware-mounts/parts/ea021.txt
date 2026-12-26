@@ -1,0 +1,42 @@
+=== facts.json ===
+{
+ "code": "EA021",
+ "name": "6.35x12.7x4.76 bearing",
+ "category": "Bearings, bushings and balls",
+ "about": "Press-fit pocket 4.76 mm deep with 6 crush ribs. The ribs start loose at the mouth and tighten to 0.25 mm under size at the floor. The param `squeeze` sets how hard the ribs press. The 10.3 mm hole behind clears the inner ring. Dimensions from the listing.",
+ "files": {"cut": {"part": "ea021_cut", "use": "press-fit pocket", "tested": false}},
+ "buy": [{"id": "EA021", "name": "6.35x12.7x4.76 bearing", "part": "ea021", "pack": 6, "page": "https://us.store.bambulab.com/products/steel-deep-groove-ball-bearings-1"}],
+ "outline_mm": {"x": [-6.35, 6.35], "y": [-6.35, 6.35], "z": [-4.76, 0.0]}
+}
+=== ea021_cut.part.txt ===
+partdown 3
+// 6.35x12.7x4.76 bearing: tapered pocket with 6 crush ribs.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into. Print with 4 walls.
+part "EA021 press-fit pocket" {
+  material "PLA"
+  param squeeze = 0.25 mm in 0..0.55 mm "Rib squeeze at the floor, across"
+  sketch pocket_section on xz { shape = polygon([[0, -14.76 mm], [5.15 mm, -14.76 mm], [5.15 mm, -4.76 mm], [6.5 mm, -4.76 mm], [6.6 mm, -0.6 mm], [7.7 mm, 0.5 mm], [0, 0.5 mm]]) }
+  pocket = revolve(pocket_section, axis: y)
+  // Crush ribs: they clear the part by 0.05 mm at the mouth and squeeze it at the floor.
+  let drop = 4.16 mm
+  let low = 6.95 mm - squeeze / 2 - (squeeze / 2 + 0.05 mm) * 0.3 mm / drop
+  sketch rib_top on xy(-0.6 mm) { shape = circle(d: 1.2 mm, center: [7 mm, 0]) }
+  sketch rib_foot on xy(-5.06 mm) { shape = circle(d: 1.2 mm, center: [low, 0]) }
+  rib = cut(loft: [rib_foot, rib_top])
+  ribs = spin(rib, count: 6, about: z)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ea021.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "EA021 6.35x12.7x4.76 bearing" {
+  bought
+  designation "Bambu Lab EA021 6.35x12.7x4.76 bearing"
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-4.76 mm) { shape = circle(d: 12.7 mm) }
+  body_2 = extrude(outline_1, 4.76 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 6.35 mm) }
+  cut_4 = cut(outline_3, depth: 6.76 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

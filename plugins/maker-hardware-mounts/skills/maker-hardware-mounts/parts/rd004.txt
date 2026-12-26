@@ -1,0 +1,53 @@
+=== facts.json ===
+{
+ "code": "RD004",
+ "name": "Timing Belt XL, 40 teeth, 6.35 mm",
+ "category": "Motors and motion",
+ "about": "Closed belt with teeth inside: pitch 5.08 mm, 40 teeth, 203.2 mm around, 6.35 mm wide, 2.27 mm thick with its teeth and 1.05 mm between them. The mount is a pulley with 12 teeth, 18.90 mm across the teeth, with a rim on both sides and a 3.4 mm hole. Two of them stand 71.1 mm apart, as the picture shows. The script of the plugin draws pulleys with other numbers of teeth and smooth rollers, and works out the distance. Print the pulley lying down, the way it is drawn. Make the distance adjustable by 1 to 2 mm, or add a roller that presses on the smooth back of the belt.",
+ "files": {"mount": {"part": "rd004_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "rd004_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "buy": [{"id": "RD004", "name": "Timing Belt XL, 40 teeth, 6.35 mm", "part": "rd004", "pack": 1, "page": "https://us.store.bambulab.com/products/xl-timing-belts"}],
+ "outline_mm": {"x": [-10.53, 10.53], "y": [-10.53, 81.65], "z": [1.5, 7.85]}
+}
+=== rd004_mount.part.txt ===
+partdown 3
+// RD004 Timing Belt XL, 40 teeth, 6.35 mm. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "RD004 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy { shape = circle(d: 21.896 mm) }
+  body_2 = extrude(outline_1, 1.2 mm)
+  sketch outline_3 on xy(1.19 mm) { shape = polygon([[9.292 mm, -1.71 mm], [9.143 mm, -1.435 mm], [8.838 mm, -1.255 mm], [8.533 mm, -1.075 mm], [8.128 mm, -0.81 mm], [8.128 mm, 0.81 mm], [8.533 mm, 1.075 mm], [8.838 mm, 1.255 mm], [9.143 mm, 1.435 mm], [9.292 mm, 1.71 mm], [8.902 mm, 3.165 mm], [8.636 mm, 3.329 mm], [8.281 mm, 3.332 mm], [7.927 mm, 3.336 mm], [7.444 mm, 3.363 mm], [6.634 mm, 4.766 mm], [6.852 mm, 5.197 mm], [7.027 mm, 5.506 mm], [7.201 mm, 5.814 mm], [7.192 mm, 6.127 mm], [6.127 mm, 7.192 mm], [5.814 mm, 7.201 mm], [5.506 mm, 7.027 mm], [5.197 mm, 6.852 mm], [4.766 mm, 6.634 mm], [3.363 mm, 7.444 mm], [3.336 mm, 7.927 mm], [3.332 mm, 8.281 mm], [3.329 mm, 8.636 mm], [3.165 mm, 8.902 mm], [1.71 mm, 9.292 mm], [1.435 mm, 9.143 mm], [1.255 mm, 8.838 mm], [1.075 mm, 8.533 mm], [0.81 mm, 8.128 mm], [-0.81 mm, 8.128 mm], [-1.075 mm, 8.533 mm], [-1.255 mm, 8.838 mm], [-1.435 mm, 9.143 mm], [-1.71 mm, 9.292 mm], [-3.165 mm, 8.902 mm], [-3.329 mm, 8.636 mm], [-3.332 mm, 8.281 mm], [-3.336 mm, 7.927 mm], [-3.363 mm, 7.444 mm], [-4.766 mm, 6.634 mm], [-5.197 mm, 6.852 mm], [-5.506 mm, 7.027 mm], [-5.814 mm, 7.201 mm], [-6.127 mm, 7.192 mm], [-7.192 mm, 6.127 mm], [-7.201 mm, 5.814 mm], [-7.027 mm, 5.506 mm], [-6.852 mm, 5.197 mm], [-6.634 mm, 4.766 mm], [-7.444 mm, 3.363 mm], [-7.927 mm, 3.336 mm], [-8.281 mm, 3.332 mm], [-8.636 mm, 3.329 mm], [-8.902 mm, 3.165 mm], [-9.292 mm, 1.71 mm], [-9.143 mm, 1.435 mm], [-8.838 mm, 1.255 mm], [-8.533 mm, 1.075 mm], [-8.128 mm, 0.81 mm], [-8.128 mm, -0.81 mm], [-8.533 mm, -1.075 mm], [-8.838 mm, -1.255 mm], [-9.143 mm, -1.435 mm], [-9.292 mm, -1.71 mm], [-8.902 mm, -3.165 mm], [-8.636 mm, -3.329 mm], [-8.281 mm, -3.332 mm], [-7.927 mm, -3.336 mm], [-7.444 mm, -3.363 mm], [-6.634 mm, -4.766 mm], [-6.852 mm, -5.197 mm], [-7.027 mm, -5.506 mm], [-7.201 mm, -5.814 mm], [-7.192 mm, -6.127 mm], [-6.127 mm, -7.192 mm], [-5.814 mm, -7.201 mm], [-5.506 mm, -7.027 mm], [-5.197 mm, -6.852 mm], [-4.766 mm, -6.634 mm], [-3.363 mm, -7.444 mm], [-3.336 mm, -7.927 mm], [-3.332 mm, -8.281 mm], [-3.329 mm, -8.636 mm], [-3.165 mm, -8.902 mm], [-1.71 mm, -9.292 mm], [-1.435 mm, -9.143 mm], [-1.255 mm, -8.838 mm], [-1.075 mm, -8.533 mm], [-0.81 mm, -8.128 mm], [0.81 mm, -8.128 mm], [1.075 mm, -8.533 mm], [1.255 mm, -8.838 mm], [1.435 mm, -9.143 mm], [1.71 mm, -9.292 mm], [3.165 mm, -8.902 mm], [3.329 mm, -8.636 mm], [3.332 mm, -8.281 mm], [3.336 mm, -7.927 mm], [3.363 mm, -7.444 mm], [4.766 mm, -6.634 mm], [5.197 mm, -6.852 mm], [5.506 mm, -7.027 mm], [5.814 mm, -7.201 mm], [6.127 mm, -7.192 mm], [7.192 mm, -6.127 mm], [7.201 mm, -5.814 mm], [7.027 mm, -5.506 mm], [6.852 mm, -5.197 mm], [6.634 mm, -4.766 mm], [7.444 mm, -3.363 mm], [7.927 mm, -3.336 mm], [8.281 mm, -3.332 mm], [8.636 mm, -3.329 mm], [8.902 mm, -3.165 mm]]) }
+  body_4 = extrude(outline_3, 6.97 mm)
+  sketch section_5 on xz { shape = polygon([[0, 8.14 mm], [8.028 mm, 8.14 mm], [10.948 mm, 11.06 mm], [0, 11.06 mm]]) }
+  body_6 = revolve(section_5, axis: y)
+  sketch outline_7 on xy(11.05 mm) { shape = circle(d: 21.896 mm) }
+  body_8 = extrude(outline_7, 0.8 mm)
+  sketch outline_9 on xy(12.57 mm) { shape = circle(d: 3.4 mm + fit) }
+  cut_10 = cut(outline_9, depth: 13.07 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== rd004_cut.part.txt ===
+partdown 3
+// RD004 Timing Belt XL, 40 teeth, 6.35 mm: openings that go on into your part. Cut them after importing the mount.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "RD004 openings" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-0.5 mm) { shape = circle(d: 3.4 mm + fit) }
+  body_2 = extrude(outline_1, 13.07 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== rd004.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "RD004 Timing Belt XL, 40 teeth, 6.35 mm" {
+  bought
+  designation "Bambu Lab RD004 Timing Belt XL, 40 teeth, 6.35 mm"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(1.5 mm) { shape = (polygon([[10.015 mm, -3.254 mm], [10.401 mm, -1.647 mm], [10.531 mm, 0], [10.498 mm, 0.412 mm], [10.498 mm, 70.708 mm], [10.531 mm, 71.12 mm], [10.401 mm, 72.767 mm], [10.015 mm, 74.374 mm], [9.383 mm, 75.901 mm], [8.519 mm, 77.31 mm], [7.446 mm, 78.566 mm], [6.19 mm, 79.639 mm], [4.781 mm, 80.503 mm], [3.254 mm, 81.135 mm], [1.647 mm, 81.521 mm], [0, 81.651 mm], [-1.647 mm, 81.521 mm], [-3.254 mm, 81.135 mm], [-4.781 mm, 80.503 mm], [-6.19 mm, 79.639 mm], [-7.446 mm, 78.566 mm], [-8.519 mm, 77.31 mm], [-9.383 mm, 75.901 mm], [-10.015 mm, 74.374 mm], [-10.401 mm, 72.767 mm], [-10.531 mm, 71.12 mm], [-10.498 mm, 70.708 mm], [-10.498 mm, 0.412 mm], [-10.531 mm, 0], [-10.401 mm, -1.647 mm], [-10.015 mm, -3.254 mm], [-9.383 mm, -4.781 mm], [-8.519 mm, -6.19 mm], [-7.446 mm, -7.446 mm], [-6.19 mm, -8.519 mm], [-4.781 mm, -9.383 mm], [-3.254 mm, -10.015 mm], [-1.647 mm, -10.401 mm], [0, -10.531 mm], [1.647 mm, -10.401 mm], [3.254 mm, -10.015 mm], [4.781 mm, -9.383 mm], [6.19 mm, -8.519 mm], [7.446 mm, -7.446 mm], [8.519 mm, -6.19 mm], [9.383 mm, -4.781 mm]]) - polygon([[9.497 mm, 0], [9.38 mm, -1.486 mm], [9.033 mm, -2.935 mm], [8.462 mm, -4.312 mm], [7.684 mm, -5.582 mm], [6.716 mm, -6.716 mm], [5.582 mm, -7.684 mm], [4.312 mm, -8.462 mm], [2.935 mm, -9.033 mm], [1.486 mm, -9.38 mm], [0, -9.497 mm], [-1.486 mm, -9.38 mm], [-2.935 mm, -9.033 mm], [-4.312 mm, -8.462 mm], [-5.582 mm, -7.684 mm], [-6.716 mm, -6.716 mm], [-7.684 mm, -5.582 mm], [-8.462 mm, -4.312 mm], [-9.033 mm, -2.935 mm], [-9.38 mm, -1.486 mm], [-9.497 mm, 0], [-9.468 mm, 0.372 mm], [-9.468 mm, 70.748 mm], [-9.497 mm, 71.12 mm], [-9.38 mm, 72.606 mm], [-9.033 mm, 74.055 mm], [-8.462 mm, 75.432 mm], [-7.684 mm, 76.702 mm], [-6.716 mm, 77.836 mm], [-5.582 mm, 78.804 mm], [-4.312 mm, 79.582 mm], [-2.935 mm, 80.153 mm], [-1.486 mm, 80.5 mm], [0, 80.617 mm], [1.486 mm, 80.5 mm], [2.935 mm, 80.153 mm], [4.312 mm, 79.582 mm], [5.582 mm, 78.804 mm], [6.716 mm, 77.836 mm], [7.684 mm, 76.702 mm], [8.462 mm, 75.432 mm], [9.033 mm, 74.055 mm], [9.38 mm, 72.606 mm], [9.497 mm, 71.12 mm], [9.468 mm, 70.748 mm], [9.468 mm, 0.372 mm]])) }
+  body_2 = extrude(outline_1, 6.35 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

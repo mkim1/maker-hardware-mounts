@@ -1,0 +1,44 @@
+=== facts.json ===
+{
+ "code": "K012-E",
+ "name": "Wireless Charger LED Light",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.15 mm clearance each side. A 3.2 x 6.3 mm board with one LED, on a 45 mm or a 150 mm wire. A drop of glue holds it.",
+ "files": {"mount": {"part": "k012_e_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "K012", "name": "Wireless Charger Kit", "part": "k012_e", "page": "https://us.store.bambulab.com/products/wireless-charger-kit-k012"}],
+ "outline_mm": {"x": [-1.6, 1.6], "y": [-3.15, 3.07], "z": [1.6, 3.1]},
+ "what_is_where_mm": ["board_green: x -1.6..1.6, y -3.2..3.1, z 1.8..2.6"]
+}
+=== k012_e_mount.part.txt ===
+partdown 3
+// K012-E Wireless Charger LED Light. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "K012-E mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-1.858 mm, -5.384 mm], [1.855 mm, -5.384 mm], [3.273 mm, -4.795 mm], [3.855 mm, -3.374 mm], [3.829 mm, 1.894 mm], [3.642 mm, 2.729 mm], [3.239 mm, 3.592 mm], [2.574 mm, 4.385 mm], [1.775 mm, 4.945 mm], [0.626 mm, 5.306 mm], [-0.633 mm, 5.305 mm], [-1.778 mm, 4.943 mm], [-2.563 mm, 4.394 mm], [-3.486 mm, 3.171 mm], [-3.755 mm, 2.206 mm], [-3.858 mm, -3.347 mm], [-3.286 mm, -4.785 mm]]) }
+  body_2 = extrude(outline_1, 3.6 mm)
+  sketch outline_3 on xy(3.1 mm) { shape = offset(polygon([[-1.858 mm, -3.384 mm], [1.855 mm, -3.384 mm], [1.829 mm, 1.884 mm], [1.427 mm, 2.747 mm], [0.628 mm, 3.306 mm], [-0.631 mm, 3.305 mm], [-1.416 mm, 2.755 mm], [-1.755 mm, 2.169 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 1.5 mm)
+  sketch outline_5 on xy(3.1 mm) { shape = rect(2.6 mm + fit, 4 mm + fit, center: [0, -4.15 mm]) }
+  cut_6 = cut(outline_5, depth: 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== k012_e.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "K012-E Wireless Charger LED Light" {
+  bought
+  designation "Bambu Lab K012-E Wireless Charger LED Light"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#12804a"
+  sketch outline_1 on xy(1.8 mm) { shape = polygon([[-1.6 mm, 1.551 mm], [-1.6 mm, -3.152 mm], [1.6 mm, -3.152 mm], [1.6 mm, 1.553 mm], [1.376 mm, 2.373 mm], [0.52 mm, 3.064 mm], [-0.496 mm, 3.068 mm], [-1.236 mm, 2.568 mm]]) }
+  body_2 = extrude(outline_1, 0.8 mm)
+  sketch outline_3 on xy(2.6 mm) { shape = rect(1.604 mm, 0.8 mm, center: [0, 2.05 mm]) }
+  body_4 = extrude(outline_3, 0.5 mm)
+  sketch outline_5 on xy(1.6 mm) { shape = rect(3.2 mm, 4.6 mm, center: [0, -0.8 mm]) }
+  body_6 = extrude(outline_5, 0.3 mm)
+  color body_4 "#f3ee86"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

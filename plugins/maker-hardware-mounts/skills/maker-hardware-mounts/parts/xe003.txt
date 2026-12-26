@@ -1,0 +1,75 @@
+=== facts.json ===
+{
+ "code": "XE003",
+ "name": "7mm Round Magnetic Connector",
+ "category": "Boards and modules",
+ "about": "2 x BT1.6x6 screws. Board sits 6 mm up. Holes are 2.0 mm, so it needs a screw under 2 mm.",
+ "files": {"mount": {"part": "xe003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "XE003", "name": "7mm Round Magnetic Connector", "part": "xe003", "pack": 2, "page": "https://us.store.bambulab.com/products/7mm-round-magnetic-connector-with-sh1-0-connector-2pair"}],
+ "screws": {"size": "BT1.6x6", "count": 2, "ids": {"SHCS": "AA092"}, "set": true},
+ "board_height_mm": 6.0,
+ "board_thickness_mm": 0.9,
+ "outline_mm": {"x": [-3.9, 3.8], "y": [-9.5, 9.5], "z": [3.04, 10.4]},
+ "what_is_where_mm": ["socket (ivory): x -2.1..3.1, y -2..2, z 3..5.8", "board (black): x -3.9..3.8, y -9.5..9.5, z 6..6.9", "nickel: x -3.5..3.4, y -3.5..3.5, z 6.9..10.4"],
+ "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [3.05, -0.0, 4.42], "faces": "+x"}]
+}
+=== xe003_mount.part.txt ===
+partdown 3
+// XE003 7mm Round Magnetic Connector. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "XE003 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param seat = 6 mm in 6..36 mm "Board height above the surface"
+  param post_d = 5 mm in 4..7 mm "Post width"
+  param thread_d = 1.5 mm in 1.2..2.1 mm "Thread hole"
+  let screws = [[0, 7 mm], [0, -7 mm]]
+  sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
+  posts = extrude(post_outline, seat + 1 mm)
+  // BT1.6x6 self-tapping screws cut their own thread here.
+  sketch thread_outline on xy(seat) { holes = repeat(circle(d: thread_d), at: screws) }
+  thread_holes = cut(thread_outline, depth: 5.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== xe003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "XE003 7mm Round Magnetic Connector" {
+  bought
+  designation "Bambu Lab XE003 7mm Round Magnetic Connector"
+  material "Circuit board" (density: 1850 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(6 mm) { shape = polygon([[-3.896 mm, -3.296 mm], [-3.409 mm, -3.432 mm], [-3.068 mm, -3.943 mm], [-3.052 mm, -9.5 mm], [2.952 mm, -9.5 mm], [2.968 mm, -3.95 mm], [3.298 mm, -3.437 mm], [3.804 mm, -3.296 mm], [3.804 mm, 3.303 mm], [3.282 mm, 3.453 mm], [2.968 mm, 3.934 mm], [2.952 mm, 9.504 mm], [-3.052 mm, 9.504 mm], [-3.068 mm, 3.944 mm], [-3.398 mm, 3.441 mm], [-3.896 mm, 3.304 mm]]) }
+  body_2 = extrude(outline_1, 0.9 mm)
+  sketch outline_3 on xy(6.9 mm) { shape = circle(d: 6.978 mm, center: [-0.049 mm, 0]) }
+  body_4 = extrude(outline_3, 3.5 mm)
+  sketch outline_5 on xy(3.04 mm) { shape = polygon([[-1.35 mm, -1.702 mm], [-0.575 mm, -1.705 mm], [-0.55 mm, -1.998 mm], [3.05 mm, -2 mm], [3.05 mm, 1.998 mm], [-0.55 mm, 1.998 mm], [-0.575 mm, 1.701 mm], [-1.35 mm, 1.698 mm], [-1.252 mm, 0.811 mm], [-0.65 mm, 0.574 mm], [-1.252 mm, 0.19 mm], [-1.25 mm, -0.192 mm], [-0.65 mm, -0.57 mm], [-1.252 mm, -0.81 mm]]) }
+  body_6 = extrude(outline_5, 0.39 mm)
+  sketch outline_7 on xy(3.43 mm) { shape = polygon([[-1.35 mm, -1.702 mm], [-0.568 mm, -1.709 mm], [-0.55 mm, -1.998 mm], [3.05 mm, -1.998 mm], [2.902 mm, -1.05 mm], [0.062 mm, -1.038 mm], [0.078 mm, -0.604 mm], [2.002 mm, -0.546 mm], [0.071 mm, -0.397 mm], [0.065 mm, 0.389 mm], [2.002 mm, 0.545 mm], [0.082 mm, 0.599 mm], [0.05 mm, 1.01 mm], [2.904 mm, 1.05 mm], [3.05 mm, 1.998 mm], [-0.55 mm, 1.998 mm], [-0.575 mm, 1.701 mm], [-1.35 mm, 1.698 mm], [-1.096 mm, -0.362 mm]]) }
+  body_8 = extrude(outline_7, 0.46 mm)
+  sketch outline_9 on xy(3.89 mm) { shape = polygon([[-1.35 mm, -1.702 mm], [-0.568 mm, -1.709 mm], [-0.55 mm, -1.998 mm], [3.05 mm, -1.998 mm], [2.904 mm, -1.55 mm], [0.462 mm, -1.538 mm], [0.45 mm, -1.05 mm], [0.051 mm, -1.018 mm], [0.05 mm, 1.01 mm], [0.45 mm, 1.05 mm], [0.482 mm, 1.549 mm], [2.902 mm, 1.55 mm], [3.05 mm, 1.998 mm], [-0.55 mm, 1.998 mm], [-0.575 mm, 1.701 mm], [-1.35 mm, 1.698 mm], [-1.092 mm, -0.362 mm]]) }
+  body_10 = extrude(outline_9, 0.67 mm)
+  sketch outline_11 on xy(4.56 mm) { shape = polygon([[-1.306 mm, -0.402 mm], [-1.044 mm, -0.602 mm], [-1.25 mm, -1.502 mm], [-0.55 mm, -1.702 mm], [-0.55 mm, -1.998 mm], [3.05 mm, -1.998 mm], [2.902 mm, -1.05 mm], [0.05 mm, -1.05 mm], [0.05 mm, 1.05 mm], [2.902 mm, 1.05 mm], [3.05 mm, 1.998 mm], [-0.55 mm, 1.998 mm], [-0.55 mm, 1.698 mm], [-1.15 mm, 1.698 mm], [-1.25 mm, 0.808 mm], [-1.056 mm, 0.598 mm], [-1.306 mm, 0.398 mm], [-1.067 mm, 0.398 mm], [-1.252 mm, -0.189 mm], [-1.041 mm, -0.402 mm]]) }
+  body_12 = extrude(outline_11, 1.02 mm)
+  sketch outline_13 on xy(5.58 mm) { shape = polygon([[-2.13 mm, -0.602 mm], [-1.112 mm, -0.614 mm], [-1.11 mm, -1.702 mm], [2.93 mm, -1.702 mm], [3.05 mm, 1.498 mm], [2.929 mm, 1.698 mm], [-1.11 mm, 1.698 mm], [-1.105 mm, 0.613 mm], [-2.13 mm, 0.598 mm], [-2.13 mm, 0.399 mm], [-1.114 mm, 0.389 mm], [-1.096 mm, -0.377 mm], [-2.13 mm, -0.402 mm]]) }
+  body_14 = extrude(outline_13, 0.22 mm)
+  sketch outline_15 on xy(5.5 mm) { shape = rect(2.59 mm, 1.7 mm, center: [0.46 mm, -0.002 mm]) }
+  body_16 = extrude(outline_15, 0.54 mm)
+  sketch outline_17 on xy(30 mm) { shape = circle(d: 2 mm, center: [0, 7 mm]) }
+  cut_18 = cut(outline_17, depth: 60 mm)
+  sketch outline_19 on xy(30 mm) { shape = circle(d: 2 mm, center: [0, -7 mm]) }
+  cut_20 = cut(outline_19, depth: 60 mm)
+  color body_2 "#1f2127"
+  color body_6 "#efe6cf"
+  color body_8 "#efe6cf"
+  color body_10 "#efe6cf"
+  color body_12 "#efe6cf"
+  color body_14 "#efe6cf"
+  color body_16 "#efe6cf"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [0, 7 mm, 6.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [0, -7 mm, 6.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame socket_1 = place(origin: [3.05 mm, 0, 4.42 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screws = axis(cut_18 + cut_20, at: body_2.end)
+}

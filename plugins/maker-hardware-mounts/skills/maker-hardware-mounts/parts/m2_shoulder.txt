@@ -1,0 +1,238 @@
+=== facts.json ===
+{
+ "code": "M2-shoulder",
+ "name": "M2 shoulder screw",
+ "category": "Screws",
+ "about": "Head recess 5.2 mm, 2.7 mm bore for the 2.5 mm shoulder (20 mm long; scale Z to the shoulder length). `_cut_thread` is a 1.6 mm tap hole for the M2x4 thread.",
+ "files": {"cut": {"part": "m2_shoulder_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_thread": {"part": "m2_shoulder_cut_thread", "use": "thread hole in the part behind", "tested": false}},
+ "buy": [{"id": "AA203", "name": "M2x2.5x4 SHSS Machine Screw", "size": "M2x2.5x4", "part": "aa203", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA204", "name": "M2x2.5x5 SHSS Machine Screw", "size": "M2x2.5x5", "part": "aa204", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA114", "name": "M2x2.5x6 SHSS Machine Screw", "size": "M2x2.5x6", "part": "aa114", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA115", "name": "M2x2.5x8 SHSS Machine Screw", "size": "M2x2.5x8", "part": "aa115", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA205", "name": "M2x2.5x10 SHSS Machine Screw", "size": "M2x2.5x10", "part": "aa205", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA116", "name": "M2x2.5x12 SHSS Machine Screw", "size": "M2x2.5x12", "part": "aa116", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA206", "name": "M2x2.5x14 SHSS Machine Screw", "size": "M2x2.5x14", "part": "aa206", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA117", "name": "M2x2.5x16 SHSS Machine Screw", "size": "M2x2.5x16", "part": "aa117", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA207", "name": "M2x2.5x18 SHSS Machine Screw", "size": "M2x2.5x18", "part": "aa207", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA118", "name": "M2x2.5x20 SHSS Machine Screw", "size": "M2x2.5x20", "part": "aa118", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA119", "name": "M2x2.5x25 SHSS Machine Screw", "size": "M2x2.5x25", "part": "aa119", "pack": 5, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}, {"id": "AA120", "name": "M2x2.5x30 SHSS Machine Screw", "size": "M2x2.5x30", "part": "aa120", "pack": 5, "page": "https://us.store.bambulab.com/products/m2-socket-head-shoulder-machine-screws-shss"}]
+}
+=== m2_shoulder_cut.part.txt ===
+partdown 3
+// M2-shoulder M2 shoulder screw: flush.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "M2-shoulder flush cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-2.5 mm) { shape = circle(d: 5.2 mm + fit) }
+  body_2 = extrude(outline_1, 3 mm)
+  sketch outline_3 on xy { shape = circle(d: 2.7 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== m2_shoulder_cut_thread.part.txt ===
+partdown 3
+// M2-shoulder M2 shoulder screw: thread hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "M2-shoulder thread hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 1.6 mm + fit) }
+  body_2 = extrude(outline_1, 5.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa203.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA203 M2x2.5x4 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA203 M2x2.5x4 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 4 mm)
+  sketch outline_3 on xy(-8.1 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4.1 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa204.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA204 M2x2.5x5 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA204 M2x2.5x5 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 5 mm)
+  sketch outline_3 on xy(-9 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa114.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA114 M2x2.5x6 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA114 M2x2.5x6 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 6 mm)
+  sketch outline_3 on xy(-10 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa115.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA115 M2x2.5x8 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA115 M2x2.5x8 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-8 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 8 mm)
+  sketch outline_3 on xy(-12 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa205.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA205 M2x2.5x10 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA205 M2x2.5x10 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy(-14 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa116.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA116 M2x2.5x12 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA116 M2x2.5x12 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-12 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 12 mm)
+  sketch outline_3 on xy(-16 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa206.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA206 M2x2.5x14 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA206 M2x2.5x14 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-14 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 14 mm)
+  sketch outline_3 on xy(-18 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa117.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA117 M2x2.5x16 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA117 M2x2.5x16 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-16 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 16 mm)
+  sketch outline_3 on xy(-20 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa207.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA207 M2x2.5x18 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA207 M2x2.5x18 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-18 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 18 mm)
+  sketch outline_3 on xy(-22 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa118.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA118 M2x2.5x20 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA118 M2x2.5x20 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-20 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 20 mm)
+  sketch outline_3 on xy(-24 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa119.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA119 M2x2.5x25 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA119 M2x2.5x25 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-25 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 25 mm)
+  sketch outline_3 on xy(-29 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa120.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA120 M2x2.5x30 SHSS Machine Screw" {
+  bought
+  designation "Bambu Lab AA120 M2x2.5x30 SHSS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-30 mm) { shape = circle(d: 2.5 mm) }
+  body_2 = extrude(outline_1, 30 mm)
+  sketch outline_3 on xy(-34 mm) { shape = circle(d: 2 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy { shape = circle(d: 4.8 mm) }
+  body_6 = extrude(outline_5, 2.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,43 @@
+=== facts.json ===
+{
+ "code": "HA013",
+ "name": "25 mm suction cap with hole",
+ "category": "Suction caps",
+ "about": "Socket 6.3 mm wide and 6 mm deep for the stem, and a 3 mm cross hole for a pin or screw that holds it. The cross hole runs 15 mm to each side along X; make it longer if the outside of your model is farther away.",
+ "files": {"cut": {"part": "ha013_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "HA013", "name": "25 mm suction cap with hole", "part": "ha013", "pack": 10, "page": "https://us.store.bambulab.com/products/suction-caps-with-hole"}],
+ "outline_mm": {"x": [-12.5, 12.5], "y": [-12.5, 12.5], "z": [-6.0, 4.5]}
+}
+=== ha013_cut.part.txt ===
+partdown 3
+// HA013 25 mm suction cap with hole: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "HA013 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-6.1 mm) { shape = circle(d: 6.32 mm + fit) }
+  body_2 = extrude(outline_1, 6.6 mm)
+  frame place_5 = place(origin: [-15 mm, 0, -1.8 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_3 on place_5 { shape = circle(d: 3.1 mm + fit) }
+  body_4 = extrude(outline_3, 30 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ha013.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "HA013 25 mm suction cap with hole" {
+  bought
+  designation "Bambu Lab HA013 25 mm suction cap with hole"
+  material "PVC" (density: 1300 kg/m3)
+  color "#e4e9ee"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 6.02 mm) }
+  body_2 = extrude(outline_1, 6.01 mm)
+  frame place_5 = place(origin: [10 mm, 0, -1.8 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_3 on place_5 { shape = circle(d: 3 mm) }
+  cut_4 = cut(outline_3, depth: 20 mm)
+  sketch section_6 on xz { shape = polygon([[0, 0], [3.01 mm, 0], [10 mm, 2.025 mm], [0, 2.025 mm]]) }
+  body_7 = revolve(section_6, axis: y)
+  sketch section_8 on xz { shape = polygon([[0, 2.025 mm], [10 mm, 2.025 mm], [12.5 mm, 4.5 mm], [0, 4.5 mm]]) }
+  body_9 = revolve(section_8, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

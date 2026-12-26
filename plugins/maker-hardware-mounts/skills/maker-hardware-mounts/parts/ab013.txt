@@ -1,0 +1,38 @@
+=== facts.json ===
+{
+ "code": "AB013",
+ "name": "M2 square nut",
+ "category": "Nuts, inserts and washers",
+ "about": "Pocket 4.2 mm across flats x 2.0 mm deep, 2.5 mm bolt hole.",
+ "files": {"cut": {"part": "ab013_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "AB013", "name": "M2 square nut", "part": "ab013", "pack": 20, "page": "https://us.store.bambulab.com/products/square-nut"}],
+ "outline_mm": {"x": [-2.0, 2.0], "y": [-2.0, 2.0], "z": [-1.9, -0.1]}
+}
+=== ab013_cut.part.txt ===
+partdown 3
+// AB013 M2 square nut: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AB013 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-2 mm) { shape = rect(4.2 mm + fit, 4.2 mm + fit) }
+  body_2 = extrude(outline_1, 2.5 mm)
+  sketch outline_3 on xy { shape = circle(d: 2.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ab013.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AB013 M2 square nut" {
+  bought
+  designation "Bambu Lab AB013 M2 square nut"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-1.9 mm) { shape = rect(4 mm, 4 mm) }
+  body_2 = extrude(outline_1, 1.8 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 2 mm) }
+  cut_4 = cut(outline_3, depth: 3.8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

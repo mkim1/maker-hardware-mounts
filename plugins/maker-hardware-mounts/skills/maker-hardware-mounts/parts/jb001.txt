@@ -1,0 +1,90 @@
+=== facts.json ===
+{
+ "code": "JB001",
+ "name": "3004 5V Slim Micro Fan",
+ "category": "Motors and motion",
+ "about": "Drop-in pocket, 0.25 mm clearance each side. Open underneath for airflow.",
+ "files": {"mount": {"part": "jb001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "jb001_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "buy": [{"id": "JB001", "name": "3004 5V Slim Micro Fan", "part": "jb001", "pack": 1, "page": "https://us.store.bambulab.com/products/3004-slim-micro-fan-5v-with-2pin-sh1-0"}],
+ "outline_mm": {"x": [-15.02, 15.08], "y": [-15.0, 15.0], "z": [1.6, 6.15]},
+ "what_is_where_mm": ["nickel: x -14.9..15.1, y -15..15, z 1.6..5.9", "nickel: x -15..15.1, y -15..15, z 1.8..6.2", "black: x -2.5..4.1, y -5.8..4.4, z 2..2.4", "black: x 0.3..1.3, y -1.2..-0.2, z 2.3..6.1", "black: x -10.5..12.2, y -12..10.7, z 2.9..6.1", "black: x -8.8..10.4, y -10.3..8.9, z 5.9..6.2"]
+}
+=== jb001_mount.part.txt ===
+partdown 3
+// JB001 3004 5V Slim Micro Fan. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "JB001 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-16.346 mm, -16.545 mm], [-15.632 mm, -17.02 mm], [-14.525 mm, -17.354 mm], [9.862 mm, -17.454 mm], [14.64 mm, -17.354 mm], [15.401 mm, -17.204 mm], [15.958 mm, -16.974 mm], [17.044 mm, -15.891 mm], [17.429 mm, -14.565 mm], [17.43 mm, 9.475 mm], [17.261 mm, 9.981 mm], [17.43 mm, 10.755 mm], [17.389 mm, 13.506 mm], [17.154 mm, 14.417 mm], [16.525 mm, 15.599 mm], [15.872 mm, 16.32 mm], [14.37 mm, 17.142 mm], [13.107 mm, 17.354 mm], [-9.713 mm, 17.454 mm], [-15.101 mm, 17.222 mm], [-16.229 mm, 16.813 mm], [-16.92 mm, 15.833 mm], [-17.29 mm, 14.359 mm], [-17.238 mm, -14.883 mm]]) }
+  body_2 = extrude(outline_1, 5.6 mm)
+  sketch outline_3 on xy(5.1 mm) { shape = offset(polygon([[-15.238 mm, -14.88 mm], [-14.525 mm, -15.354 mm], [-10.629 mm, -15.354 mm], [-9.714 mm, -15.461 mm], [9.862 mm, -15.454 mm], [10.796 mm, -15.354 mm], [14.64 mm, -15.354 mm], [15.197 mm, -15.125 mm], [15.429 mm, -14.565 mm], [15.43 mm, 9.475 mm], [14.95 mm, 10.113 mm], [15.145 mm, 10.127 mm], [15.43 mm, 10.725 mm], [15.389 mm, 13.477 mm], [14.76 mm, 14.658 mm], [13.98 mm, 15.18 mm], [13.107 mm, 15.354 mm], [6.778 mm, 15.354 mm], [5.864 mm, 15.461 mm], [-9.712 mm, 15.454 mm], [-15.015 mm, 15.224 mm], [-15.29 mm, 14.362 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 3.5 mm)
+  sketch outline_5 on xy(2.1 mm) { shape = offset(polygon([[-13.491 mm, -13.604 mm], [-10.629 mm, -13.604 mm], [-10.425 mm, -13.616 mm], [-9.613 mm, -13.711 mm], [9.768 mm, -13.704 mm], [10.61 mm, -13.614 mm], [10.796 mm, -13.604 mm], [13.679 mm, -13.604 mm], [13.68 mm, 8.891 mm], [13.552 mm, 9.06 mm], [13.456 mm, 9.201 mm], [13.375 mm, 9.351 mm], [13.308 mm, 9.507 mm], [13.257 mm, 9.67 mm], [13.222 mm, 9.836 mm], [13.204 mm, 10.005 mm], [13.202 mm, 10.176 mm], [13.216 mm, 10.345 mm], [13.247 mm, 10.513 mm], [13.294 mm, 10.676 mm], [13.356 mm, 10.835 mm], [13.434 mm, 10.986 mm], [13.526 mm, 11.129 mm], [13.632 mm, 11.263 mm], [13.671 mm, 11.304 mm], [13.646 mm, 13.027 mm], [13.422 mm, 13.448 mm], [13.296 mm, 13.532 mm], [12.934 mm, 13.604 mm], [6.778 mm, 13.604 mm], [6.575 mm, 13.616 mm], [5.763 mm, 13.711 mm], [-9.673 mm, 13.704 mm], [-13.539 mm, 13.536 mm]]), fit / 2) }
+  cut_6 = cut(outline_5, depth: 3.6 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== jb001_cut.part.txt ===
+partdown 3
+// JB001 3004 5V Slim Micro Fan: openings that go on into your part. Cut them after importing the mount.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "JB001 openings" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(1.6 mm) { shape = offset(polygon([[-15.238 mm, -14.88 mm], [-14.525 mm, -15.354 mm], [-10.629 mm, -15.354 mm], [-9.714 mm, -15.461 mm], [9.862 mm, -15.454 mm], [10.796 mm, -15.354 mm], [14.64 mm, -15.354 mm], [15.197 mm, -15.125 mm], [15.429 mm, -14.565 mm], [15.43 mm, 9.475 mm], [14.95 mm, 10.113 mm], [15.145 mm, 10.127 mm], [15.43 mm, 10.725 mm], [15.389 mm, 13.477 mm], [14.76 mm, 14.658 mm], [13.98 mm, 15.18 mm], [13.107 mm, 15.354 mm], [6.778 mm, 15.354 mm], [5.864 mm, 15.461 mm], [-9.712 mm, 15.454 mm], [-15.015 mm, 15.224 mm], [-15.29 mm, 14.362 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 3.5 mm)
+  sketch outline_3 on xy(-1.5 mm) { shape = offset(polygon([[-13.491 mm, -13.604 mm], [-10.629 mm, -13.604 mm], [-10.425 mm, -13.616 mm], [-9.613 mm, -13.711 mm], [9.768 mm, -13.704 mm], [10.61 mm, -13.614 mm], [10.796 mm, -13.604 mm], [13.679 mm, -13.604 mm], [13.68 mm, 8.891 mm], [13.552 mm, 9.06 mm], [13.456 mm, 9.201 mm], [13.375 mm, 9.351 mm], [13.308 mm, 9.507 mm], [13.257 mm, 9.67 mm], [13.222 mm, 9.836 mm], [13.204 mm, 10.005 mm], [13.202 mm, 10.176 mm], [13.216 mm, 10.345 mm], [13.247 mm, 10.513 mm], [13.294 mm, 10.676 mm], [13.356 mm, 10.835 mm], [13.434 mm, 10.986 mm], [13.526 mm, 11.129 mm], [13.632 mm, 11.263 mm], [13.671 mm, 11.304 mm], [13.646 mm, 13.027 mm], [13.422 mm, 13.448 mm], [13.296 mm, 13.532 mm], [12.934 mm, 13.604 mm], [6.778 mm, 13.604 mm], [6.575 mm, 13.616 mm], [5.763 mm, 13.711 mm], [-9.673 mm, 13.704 mm], [-13.539 mm, 13.536 mm]]), fit / 2) }
+  body_4 = extrude(outline_3, 3.6 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== jb001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "JB001 3004 5V Slim Micro Fan" {
+  bought
+  designation "Bambu Lab JB001 3004 5V Slim Micro Fan"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(1.75 mm) { shape = rect(3 mm, 0.252 mm, center: [9.076 mm, -14.874 mm]) }
+  body_2 = extrude(outline_1, 0.9 mm)
+  sketch outline_3 on xy(1.75 mm) { shape = rect(3 mm, 0.252 mm, center: [-8.924 mm, -14.874 mm]) }
+  body_4 = extrude(outline_3, 4.15 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = rect(3 mm, 0.252 mm, center: [5.076 mm, 14.878 mm]) }
+  body_6 = extrude(outline_5, 4.15 mm)
+  sketch outline_7 on xy(1.75 mm) { shape = rect(3 mm, 0.252 mm, center: [-8.924 mm, 14.878 mm]) }
+  body_8 = extrude(outline_7, 4.15 mm)
+  sketch outline_9 on xy(2.65 mm) { shape = rect(0.752 mm, 0.252 mm, center: [10.2 mm, -14.874 mm]) }
+  body_10 = extrude(outline_9, 2 mm)
+  sketch outline_11 on xy(2.65 mm) { shape = rect(0.752 mm, 0.252 mm, center: [7.952 mm, -14.874 mm]) }
+  body_12 = extrude(outline_11, 2 mm)
+  sketch outline_13 on xy(2.65 mm) { shape = rect(0.752 mm, 0.252 mm, center: [-10.048 mm, -14.874 mm]) }
+  body_14 = extrude(outline_13, 2 mm)
+  sketch outline_15 on xy(2.65 mm) { shape = rect(0.752 mm, 0.252 mm, center: [-10.048 mm, 14.878 mm]) }
+  body_16 = extrude(outline_15, 2 mm)
+  sketch outline_17 on xy(2.65 mm) { shape = rect(0.748 mm, 0.252 mm, center: [6.202 mm, 14.878 mm]) }
+  body_18 = extrude(outline_17, 2 mm)
+  sketch outline_19 on xy(4.65 mm) { shape = rect(3 mm, 0.252 mm, center: [9.076 mm, -14.874 mm]) }
+  body_20 = extrude(outline_19, 1.25 mm)
+  sketch outline_21 on xy(5.9 mm) { shape = polygon([[9.93 mm, -3.667 mm], [10.4 mm, -0.7 mm], [9.93 mm, 2.267 mm], [8.567 mm, 4.943 mm], [6.443 mm, 7.067 mm], [3.767 mm, 8.43 mm], [0.8 mm, 8.9 mm], [-2.167 mm, 8.43 mm], [-4.843 mm, 7.067 mm], [-6.967 mm, 4.943 mm], [-8.33 mm, 2.267 mm], [-8.8 mm, -0.7 mm], [-8.33 mm, -3.667 mm], [-6.967 mm, -6.343 mm], [-4.843 mm, -8.467 mm], [-2.167 mm, -9.83 mm], [0.8 mm, -10.3 mm], [3.767 mm, -9.83 mm], [6.443 mm, -8.467 mm], [8.567 mm, -6.343 mm]]) }
+  body_22 = extrude(outline_21, 0.25 mm)
+  sketch outline_23 on xy(5.9 mm) { shape = polygon([[-14.716 mm, 14.932 mm], [-15.02 mm, 1.56 mm], [-14.72 mm, -14.928 mm], [-11.024 mm, -15 mm], [-10.608 mm, -14.596 mm], [-10.424 mm, -14.94 mm], [-7.424 mm, -14.94 mm], [-7.24 mm, -14.596 mm], [-6.828 mm, -15 mm], [15.024 mm, -14.76 mm], [15.072 mm, 9.872 mm], [10.132 mm, 14.932 mm], [7.176 mm, 15.004 mm], [6.724 mm, 14.6 mm], [6.576 mm, 14.944 mm], [3.576 mm, 14.944 mm], [3.388 mm, 14.6 mm], [2.976 mm, 15.004 mm], [-6.824 mm, 15.004 mm], [-7.24 mm, 14.6 mm], [-7.424 mm, 14.944 mm], [-10.424 mm, 14.944 mm], [-10.612 mm, 14.6 mm], [-11.024 mm, 15.004 mm]]) }
+  body_24 = extrude(outline_23, 0.25 mm)
+  sketch outline_25 on xy(1.6 mm) { shape = polygon([[-14.924 mm, 14.504 mm], [-14.768 mm, -14.86 mm], [14.928 mm, -14.852 mm], [14.964 mm, 9.592 mm], [14.108 mm, 9.652 mm], [4.744 mm, 0.424 mm], [2.072 mm, 2.864 mm], [2.964 mm, 4.32 mm], [2.672 mm, 4.98 mm], [-4.992 mm, 7.188 mm], [-3.084 mm, 8.528 mm], [0.616 mm, 9.296 mm], [4.38 mm, 8.616 mm], [6.756 mm, 7.312 mm], [12.928 mm, 13.436 mm], [13.616 mm, 13.068 mm], [13.692 mm, 10.616 mm], [14.948 mm, 10.552 mm], [15.036 mm, 13.396 mm], [14.496 mm, 14.408 mm], [13.076 mm, 15.004 mm], [-14.424 mm, 15.004 mm]]) }
+  body_26 = extrude(outline_25, 0.75 mm)
+  sketch outline_27 on xy(2.35 mm) { shape = polygon([[-14.924 mm, -13.728 mm], [-14.608 mm, -14.968 mm], [14.9 mm, -14.88 mm], [15.076 mm, 9.32 mm], [14.24 mm, 9.756 mm], [12.22 mm, 8.136 mm], [10.228 mm, 10.544 mm], [13.1 mm, 13.416 mm], [13.652 mm, 10.592 mm], [14.944 mm, 10.512 mm], [14.492 mm, 14.412 mm], [-14.744 mm, 14.884 mm], [-14.636 mm, 13.384 mm], [-13.184 mm, 12.232 mm], [1.272 mm, 13.212 mm], [6.024 mm, 11.86 mm], [11.384 mm, 6.928 mm], [13.34 mm, 0.004 mm], [11.356 mm, -6.988 mm], [5.972 mm, -11.884 mm], [1.268 mm, -13.208 mm], [-3.628 mm, -12.736 mm], [-10.816 mm, -8.328 mm]]) }
+  body_28 = extrude(outline_27, 3.55 mm)
+  sketch outline_29 on xy(2.35 mm) { shape = circle(d: 3.489 mm, center: [0.777 mm, -0.7 mm]) }
+  body_30 = extrude(outline_29, 3.55 mm)
+  sketch outline_31 on xy(2.9 mm) { shape = circle(d: 22.668 mm, center: [0.818 mm, -0.646 mm]) }
+  body_32 = extrude(outline_31, 3.2 mm)
+  sketch outline_33 on xy(1.95 mm) { shape = rect(6.6 mm, 10.288 mm, center: [0.776 mm, -0.7 mm]) }
+  body_34 = extrude(outline_33, 0.4 mm)
+  sketch outline_35 on xy(2.3 mm) { shape = rect(0.996 mm, 0.996 mm, center: [0.776 mm, -0.7 mm]) }
+  body_36 = extrude(outline_35, 3.8 mm)
+  color body_22 "#1d1e21"
+  color body_32 "#1d1e21"
+  color body_34 "#1d1e21"
+  color body_36 "#1d1e21"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,50 @@
+=== facts.json ===
+{
+ "code": "ZC037-A",
+ "name": "Watch Movement",
+ "category": "Motors and motion",
+ "about": "Pocket in the back of the dial. Z = 0 is the back: the movement goes in with its hands side first, 3 mm deep, and 0.8 mm of dial stays in front of it, with a 2.2 mm hole for the hands. Make the plate 3.8 mm thick in all. The movement is 13.7 x 18.2 x 3.2 mm. The slot is for the stem, 1 mm thick, which leaves toward +X; cut it to length for your case and put a crown on it. Two small dots of glue or a back plate hold the movement. The hands are pressed on from the front, hour hand first: 8.5 mm (1.30 mm hole) and 11.5 mm (1.00 mm hole). Leave 3 mm between the dial and the crystal. Print the dial with its front face down, with 0.08 mm layers.",
+ "files": {"cut": {"part": "zc037_a_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "ZC037", "name": "40.5mm Diameter Watch Movement Kit", "part": "zc037_a", "page": "https://us.store.bambulab.com/products/watch-movement-kit"}],
+ "outline_mm": {"x": [-6.26, 24.8], "y": [-9.11, 9.12], "z": [-5.35, 0.15]}
+}
+=== zc037_a_cut.part.txt ===
+partdown 3
+// ZC037-A Watch Movement: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC037-A hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-3 mm) { shape = offset(polygon([[-6.321 mm, -3.603 mm], [-6.446 mm, -3.693 mm], [-6.415 mm, -4.294 mm], [-6.221 mm, -4.333 mm], [-6.22 mm, -4.793 mm], [-3.676 mm, -8.703 mm], [-1.681 mm, -9.294 mm], [1.693 mm, -9.292 mm], [3.68 mm, -8.699 mm], [7.025 mm, -3.492 mm], [7.616 mm, -1.881 mm], [7.85 mm, -0.604 mm], [8.05 mm, -0.571 mm], [8.05 mm, 0.6 mm], [7.851 mm, 0.614 mm], [7.617 mm, 1.877 mm], [7.211 mm, 3.085 mm], [6.622 mm, 4.199 mm], [3.667 mm, 8.709 mm], [1.672 mm, 9.295 mm], [-1.676 mm, 9.296 mm], [-3.676 mm, 8.703 mm], [-6.243 mm, 4.751 mm], [-6.225 mm, 4.114 mm], [-6.499 mm, 4.022 mm], [-6.321 mm, 3.648 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 3.5 mm)
+  sketch outline_3 on xy(-5.5 mm) { shape = circle(d: 2.2 mm + fit) }
+  body_4 = extrude(outline_3, 3 mm)
+  sketch outline_5 on xy(-2.7 mm) { shape = rect(34 mm + fit, 1.6 mm + fit, center: [23 mm, 0]) }
+  body_6 = extrude(outline_5, 3.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc037_a.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC037-A Watch Movement" {
+  bought
+  designation "Bambu Lab ZC037-A Watch Movement"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-3 mm) { shape = polygon([[-6.153 mm, -3.704 mm], [-6.261 mm, -3.782 mm], [-6.242 mm, -4.145 mm], [-6.042 mm, -4.202 mm], [-6.04 mm, -4.739 mm], [-3.561 mm, -8.549 mm], [-1.655 mm, -9.114 mm], [1.667 mm, -9.112 mm], [3.564 mm, -8.546 mm], [6.863 mm, -3.411 mm], [7.442 mm, -1.833 mm], [7.692 mm, -0.465 mm], [7.87 mm, -0.419 mm], [7.87 mm, 0.432 mm], [7.697 mm, 0.461 mm], [7.442 mm, 1.832 mm], [7.045 mm, 3.013 mm], [6.467 mm, 4.107 mm], [3.552 mm, 8.555 mm], [1.646 mm, 9.115 mm], [-1.649 mm, 9.116 mm], [-3.561 mm, 8.549 mm], [-6.062 mm, 4.7 mm], [-6.043 mm, 3.999 mm], [-6.25 mm, 3.917 mm], [-6.141 mm, 3.682 mm]]) }
+  body_2 = extrude(outline_1, 2.7 mm)
+  sketch outline_3 on xy(-0.4 mm) { shape = rect(2.3 mm, 7.4 mm, center: [-4.75 mm, 0]) }
+  body_4 = extrude(outline_3, 0.2 mm)
+  sketch outline_5 on xy(-0.45 mm) { shape = circle(d: 6.6 mm, center: [1.2 mm, -5.5 mm]) }
+  body_6 = extrude(outline_5, 0.6 mm)
+  frame place_9 = place(origin: [6.5 mm, 0, -1.9 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_7 on place_9 { shape = circle(d: 1 mm) }
+  body_8 = extrude(outline_7, 18.3 mm)
+  sketch outline_10 on xy(-5.35 mm) { shape = circle(d: 1.2 mm) }
+  body_11 = extrude(outline_10, 2.4 mm)
+  color body_4 "#b8734a"
+  color body_6 "#9ea3aa"
+  color body_8 "#9ea3aa"
+  color body_11 "#c8a14a"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

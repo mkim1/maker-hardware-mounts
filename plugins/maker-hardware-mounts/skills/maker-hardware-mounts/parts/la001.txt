@@ -1,0 +1,96 @@
+=== facts.json ===
+{
+ "code": "LA001",
+ "name": "TT Motor 59rpm",
+ "category": "Motors and motion",
+ "about": "2 x BT3x25 screws. Board sits 7 mm up.",
+ "files": {"mount": {"part": "la001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "LA001", "name": "TT Motor 59rpm", "part": "la001", "pack": 1, "page": "https://us.store.bambulab.com/products/tt-motor-dc5v-59rpm-ccw-single-axis"}],
+ "screws": {"size": "BT3x25", "count": 2, "ids": {"BHCS": "AA147", "SHCS": "AA112"}, "set": true},
+ "board_height_mm": 7.0,
+ "board_thickness_mm": 18.8,
+ "outline_mm": {"x": [-37.8, 31.6], "y": [-11.2, 11.2], "z": [7.0, 34.3]},
+ "what_is_where_mm": ["yellow: x -32.8..15.6, y -11.2..11.2, z 7..25.8", "nickel: x 15.6..31.6, y -10.2..10.2, z 8..23.1", "nickel: x 23.1..27.6, y -6.6..-3.7, z 23.1..23.6", "nickel: x 23.1..27.6, y 3.7..6.6, z 23.6..24.1", "nickel: x 23.1..27.6, y -6.6..-3.7, z 23.6..24.1"]
+}
+=== la001_mount.part.txt ===
+partdown 3
+// LA001 TT Motor 59rpm. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "LA001 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param seat = 7 mm in 7..37 mm "Board height above the surface"
+  param post_d = 7.5 mm in 6.5..9.5 mm "Post width"
+  param thread_d = 2.57 mm in 2.27..3.17 mm "Thread hole"
+  let screws = [[0, 8.8 mm], [0, -8.8 mm]]
+  sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
+  posts = extrude(post_outline, seat + 1 mm)
+  // BT3x25 self-tapping screws cut their own thread here.
+  sketch thread_outline on xy(seat) { holes = repeat(circle(d: thread_d), at: screws) }
+  thread_holes = cut(thread_outline, depth: 6.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA001 TT Motor 59rpm" {
+  bought
+  designation "Bambu Lab LA001 TT Motor 59rpm"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#f2b705"
+  sketch outline_1 on xy(6.998 mm) { shape = rect(2.54 mm, 18.996 mm, center: [-31.53 mm, 0]) }
+  body_2 = extrude(outline_1, 18.804 mm)
+  sketch outline_3 on xy(6.998 mm) { shape = rect(28.67 mm, 22.396 mm, center: [-15.925 mm, 0]) }
+  body_4 = extrude(outline_3, 18.804 mm)
+  sketch outline_5 on xy(7 mm) { shape = rect(3.07 mm, 14.828 mm, center: [-0.055 mm, 0.002 mm]) }
+  body_6 = extrude(outline_5, 18.804 mm)
+  sketch outline_7 on xy(7 mm) { shape = rect(3.07 mm, 1.116 mm, center: [-0.055 mm, 10.642 mm]) }
+  body_8 = extrude(outline_7, 18.804 mm)
+  sketch outline_9 on xy(7 mm) { shape = rect(3.07 mm, 1.112 mm, center: [-0.055 mm, -10.64 mm]) }
+  body_10 = extrude(outline_9, 18.804 mm)
+  sketch outline_11 on xy(6.998 mm) { shape = rect(2.12 mm, 22.396 mm, center: [2.54 mm, 0]) }
+  body_12 = extrude(outline_11, 18.804 mm)
+  frame place_15 = place(origin: [3.6 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_13 on place_15 { shape = polygon([[-11.199 mm, 15.564 mm], [-11.019 mm, 13.578 mm], [-10.486 mm, 11.686 mm], [-9.517 mm, 9.783 mm], [-8.443 mm, 8.345 mm], [-6.998 mm, 6.998 mm], [7.002 mm, 6.998 mm], [8.44 mm, 8.342 mm], [9.709 mm, 10.104 mm], [10.491 mm, 11.7 mm], [11.018 mm, 13.573 mm], [11.199 mm, 15.536 mm], [11.02 mm, 17.514 mm], [10.486 mm, 19.414 mm], [9.614 mm, 21.186 mm], [8.454 mm, 22.748 mm], [7.002 mm, 24.102 mm], [-6.998 mm, 24.102 mm], [-8.44 mm, 22.758 mm], [-9.709 mm, 20.996 mm], [-10.486 mm, 19.414 mm], [-11.018 mm, 17.527 mm]]) }
+  body_14 = extrude(outline_13, 12 mm)
+  frame place_18 = place(origin: [15.6 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_16 on place_18 { shape = polygon([[-10.154 mm, 16.506 mm], [-10.154 mm, 14.586 mm], [-9.778 mm, 12.709 mm], [-9.059 mm, 10.955 mm], [-8.003 mm, 9.365 mm], [-6.65 mm, 7.998 mm], [6.65 mm, 7.998 mm], [7.988 mm, 9.346 mm], [9.05 mm, 10.942 mm], [9.781 mm, 12.714 mm], [10.156 mm, 14.606 mm], [9.982 mm, 17.38 mm], [9.059 mm, 20.145 mm], [8.003 mm, 21.735 mm], [6.65 mm, 23.102 mm], [-6.65 mm, 23.102 mm], [-8.003 mm, 21.735 mm], [-9.05 mm, 20.151 mm], [-9.781 mm, 18.386 mm]]) }
+  body_17 = extrude(outline_16, 11.99 mm)
+  frame place_21 = place(origin: [27.59 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_19 on place_21 { shape = polygon([[-9.898 mm, 16.281 mm], [-9.746 mm, 13.671 mm], [-9.209 mm, 11.901 mm], [-8.287 mm, 10.193 mm], [-6.555 mm, 8.266 mm], [6.554 mm, 8.266 mm], [7.809 mm, 9.548 mm], [8.833 mm, 11.097 mm], [9.534 mm, 12.816 mm], [9.889 mm, 14.614 mm], [9.886 mm, 16.51 mm], [9.209 mm, 19.199 mm], [8.287 mm, 20.907 mm], [6.555 mm, 22.834 mm], [-6.555 mm, 22.834 mm], [-7.791 mm, 21.575 mm], [-8.834 mm, 20.001 mm], [-9.536 mm, 18.277 mm]]) }
+  body_20 = extrude(outline_19, 1.99 mm)
+  frame place_24 = place(origin: [29.58 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_22 on place_24 { shape = polygon([[-4.992 mm, 16.69 mm], [-4.953 mm, 15.718 mm], [-4.502 mm, 14.274 mm], [-3 mm, 12.399 mm], [3.007 mm, 12.402 mm], [4.306 mm, 13.86 mm], [4.953 mm, 15.718 mm], [4.836 mm, 17.669 mm], [3.97 mm, 19.44 mm], [2.486 mm, 20.736 mm], [0.661 mm, 21.354 mm], [-1.567 mm, 21.147 mm], [-3.287 mm, 20.166 mm], [-4.484 mm, 18.61 mm]]) }
+  body_23 = extrude(outline_22, 2.02 mm)
+  sketch outline_25 on xy(23.1 mm) { shape = rect(4.498 mm, 2.996 mm, center: [25.349 mm, -5.149 mm]) }
+  body_26 = extrude(outline_25, 0.5 mm)
+  sketch outline_27 on xy(23.6 mm) { shape = rect(4.464 mm, 2.929 mm, center: [25.35 mm, 5.15 mm]) }
+  body_28 = extrude(outline_27, 0.5 mm)
+  sketch outline_29 on xy(23.6 mm) { shape = rect(4.466 mm, 2.932 mm, center: [25.349 mm, -5.148 mm]) }
+  body_30 = extrude(outline_29, 0.5 mm)
+  sketch outline_31 on xy(25.7 mm) { shape = rect(3.7 mm, 5.4 mm, center: [-21.55 mm, 0]) }
+  body_32 = extrude(outline_31, 8.6 mm)
+  sketch outline_33 on xy(25.7 mm) { shape = circle(d: 7.2 mm, center: [-21.6 mm, 0]) }
+  body_34 = extrude(outline_33, 1.1 mm)
+  sketch outline_35 on xy(14.5 mm) { shape = rect(5.1 mm, 5 mm, center: [-35.25 mm, 0]) }
+  body_36 = extrude(outline_35, 3.5 mm)
+  sketch outline_37 on xy(23.06 mm) { shape = rect(3.571 mm, 2.343 mm, center: [25.35 mm, 5.15 mm]) }
+  body_38 = extrude(outline_37, 0.84 mm)
+  sketch outline_39 on xy(30 mm) { shape = circle(d: 3.1 mm, center: [0, 8.8 mm]) }
+  cut_40 = cut(outline_39, depth: 60 mm)
+  sketch outline_41 on xy(30 mm) { shape = circle(d: 3.1 mm, center: [0, -8.8 mm]) }
+  cut_42 = cut(outline_41, depth: 60 mm)
+  color body_17 "#c9ccd0"
+  color body_20 "#c9ccd0"
+  color body_23 "#c9ccd0"
+  color body_26 "#c9ccd0"
+  color body_28 "#c9ccd0"
+  color body_30 "#c9ccd0"
+  color body_38 "#c9ccd0"
+  color body_32 "#f3f3f0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [0, 8.8 mm, 25.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [0, -8.8 mm, 25.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(cut_40 + cut_42, at: body_2.end)
+}

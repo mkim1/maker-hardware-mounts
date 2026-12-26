@@ -1,0 +1,35 @@
+=== facts.json ===
+{
+ "code": "RB003",
+ "name": "14x1.5 O-ring",
+ "category": "Tubes, fittings and seals",
+ "about": "Face-seal groove 1.95 mm wide x 1.12 mm deep, 25% squeeze.",
+ "files": {"cut": {"part": "rb003_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "RB003", "name": "14x1.5 O-ring", "part": "rb003", "pack": 10, "page": "https://us.store.bambulab.com/products/o-rings"}],
+ "outline_mm": {"x": [-7.0, 7.0], "y": [-7.0, 7.0], "z": [-1.12, 0.38]}
+}
+=== rb003_cut.part.txt ===
+partdown 3
+// RB003 14x1.5 O-ring: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "RB003 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1.12 mm) { shape = circle(d: 14.45 mm + fit) }
+  body_2 = extrude(outline_1, 1.62 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 10.55 mm) }
+  cut_4 = cut(outline_3, depth: 3.12 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== rb003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "RB003 14x1.5 O-ring" {
+  bought
+  designation "Bambu Lab RB003 14x1.5 O-ring"
+  material "Plastic" (density: 1200 kg/m3)
+  color "#1d1e21"
+  sketch section_1 on xz { shape = polygon([[5.5 mm, -0.37 mm], [5.72 mm, -0.9 mm], [6.25 mm, -1.12 mm], [6.78 mm, -0.9 mm], [7 mm, -0.37 mm], [6.78 mm, 0.16 mm], [6.25 mm, 0.38 mm], [5.72 mm, 0.16 mm]]) }
+  body_2 = revolve(section_1, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

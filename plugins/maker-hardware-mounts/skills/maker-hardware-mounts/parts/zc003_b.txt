@@ -1,0 +1,41 @@
+=== facts.json ===
+{
+ "code": "ZC003-B",
+ "name": "LiPo Cell 500 mAh, 902525",
+ "category": "Batteries and power",
+ "about": "Tray for the flat cell of the power set, 24.5 x 25.6 x 8.8 mm. The tray is 0.5 mm larger all around, because these cells swell a little with age: never clamp one, never let a screw point at it, and hold it with thin foam tape. The lead leaves at the open corner.",
+ "files": {"mount": {"part": "zc003_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "ZC003", "name": "Rechargeable Power Kit", "part": "zc003_b", "page": "https://us.store.bambulab.com/products/150mm-zh1-5-to-sh1-0-conversion-wire"}],
+ "outline_mm": {"x": [-12.25, 12.25], "y": [-12.8, 12.8], "z": [1.6, 10.4]}
+}
+=== zc003_b_mount.part.txt ===
+partdown 3
+// ZC003-B LiPo Cell 500 mAh, 902525. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "ZC003-B mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(28.7 mm, 29.8 mm) }
+  body_2 = extrude(outline_1, 8.6 mm)
+  sketch outline_3 on xy(8.1 mm) { shape = rect(25.5 mm + fit, 26.6 mm + fit) }
+  cut_4 = cut(outline_3, depth: 6.5 mm)
+  sketch outline_5 on xy(8.1 mm) { shape = rect(6.75 mm + fit, 4 mm + fit, center: [-9.375 mm, 14 mm]) }
+  cut_6 = cut(outline_5, depth: 6.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc003_b.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC003-B LiPo Cell 500 mAh, 902525" {
+  bought
+  designation "Bambu Lab ZC003-B LiPo Cell 500 mAh, 902525"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(1.6 mm) { shape = rect(24.5 mm, 21.8 mm, center: [0, -1.9 mm]) }
+  body_2 = extrude(outline_1, 8.8 mm)
+  sketch outline_3 on xy(1.7 mm) { shape = rect(24.5 mm, 3.9 mm, center: [0, 10.85 mm]) }
+  body_4 = extrude(outline_3, 8.6 mm)
+  color body_4 "#f2b705"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,37 @@
+=== facts.json ===
+{
+ "code": "IA003",
+ "name": "AA Battery Case",
+ "category": "Batteries and power",
+ "about": "Drop-in pocket, 0.3 mm clearance each side.",
+ "files": {"mount": {"part": "ia003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "IA003", "name": "AA Battery Case", "part": "ia003", "pack": 1, "page": "https://us.store.bambulab.com/products/battery-case"}],
+ "outline_mm": {"x": [-35.1, 35.1], "y": [-32.1, 32.1], "z": [1.6, 20.57]},
+ "what_is_where_mm": ["black: x -35.1..35.1, y -32.1..32.1, z 1.6..20.6"]
+}
+=== ia003_mount.part.txt ===
+partdown 3
+// IA003 AA Battery Case. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "IA003 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-37.474 mm, -30.473 mm], [-37.023 mm, -32.078 mm], [-35.963 mm, -33.432 mm], [-34.457 mm, -34.277 mm], [-33.118 mm, -34.506 mm], [33.115 mm, -34.506 mm], [34.345 mm, -34.315 mm], [35.88 mm, -33.5 mm], [36.96 mm, -32.202 mm], [37.277 mm, -31.457 mm], [37.506 mm, -30.118 mm], [37.506 mm, 30.115 mm], [37.317 mm, 31.338 mm], [36.577 mm, 32.793 mm], [35.22 mm, 33.948 mm], [34.451 mm, 34.278 mm], [33.1 mm, 34.508 mm], [-33.115 mm, 34.506 mm], [-34.345 mm, 34.315 mm], [-35.88 mm, 33.5 mm], [-36.96 mm, 32.202 mm], [-37.277 mm, 31.457 mm], [-37.506 mm, 30.118 mm]]) }
+  body_2 = extrude(outline_1, 12.6 mm)
+  sketch outline_3 on xy(12.1 mm) { shape = offset(polygon([[-35.506 mm, -30.115 mm], [-35.347 mm, -30.986 mm], [-34.825 mm, -31.788 mm], [-34.063 mm, -32.316 mm], [-33.118 mm, -32.506 mm], [33.115 mm, -32.506 mm], [33.986 mm, -32.347 mm], [34.788 mm, -31.825 mm], [35.316 mm, -31.063 mm], [35.506 mm, -30.118 mm], [35.506 mm, 30.115 mm], [35.349 mm, 30.98 mm], [34.878 mm, 31.738 mm], [34.062 mm, 32.317 mm], [33.1 mm, 32.508 mm], [-33.115 mm, 32.506 mm], [-33.986 mm, 32.347 mm], [-34.788 mm, 31.825 mm], [-35.316 mm, 31.063 mm], [-35.506 mm, 30.118 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 10.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ia003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "IA003 AA Battery Case" {
+  bought
+  designation "Bambu Lab IA003 AA Battery Case"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(1.6 mm) { shape = polygon([[-35.098 mm, 30.129 mm], [-35.098 mm, -30.133 mm], [-34.95 mm, -30.861 mm], [-34.487 mm, -31.538 mm], [-33.097 mm, -32.102 mm], [33.101 mm, -32.102 mm], [33.882 mm, -31.944 mm], [34.538 mm, -31.487 mm], [35.102 mm, -30.101 mm], [35.102 mm, 30.101 mm], [34.95 mm, 30.861 mm], [34.487 mm, 31.538 mm], [33.101 mm, 32.102 mm], [-33.097 mm, 32.102 mm], [-34.488 mm, 31.537 mm], [-34.943 mm, 30.883 mm]]) }
+  body_2 = extrude(outline_1, 18.97 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

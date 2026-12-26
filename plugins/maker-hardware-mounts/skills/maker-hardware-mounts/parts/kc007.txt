@@ -1,0 +1,52 @@
+=== facts.json ===
+{
+ "code": "KC007",
+ "name": "RGBW Puck Light",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.2 mm clearance each side.",
+ "files": {"mount": {"part": "kc007_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KC007", "name": "RGBW Puck Light", "part": "kc007", "pack": 2, "page": "https://us.store.bambulab.com/products/remote-controlled-16-color-rgbw-puck-lights"}],
+ "outline_mm": {"x": [-30.9, 30.9], "y": [-30.9, 30.9], "z": [1.6, 27.0]},
+ "what_is_where_mm": ["white: x -30.9..30.9, y -30.9..30.9, z 1.6..22.2", "milk: x -22.5..22.5, y -21.5..21.5, z 22.2..27"]
+}
+=== kc007_mount.part.txt ===
+partdown 3
+// KC007 RGBW Puck Light. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KC007 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-33.299 mm, -0.236 mm], [-32.613 mm, -6.728 mm], [-30.674 mm, -12.961 mm], [-27.556 mm, -18.696 mm], [-23.379 mm, -23.713 mm], [-18.318 mm, -27.807 mm], [-12.525 mm, -30.855 mm], [-6.267 mm, -32.705 mm], [0.156 mm, -33.3 mm], [6.65 mm, -32.629 mm], [12.89 mm, -30.704 mm], [18.696 mm, -27.556 mm], [23.713 mm, -23.379 mm], [27.818 mm, -18.304 mm], [30.855 mm, -12.525 mm], [32.705 mm, -6.265 mm], [33.299 mm, 0.236 mm], [32.613 mm, 6.728 mm], [30.674 mm, 12.961 mm], [27.556 mm, 18.696 mm], [23.381 mm, 23.711 mm], [18.368 mm, 27.776 mm], [12.525 mm, 30.855 mm], [6.265 mm, 32.705 mm], [-0.236 mm, 33.299 mm], [-6.727 mm, 32.613 mm], [-12.961 mm, 30.674 mm], [-18.696 mm, 27.556 mm], [-23.713 mm, 23.379 mm], [-27.818 mm, 18.304 mm], [-30.855 mm, 12.525 mm], [-32.705 mm, 6.265 mm]]) }
+  body_2 = extrude(outline_1, 12.6 mm)
+  sketch outline_3 on xy(12.1 mm) { shape = offset(polygon([[-31.309 mm, -0.038 mm], [-30.7 mm, -6.145 mm], [-28.911 mm, -12.016 mm], [-26.012 mm, -17.426 mm], [-22.112 mm, -22.165 mm], [-17.377 mm, -26.042 mm], [-11.947 mm, -28.94 mm], [-6.071 mm, -30.715 mm], [-0.037 mm, -31.309 mm], [6.071 mm, -30.715 mm], [11.947 mm, -28.94 mm], [17.425 mm, -26.012 mm], [22.165 mm, -22.112 mm], [26.053 mm, -17.363 mm], [28.94 mm, -11.947 mm], [30.715 mm, -6.071 mm], [31.309 mm, 0.038 mm], [30.7 mm, 6.145 mm], [28.911 mm, 12.016 mm], [26.012 mm, 17.426 mm], [22.112 mm, 22.165 mm], [17.425 mm, 26.012 mm], [11.947 mm, 28.94 mm], [6.071 mm, 30.715 mm], [-0.038 mm, 31.309 mm], [-6.145 mm, 30.7 mm], [-12.016 mm, 28.911 mm], [-17.426 mm, 26.012 mm], [-22.165 mm, 22.112 mm], [-26.053 mm, 17.363 mm], [-28.94 mm, 11.947 mm], [-30.715 mm, 6.071 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 10.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kc007.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KC007 RGBW Puck Light" {
+  bought
+  designation "Bambu Lab KC007 RGBW Puck Light"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f3f3f0"
+  sketch outline_1 on xy(1.6 mm) { shape = circle(d: 61.801 mm, center: [0.001 mm, 0]) }
+  body_2 = extrude(outline_1, 20.6 mm)
+  sketch outline_3 on xy(22.2 mm) { shape = polygon([[-22.545 mm, 0], [-19.874 mm, -8.238 mm], [-15.212 mm, -15.213 mm], [-8.225 mm, -19.878 mm], [0, -21.513 mm], [8.242 mm, -19.874 mm], [15.213 mm, -15.213 mm], [19.878 mm, -8.225 mm], [22.545 mm, 0], [19.874 mm, 8.243 mm], [15.213 mm, 15.213 mm], [8.225 mm, 19.878 mm], [0, 21.513 mm], [-8.242 mm, 19.874 mm], [-15.213 mm, 15.212 mm], [-19.874 mm, 8.238 mm]]) }
+  body_4 = extrude(outline_3, 0.96 mm)
+  sketch outline_5 on xy(23.16 mm) { shape = circle(d: 36.518 mm) }
+  body_6 = extrude(outline_5, 0.96 mm)
+  sketch outline_7 on xy(24.12 mm) { shape = circle(d: 32.026 mm) }
+  body_8 = extrude(outline_7, 0.96 mm)
+  sketch outline_9 on xy(25.08 mm) { shape = circle(d: 28.217 mm) }
+  body_10 = extrude(outline_9, 0.96 mm)
+  sketch outline_11 on xy(26.04 mm) { shape = circle(d: 23.552 mm, center: [0.013 mm, -0.001 mm]) }
+  body_12 = extrude(outline_11, 0.96 mm)
+  color body_4 "#e4e9ee"
+  color body_6 "#e4e9ee"
+  color body_8 "#e4e9ee"
+  color body_10 "#e4e9ee"
+  color body_12 "#e4e9ee"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

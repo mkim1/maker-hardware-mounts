@@ -1,0 +1,35 @@
+=== facts.json ===
+{
+ "code": "FB003",
+ "name": "4x5 spring plunger",
+ "category": "Pins, studs and plungers",
+ "about": "Press-fit hole 4.05 mm x 5 mm deep, ball stands 1.1 mm proud.",
+ "files": {"cut": {"part": "fb003_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "FB003", "name": "4x5 spring plunger", "part": "fb003", "pack": 10, "page": "https://us.store.bambulab.com/products/smooth-ball-spring-plunger"}],
+ "outline_mm": {"x": [-2.0, 2.0], "y": [-2.0, 2.0], "z": [-5.0, 1.1]}
+}
+=== fb003_cut.part.txt ===
+partdown 3
+// FB003 4x5 spring plunger: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "FB003 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 4.05 mm + fit) }
+  body_2 = extrude(outline_1, 5.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== fb003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "FB003 4x5 spring plunger" {
+  bought
+  designation "Bambu Lab FB003 4x5 spring plunger"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 4 mm) }
+  body_2 = extrude(outline_1, 5 mm)
+  sketch section_3 on xz { shape = polygon([[0, -0.01 mm], [1.4 mm, -0.01 mm], [0.7 mm, 1.1 mm], [0, 1.1 mm]]) }
+  body_4 = revolve(section_3, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

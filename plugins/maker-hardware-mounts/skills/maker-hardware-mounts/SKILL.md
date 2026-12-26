@@ -1,0 +1,107 @@
+---
+name: maker-hardware-mounts
+description: Ready-made mounts, holes and look-alike models for Bambu Lab Maker's Supply hardware. Use it when someone designs a 3D print around that hardware, in 3D Builds or in another CAD program. It covers screws, nuts, heat inserts, magnets, bearings, springs, CyberBrick boards, joysticks, motors, servos, gears, timing belts, fans, batteries, lamp kits, LEDs and their cables. Use it also to choose such parts, to look up a store ID, pack size or wire length, or to write build steps that use them.
+license: MIT
+---
+
+# Maker hardware mounts
+
+374 entries for parts from Bambu Lab's Maker's Supply store. Each has hole or mount files with measured sizes, a model of the real part in its real colors, the store ID, and a note on whether the fit was tried with real hardware. Sizes come from Bambu's own models and listings. This is an unofficial project.
+
+Don't guess a size for one of these parts and don't redraw one. Look it up here. If something isn't here, say so and ask for a measurement. `find` also names store items that this library leaves out, and why. `data/not_covered.json` has the date when the store was last compared: tell the person if they mention a newer part.
+
+## Find and copy parts
+
+`scripts/get.mjs` needs only Node. It reads this folder, writes part files into the project folder you name, and uses no network. SKILL below is the folder that holds this file.
+
+```
+node SKILL/scripts/get.mjs find joystick
+node SKILL/scripts/get.mjs info XA011
+node SKILL/scripts/get.mjs add XA011 project
+node SKILL/scripts/get.mjs packs AA128=10 AA222=4
+node SKILL/scripts/get.mjs wires XA011
+node SKILL/scripts/get.mjs cable XC006 project joystick.socket_1 radio.socket_2 --name=joy_a
+node SKILL/scripts/get.mjs belt RD006 20 40
+node SKILL/scripts/get.mjs pulley RD006 project --teeth=20 --bore=5
+```
+
+`add` prints the line that places the part, its screws, its cables, and whether the fit was tested. Without Node, read `data/index.json` for the file that holds a part. Each file in `parts/` is plain text: facts first, then one section for each part file.
+
+## Rules for every build
+
+These hold for any design that uses bought parts. The list will grow.
+
+1. **Few kinds of screws.** Use as few types and lengths as you can, as long as no joint gets weaker or works worse. Many boards already share the BT2x6 screw (AA128), and a lid can often use it too: with a 1.7 mm deep head pocket and 1.5 mm of plastic under the head, 4.3 mm of thread holds in the post.
+2. **Think in packs.** Most small screws come 20 to a pack, so 20 beats 21. Run `packs` on your list. If a few screws open a new pack, look for a way around them: fewer fasteners in a lid that has a lip, or a snap fit where it is strong enough. Never drop a screw that a joint needs.
+3. **Modules arrive assembled.** A joystick's metal stick, a button's cap, a rocker's lever and a knob's shaft are part of their module. Show each module as one piece, and never write a step that installs those bits. A printed cap that goes on top is a separate part and does get a step.
+4. **Show the real thing.** Put the stand-in from this skill in the design for every bought part, with its own colors. Keep its ID and name in the title and designation.
+5. **Prefer tested fits.** `find` and `info` say what was tried with real hardware. Use an untested one when it's the right part, tell the person, and suggest printing a small test piece of that fit first.
+6. **Plan the wires.** Every cable gets its real plugs, its real length, its colors, a way to go, and a place for the length that is left over. See below.
+7. **Leave room to work.** A screwdriver has to reach each screw straight on, a plug has to reach its socket with the part in place or in an earlier step, and a USB port or battery has to stay reachable.
+8. **Say what isn't known.** Which socket a cable goes to, how a board is programmed, and polarity are in Bambu's manuals. Name the manual. Don't draw a guessed circuit.
+
+## Place a mount or a hole in 3D Builds
+
+Every file has Z = 0 on the surface of your part, with Z pointing out of it. A `_mount` is added to your part, a `_cut` is taken away.
+
+```
+posts = import("xa011_mount.part", origin: [-20 mm, -10 mm, 0])
+pocket = cut(import: "ea001_cut.part", origin: [30 mm, 0, 0])
+```
+
+- `origin:` is where **your** zero lies in the file's own axes, so a spot at X, Y on a surface at height Z is `[-X, -Y, -Z]`. The name `origin:` must be there.
+- Turned counterclockwise at X, Y:
+  - 90°: `origin: place(origin: [-Y, X, 0], z: [0, 0, 1], x: [0, -1, 0])`
+  - 180°: `origin: place(origin: [X, Y, 0], z: [0, 0, 1], x: [-1, 0, 0])`
+  - 270°: `origin: place(origin: [Y, -X, 0], z: [0, 0, 1], x: [0, 1, 0])`
+- To change a size, name the file first: `use m = part("xa011_mount.part", seat: 8 mm)`, then `import(m, origin: ...)` or `cut(import: m, ...)`. Usual params: `seat` is a board's height, `fit` adds room across, `reach` is a hole's depth, `squeeze` is how hard a bearing's ribs press.
+- The warning "The finished part is 2 separate pieces" about a `_mount` file is harmless: its posts join when you import it into your part.
+- Some entries have both a `_mount` and a `_cut`. Import the mount first, then cut.
+- The stand-in has a frame `surface` for the same spot. Give your part a frame there, and join the two: `joint on = fixed(tray.joy_spot, joystick.surface, same_way: true)`. If you changed `seat`, move your frame by the difference.
+- A `_strap` is a separate print over a motor or battery. It has the same frame `surface`.
+
+`reference/fits.md` says which hole to choose for screws, magnets, bearings and LEDs, and how to print them.
+
+## More guides
+
+Read the one that fits before you design:
+
+- `reference/hardware.md`: how to hold bought parts in a print. Crush ribs, magnets and their poles, flat roofs, holes that print face down, heat.
+- `reference/lamps.md`: any lamp or light. The light puck MH001 with its USB cable, shades, LED strips.
+- `reference/belts.md`: anything that turns. Timing belts, pulleys with matching teeth or smooth ones, gear kits, motors.
+- `reference/fits.md`: which hole to choose, and rules for single parts and kits.
+
+A kit with several parts has one entry for each: `info MH001` lists MH001-A, MH001-B and so on. The kit is bought once, so name its ID once.
+
+## Build it
+
+The person should see every bought part on the table with its ID and name, then see it go in at the step that needs it. `reference/build-it.md` has the pattern and an example. In short:
+
+- Model every bought part with a stand-in. Only what can't be modeled goes in `buy`: filament, cells, a cable.
+- Write the ID, the name and the count in the note of the step that uses it, as in "2 × AA128 (BT2x6 BHCS)".
+- Give each group of screws its own body, so that each step adds only the ones it uses.
+- Lay out the cables in a step of their own, with `wires` and no `moves`, before any plug goes in. Later steps only move the plugs, and the wires follow. With both in one step, the plug goes in bare and its wires appear afterward.
+
+## Wires
+
+Run `wires CODE` for each part with a plug or a lead, and read `reference/wires.md` before you lay out the inside of a case. In short:
+
+- The lengths are real, and you can't cut them. Place parts so that the cable reaches along the way it will really take. Whatever is left over needs a home: a round post to wind it on, or a pocket.
+- Use the plug the cable has. Board cables have small white plugs and plain wires. Only servos and push rods have the flat orange, red and brown cable with a black servo plug.
+- `cable ID FOLDER A B` copies the plugs and prints the joints and the `wires` for Build it. Draw the cable at its full length, wound on its post, never just long enough.
+
+## LED channels
+
+COB LED strips press-fit into grooves that were tested with real parts: `add KA008` for the 200 mm strip, `add KA009` for the 300 mm strip, `add KA011` for the strips of the Wireless Lighting Kit. The 200 mm groove is narrower than the others, so don't swap them. Print the part lying down along the path of the LED, flat side down. The outlines for a curved path are in `reference/fits.md`.
+
+## Wireless lighting
+
+The Wireless Lighting Kit lights strips and beads without a wire to the lamp shade. `find wireless` lists its board, transmitter coil, receiver coils, strips and beads. Rules for its coils are in `reference/fits.md`, and so are the ones for the other kits: wireless charger, levitation, clock, mouse, music boxes, walker, boat motor, bubble machine, vacuum and sound electronics.
+
+## In another CAD program
+
+The rules above hold everywhere. For sizes, read the part's section in `parts/`: each file lists plain sketches, heights and hole positions in millimeters, which you can rebuild with your CAD program's own tools. `info` gives the outline, the board height, the screw positions and the sockets.
+
+## When you hand over
+
+Tell the person which fits were tested and which weren't, the store list with packs (from `packs`), and anything that they have to look up in Bambu's manuals.

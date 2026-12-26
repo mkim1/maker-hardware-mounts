@@ -1,0 +1,41 @@
+=== facts.json ===
+{
+ "code": "HA007",
+ "name": "18 mm suction cap, mushroom head",
+ "category": "Suction caps",
+ "about": "Keyhole slot: push the head in through the 6.6 mm hole and slide it 6.9 mm along Y until it sits behind the 1.9 mm lip. The wall must be at least 6.2 mm thick. Print it with the surface upright or facing down.",
+ "files": {"cut": {"part": "ha007_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "HA007", "name": "18 mm suction cap, mushroom head", "part": "ha007", "pack": 10, "page": "https://us.store.bambulab.com/products/suction-caps-with-mushroom-head"}],
+ "outline_mm": {"x": [-9.0, 9.0], "y": [-9.0, 9.0], "z": [-5.0, 7.0]}
+}
+=== ha007_cut.part.txt ===
+partdown 3
+// HA007 18 mm suction cap, mushroom head: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "HA007 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1.9 mm) { shape = offset(polygon([[3.196 mm, -7.756 mm], [3.308 mm, -6.9 mm], [3.196 mm, -6.044 mm], [2.865 mm, -5.246 mm], [2.6 mm, -4.9 mm], [2.6 mm, -0.17 mm], [2.622 mm, 0], [2.533 mm, 0.679 mm], [2.271 mm, 1.311 mm], [1.854 mm, 1.854 mm], [1.311 mm, 2.271 mm], [0.679 mm, 2.533 mm], [0, 2.622 mm], [-0.679 mm, 2.533 mm], [-1.311 mm, 2.271 mm], [-1.854 mm, 1.854 mm], [-2.271 mm, 1.311 mm], [-2.533 mm, 0.679 mm], [-2.622 mm, 0], [-2.6 mm, -0.17 mm], [-2.6 mm, -4.9 mm], [-2.865 mm, -5.246 mm], [-3.196 mm, -6.044 mm], [-3.308 mm, -6.9 mm], [-3.196 mm, -7.756 mm], [-2.865 mm, -8.554 mm], [-2.339 mm, -9.239 mm], [-1.654 mm, -9.765 mm], [-0.856 mm, -10.096 mm], [0, -10.208 mm], [0.856 mm, -10.096 mm], [1.654 mm, -9.765 mm], [2.339 mm, -9.239 mm], [2.865 mm, -8.554 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 2.4 mm)
+  sketch outline_3 on xy(-5.2 mm) { shape = offset(polygon([[3.196 mm, -7.756 mm], [3.308 mm, -6.9 mm], [3.28 mm, -6.685 mm], [3.28 mm, -0.215 mm], [3.308 mm, 0], [3.196 mm, 0.856 mm], [2.865 mm, 1.654 mm], [2.339 mm, 2.339 mm], [1.654 mm, 2.865 mm], [0.856 mm, 3.196 mm], [0, 3.308 mm], [-0.856 mm, 3.196 mm], [-1.654 mm, 2.865 mm], [-2.339 mm, 2.339 mm], [-2.865 mm, 1.654 mm], [-3.196 mm, 0.856 mm], [-3.308 mm, 0], [-3.28 mm, -0.215 mm], [-3.28 mm, -6.685 mm], [-3.308 mm, -6.9 mm], [-3.196 mm, -7.756 mm], [-2.865 mm, -8.554 mm], [-2.339 mm, -9.239 mm], [-1.654 mm, -9.765 mm], [-0.856 mm, -10.096 mm], [0, -10.208 mm], [0.856 mm, -10.096 mm], [1.654 mm, -9.765 mm], [2.339 mm, -9.239 mm], [2.865 mm, -8.554 mm]]), fit / 2) }
+  body_4 = extrude(outline_3, 3.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ha007.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "HA007 18 mm suction cap, mushroom head" {
+  bought
+  designation "Bambu Lab HA007 18 mm suction cap, mushroom head"
+  material "PVC" (density: 1300 kg/m3)
+  color "#e4e9ee"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 5.96 mm) }
+  body_2 = extrude(outline_1, 3 mm)
+  sketch outline_3 on xy(-2.01 mm) { shape = circle(d: 4.9 mm) }
+  body_4 = extrude(outline_3, 2.02 mm)
+  sketch section_5 on xz { shape = polygon([[0, 0], [2.98 mm, 0], [7.2 mm, 3.15 mm], [0, 3.15 mm]]) }
+  body_6 = revolve(section_5, axis: y)
+  sketch section_7 on xz { shape = polygon([[0, 3.15 mm], [7.2 mm, 3.15 mm], [9 mm, 7 mm], [0, 7 mm]]) }
+  body_8 = revolve(section_7, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

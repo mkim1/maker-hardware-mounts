@@ -1,0 +1,38 @@
+=== facts.json ===
+{
+ "code": "RC018",
+ "name": "2.5 mm hose barb, straight",
+ "category": "Tubes, fittings and seals",
+ "about": "Half-round channel 4.2 mm wide with room for the tube over the barb. Mirror it for the other half.",
+ "files": {"cut": {"part": "rc018_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "RC018", "name": "2.5 mm hose barb, straight", "part": "rc018", "pack": 5, "page": "https://us.store.bambulab.com/products/plastic-hose-barb-fittings"}],
+ "outline_mm": {"x": [-1.5, 1.5], "y": [-6.6, 6.6], "z": [-1.5, 1.5]}
+}
+=== rc018_cut.part.txt ===
+partdown 3
+// RC018 2.5 mm hose barb, straight: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "RC018 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  frame place_3 = place(origin: [0, -13.6 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = circle(d: 4.2 mm + fit) }
+  body_2 = extrude(outline_1, 27.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== rc018.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "RC018 2.5 mm hose barb, straight" {
+  bought
+  designation "Bambu Lab RC018 2.5 mm hose barb, straight"
+  material "Plastic" (density: 1200 kg/m3)
+  color "#e4e9ee"
+  frame place_3 = place(origin: [0, -6.6 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 13.2 mm)
+  frame place_6 = place(origin: [0, -1.3 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_4 on place_6 { shape = circle(d: 3 mm) }
+  body_5 = extrude(outline_4, 2.6 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

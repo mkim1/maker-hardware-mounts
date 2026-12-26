@@ -1,0 +1,34 @@
+=== facts.json ===
+{
+ "code": "FA007",
+ "name": "D12 steel ball",
+ "category": "Bearings, bushings and balls",
+ "about": "Half-round seat 12.3 mm. Move the cutter down to hold the ball deeper.",
+ "files": {"cut": {"part": "fa007_cut", "use": "half-round seat", "tested": false}},
+ "buy": [{"id": "FA007", "name": "D12 steel ball", "part": "fa007", "pack": 10, "page": "https://us.store.bambulab.com/products/stainless-steel-balls"}],
+ "outline_mm": {"x": [-6.0, 6.0], "y": [-6.0, 6.0], "z": [-6.0, 6.0]}
+}
+=== fa007_cut.part.txt ===
+partdown 3
+// D12 steel ball: half-round seat.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "FA007 ball seat" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  let r = (12.3 mm + fit) / 2
+  sketch seat_section on xz { shape = path([0, -r], arc([r, 0], center: [0, 0], way: ccw), line([r, 0.5 mm]), line([0, 0.5 mm])) }
+  seat = revolve(seat_section, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== fa007.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "FA007 D12 steel ball" {
+  bought
+  designation "Bambu Lab FA007 D12 steel ball"
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ccd0"
+  sketch section_1 on xz { shape = path([0, -6 mm], arc([0, 6 mm], through: [6 mm, 0])) }
+  body_2 = revolve(section_1, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

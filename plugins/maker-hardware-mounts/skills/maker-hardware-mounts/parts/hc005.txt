@@ -1,0 +1,38 @@
+=== facts.json ===
+{
+ "code": "HC005",
+ "name": "100x94x220 acrylic tube",
+ "category": "Tubes, fittings and seals",
+ "about": "Socket 100.4 mm, 10 mm deep, 2.4 mm wall.",
+ "files": {"mount": {"part": "hc005_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "HC005", "name": "100x94x220 acrylic tube", "part": "hc005", "pack": 1, "page": "https://us.store.bambulab.com/products/clear-acrylic-rigid-tubes"}],
+ "outline_mm": {"x": [-50.0, 50.0], "y": [-50.0, 50.0], "z": [0.0, 220.0]}
+}
+=== hc005_mount.part.txt ===
+partdown 3
+// HC005 100x94x220 acrylic tube. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "HC005 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = circle(d: 105.2 mm) }
+  body_2 = extrude(outline_1, 11 mm)
+  sketch outline_3 on xy(10.5 mm) { shape = circle(d: 100.4 mm + fit) }
+  cut_4 = cut(outline_3, depth: 10.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== hc005.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "HC005 100x94x220 acrylic tube" {
+  bought
+  designation "Bambu Lab HC005 100x94x220 acrylic tube"
+  material "Plastic" (density: 1200 kg/m3)
+  color "#e4e9ee"
+  sketch outline_1 on xy { shape = circle(d: 100 mm) }
+  body_2 = extrude(outline_1, 220 mm)
+  sketch outline_3 on xy(221 mm) { shape = circle(d: 94 mm) }
+  cut_4 = cut(outline_3, depth: 222 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

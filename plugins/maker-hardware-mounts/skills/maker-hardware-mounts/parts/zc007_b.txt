@@ -1,0 +1,84 @@
+=== facts.json ===
+{
+ "code": "ZC007-B",
+ "name": "Button and Charging Board",
+ "category": "Boards and modules",
+ "about": "2 x BT2.5x6 screws. Board sits 6.5 mm up. A lit metal push button and a tall slot with the charging contact, both facing up. The button is soldered to the board, so its panel needs a 14.1 mm hole; the button top is 17 mm above the board. The other post is 16 mm high and needs a slot of 3.4 x 9.4 mm. The set comes with M3x12 screws and inserts for it; BT2.5x6 also hold it.",
+ "files": {"mount": {"part": "zc007_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "ZC007", "name": "Motion-Activated Sound and Light Props Kit - 01", "part": "zc007_b", "page": "https://us.store.bambulab.com/products/motion-activated-sound-and-light-props-kit"}],
+ "screws": {"size": "BT2.5x6", "count": 2, "ids": {"BHCS": "AA135", "SHCS": "AA100"}, "set": true},
+ "board_height_mm": 6.5,
+ "board_thickness_mm": 1.6,
+ "outline_mm": {"x": [-20.5, 20.5], "y": [-6.71, 6.7], "z": [4.1, 25.1]},
+ "what_is_where_mm": ["board_green: x -20.5..20.5, y -6.5..6.5, z 4.1..8.2", "nickel: x -9.5..12.5, y -6.7..6.7, z 8.2..25.1", "plastic: x -9..-6.5, y -4.4..4.5, z 8.2..23.1"]
+}
+=== zc007_b_mount.part.txt ===
+partdown 3
+// ZC007-B Button and Charging Board. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "ZC007-B mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param seat = 6.5 mm in 6.5..36.5 mm "Board height above the surface"
+  param post_d = 6 mm in 5..8 mm "Post width"
+  param thread_d = 2.17 mm in 1.87..2.77 mm "Thread hole"
+  let screws = [[-17.5 mm, 0], [17.5 mm, 0]]
+  sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
+  posts = extrude(post_outline, seat + 1 mm)
+  // BT2.5x6 self-tapping screws cut their own thread here.
+  sketch thread_outline on xy(seat) { holes = repeat(circle(d: thread_d), at: screws) }
+  thread_holes = cut(thread_outline, depth: 5.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc007_b.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC007-B Button and Charging Board" {
+  bought
+  designation "Bambu Lab ZC007-B Button and Charging Board"
+  material "Circuit board" (density: 1850 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(4.1 mm) { shape = rect(1 mm, 2.6 mm, center: [9.256 mm, -0.004 mm]) }
+  body_2 = extrude(outline_1, 2.4 mm)
+  sketch outline_3 on xy(4.1 mm) { shape = rect(1 mm, 2.6 mm, center: [2.256 mm, -0.004 mm]) }
+  body_4 = extrude(outline_3, 2.4 mm)
+  sketch outline_5 on xy(4.1 mm) { shape = rect(2.596 mm, 1 mm, center: [5.754 mm, 3.496 mm]) }
+  body_6 = extrude(outline_5, 2.4 mm)
+  sketch outline_7 on xy(4.1 mm) { shape = rect(2.596 mm, 1 mm, center: [5.754 mm, -3.504 mm]) }
+  body_8 = extrude(outline_7, 2.4 mm)
+  sketch outline_9 on xy(6.5 mm) { shape = rect(41 mm, 13 mm, center: [0.004 mm, -0.004 mm]) }
+  body_10 = extrude(outline_9, 1.6 mm)
+  sketch outline_11 on xy(8.1 mm) { shape = circle(d: 9.276 mm, center: [5.753 mm, -0.005 mm]) }
+  body_12 = extrude(outline_11, 0.05 mm)
+  sketch outline_13 on xy(8.15 mm) { shape = circle(d: 9.276 mm, center: [5.753 mm, -0.005 mm]) }
+  body_14 = extrude(outline_13, 5.45 mm)
+  sketch outline_15 on xy(8.1 mm) { shape = polygon([[-9.5 mm, 2.996 mm], [-9.42 mm, -3.48 mm], [-8.724 mm, -4.316 mm], [-7.509 mm, -4.424 mm], [-6.849 mm, -3.969 mm], [-6.52 mm, -3.271 mm], [-6.52 mm, 3.269 mm], [-7.045 mm, 4.153 mm], [-8.009 mm, 4.496 mm], [-9.135 mm, 3.973 mm]]) }
+  body_16 = extrude(outline_15, 0.05 mm)
+  sketch outline_17 on xy(8.15 mm) { shape = polygon([[-8.009 mm, 4.496 mm], [-9 mm, 4.036 mm], [-9 mm, -3.985 mm], [-8.724 mm, -4.316 mm], [-7.509 mm, -4.424 mm], [-6.849 mm, -3.969 mm], [-6.52 mm, -3.271 mm], [-6.52 mm, 3.269 mm], [-7.045 mm, 4.153 mm]]) }
+  body_18 = extrude(outline_17, 14.95 mm)
+  sketch outline_19 on xy(8.15 mm) { shape = polygon([[-9.135 mm, 3.973 mm], [-9.5 mm, 2.996 mm], [-9.42 mm, -3.48 mm], [-9 mm, -3.985 mm], [-9 mm, 4.036 mm]]) }
+  body_20 = extrude(outline_19, 14.95 mm)
+  sketch outline_21 on xy(13.6 mm) { shape = circle(d: 11.671 mm, center: [5.754 mm, -0.004 mm]) }
+  body_22 = extrude(outline_21, 10 mm)
+  sketch outline_23 on xy(23.6 mm) { shape = circle(d: 13.416 mm, center: [5.752 mm, -0.004 mm]) }
+  body_24 = extrude(outline_23, 0.75 mm)
+  sketch outline_25 on xy(24.35 mm) { shape = circle(d: 11.92 mm, center: [5.754 mm, -0.005 mm]) }
+  body_26 = extrude(outline_25, 0.75 mm)
+  sketch outline_27 on xy(30 mm) { shape = circle(d: 3.1 mm, center: [-17.5 mm, 0]) }
+  cut_28 = cut(outline_27, depth: 60 mm)
+  sketch outline_29 on xy(30 mm) { shape = circle(d: 3.1 mm, center: [17.5 mm, 0]) }
+  cut_30 = cut(outline_29, depth: 60 mm)
+  color body_2 "#12804a"
+  color body_4 "#12804a"
+  color body_6 "#12804a"
+  color body_8 "#12804a"
+  color body_10 "#12804a"
+  color body_12 "#12804a"
+  color body_16 "#12804a"
+  color body_18 "#6b7078"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-17.5 mm, 0, 8.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [17.5 mm, 0, 8.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(cut_28 + cut_30, at: body_10.end)
+}

@@ -1,0 +1,49 @@
+=== facts.json ===
+{
+ "code": "RC020",
+ "name": "3.5 mm hose barb, Y splitter",
+ "category": "Tubes, fittings and seals",
+ "about": "Half-round Y channel 6.4 mm wide with room for the tubes over the barbs. Mirror it for the other half.",
+ "files": {"cut": {"part": "rc020_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "RC020", "name": "3.5 mm hose barb, Y splitter", "part": "rc020", "pack": 5, "page": "https://us.store.bambulab.com/products/plastic-hose-barb-fittings"}],
+ "outline_mm": {"x": [-8.49, 8.49], "y": [-11.3, 13.1], "z": [-1.6, 1.6]}
+}
+=== rc020_cut.part.txt ===
+partdown 3
+// RC020 3.5 mm hose barb, Y splitter: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "RC020 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  frame place_3 = place(origin: [0, 0, 0], z: [0, -1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = circle(d: 6.4 mm + fit) }
+  body_2 = extrude(outline_1, 18.3 mm)
+  frame place_6 = place(origin: [1.25 mm, 2.17 mm, 0], z: [0.5, 0.866, 0], x: [0.866, -0.5, 0])
+  sketch outline_4 on place_6 { shape = circle(d: 6.4 mm + fit) }
+  body_5 = extrude(outline_4, 18.7 mm)
+  frame place_9 = place(origin: [-1.25 mm, 2.17 mm, 0], z: [-0.5, 0.866, 0], x: [0.866, 0.5, 0])
+  sketch outline_7 on place_9 { shape = circle(d: 6.4 mm + fit) }
+  body_8 = extrude(outline_7, 18.7 mm)
+  sketch outline_10 on xy(-3.2 mm) { shape = circle(d: 6.4 mm + fit, center: [0, 1.4 mm]) }
+  body_11 = extrude(outline_10, 3.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== rc020.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "RC020 3.5 mm hose barb, Y splitter" {
+  bought
+  designation "Bambu Lab RC020 3.5 mm hose barb, Y splitter"
+  material "Plastic" (density: 1200 kg/m3)
+  color "#e4e9ee"
+  frame place_3 = place(origin: [0, 0, 0], z: [0, -1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = circle(d: 3.2 mm) }
+  body_2 = extrude(outline_1, 11.3 mm)
+  frame place_6 = place(origin: [1.25 mm, 2.17 mm, 0], z: [0.5, 0.866, 0], x: [0.866, -0.5, 0])
+  sketch outline_4 on place_6 { shape = circle(d: 3.2 mm) }
+  body_5 = extrude(outline_4, 11.7 mm)
+  frame place_9 = place(origin: [-1.25 mm, 2.17 mm, 0], z: [-0.5, 0.866, 0], x: [0.866, 0.5, 0])
+  sketch outline_7 on place_9 { shape = circle(d: 3.2 mm) }
+  body_8 = extrude(outline_7, 11.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,38 @@
+=== facts.json ===
+{
+ "code": "ZC008-C",
+ "name": "Touch Switch Board",
+ "category": "Boards and modules",
+ "about": "A pocket in the inside of the case wall for the 10 x 10 mm touch board of the levitation base. Z = 0 is the inside of the wall. The smooth side of the board goes flat against the wall, the parts and wires face you. The pocket is 1.2 mm deep; at most 3 mm of plastic may stay in front of the board, so the wall is 4.2 mm thick or less. A small piece of tape holds the board. Handle its three thin wires gently.",
+ "files": {"cut": {"part": "zc008_c_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "ZC008", "name": "Magnetic Levitation DIY Kit", "part": "zc008_c", "page": "https://us.store.bambulab.com/products/magnetic-levitation-diy-kit"}],
+ "outline_mm": {"x": [-5.0, 5.0], "y": [-5.0, 5.0], "z": [-1.2, 0.7]}
+}
+=== zc008_c_cut.part.txt ===
+partdown 3
+// ZC008-C Touch Switch Board: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC008-C hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1.2 mm) { shape = rect(10.6 mm + fit, 10.6 mm + fit) }
+  body_2 = extrude(outline_1, 1.7 mm)
+  sketch outline_3 on xy(-1.2 mm) { shape = rect(7 mm + fit, 4 mm + fit, center: [0, -7 mm]) }
+  body_4 = extrude(outline_3, 1.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc008_c.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC008-C Touch Switch Board" {
+  bought
+  designation "Bambu Lab ZC008-C Touch Switch Board"
+  material "Circuit board" (density: 1850 kg/m3)
+  color "#12804a"
+  sketch outline_1 on xy(-1.2 mm) { shape = rect(10 mm, 10 mm) }
+  body_2 = extrude(outline_1, 1 mm)
+  sketch outline_3 on xy(-0.3 mm) { shape = rect(7 mm, 5.5 mm, center: [0, 0.75 mm]) }
+  body_4 = extrude(outline_3, 1 mm)
+  color body_4 "#1d1e21"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

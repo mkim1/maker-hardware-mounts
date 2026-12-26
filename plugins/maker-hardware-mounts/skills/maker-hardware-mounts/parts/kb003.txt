@@ -1,0 +1,43 @@
+=== facts.json ===
+{
+ "code": "KB003",
+ "name": "WS2812 RGB LED",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.15 mm clearance each side.",
+ "files": {"mount": {"part": "kb003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KB003", "name": "WS2812 RGB LED", "part": "kb003", "pack": 2, "page": "https://us.store.bambulab.com/products/ws2812-rgb-led-with-idc0-8-4pin-2pcs"}],
+ "outline_mm": {"x": [-3.0, 3.0], "y": [-3.0, 3.0], "z": [1.6, 4.51]},
+ "what_is_where_mm": ["board (black): x -3..3, y -3..3, z 1.6..2.6", "white: x -1.8..1.8, y -1.8..1.8, z 2.6..4.5"]
+}
+=== kb003_mount.part.txt ===
+partdown 3
+// KB003 WS2812 RGB LED. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KB003 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-4.756 mm, -3.65 mm], [-3.852 mm, -4.649 mm], [-3.201 mm, -4.997 mm], [-2.266 mm, -5.234 mm], [2.024 mm, -5.254 mm], [3.313 mm, -4.955 mm], [4.494 mm, -3.985 mm], [5.018 mm, -3.005 mm], [5.254 mm, -2.062 mm], [5.254 mm, 2.034 mm], [4.955 mm, 3.313 mm], [3.985 mm, 4.494 mm], [3.005 mm, 5.018 mm], [2.062 mm, 5.254 mm], [-2.034 mm, 5.254 mm], [-3.313 mm, 4.955 mm], [-4.494 mm, 3.985 mm], [-5.018 mm, 3.005 mm], [-5.254 mm, 2.062 mm], [-5.254 mm, -2.049 mm]]) }
+  body_2 = extrude(outline_1, 3.6 mm)
+  sketch outline_3 on xy(3.1 mm) { shape = offset(polygon([[-3.254 mm, -2.049 mm], [-2.908 mm, -2.886 mm], [-2.257 mm, -3.234 mm], [2.033 mm, -3.254 mm], [2.73 mm, -3.042 mm], [3.254 mm, -2.062 mm], [3.254 mm, 2.034 mm], [3.042 mm, 2.73 mm], [2.062 mm, 3.254 mm], [-2.034 mm, 3.254 mm], [-2.73 mm, 3.042 mm], [-3.254 mm, 2.062 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 1.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kb003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KB003 WS2812 RGB LED" {
+  bought
+  designation "Bambu Lab KB003 WS2812 RGB LED"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#1f2127"
+  sketch outline_1 on xy(1.6 mm) { shape = polygon([[-3 mm, 2.002 mm], [-2.986 mm, -2.144 mm], [-2.564 mm, -2.826 mm], [1.997 mm, -2.998 mm], [2.718 mm, -2.7 mm], [3.002 mm, -2.002 mm], [3.002 mm, 1.997 mm], [2.7 mm, 2.718 mm], [1.998 mm, 3.002 mm], [-2.143 mm, 2.986 mm], [-2.706 mm, 2.707 mm]]) }
+  body_2 = extrude(outline_1, 1.01 mm)
+  sketch outline_3 on xy(2.61 mm) { shape = rect(3.5 mm, 3.5 mm) }
+  body_4 = extrude(outline_3, 1.9 mm)
+  sketch outline_5 on xy(2.61 mm) { shape = rect(1.705 mm, 2.005 mm, center: [0.051 mm, 0.131 mm]) }
+  body_6 = extrude(outline_5, 0.86 mm)
+  color body_4 "#f3f3f0"
+  color body_6 "#f3f3f0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

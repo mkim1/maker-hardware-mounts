@@ -1,0 +1,51 @@
+=== facts.json ===
+{
+ "code": "BC006",
+ "name": "0.8x5x3 torsion spring",
+ "category": "Springs",
+ "about": "3 mm post for the coil, 4 mm above its base. `_cut` is a slot for one 0.8 mm leg; rotate it to suit. The free angle is 120 degrees.",
+ "files": {"mount": {"part": "bc006_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "bc006_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "buy": [{"id": "BC006", "name": "0.8x5x3 torsion spring", "part": "bc006", "pack": 10, "page": "https://us.store.bambulab.com/products/torsion-spring"}],
+ "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [1.1, 4.1]}
+}
+=== bc006_mount.part.txt ===
+partdown 3
+// BC006 0.8x5x3 torsion spring. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "BC006 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 5.9 mm)
+  sketch outline_3 on xy(-1 mm) { shape = circle(d: 8 mm) }
+  body_4 = extrude(outline_3, 1.9 mm)
+  sketch outline_5 on xy(1.4 mm) { shape = rect(4.1 mm + fit, 1.1 mm + fit, center: [2.05 mm, 2.05 mm]) }
+  cut_6 = cut(outline_5, depth: 1.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bc006_cut.part.txt ===
+partdown 3
+// BC006 0.8x5x3 torsion spring: openings that go on into your part. Cut them after importing the mount.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BC006 openings" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-0.1 mm) { shape = rect(4.1 mm + fit, 1.1 mm + fit, center: [2.05 mm, 2.05 mm]) }
+  body_2 = extrude(outline_1, 1.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bc006.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "BC006 0.8x5x3 torsion spring" {
+  bought
+  designation "Bambu Lab BC006 0.8x5x3 torsion spring"
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(1.1 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 3 mm)
+  sketch outline_3 on xy(5.1 mm) { shape = circle(d: 3.4 mm) }
+  cut_4 = cut(outline_3, depth: 5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,236 @@
+=== facts.json ===
+{
+ "code": "M3-BHCS",
+ "name": "M3 BHCS",
+ "category": "Screws",
+ "about": "`_cut` is a pass-through with the head flush: 5.9 mm pocket 1.85 mm deep, 3.5 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. Set `reach` for the depth. Lengths sold: 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30 mm.",
+ "files": {"cut": {"part": "m3_bhcs_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_inset": {"part": "m3_bhcs_cut_inset", "use": "the same, head 1 mm below the surface", "tested": false}, "cut_surface": {"part": "m3_bhcs_cut_surface", "use": "the same, head on top: clearance hole only", "tested": false}},
+ "buy": [{"id": "AA171", "name": "M3x5 BHCS Machine Screw", "size": "M3x5", "part": "aa171", "pack": 20, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA057", "name": "M3x6 BHCS Machine Screw", "size": "M3x6", "part": "aa057", "pack": 20, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA058", "name": "M3x8 BHCS Machine Screw", "size": "M3x8", "part": "aa058", "pack": 20, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA172", "name": "M3x10 BHCS Machine Screw", "size": "M3x10", "part": "aa172", "pack": 20, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA059", "name": "M3x12 BHCS Machine Screw", "size": "M3x12", "part": "aa059", "pack": 20, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA173", "name": "M3x14 BHCS Machine Screw", "size": "M3x14", "part": "aa173", "pack": 10, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA060", "name": "M3x16 BHCS Machine Screw", "size": "M3x16", "part": "aa060", "pack": 10, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA174", "name": "M3x18 BHCS Machine Screw", "size": "M3x18", "part": "aa174", "pack": 10, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA061", "name": "M3x20 BHCS Machine Screw", "size": "M3x20", "part": "aa061", "pack": 10, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA062", "name": "M3x25 BHCS Machine Screw", "size": "M3x25", "part": "aa062", "pack": 5, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}, {"id": "AA063", "name": "M3x30 BHCS Machine Screw", "size": "M3x30", "part": "aa063", "pack": 5, "page": "https://us.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs"}]
+}
+=== m3_bhcs_cut.part.txt ===
+partdown 3
+// M3-BHCS M3 BHCS: flush.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "M3-BHCS flush cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-1.85 mm) { shape = circle(d: 5.9 mm + fit) }
+  body_2 = extrude(outline_1, 2.35 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== m3_bhcs_cut_inset.part.txt ===
+partdown 3
+// M3-BHCS M3 BHCS: inset.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "M3-BHCS inset cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-2.85 mm) { shape = circle(d: 5.9 mm + fit) }
+  body_2 = extrude(outline_1, 3.35 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== m3_bhcs_cut_surface.part.txt ===
+partdown 3
+// M3-BHCS M3 BHCS: surface.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "M3-BHCS surface cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 3.5 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa171.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA171 M3x5 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA171 M3x5 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 5 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa057.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA057 M3x6 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA057 M3x6 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 6 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa058.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA058 M3x8 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA058 M3x8 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-8 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 8 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa172.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA172 M3x10 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA172 M3x10 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa059.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA059 M3x12 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA059 M3x12 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-12 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 12 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa173.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA173 M3x14 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA173 M3x14 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-14 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 14 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa060.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA060 M3x16 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA060 M3x16 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-16 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 16 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa174.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA174 M3x18 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA174 M3x18 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-18 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 18 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa061.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA061 M3x20 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA061 M3x20 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-20 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 20 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa062.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA062 M3x25 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA062 M3x25 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-25 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 25 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa063.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA063 M3x30 BHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA063 M3x30 BHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-30 mm) { shape = circle(d: 3 mm) }
+  body_2 = extrude(outline_1, 30 mm)
+  sketch outline_3 on xy { shape = circle(d: 5.7 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  sketch outline_5 on xy(2.15 mm) { shape = circle(d: 1.86 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

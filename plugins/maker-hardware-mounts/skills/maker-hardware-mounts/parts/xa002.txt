@@ -1,0 +1,64 @@
+=== facts.json ===
+{
+ "code": "XA002",
+ "name": "2 Wire Slip Ring",
+ "category": "Motors and motion",
+ "about": "3 x BT3x6 screws. Board sits 6.5 mm up. Wires pass down between the posts.",
+ "files": {"mount": {"part": "xa002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "XA002", "name": "2 Wire Slip Ring", "part": "xa002", "pack": 1, "page": "https://us.store.bambulab.com/products/2-wires-slip-ring-12-5mm-with-sh1-0-connector"}],
+ "screws": {"size": "BT3x6", "count": 3, "ids": {"BHCS": "AA142", "SHCS": "AA107"}, "set": true},
+ "board_height_mm": 6.5,
+ "board_thickness_mm": 1.2,
+ "outline_mm": {"x": [-11.96, 11.96], "y": [-11.96, 11.96], "z": [4.5, 19.0]},
+ "what_is_where_mm": ["black: x -12..12, y -12..12, z 4.5..7.7", "nickel: x -6.2..6.2, y -6.2..6.2, z 7.7..19"]
+}
+=== xa002_mount.part.txt ===
+partdown 3
+// XA002 2 Wire Slip Ring. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "XA002 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param seat = 6.5 mm in 6.5..36.5 mm "Board height above the surface"
+  param post_d = 7 mm in 6..9 mm "Post width"
+  param thread_d = 2.57 mm in 2.27..3.17 mm "Thread hole"
+  let screws = [[0, 9 mm], [7.8 mm, -4.5 mm], [-7.8 mm, -4.5 mm]]
+  sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
+  posts = extrude(post_outline, seat + 1 mm)
+  // BT3x6 self-tapping screws cut their own thread here.
+  sketch thread_outline on xy(seat) { holes = repeat(circle(d: thread_d), at: screws) }
+  thread_holes = cut(thread_outline, depth: 5.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== xa002.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "XA002 2 Wire Slip Ring" {
+  bought
+  designation "Bambu Lab XA002 2 Wire Slip Ring"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(4.5 mm) { shape = circle(d: 4.984 mm, center: [0.001 mm, 0]) }
+  body_2 = extrude(outline_1, 1.8 mm)
+  sketch outline_3 on xy(6.3 mm) { shape = circle(d: 8.971 mm, center: [0.001 mm, 0.001 mm]) }
+  body_4 = extrude(outline_3, 0.2 mm)
+  sketch outline_5 on xy(6.5 mm) { shape = circle(d: 23.924 mm, center: [0.001 mm, 0]) }
+  body_6 = extrude(outline_5, 1.2 mm)
+  sketch outline_7 on xy(7.7 mm) { shape = circle(d: 12.46 mm) }
+  body_8 = extrude(outline_7, 11.3 mm)
+  sketch outline_9 on xy(30 mm) { shape = circle(d: 3.4 mm, center: [0, 9 mm]) }
+  cut_10 = cut(outline_9, depth: 60 mm)
+  sketch outline_11 on xy(30 mm) { shape = circle(d: 3.4 mm, center: [7.8 mm, -4.5 mm]) }
+  cut_12 = cut(outline_11, depth: 60 mm)
+  sketch outline_13 on xy(30 mm) { shape = circle(d: 3.4 mm, center: [-7.8 mm, -4.5 mm]) }
+  cut_14 = cut(outline_13, depth: 60 mm)
+  color body_2 "#1d1e21"
+  color body_4 "#1d1e21"
+  color body_6 "#1d1e21"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [0, 9 mm, 7.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [7.8 mm, -4.5 mm, 7.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_3 = place(origin: [-7.8 mm, -4.5 mm, 7.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(cut_10 + cut_12 + cut_14, at: body_6.end)
+}

@@ -1,0 +1,118 @@
+=== facts.json ===
+{
+ "code": "LA008",
+ "name": "N20 Single Shaft Worm Gear Motor",
+ "category": "Motors and motion",
+ "about": "Cradle plus separate strap, 2 x BT2x6 screws.",
+ "files": {"mount": {"part": "la008_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "strap": {"part": "la008_strap", "use": "strap over the part", "tested": false}},
+ "buy": [{"id": "LA008", "name": "N20 Single Shaft Worm Gear Motor", "part": "la008", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-single-shaft-worm-gear-motor"}],
+ "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
+ "outline_mm": {"x": [-13.0, 5.0], "y": [-17.28, 21.0], "z": [1.6, 13.6]},
+ "what_is_where_mm": ["brass: x -5.6..5, y 3..21, z 1.6..13.6", "black: x -5..5, y -14.6..-12, z 1.6..13.6", "nickel: x -5..5, y -12..3, z 1.6..13.6", "socket (ivory): x -2.2..2.2, y -17.3..-14.6, z 5.6..9.6", "steel: x -13..-5.6, y 15.6..18.5, z 6.2..8.6"]
+}
+=== la008_mount.part.txt ===
+partdown 3
+// LA008 N20 Single Shaft Worm Gear Motor. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "LA008 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(14.3 mm, 18 mm) }
+  body_2 = extrude(outline_1, 8.6 mm)
+  sketch outline_3 on xy(-1 mm) { shape = circle(d: 6 mm, center: [-10.15 mm, 0]) }
+  body_4 = extrude(outline_3, 8.7 mm)
+  sketch outline_5 on xy(-1 mm) { shape = rect(5 mm, 4 mm, center: [-7.65 mm, 0]) }
+  body_6 = extrude(outline_5, 8.7 mm)
+  sketch outline_7 on xy(-1 mm) { shape = circle(d: 6 mm, center: [10.15 mm, 0]) }
+  body_8 = extrude(outline_7, 8.7 mm)
+  sketch outline_9 on xy(-1 mm) { shape = rect(5 mm, 4 mm, center: [7.65 mm, 0]) }
+  body_10 = extrude(outline_9, 8.7 mm)
+  frame place_13 = place(origin: [0, -10 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_11 on place_13 { shape = offset(polygon([[-5.17 mm, 1.56 mm], [-5.169 mm, 1.545 mm], [-5.167 mm, 1.531 mm], [-5.163 mm, 1.516 mm], [-5.158 mm, 1.503 mm], [-5.152 mm, 1.489 mm], [-5.145 mm, 1.477 mm], [-5.136 mm, 1.465 mm], [-5.126 mm, 1.454 mm], [-5.115 mm, 1.444 mm], [-5.103 mm, 1.435 mm], [-5.09 mm, 1.428 mm], [-5.077 mm, 1.421 mm], [-5.063 mm, 1.416 mm], [-5.049 mm, 1.413 mm], [-5.034 mm, 1.411 mm], [-5.02 mm, 1.41 mm], [5.04 mm, 1.43 mm], [5.055 mm, 1.431 mm], [5.069 mm, 1.433 mm], [5.084 mm, 1.437 mm], [5.098 mm, 1.442 mm], [5.111 mm, 1.448 mm], [5.123 mm, 1.455 mm], [5.135 mm, 1.464 mm], [5.146 mm, 1.474 mm], [5.156 mm, 1.485 mm], [5.165 mm, 1.497 mm], [5.172 mm, 1.51 mm], [5.179 mm, 1.523 mm], [5.184 mm, 1.537 mm], [5.187 mm, 1.551 mm], [5.189 mm, 1.566 mm], [5.19 mm, 1.58 mm], [5.17 mm, 13.64 mm], [5.169 mm, 13.655 mm], [5.167 mm, 13.669 mm], [5.163 mm, 13.684 mm], [5.158 mm, 13.698 mm], [5.152 mm, 13.711 mm], [5.145 mm, 13.723 mm], [5.136 mm, 13.735 mm], [5.126 mm, 13.746 mm], [5.115 mm, 13.756 mm], [5.103 mm, 13.765 mm], [5.091 mm, 13.772 mm], [5.077 mm, 13.779 mm], [5.063 mm, 13.783 mm], [5.049 mm, 13.787 mm], [5.035 mm, 13.789 mm], [5.02 mm, 13.79 mm], [-5.02 mm, 13.79 mm], [-5.035 mm, 13.789 mm], [-5.049 mm, 13.787 mm], [-5.063 mm, 13.783 mm], [-5.077 mm, 13.779 mm], [-5.091 mm, 13.772 mm], [-5.103 mm, 13.765 mm], [-5.115 mm, 13.756 mm], [-5.126 mm, 13.746 mm], [-5.136 mm, 13.735 mm], [-5.145 mm, 13.723 mm], [-5.152 mm, 13.711 mm], [-5.159 mm, 13.697 mm], [-5.163 mm, 13.683 mm], [-5.167 mm, 13.669 mm], [-5.169 mm, 13.655 mm], [-5.17 mm, 13.64 mm]]), fit / 2) }
+  cut_12 = cut(outline_11, depth: 20 mm)
+  sketch outline_14 on xy(16.6 mm) { shape = rect(10.3 mm + fit, 20 mm + fit) }
+  cut_15 = cut(outline_14, depth: 9 mm)
+  sketch outline_16 on xy(8.2 mm) { shape = circle(d: 1.8 mm, center: [-10.15 mm, 0]) }
+  cut_17 = cut(outline_16, depth: 6.7 mm)
+  sketch outline_18 on xy(8.2 mm) { shape = circle(d: 1.8 mm, center: [10.15 mm, 0]) }
+  cut_19 = cut(outline_18, depth: 6.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la008_strap.part.txt ===
+partdown 3
+// LA008 N20 Single Shaft Worm Gear Motor: strap that holds it down. A separate print, in place as it is fitted.
+part "LA008 strap" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  sketch outline_1 on xy(7.9 mm) { shape = rect(26.3 mm, 6 mm) }
+  body_2 = extrude(outline_1, 2 mm)
+  sketch outline_3 on xy(7.9 mm) { shape = rect(14.7 mm, 6 mm) }
+  body_4 = extrude(outline_3, 7.7 mm)
+  frame place_7 = place(origin: [0, -4 mm, -0.15 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_5 on place_7 { shape = polygon([[-5.17 mm, 1.56 mm], [-5.169 mm, 1.545 mm], [-5.167 mm, 1.531 mm], [-5.163 mm, 1.516 mm], [-5.158 mm, 1.503 mm], [-5.152 mm, 1.489 mm], [-5.145 mm, 1.477 mm], [-5.136 mm, 1.465 mm], [-5.126 mm, 1.454 mm], [-5.115 mm, 1.444 mm], [-5.103 mm, 1.435 mm], [-5.09 mm, 1.428 mm], [-5.077 mm, 1.421 mm], [-5.063 mm, 1.416 mm], [-5.049 mm, 1.413 mm], [-5.034 mm, 1.411 mm], [-5.02 mm, 1.41 mm], [5.04 mm, 1.43 mm], [5.055 mm, 1.431 mm], [5.069 mm, 1.433 mm], [5.084 mm, 1.437 mm], [5.098 mm, 1.442 mm], [5.111 mm, 1.448 mm], [5.123 mm, 1.455 mm], [5.135 mm, 1.464 mm], [5.146 mm, 1.474 mm], [5.156 mm, 1.485 mm], [5.165 mm, 1.497 mm], [5.172 mm, 1.51 mm], [5.179 mm, 1.523 mm], [5.184 mm, 1.537 mm], [5.187 mm, 1.551 mm], [5.189 mm, 1.566 mm], [5.19 mm, 1.58 mm], [5.17 mm, 13.64 mm], [5.169 mm, 13.655 mm], [5.167 mm, 13.669 mm], [5.163 mm, 13.684 mm], [5.158 mm, 13.698 mm], [5.152 mm, 13.711 mm], [5.145 mm, 13.723 mm], [5.136 mm, 13.735 mm], [5.126 mm, 13.746 mm], [5.115 mm, 13.756 mm], [5.103 mm, 13.765 mm], [5.091 mm, 13.772 mm], [5.077 mm, 13.779 mm], [5.063 mm, 13.783 mm], [5.049 mm, 13.787 mm], [5.035 mm, 13.789 mm], [5.02 mm, 13.79 mm], [-5.02 mm, 13.79 mm], [-5.035 mm, 13.789 mm], [-5.049 mm, 13.787 mm], [-5.063 mm, 13.783 mm], [-5.077 mm, 13.779 mm], [-5.091 mm, 13.772 mm], [-5.103 mm, 13.765 mm], [-5.115 mm, 13.756 mm], [-5.126 mm, 13.746 mm], [-5.136 mm, 13.735 mm], [-5.145 mm, 13.723 mm], [-5.152 mm, 13.711 mm], [-5.159 mm, 13.697 mm], [-5.163 mm, 13.683 mm], [-5.167 mm, 13.669 mm], [-5.169 mm, 13.655 mm], [-5.17 mm, 13.64 mm]]) }
+  cut_6 = cut(outline_5, depth: 8 mm)
+  sketch outline_8 on xy(7.45 mm) { shape = rect(10.3 mm, 8 mm) }
+  cut_9 = cut(outline_8, depth: 2.9 mm)
+  sketch outline_10 on xy(12.7 mm) { shape = circle(d: 2.4 mm, center: [-10.15 mm, 0]) }
+  cut_11 = cut(outline_10, depth: 6 mm)
+  sketch outline_12 on xy(12.7 mm) { shape = circle(d: 2.4 mm, center: [10.15 mm, 0]) }
+  cut_13 = cut(outline_12, depth: 6 mm)
+  sketch outline_14 on xy(17.9 mm) { shape = circle(d: 4 mm, center: [-10.15 mm, 0]) }
+  cut_15 = cut(outline_14, depth: 8 mm)
+  sketch outline_16 on xy(17.9 mm) { shape = circle(d: 4 mm, center: [10.15 mm, 0]) }
+  cut_17 = cut(outline_16, depth: 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-10.15 mm, 0, 9.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [10.15 mm, 0, 9.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la008.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA008 N20 Single Shaft Worm Gear Motor" {
+  bought
+  designation "Bambu Lab LA008 N20 Single Shaft Worm Gear Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c8a14a"
+  sketch outline_1 on xy(1.602 mm) { shape = rect(10 mm, 12.55 mm, center: [0.002 mm, 9.275 mm]) }
+  body_2 = extrude(outline_1, 12 mm)
+  frame place_5 = place(origin: [0, 15.55 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_3 on place_5 { shape = polygon([[8.602 mm, -12.998 mm], [8.609 mm, -5.6 mm], [6.217 mm, -5.6 mm], [6.226 mm, -12.998 mm]]) }
+  body_4 = extrude(outline_3, 2.98 mm)
+  frame place_8 = place(origin: [0, 15.55 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_6 on place_8 { shape = polygon([[1.602 mm, 5.002 mm], [1.602 mm, -4.998 mm], [5.666 mm, -4.998 mm], [5.702 mm, -5.498 mm], [6.217 mm, -5.513 mm], [6.217 mm, -5.6 mm], [8.609 mm, -5.6 mm], [8.609 mm, -5.516 mm], [9.498 mm, -5.498 mm], [9.534 mm, -4.998 mm], [13.602 mm, -4.998 mm], [13.602 mm, 5.002 mm]]) }
+  body_7 = extrude(outline_6, 2.98 mm)
+  sketch outline_9 on xy(3.916 mm) { shape = rect(10 mm, 1.5 mm, center: [0.004 mm, 19.28 mm]) }
+  body_10 = extrude(outline_9, 7.368 mm)
+  sketch outline_11 on xy(12.42 mm) { shape = rect(10 mm, 1.5 mm, center: [0.004 mm, 19.28 mm]) }
+  body_12 = extrude(outline_11, 1.184 mm)
+  sketch outline_13 on xy(1.604 mm) { shape = rect(10 mm, 1.5 mm, center: [0.004 mm, 19.28 mm]) }
+  body_14 = extrude(outline_13, 1.18 mm)
+  sketch outline_15 on xy(1.642 mm) { shape = rect(10 mm, 0.97 mm, center: [0.002 mm, 20.515 mm]) }
+  body_16 = extrude(outline_15, 11.916 mm)
+  frame place_19 = place(origin: [0, -17.28 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_17 on place_19 { shape = polygon([[5.598 mm, 2.217 mm], [5.598 mm, -1.378 mm], [5.895 mm, -1.403 mm], [5.898 mm, -2.178 mm], [6.788 mm, -2.082 mm], [7.026 mm, -1.478 mm], [7.408 mm, -2.082 mm], [7.791 mm, -2.078 mm], [8.17 mm, -1.478 mm], [8.408 mm, -2.082 mm], [9.298 mm, -2.178 mm], [9.301 mm, -1.403 mm], [9.598 mm, -1.378 mm], [9.598 mm, 2.218 mm]]) }
+  body_18 = extrude(outline_17, 1.51 mm)
+  frame place_22 = place(origin: [0, -15.77 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_20 on place_22 { shape = polygon([[5.598 mm, -1.378 mm], [5.891 mm, -1.396 mm], [5.898 mm, -1.978 mm], [6.098 mm, -2.078 mm], [9.298 mm, -1.978 mm], [9.303 mm, -1.399 mm], [9.598 mm, -1.378 mm], [9.598 mm, 2.218 mm], [8.648 mm, 2.069 mm], [8.61 mm, -0.778 mm], [6.562 mm, -0.766 mm], [6.552 mm, 2.069 mm], [5.598 mm, 2.218 mm]]) }
+  body_21 = extrude(outline_20, 1.17 mm)
+  frame place_25 = place(origin: [0, -14.6 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_23 on place_25 { shape = polygon([[5.598 mm, -1.378 mm], [5.891 mm, -1.396 mm], [5.898 mm, -1.978 mm], [6.098 mm, -2.078 mm], [9.298 mm, -1.978 mm], [9.303 mm, -1.399 mm], [9.598 mm, -1.378 mm], [9.598 mm, 2.218 mm], [8.648 mm, 2.069 mm], [8.61 mm, -0.778 mm], [6.562 mm, -0.766 mm], [6.552 mm, 2.069 mm], [5.598 mm, 2.218 mm]]) }
+  body_24 = extrude(outline_23, 0.12 mm)
+  frame place_28 = place(origin: [0, -14.48 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_26 on place_28 { shape = polygon([[1.599 mm, -0.001 mm], [2.062 mm, -2.31 mm], [3.357 mm, -4.244 mm], [4.283 mm, -5.001 mm], [10.923 mm, -4.998 mm], [12.373 mm, -3.601 mm], [13.138 mm, -2.311 mm], [13.601 mm, 0], [13.138 mm, 2.311 mm], [12.034 mm, 4.009 mm], [10.918 mm, 5.002 mm], [4.283 mm, 5.002 mm], [2.827 mm, 3.601 mm], [2.062 mm, 2.311 mm]]) }
+  body_27 = extrude(outline_26, 2.48 mm)
+  frame place_31 = place(origin: [0, -12 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_29 on place_31 { shape = polygon([[1.599 mm, -0.001 mm], [2.062 mm, -2.31 mm], [3.357 mm, -4.244 mm], [4.283 mm, -5.001 mm], [10.923 mm, -4.998 mm], [12.373 mm, -3.601 mm], [13.138 mm, -2.311 mm], [13.601 mm, 0], [13.138 mm, 2.311 mm], [12.034 mm, 4.009 mm], [10.918 mm, 5.002 mm], [4.283 mm, 5.002 mm], [2.827 mm, 3.601 mm], [2.062 mm, 2.311 mm]]) }
+  body_30 = extrude(outline_29, 14.98 mm)
+  sketch outline_32 on xy(3.642 mm) { shape = rect(6.6 mm, 0.36 mm, center: [0.002 mm, 2.86 mm]) }
+  body_33 = extrude(outline_32, 7.919 mm)
+  color body_4 "#9ea3aa"
+  color body_18 "#efe6cf"
+  color body_21 "#efe6cf"
+  color body_24 "#1d1e21"
+  color body_27 "#1d1e21"
+  color body_30 "#c9ccd0"
+  color body_33 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

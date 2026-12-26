@@ -1,0 +1,23 @@
+=== facts.json ===
+{
+ "code": "FC011",
+ "name": "1/4in thumb screw",
+ "category": "Pins, studs and plungers",
+ "about": "6.6 mm clearance hole for the 1/4in thread, recess 20.6 x 3 mm for the head.",
+ "files": {"cut": {"part": "fc011_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "FC011", "name": "1/4in thumb screw", "pack": 3, "page": "https://us.store.bambulab.com/products/1-4-aluminium-alloy-screw-3pcs-fc011"}]
+}
+=== fc011_cut.part.txt ===
+partdown 3
+// FC011 1/4in thumb screw: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "FC011 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-3 mm) { shape = circle(d: 20.6 mm + fit) }
+  body_2 = extrude(outline_1, 3.5 mm)
+  sketch outline_3 on xy { shape = circle(d: 6.6 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

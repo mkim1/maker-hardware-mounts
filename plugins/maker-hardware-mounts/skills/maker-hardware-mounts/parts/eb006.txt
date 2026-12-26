@@ -1,0 +1,42 @@
+=== facts.json ===
+{
+ "code": "EB006",
+ "name": "8x16x5 thrust bearing",
+ "category": "Bearings, bushings and balls",
+ "about": "Press-fit pocket 5 mm deep with 6 crush ribs. The ribs start loose at the mouth and tighten to 0.2 mm under size at the floor. The param `squeeze` sets how hard the ribs press. Only the lower washer is gripped, so the upper one turns freely. 8.5 mm shaft hole.",
+ "files": {"cut": {"part": "eb006_cut", "use": "press-fit pocket", "tested": false}},
+ "buy": [{"id": "EB006", "name": "8x16x5 thrust bearing", "part": "eb006", "pack": 2, "page": "https://us.store.bambulab.com/products/f8-14m-miniature-plane-thrust-ball-bearings"}],
+ "outline_mm": {"x": [-8.0, 8.0], "y": [-8.0, 8.0], "z": [-5.0, 0.0]}
+}
+=== eb006_cut.part.txt ===
+partdown 3
+// 8x16x5 thrust bearing: tapered pocket with 6 crush ribs.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into. Print with 4 walls.
+part "EB006 press-fit pocket" {
+  material "PLA"
+  param squeeze = 0.2 mm in 0..0.5 mm "Rib squeeze at the floor, across"
+  sketch pocket_section on xz { shape = polygon([[0, -15 mm], [4.25 mm, -15 mm], [4.25 mm, -5 mm], [8.3 mm, -5 mm], [8.3 mm, -0.6 mm], [9.4 mm, 0.5 mm], [0, 0.5 mm]]) }
+  pocket = revolve(pocket_section, axis: y)
+  // Crush ribs: they clear the part by 0.05 mm at the mouth and squeeze it at the floor.
+  let drop = 1.6 mm
+  let low = 8.6 mm - squeeze / 2 - (squeeze / 2 + 0.05 mm) * 0.3 mm / drop
+  sketch rib_top on xy(-3.4 mm) { shape = circle(d: 1.2 mm, center: [8.65 mm, 0]) }
+  sketch rib_foot on xy(-5.3 mm) { shape = circle(d: 1.2 mm, center: [low, 0]) }
+  rib = cut(loft: [rib_foot, rib_top])
+  ribs = spin(rib, count: 6, about: z)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== eb006.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "EB006 8x16x5 thrust bearing" {
+  bought
+  designation "Bambu Lab EB006 8x16x5 thrust bearing"
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 16 mm) }
+  body_2 = extrude(outline_1, 5 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 8 mm) }
+  cut_4 = cut(outline_3, depth: 7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

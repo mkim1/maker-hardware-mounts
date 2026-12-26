@@ -1,0 +1,50 @@
+=== facts.json ===
+{
+ "code": "CB001",
+ "name": "10x5x1 rectangular magnet",
+ "category": "Magnets",
+ "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: the sides lean in 0.2 mm under size at their middles and the corners stay clear. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
+ "files": {"cut": {"part": "cb001_cut", "use": "glue socket", "tested": false}, "cut_friction": {"part": "cb001_cut_friction", "use": "friction socket, no glue", "tested": false}},
+ "buy": [{"id": "CB001", "name": "10x5x1 rectangular magnet", "part": "cb001", "pack": 20, "page": "https://us.store.bambulab.com/products/rectangular-magnet"}],
+ "outline_mm": {"x": [-5.0, 5.0], "y": [-2.5, 2.5], "z": [-1.2, -0.2]}
+}
+=== cb001_cut.part.txt ===
+partdown 3
+// CB001 10x5x1 rectangular magnet: glue.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CB001 glue cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = rect(12 mm + fit, 7 mm + fit) }
+  mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
+  sketch wall_outline on xy(-1.2 mm) { shape = rect(10.2 mm + fit, 5.2 mm + fit) }
+  walls = extrude(wall_outline, 0.8 mm)
+  sketch relief_outline on xy(-1.2 mm) { shape = polygon([[4.605 mm, 1.681 mm], [7.009 mm, 4.085 mm], [6.585 mm, 4.509 mm], [4.181 mm, 2.105 mm]]) + polygon([[-4.181 mm, 2.105 mm], [-6.585 mm, 4.509 mm], [-7.009 mm, 4.085 mm], [-4.605 mm, 1.681 mm]]) + polygon([[-4.605 mm, -1.681 mm], [-7.009 mm, -4.085 mm], [-6.585 mm, -4.509 mm], [-4.181 mm, -2.105 mm]]) + polygon([[4.181 mm, -2.105 mm], [6.585 mm, -4.509 mm], [7.009 mm, -4.085 mm], [4.605 mm, -1.681 mm]]) }
+  relief_cuts = extrude(relief_outline, 1.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== cb001_cut_friction.part.txt ===
+partdown 3
+// CB001 10x5x1 rectangular magnet: friction.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CB001 friction cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = polygon([[6 mm + fit / 2, 3.5 mm + fit / 2], [0, 3.3 mm + fit / 2], [-6 mm - fit / 2, 3.5 mm + fit / 2], [-5.8 mm - fit / 2, 0], [-6 mm - fit / 2, -3.5 mm - fit / 2], [0, -3.3 mm - fit / 2], [6 mm + fit / 2, -3.5 mm - fit / 2], [5.8 mm + fit / 2, 0]]) }
+  mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
+  sketch wall_outline on xy(-1.2 mm) { shape = polygon([[5.1 mm + fit / 2, 2.6 mm + fit / 2], [0, 2.4 mm + fit / 2], [-5.1 mm - fit / 2, 2.6 mm + fit / 2], [-4.9 mm - fit / 2, 0], [-5.1 mm - fit / 2, -2.6 mm - fit / 2], [0, -2.4 mm - fit / 2], [5.1 mm + fit / 2, -2.6 mm - fit / 2], [4.9 mm + fit / 2, 0]]) }
+  walls = extrude(wall_outline, 0.8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== cb001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "CB001 10x5x1 rectangular magnet" {
+  bought
+  designation "Bambu Lab CB001 10x5x1 rectangular magnet"
+  material "NdFeB magnet" (density: 7500 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-1.2 mm) { shape = polygon([[5 mm, -2.5 mm], [5 mm, 2.5 mm], [-5 mm, 2.5 mm], [-5 mm, -2.5 mm]]) }
+  body_2 = extrude(outline_1, 1 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,98 @@
+=== facts.json ===
+{
+ "code": "MD001",
+ "name": "Wind-Up Walking Mechanism",
+ "category": "Motors and motion",
+ "about": "Z = 0 is the underside of the figure, and the feet stick out 10.4 mm below it. The hole follows Bambu's own cut-out for it: 35 mm deep, 30.2 mm wide at the rim. The figure needs at least 1 mm of wall around it, and nothing may hang lower than the rim, or the feet touch it. The winding knob does not come off, so it slides in with the body: a slot in the side, open at the rim, 5.4 mm wide at the shaft and 7 mm wide outside, ends in a round at 8.7 mm above the rim. Bambu's own cut-out has a closed hole there. Keep the wall at the knob less than 4 mm thick, so that fingers reach it.",
+ "files": {"cut": {"part": "md001_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "MD001", "name": "Wind-Up Walking Mechanism", "part": "md001", "pack": 8, "page": "https://us.store.bambulab.com/products/wind-up-walking-mechanisms"}],
+ "outline_mm": {"x": [-18.51, 28.6], "y": [-14.9, 14.9], "z": [-35.0, 10.4]},
+ "what_is_where_mm": ["white: x -18.5..18.5, y -13.4..13.4, z 0..10.4"]
+}
+=== md001_cut.part.txt ===
+partdown 3
+// MD001 Wind-Up Walking Mechanism: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "MD001 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1.3 mm) { shape = circle(d: 30.2 mm + fit) }
+  body_2 = extrude(outline_1, 1.8 mm)
+  sketch outline_3 on xy(-7.8 mm) { shape = circle(d: 29.6 mm + fit) }
+  body_4 = extrude(outline_3, 6.51 mm)
+  sketch outline_5 on xy(-12.2 mm) { shape = circle(d: 27.4 mm + fit) }
+  body_6 = extrude(outline_5, 4.41 mm)
+  sketch section_7 on xz { shape = polygon([[0, -35 mm], [10.21 mm, -35 mm], [13.7 mm, -12.19 mm], [0, -12.19 mm]]) }
+  body_8 = revolve(section_7, axis: y)
+  frame place_11 = place(origin: [13 mm, 0, -8.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_9 on place_11 { shape = circle(d: 5.4 mm + fit) }
+  body_10 = extrude(outline_9, 6.6 mm)
+  sketch outline_12 on xy(-8.7 mm) { shape = rect(6.6 mm + fit, 5.4 mm + fit, center: [16.3 mm, 0]) }
+  body_13 = extrude(outline_12, 9.15 mm)
+  frame place_16 = place(origin: [19.4 mm, 0, -8.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_14 on place_16 { shape = circle(d: 7 mm + fit) }
+  body_15 = extrude(outline_14, 30 mm)
+  sketch outline_17 on xy(-8.7 mm) { shape = rect(30 mm + fit, 7 mm + fit, center: [34.4 mm, 0]) }
+  body_18 = extrude(outline_17, 9.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== md001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "MD001 Wind-Up Walking Mechanism" {
+  bought
+  designation "Bambu Lab MD001 Wind-Up Walking Mechanism"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#e4e9ee"
+  sketch outline_1 on xy { shape = polygon([[-7.15 mm, -3.202 mm], [-5.498 mm, -3.202 mm], [-5.498 mm, -9.398 mm], [5.502 mm, -9.398 mm], [5.5 mm, -13.134 mm], [12.605 mm, -13.11 mm], [15.232 mm, -12.422 mm], [17.175 mm, -11.379 mm], [17.994 mm, -10.429 mm], [18.275 mm, -9.274 mm], [18.162 mm, -7.038 mm], [17.713 mm, -4.928 mm], [15.87 mm, -0.126 mm], [15.334 mm, 2.774 mm], [16.669 mm, 9.787 mm], [16.749 mm, 10.943 mm], [16.387 mm, 12.179 mm], [15.85 mm, 12.728 mm], [14.67 mm, 13.122 mm], [5.502 mm, 13.142 mm], [5.502 mm, 9.398 mm], [-5.498 mm, 9.398 mm], [-5.498 mm, 3.202 mm], [-7.15 mm, 3.202 mm]]) }
+  body_2 = extrude(outline_1, 2.69 mm)
+  sketch outline_3 on xy(2.69 mm) { shape = polygon([[5.5 mm, -13.324 mm], [12.285 mm, -13.34 mm], [14.235 mm, -12.98 mm], [16.305 mm, -12.175 mm], [17.3 mm, -11.548 mm], [18.184 mm, -10.52 mm], [18.504 mm, -9.211 mm], [18.2 mm, -5.965 mm], [16.068 mm, -0.053 mm], [15.62 mm, 1.89 mm], [15.716 mm, 4.738 mm], [16.868 mm, 9.723 mm], [16.96 mm, 10.957 mm], [16.568 mm, 12.292 mm], [15.968 mm, 12.904 mm], [14.7 mm, 13.332 mm], [13.589 mm, 13.416 mm], [5.504 mm, 13.352 mm]]) }
+  body_4 = extrude(outline_3, 2.31 mm)
+  sketch outline_5 on xy(2.69 mm) { shape = rect(1.652 mm, 6.408 mm, center: [-6.322 mm, 0]) }
+  body_6 = extrude(outline_5, 1.71 mm)
+  sketch outline_7 on xy(4.4 mm) { shape = polygon([[-17.656 mm, -9.516 mm], [-17.304 mm, -10.396 mm], [-16.507 mm, -11.109 mm], [-14.576 mm, -12.012 mm], [-11.996 mm, -12.568 mm], [-5.496 mm, -12.564 mm], [-5.496 mm, 12.568 mm], [-13.595 mm, 12.596 mm], [-14.692 mm, 12.508 mm], [-15.664 mm, 12.103 mm], [-16.088 mm, 11.312 mm], [-16.12 mm, 10.224 mm], [-14.924 mm, 4.982 mm], [-14.796 mm, 1.848 mm], [-15.279 mm, -0.283 mm], [-17.188 mm, -5.305 mm]]) }
+  body_8 = extrude(outline_7, 0.6 mm)
+  sketch outline_9 on xy(5 mm) { shape = polygon([[-5.072 mm, -12.168 mm], [-4.556 mm, -13.056 mm], [-3.624 mm, -13.4 mm], [12.032 mm, -13.4 mm], [14.96 mm, -12.788 mm], [17.808 mm, -11.128 mm], [18.524 mm, -9.46 mm], [18.28 mm, -6.18 mm], [16.236 mm, -0.432 mm], [15.608 mm, 2.388 mm], [15.76 mm, 4.768 mm], [17.008 mm, 10.632 mm], [16.8 mm, 11.9 mm], [16.136 mm, 12.836 mm], [14.168 mm, 13.432 mm], [-3.628 mm, 13.4 mm], [-4.74 mm, 12.876 mm], [-5.076 mm, 12.172 mm], [-5.02 mm, 11.208 mm], [-3.836 mm, 10.216 mm], [5.504 mm, 10.196 mm], [5.504 mm, -10.196 mm], [-3.872 mm, -10.224 mm], [-4.896 mm, -10.94 mm]]) }
+  body_10 = extrude(outline_9, 1.4 mm)
+  sketch outline_11 on xy(5 mm) { shape = polygon([[-18.116 mm, -9.752 mm], [-17.808 mm, -10.536 mm], [-16.767 mm, -11.505 mm], [-14.773 mm, -12.448 mm], [-12.216 mm, -13.06 mm], [-5.496 mm, -13.068 mm], [-5.496 mm, 13.072 mm], [-13.604 mm, 13.072 mm], [-14.952 mm, 12.968 mm], [-16.088 mm, 12.364 mm], [-16.532 mm, 11.564 mm], [-16.592 mm, 10.164 mm], [-15.405 mm, 4.96 mm], [-15.271 mm, 1.876 mm], [-15.732 mm, -0.137 mm], [-17.632 mm, -5.133 mm]]) }
+  body_12 = extrude(outline_11, 1.4 mm)
+  sketch outline_13 on xy(6.4 mm) { shape = polygon([[-18.51 mm, -8.364 mm], [-18.486 mm, -9.574 mm], [-17.945 mm, -10.926 mm], [-16.963 mm, -11.811 mm], [-14.866 mm, -12.797 mm], [-12.625 mm, -13.337 mm], [-5.498 mm, -13.361 mm], [-5.498 mm, 13.346 mm], [-13.606 mm, 13.431 mm], [-14.793 mm, 13.328 mm], [-16.135 mm, 12.804 mm], [-16.914 mm, 11.426 mm], [-16.951 mm, 10.115 mm], [-15.754 mm, 4.86 mm], [-15.63 mm, 1.921 mm], [-16.088 mm, -0.062 mm], [-17.987 mm, -5.053 mm]]) }
+  body_14 = extrude(outline_13, 2.6 mm)
+  sketch outline_15 on xy(9 mm) { shape = polygon([[-18.314 mm, -10.336 mm], [-17.322 mm, -11.58 mm], [-13.066 mm, -13.295 mm], [3.627 mm, -13.398 mm], [4.561 mm, -13.052 mm], [5.074 mm, -11.427 mm], [4.106 mm, -10.288 mm], [-5.498 mm, -10.198 mm], [-5.498 mm, 10.198 mm], [3.862 mm, 10.222 mm], [5.005 mm, 11.172 mm], [4.742 mm, 12.874 mm], [3.627 mm, 13.398 mm], [-13.112 mm, 13.442 mm], [-14.966 mm, 13.322 mm], [-16.254 mm, 12.727 mm], [-17.006 mm, 10.538 mm], [-15.771 mm, 4.831 mm], [-15.666 mm, 1.844 mm], [-18.138 mm, -5.517 mm]]) }
+  body_16 = extrude(outline_15, 1.4 mm)
+  sketch outline_17 on xy(-1.3 mm) { shape = circle(d: 29.8 mm) }
+  body_18 = extrude(outline_17, 1.3 mm)
+  sketch outline_19 on xy(-12.25 mm) { shape = circle(d: 27.2 mm) }
+  body_20 = extrude(outline_19, 11 mm)
+  sketch outline_21 on xy(-7.4 mm) { shape = circle(d: 29.2 mm) }
+  body_22 = extrude(outline_21, 1.6 mm)
+  sketch section_23 on xz { shape = polygon([[0, -34.2 mm], [10.225 mm, -34.2 mm], [13.6 mm, -12.2 mm], [0, -12.2 mm]]) }
+  body_24 = revolve(section_23, axis: y)
+  sketch section_25 on xz { shape = polygon([[0, -35 mm], [9.25 mm, -35 mm], [10.225 mm, -34.18 mm], [0, -34.18 mm]]) }
+  body_26 = revolve(section_25, axis: y)
+  frame place_29 = place(origin: [13 mm, 0, -8.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_27 on place_29 { shape = circle(d: 2 mm) }
+  body_28 = extrude(outline_27, 7 mm)
+  frame place_32 = place(origin: [19.64 mm, 0, -8.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_30 on place_32 { shape = circle(d: 4.2 mm) }
+  body_31 = extrude(outline_30, 1.36 mm)
+  frame place_35 = place(origin: [20.94 mm, 0, -8.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_33 on place_35 { shape = circle(d: 4.8 mm) }
+  body_34 = extrude(outline_33, 1.56 mm)
+  frame place_38 = place(origin: [22.44 mm, 0, -8.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_36 on place_38 { shape = circle(d: 5.88 mm) }
+  body_37 = extrude(outline_36, 6.16 mm)
+  color body_2 "#f3f3f0"
+  color body_4 "#f3f3f0"
+  color body_6 "#f3f3f0"
+  color body_8 "#f3f3f0"
+  color body_10 "#f3f3f0"
+  color body_12 "#f3f3f0"
+  color body_14 "#f3f3f0"
+  color body_16 "#f3f3f0"
+  color body_31 "#f3f3f0"
+  color body_34 "#f3f3f0"
+  color body_37 "#f3f3f0"
+  color body_28 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

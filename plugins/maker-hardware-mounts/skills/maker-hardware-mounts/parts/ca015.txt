@@ -1,0 +1,78 @@
+=== facts.json ===
+{
+ "code": "CA015",
+ "name": "D2x2 round magnet",
+ "category": "Magnets",
+ "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: 5 flat sides 0.2 mm under size grip the magnet and its corners stay clear. `_cut_side` and `_cut_side_friction` are the same two with a 45 degree roof, for a socket in a vertical wall: turn the cutter so its +Y points up as printed. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
+ "files": {"cut": {"part": "ca015_cut", "use": "glue socket", "tested": false}, "cut_friction": {"part": "ca015_cut_friction", "use": "friction socket, no glue", "tested": false}, "cut_side": {"part": "ca015_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": false}, "cut_side_friction": {"part": "ca015_cut_side_friction", "use": "friction socket for an upright wall, Y up as printed", "tested": false}},
+ "buy": [{"id": "CA015", "name": "D2x2 round magnet", "part": "ca015", "pack": 20, "page": "https://us.store.bambulab.com/products/round-magnet"}],
+ "outline_mm": {"x": [-1.0, 1.0], "y": [-1.0, 1.0], "z": [-2.2, -0.2]}
+}
+=== ca015_cut.part.txt ===
+partdown 3
+// CA015 D2x2 round magnet: glue.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CA015 glue cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = circle(d: 4 mm + fit) }
+  mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
+  sketch wall_outline on xy(-2.2 mm) { shape = circle(d: 2.2 mm + fit) }
+  walls = extrude(wall_outline, 1.8 mm)
+  sketch relief_outline on xy(-2.2 mm) { shape = rect(7 mm, 0.6 mm, turn: 45 deg) + rect(7 mm, 0.6 mm, turn: -45 deg) }
+  relief_cuts = extrude(relief_outline, 2.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ca015_cut_friction.part.txt ===
+partdown 3
+// CA015 D2x2 round magnet: friction.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CA015 friction cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = offset(polygon([[2.225 mm, 0], [0.688 mm, 2.116 mm], [-1.8 mm, 1.308 mm], [-1.8 mm, -1.308 mm], [0.688 mm, -2.116 mm]]), fit / 2) }
+  mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
+  sketch wall_outline on xy(-2.2 mm) { shape = offset(polygon([[1.112 mm, 0], [0.344 mm, 1.058 mm], [-0.9 mm, 0.654 mm], [-0.9 mm, -0.654 mm], [0.344 mm, -1.058 mm]]), fit / 2) }
+  walls = extrude(wall_outline, 1.8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ca015_cut_side.part.txt ===
+partdown 3
+// CA015 D2x2 round magnet: glue, sideways.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CA015 glue, sideways cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = circle(d: 4 mm + fit) + polygon([[0, 0], [0.7071 * (4 mm + fit) / 2, 0.7071 * (4 mm + fit) / 2], [0, 1.4142 * (4 mm + fit) / 2], [-0.7071 * (4 mm + fit) / 2, 0.7071 * (4 mm + fit) / 2]]) }
+  mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
+  sketch wall_outline on xy(-2.2 mm) { shape = circle(d: 2.2 mm + fit) + polygon([[0, 0], [0.7071 * (2.2 mm + fit) / 2, 0.7071 * (2.2 mm + fit) / 2], [0, 1.4142 * (2.2 mm + fit) / 2], [-0.7071 * (2.2 mm + fit) / 2, 0.7071 * (2.2 mm + fit) / 2]]) }
+  walls = extrude(wall_outline, 1.8 mm)
+  sketch relief_outline on xy(-2.2 mm) { shape = rect(7 mm, 0.6 mm, turn: 45 deg) + rect(7 mm, 0.6 mm, turn: -45 deg) }
+  relief_cuts = extrude(relief_outline, 2.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ca015_cut_side_friction.part.txt ===
+partdown 3
+// CA015 D2x2 round magnet: friction, sideways.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CA015 friction, sideways cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = offset(polygon([[0.688 mm, 2.116 mm], [0, 3.108 mm], [-1.8 mm, 1.308 mm], [-1.8 mm, -1.308 mm], [0.688 mm, -2.116 mm], [2.225 mm, 0]]), fit / 2) }
+  mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
+  sketch wall_outline on xy(-2.2 mm) { shape = offset(polygon([[0.344 mm, 1.058 mm], [0, 1.554 mm], [-0.9 mm, 0.654 mm], [-0.9 mm, -0.654 mm], [0.344 mm, -1.058 mm], [1.112 mm, 0]]), fit / 2) }
+  walls = extrude(wall_outline, 1.8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ca015.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "CA015 D2x2 round magnet" {
+  bought
+  designation "Bambu Lab CA015 D2x2 round magnet"
+  material "NdFeB magnet" (density: 7500 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-2.2 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

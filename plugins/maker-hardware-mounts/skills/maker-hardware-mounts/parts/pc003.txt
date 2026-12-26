@@ -1,0 +1,81 @@
+=== facts.json ===
+{
+ "code": "PC003",
+ "name": "14500 7.4V 800mAh Battery",
+ "category": "Batteries and power",
+ "about": "Cradle plus separate strap, 2 x BT2x6 screws.",
+ "files": {"mount": {"part": "pc003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "strap": {"part": "pc003_strap", "use": "strap over the part", "tested": false}},
+ "buy": [{"id": "PC003", "name": "14500 7.4V 800mAh Battery", "part": "pc003", "pack": 1, "page": "https://us.store.bambulab.com/products/14500-7-4v-800mah-li-ion-battery-1pcs"}],
+ "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
+ "outline_mm": {"x": [-14.2, 14.04], "y": [-25.0, 26.2], "z": [1.6, 17.9]},
+ "what_is_where_mm": ["blue: x -14.2..14, y -25..26.2, z 1.6..17.9"]
+}
+=== pc003_mount.part.txt ===
+partdown 3
+// PC003 14500 7.4V 800mAh Battery. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "PC003 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(32.7 mm, 34 mm) }
+  body_2 = extrude(outline_1, 10.75 mm)
+  sketch outline_3 on xy(-1 mm) { shape = circle(d: 6 mm, center: [-19.35 mm, 0]) }
+  body_4 = extrude(outline_3, 10.8 mm)
+  sketch outline_5 on xy(-1 mm) { shape = rect(5 mm, 4 mm, center: [-16.85 mm, 0]) }
+  body_6 = extrude(outline_5, 10.8 mm)
+  sketch outline_7 on xy(-1 mm) { shape = circle(d: 6 mm, center: [19.35 mm, 0]) }
+  body_8 = extrude(outline_7, 10.8 mm)
+  sketch outline_9 on xy(-1 mm) { shape = rect(5 mm, 4 mm, center: [16.85 mm, 0]) }
+  body_10 = extrude(outline_9, 10.8 mm)
+  frame place_13 = place(origin: [0, -18 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_11 on place_13 { shape = offset(polygon([[-6.064 mm, 1.431 mm], [-6.05 mm, 1.43 mm], [6.053 mm, 1.43 mm], [6.068 mm, 1.431 mm], [7.66 mm, 1.588 mm], [7.675 mm, 1.59 mm], [7.689 mm, 1.594 mm], [9.217 mm, 2.057 mm], [9.231 mm, 2.062 mm], [9.244 mm, 2.069 mm], [10.661 mm, 2.826 mm], [10.673 mm, 2.833 mm], [10.685 mm, 2.842 mm], [11.923 mm, 3.858 mm], [11.934 mm, 3.868 mm], [11.944 mm, 3.879 mm], [12.96 mm, 5.117 mm], [12.969 mm, 5.129 mm], [12.976 mm, 5.142 mm], [13.731 mm, 6.554 mm], [13.737 mm, 6.568 mm], [13.742 mm, 6.581 mm], [14.207 mm, 8.114 mm], [14.21 mm, 8.128 mm], [14.212 mm, 8.143 mm], [14.369 mm, 9.737 mm], [14.37 mm, 9.751 mm], [14.369 mm, 9.766 mm], [14.212 mm, 11.36 mm], [14.21 mm, 11.375 mm], [14.206 mm, 11.389 mm], [13.741 mm, 12.921 mm], [13.736 mm, 12.935 mm], [13.73 mm, 12.949 mm], [12.974 mm, 14.361 mm], [12.967 mm, 14.374 mm], [12.958 mm, 14.385 mm], [11.942 mm, 15.623 mm], [11.932 mm, 15.634 mm], [11.921 mm, 15.644 mm], [10.681 mm, 16.661 mm], [10.67 mm, 16.669 mm], [10.657 mm, 16.677 mm], [9.244 mm, 17.431 mm], [9.231 mm, 17.438 mm], [9.217 mm, 17.443 mm], [7.689 mm, 17.906 mm], [7.675 mm, 17.91 mm], [7.66 mm, 17.912 mm], [6.068 mm, 18.069 mm], [6.053 mm, 18.07 mm], [-6.053 mm, 18.07 mm], [-6.068 mm, 18.069 mm], [-7.66 mm, 17.912 mm], [-7.675 mm, 17.91 mm], [-7.689 mm, 17.906 mm], [-9.217 mm, 17.443 mm], [-9.231 mm, 17.438 mm], [-9.244 mm, 17.431 mm], [-10.661 mm, 16.674 mm], [-10.674 mm, 16.667 mm], [-10.685 mm, 16.658 mm], [-11.921 mm, 15.644 mm], [-11.932 mm, 15.634 mm], [-11.942 mm, 15.623 mm], [-12.957 mm, 14.387 mm], [-12.966 mm, 14.375 mm], [-12.973 mm, 14.362 mm], [-13.731 mm, 12.944 mm], [-13.738 mm, 12.931 mm], [-13.743 mm, 12.917 mm], [-14.207 mm, 11.386 mm], [-14.21 mm, 11.372 mm], [-14.212 mm, 11.357 mm], [-14.369 mm, 9.766 mm], [-14.37 mm, 9.751 mm], [-14.369 mm, 9.737 mm], [-14.212 mm, 8.143 mm], [-14.21 mm, 8.128 mm], [-14.207 mm, 8.114 mm], [-13.743 mm, 6.583 mm], [-13.738 mm, 6.569 mm], [-13.731 mm, 6.556 mm], [-12.973 mm, 5.138 mm], [-12.966 mm, 5.125 mm], [-12.957 mm, 5.113 mm], [-11.942 mm, 3.877 mm], [-11.932 mm, 3.866 mm], [-11.921 mm, 3.856 mm], [-10.685 mm, 2.842 mm], [-10.674 mm, 2.833 mm], [-10.661 mm, 2.826 mm], [-9.244 mm, 2.069 mm], [-9.231 mm, 2.062 mm], [-9.217 mm, 2.057 mm], [-7.686 mm, 1.593 mm], [-7.672 mm, 1.59 mm], [-7.657 mm, 1.588 mm]]), fit / 2) }
+  cut_12 = cut(outline_11, depth: 36 mm)
+  sketch outline_14 on xy(20.9 mm) { shape = rect(28.7 mm + fit, 36 mm + fit) }
+  cut_15 = cut(outline_14, depth: 11.15 mm)
+  sketch outline_16 on xy(10.3 mm) { shape = circle(d: 1.8 mm, center: [-19.35 mm, 0]) }
+  cut_17 = cut(outline_16, depth: 6.7 mm)
+  sketch outline_18 on xy(10.3 mm) { shape = circle(d: 1.8 mm, center: [19.35 mm, 0]) }
+  cut_19 = cut(outline_18, depth: 6.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== pc003_strap.part.txt ===
+partdown 3
+// PC003 14500 7.4V 800mAh Battery: strap that holds it down. A separate print, in place as it is fitted.
+part "PC003 strap" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  sketch outline_1 on xy(10 mm) { shape = rect(44.7 mm, 6 mm) }
+  body_2 = extrude(outline_1, 2 mm)
+  sketch outline_3 on xy(10 mm) { shape = rect(33.1 mm, 6 mm) }
+  body_4 = extrude(outline_3, 9.9 mm)
+  frame place_7 = place(origin: [0, -4 mm, -0.15 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_5 on place_7 { shape = polygon([[-6.064 mm, 1.431 mm], [-6.05 mm, 1.43 mm], [6.053 mm, 1.43 mm], [6.068 mm, 1.431 mm], [7.66 mm, 1.588 mm], [7.675 mm, 1.59 mm], [7.689 mm, 1.594 mm], [9.217 mm, 2.057 mm], [9.231 mm, 2.062 mm], [9.244 mm, 2.069 mm], [10.661 mm, 2.826 mm], [10.673 mm, 2.833 mm], [10.685 mm, 2.842 mm], [11.923 mm, 3.858 mm], [11.934 mm, 3.868 mm], [11.944 mm, 3.879 mm], [12.96 mm, 5.117 mm], [12.969 mm, 5.129 mm], [12.976 mm, 5.142 mm], [13.731 mm, 6.554 mm], [13.737 mm, 6.568 mm], [13.742 mm, 6.581 mm], [14.207 mm, 8.114 mm], [14.21 mm, 8.128 mm], [14.212 mm, 8.143 mm], [14.369 mm, 9.737 mm], [14.37 mm, 9.751 mm], [14.369 mm, 9.766 mm], [14.212 mm, 11.36 mm], [14.21 mm, 11.375 mm], [14.206 mm, 11.389 mm], [13.741 mm, 12.921 mm], [13.736 mm, 12.935 mm], [13.73 mm, 12.949 mm], [12.974 mm, 14.361 mm], [12.967 mm, 14.374 mm], [12.958 mm, 14.385 mm], [11.942 mm, 15.623 mm], [11.932 mm, 15.634 mm], [11.921 mm, 15.644 mm], [10.681 mm, 16.661 mm], [10.67 mm, 16.669 mm], [10.657 mm, 16.677 mm], [9.244 mm, 17.431 mm], [9.231 mm, 17.438 mm], [9.217 mm, 17.443 mm], [7.689 mm, 17.906 mm], [7.675 mm, 17.91 mm], [7.66 mm, 17.912 mm], [6.068 mm, 18.069 mm], [6.053 mm, 18.07 mm], [-6.053 mm, 18.07 mm], [-6.068 mm, 18.069 mm], [-7.66 mm, 17.912 mm], [-7.675 mm, 17.91 mm], [-7.689 mm, 17.906 mm], [-9.217 mm, 17.443 mm], [-9.231 mm, 17.438 mm], [-9.244 mm, 17.431 mm], [-10.661 mm, 16.674 mm], [-10.674 mm, 16.667 mm], [-10.685 mm, 16.658 mm], [-11.921 mm, 15.644 mm], [-11.932 mm, 15.634 mm], [-11.942 mm, 15.623 mm], [-12.957 mm, 14.387 mm], [-12.966 mm, 14.375 mm], [-12.973 mm, 14.362 mm], [-13.731 mm, 12.944 mm], [-13.738 mm, 12.931 mm], [-13.743 mm, 12.917 mm], [-14.207 mm, 11.386 mm], [-14.21 mm, 11.372 mm], [-14.212 mm, 11.357 mm], [-14.369 mm, 9.766 mm], [-14.37 mm, 9.751 mm], [-14.369 mm, 9.737 mm], [-14.212 mm, 8.143 mm], [-14.21 mm, 8.128 mm], [-14.207 mm, 8.114 mm], [-13.743 mm, 6.583 mm], [-13.738 mm, 6.569 mm], [-13.731 mm, 6.556 mm], [-12.973 mm, 5.138 mm], [-12.966 mm, 5.125 mm], [-12.957 mm, 5.113 mm], [-11.942 mm, 3.877 mm], [-11.932 mm, 3.866 mm], [-11.921 mm, 3.856 mm], [-10.685 mm, 2.842 mm], [-10.674 mm, 2.833 mm], [-10.661 mm, 2.826 mm], [-9.244 mm, 2.069 mm], [-9.231 mm, 2.062 mm], [-9.217 mm, 2.057 mm], [-7.686 mm, 1.593 mm], [-7.672 mm, 1.59 mm], [-7.657 mm, 1.588 mm]]) }
+  cut_6 = cut(outline_5, depth: 8 mm)
+  sketch outline_8 on xy(9.6 mm) { shape = rect(28.7 mm, 8 mm) }
+  cut_9 = cut(outline_8, depth: 2.95 mm)
+  sketch outline_10 on xy(14.8 mm) { shape = circle(d: 2.4 mm, center: [-19.35 mm, 0]) }
+  cut_11 = cut(outline_10, depth: 6 mm)
+  sketch outline_12 on xy(14.8 mm) { shape = circle(d: 2.4 mm, center: [19.35 mm, 0]) }
+  cut_13 = cut(outline_12, depth: 6 mm)
+  sketch outline_14 on xy(20 mm) { shape = circle(d: 4 mm, center: [-19.35 mm, 0]) }
+  cut_15 = cut(outline_14, depth: 8 mm)
+  sketch outline_16 on xy(20 mm) { shape = circle(d: 4 mm, center: [19.35 mm, 0]) }
+  cut_17 = cut(outline_16, depth: 8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-19.35 mm, 0, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [19.35 mm, 0, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== pc003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "PC003 14500 7.4V 800mAh Battery" {
+  bought
+  designation "Bambu Lab PC003 14500 7.4V 800mAh Battery"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1f78e0"
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_1 on place_3 { shape = polygon([[1.598 mm, -6.05 mm], [2.218 mm, -9.165 mm], [2.982 mm, -10.59 mm], [5.214 mm, -12.822 mm], [6.954 mm, -13.68 mm], [9.75 mm, -14.2 mm], [12.879 mm, -13.578 mm], [15.253 mm, -12.029 mm], [16.522 mm, -10.586 mm], [17.379 mm, -8.848 mm], [17.902 mm, -6.05 mm], [17.902 mm, 6.05 mm], [17.648 mm, 7.962 mm], [16.544 mm, 10.554 mm], [14.279 mm, 12.825 mm], [11.331 mm, 14.045 mm], [8.169 mm, 14.045 mm], [5.22 mm, 12.827 mm], [2.975 mm, 10.579 mm], [2.121 mm, 8.846 mm], [1.598 mm, 6.05 mm]]) }
+  body_2 = extrude(outline_1, 51.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

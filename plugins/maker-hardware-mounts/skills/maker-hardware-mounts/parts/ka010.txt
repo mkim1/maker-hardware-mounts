@@ -1,0 +1,45 @@
+=== facts.json ===
+{
+ "code": "KA010",
+ "name": "256 RGB 5050 LED Strip",
+ "category": "Lights and displays",
+ "about": "Channel for a 10 mm wide strip, 50 mm long. Stretch along Y. 815 mm long, 256 LEDs, thin and with rounded LEDs close together. Width is from the store page; the height, about 2 mm, is an estimate. Its board with the controls hangs on a 150 mm lead.",
+ "files": {"mount": {"part": "ka010_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KA010", "name": "256 RGB 5050 LED Strip", "part": "ka010", "pack": 1, "page": "https://us.store.bambulab.com/products/led-light-strip-256rgb-5050led-815mm"}],
+ "outline_mm": {"x": [-5.0, 5.0], "y": [-25.0, 25.0], "z": [1.21, 3.3]}
+}
+=== ka010_mount.part.txt ===
+partdown 3
+// KA010 256 RGB 5050 LED Strip. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KA010 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(13.6 mm, 50 mm) }
+  body_2 = extrude(outline_1, 4.7 mm)
+  sketch outline_3 on xy(4.2 mm) { shape = rect(10.4 mm + fit, 52 mm + fit) }
+  cut_4 = cut(outline_3, depth: 3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka010.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA010 256 RGB 5050 LED Strip" {
+  bought
+  designation "Bambu Lab KA010 256 RGB 5050 LED Strip"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#e4e9ee"
+  sketch outline_1 on xy(1.21 mm) { shape = rect(10 mm, 50 mm) }
+  body_2 = extrude(outline_1, 0.39 mm)
+  sketch outline_3 on xy(1.55 mm) { shape = rect(5 mm, 4.5 mm, center: [0, -16.67 mm]) }
+  body_4 = extrude(outline_3, 1.75 mm)
+  sketch outline_5 on xy(1.55 mm) { shape = rect(5 mm, 4.5 mm) }
+  body_6 = extrude(outline_5, 1.75 mm)
+  sketch outline_7 on xy(1.55 mm) { shape = rect(5 mm, 4.5 mm, center: [0, 16.67 mm]) }
+  body_8 = extrude(outline_7, 1.75 mm)
+  color body_4 "#f3ee86"
+  color body_6 "#f3ee86"
+  color body_8 "#f3ee86"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

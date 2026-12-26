@@ -1,0 +1,95 @@
+=== facts.json ===
+{
+ "code": "KC026-KC027",
+ "name": "LED Mini Spotlight",
+ "category": "Lights and displays",
+ "about": "2 x BT2.5x8 screws. Board sits 7.5 mm up. The heads rest in the countersinks, 4.15 mm above the underside. The wire passes down between the posts. Bambu publishes one model for KC026 and KC027 (RGB).",
+ "files": {"mount": {"part": "kc026_kc027_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KC026", "name": "LED Mini Spotlight", "part": "kc026", "page": "https://us.store.bambulab.com/products/led-mini-spotlight"}, {"id": "KC027", "name": "LED Mini Spotlight", "part": "kc027", "page": "https://us.store.bambulab.com/products/led-mini-spotlight"}],
+ "screws": {"size": "BT2.5x8", "count": 2, "ids": {"BHCS": "AA136", "SHCS": "AA101"}, "set": false},
+ "board_height_mm": 7.5,
+ "board_thickness_mm": 4.15,
+ "outline_mm": {"x": [-14.9, 14.9], "y": [-14.78, 14.9], "z": [7.5, 46.7]},
+ "what_is_where_mm": ["black: x -14.9..14.9, y -14.8..14.9, z 7.5..46", "warm: x -9.8..9.8, y -9.8..9.8, z 46..46.7"]
+}
+=== kc026_kc027_mount.part.txt ===
+partdown 3
+// KC026-KC027 LED Mini Spotlight. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KC026-KC027 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param seat = 7.5 mm in 7.5..37.5 mm "Board height above the surface"
+  param post_d = 6 mm in 5..8 mm "Post width"
+  param thread_d = 2.17 mm in 1.87..2.77 mm "Thread hole"
+  let screws = [[-11.5 mm, 0], [11.5 mm, 0]]
+  sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
+  posts = extrude(post_outline, seat + 1 mm)
+  // BT2.5x8 self-tapping screws cut their own thread here.
+  sketch thread_outline on xy(seat) { holes = repeat(circle(d: thread_d), at: screws) }
+  thread_holes = cut(thread_outline, depth: 4.75 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kc026.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KC026 LED Mini Spotlight" {
+  bought
+  designation "Bambu Lab KC026 LED Mini Spotlight"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(7.5 mm) { shape = polygon([[-14.9 mm, 0.012 mm], [-13.9 mm, -5.356 mm], [-11.056 mm, -9.984 mm], [-6.744 mm, -13.276 mm], [-1.912 mm, -14.776 mm], [-1.9 mm, -4.08 mm], [-4.504 mm, 0.012 mm], [-3.176 mm, 3.188 mm], [1.68 mm, 4.184 mm], [4.416 mm, 0.88 mm], [4.18 mm, -1.664 mm], [1.9 mm, -4.08 mm], [1.904 mm, -14.776 mm], [6.74 mm, -13.28 mm], [11.068 mm, -9.972 mm], [13.904 mm, -5.348 mm], [14.9 mm, -0.012 mm], [13.764 mm, 5.712 mm], [10.536 mm, 10.536 mm], [5.704 mm, 13.764 mm], [0, 14.9 mm], [-5.704 mm, 13.764 mm], [-10.528 mm, 10.544 mm], [-13.764 mm, 5.704 mm]]) }
+  body_2 = extrude(outline_1, 2.8 mm)
+  sketch outline_3 on xy(10.3 mm) { shape = circle(d: 28.791 mm) }
+  body_4 = extrude(outline_3, 1.38 mm)
+  sketch outline_5 on xy(11.68 mm) { shape = circle(d: 17.322 mm, center: [0, 0.001 mm]) }
+  body_6 = extrude(outline_5, 1.38 mm)
+  sketch outline_7 on xy(13.06 mm) { shape = circle(d: 15.999 mm, center: [0.001 mm, -0.001 mm]) }
+  body_8 = extrude(outline_7, 4.13 mm)
+  sketch outline_9 on xy(17.19 mm) { shape = circle(d: 18.137 mm, center: [-0.006 mm, 0.001 mm]) }
+  body_10 = extrude(outline_9, 8.71 mm)
+  sketch outline_11 on xy(46 mm) { shape = circle(d: 19.537 mm) }
+  body_12 = extrude(outline_11, 0.7 mm)
+  sketch outline_13 on xy(25.9 mm) { shape = circle(d: 19.537 mm) }
+  body_14 = extrude(outline_13, 20.1 mm)
+  sketch outline_15 on xy(30 mm) { shape = circle(d: 2.9 mm, center: [-11.5 mm, 0]) }
+  cut_16 = cut(outline_15, depth: 60 mm)
+  sketch outline_17 on xy(30 mm) { shape = circle(d: 2.9 mm, center: [11.5 mm, 0]) }
+  cut_18 = cut(outline_17, depth: 60 mm)
+  color body_12 "#ffd27a"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-11.5 mm, 0, 11.65 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [11.5 mm, 0, 11.65 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kc027.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KC027 LED Mini Spotlight" {
+  bought
+  designation "Bambu Lab KC027 LED Mini Spotlight"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(7.5 mm) { shape = polygon([[-14.9 mm, 0.012 mm], [-13.9 mm, -5.356 mm], [-11.056 mm, -9.984 mm], [-6.744 mm, -13.276 mm], [-1.912 mm, -14.776 mm], [-1.9 mm, -4.08 mm], [-4.504 mm, 0.012 mm], [-3.176 mm, 3.188 mm], [1.68 mm, 4.184 mm], [4.416 mm, 0.88 mm], [4.18 mm, -1.664 mm], [1.9 mm, -4.08 mm], [1.904 mm, -14.776 mm], [6.74 mm, -13.28 mm], [11.068 mm, -9.972 mm], [13.904 mm, -5.348 mm], [14.9 mm, -0.012 mm], [13.764 mm, 5.712 mm], [10.536 mm, 10.536 mm], [5.704 mm, 13.764 mm], [0, 14.9 mm], [-5.704 mm, 13.764 mm], [-10.528 mm, 10.544 mm], [-13.764 mm, 5.704 mm]]) }
+  body_2 = extrude(outline_1, 2.8 mm)
+  sketch outline_3 on xy(10.3 mm) { shape = circle(d: 28.791 mm) }
+  body_4 = extrude(outline_3, 1.38 mm)
+  sketch outline_5 on xy(11.68 mm) { shape = circle(d: 17.322 mm, center: [0, 0.001 mm]) }
+  body_6 = extrude(outline_5, 1.38 mm)
+  sketch outline_7 on xy(13.06 mm) { shape = circle(d: 15.999 mm, center: [0.001 mm, -0.001 mm]) }
+  body_8 = extrude(outline_7, 4.13 mm)
+  sketch outline_9 on xy(17.19 mm) { shape = circle(d: 18.137 mm, center: [-0.006 mm, 0.001 mm]) }
+  body_10 = extrude(outline_9, 8.71 mm)
+  sketch outline_11 on xy(46 mm) { shape = circle(d: 19.537 mm) }
+  body_12 = extrude(outline_11, 0.7 mm)
+  sketch outline_13 on xy(25.9 mm) { shape = circle(d: 19.537 mm) }
+  body_14 = extrude(outline_13, 20.1 mm)
+  sketch outline_15 on xy(30 mm) { shape = circle(d: 2.9 mm, center: [-11.5 mm, 0]) }
+  cut_16 = cut(outline_15, depth: 60 mm)
+  sketch outline_17 on xy(30 mm) { shape = circle(d: 2.9 mm, center: [11.5 mm, 0]) }
+  cut_18 = cut(outline_17, depth: 60 mm)
+  color body_12 "#ffd27a"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-11.5 mm, 0, 11.65 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [11.5 mm, 0, 11.65 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+=== facts.json ===
+{
+ "code": "FC010",
+ "name": "1/4in quick release plate nut",
+ "category": "Pins, studs and plungers",
+ "about": "6.6 mm clearance hole for the 1/4in thread, 12.4 x 3.6 mm recess for the collar.",
+ "files": {"cut": {"part": "fc010_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "FC010", "name": "1/4in quick release plate nut", "pack": 2, "page": "https://us.store.bambulab.com/products/1-4-camera-quick-release-plate-nut-2pcs"}]
+}
+=== fc010_cut.part.txt ===
+partdown 3
+// FC010 1/4in quick release plate nut: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "FC010 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-3.6 mm) { shape = circle(d: 12.4 mm + fit) }
+  body_2 = extrude(outline_1, 4.1 mm)
+  sketch outline_3 on xy { shape = circle(d: 6.6 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

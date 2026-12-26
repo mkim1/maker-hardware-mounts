@@ -1,0 +1,38 @@
+=== facts.json ===
+{
+ "code": "XF002",
+ "name": "Rectangular Thermometer Hygrometer",
+ "category": "Lights and displays",
+ "about": "Snap-in panel hole, 45 x 25.8 mm. Use a panel about 1.5 to 2 mm thick.",
+ "files": {"cut": {"part": "xf002_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "XF002", "name": "Rectangular Thermometer Hygrometer", "part": "xf002", "pack": 1, "page": "https://us.store.bambulab.com/products/rectangular-embedded-electronic-digital-thermometer-hygrometer"}],
+ "outline_mm": {"x": [-23.9, 23.9], "y": [-14.25, 14.25], "z": [-13.3, 2.2]}
+}
+=== xf002_cut.part.txt ===
+partdown 3
+// XF002 Rectangular Thermometer Hygrometer: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "XF002 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-19.5 mm) { shape = rect(45 mm + fit, 25.8 mm + fit) }
+  body_2 = extrude(outline_1, 20 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== xf002.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "XF002 Rectangular Thermometer Hygrometer" {
+  bought
+  designation "Bambu Lab XF002 Rectangular Thermometer Hygrometer"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-13.3 mm) { shape = rect(44.5 mm, 25.4 mm) }
+  body_2 = extrude(outline_1, 13.3 mm)
+  sketch outline_3 on xy { shape = rect(47.8 mm, 28.5 mm) }
+  body_4 = extrude(outline_3, 2 mm)
+  sketch outline_5 on xy(2 mm) { shape = rect(34 mm, 18 mm) }
+  body_6 = extrude(outline_5, 0.2 mm)
+  color body_6 "#a3ae93"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

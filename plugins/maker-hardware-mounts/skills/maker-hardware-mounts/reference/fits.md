@@ -1,0 +1,158 @@
+# Which fit to choose
+
+`info CODE` lists the files of a part. The ending of a file's name says what it is for. `add CODE project --fits=cut_side` picks another one.
+
+## Screws
+
+| File | Use it in | Shape |
+|---|---|---|
+| `_cut` | the part that the screw passes through, head flush | head pocket and clearance hole |
+| `_cut_inset` | the same, head 1 mm below the surface | deeper pocket |
+| `_cut_surface` | the same, head on top | clearance hole only |
+| `_cut_thread` | the part behind, which the screw bites into | thread hole |
+| `_cut_onepart` | one part that holds both head and thread | head pocket on a thread hole |
+
+- A joint needs two of them: a clearance hole in front and a `_cut_thread` behind, on the same axis.
+- BT screws (self-tapping) cut their own thread in plastic. M screws need a nut, a heat insert or a metal thread.
+- Set `reach` to how deep the hole should go. Leave at least 1 mm of hole beyond the screw's tip.
+- Choose the length so that a BT screw bites at least twice its diameter.
+- Stand-ins carry a frame `seat` where the head rests.
+
+## Magnets
+
+| File | Holds with | For |
+|---|---|---|
+| `_cut` | glue. Narrow cuts take the extra glue | a face that prints flat, up or down |
+| `_cut_friction` | friction, no glue | the same |
+| `_cut_side` | glue | an upright wall: its roof prints without support |
+| `_cut_side_friction` | friction | an upright wall |
+
+- In an upright wall, the file's Z points out of the wall and its Y points up as printed.
+- On a face that points down, sink the hole one layer deeper.
+- Two magnets that meet must attract. Tell the person to mark the poles before gluing.
+- Keep 1.6 mm of plastic around the glue cuts.
+
+## Dowel pins
+
+| File | Holds |
+|---|---|
+| `_cut_ribs` | for good: a hole 0.3 mm wider with three crush ribs. The safest choice across printers and filaments |
+| `_cut` | a push fit at 0.05 mm over size. Needs a printer that is set up well |
+| `_cut_loose` | turns freely, for a hinge |
+
+- A hinge: `_cut_ribs` in one part, `_cut_loose` in the other.
+- The holes are 10 mm deep. Short pins need a shallower one, so cut it from a higher surface or let the pin stick out.
+
+## Bearings and bushings
+
+- `_cut` is a pocket with crush ribs: the part starts loose and gets tight at the floor. `squeeze` sets how tight.
+- Print with 4 walls around the pocket. Most ball bearings here were tested at the default.
+- Press on the outer ring only.
+
+## Boards, motors, batteries
+
+- `_mount` gives posts, a cradle or a pocket that becomes part of your print. The screws bite straight into the posts.
+- A motor also has a `_strap`, a separate print held by two screws.
+- XA004 and XA005 are shields. The core board XA003 is bought separately and plugs in at the shield's frame `core`: `joint core_on = fixed(shield.core, core.surface, same_way: true)`. In the assembly steps it goes on after the shield is screwed down.
+- On the XA004 the core board hangs below the shield, so plug it in before you screw the shield down.
+
+## LED channels
+
+Three grooves, one for each kind of 1 mm COB strip. All were tested with real parts. One wall is straight, the other has a lip that leans in, so the LED snaps in and stays.
+
+| Strip | Entry | Groove |
+|---|---|---|
+| COB strip 200 mm | KA008 | 1.56 mm wide, 1.37 mm deep |
+| COB strip 300 mm | KA009 | 2.37 mm wide, 2.09 mm deep |
+| 300 mm strips of the Wireless Lighting Kit | KA011-KA017 | 2.37 mm wide, 2.08 mm deep |
+
+- `_cut` is the groove, to cut into your part. `_rail` is the same groove in a thin rail of its own, 50 mm long, to import. For the 200 and 300 mm strips the wall of that rail is a guess. `info` says what was tested.
+- **Print it with the flat side down, lying along the path of the LED.** The flat side is the open one. The groove's length then runs in the plane of the layers. Printed standing up, the thin lip can split between layers.
+- KA008 and KA009 have a small board at one end. It needs the pocket of KA007 (`add KA007`), or 14 x 10 mm of free room, and an opening for its wires. Leave an opening at both ends of the groove.
+- For a longer or curved groove, sweep the outline along the path. Draw it where the path starts, square to it. The outlines (x across, z up, 0 is the surface):
+
+```
+KA008: [[0.779 mm, -0.416 mm], [0.43 mm, -0.01 mm], [0.851 mm, 0.5 mm], [-0.779 mm, 0.5 mm], [-0.779 mm, -0.522 mm], [-0.764 mm, -0.688 mm], [-0.72 mm, -0.848 mm], [-0.648 mm, -0.995 mm], [-0.551 mm, -1.124 mm], [-0.433 mm, -1.23 mm], [-0.298 mm, -1.309 mm], [-0.152 mm, -1.358 mm], [0, -1.374 mm], [0.152 mm, -1.358 mm], [0.298 mm, -1.309 mm], [0.433 mm, -1.23 mm], [0.551 mm, -1.124 mm], [0.648 mm, -0.995 mm], [0.72 mm, -0.848 mm], [0.764 mm, -0.688 mm], [0.779 mm, -0.522 mm]]
+KA009: [[1.187 mm, -0.634 mm], [0.65 mm, -0.01 mm], [1.072 mm, 0.5 mm], [-1.187 mm, 0.5 mm], [-1.187 mm, -0.795 mm], [-1.164 mm, -1.048 mm], [-1.097 mm, -1.291 mm], [-0.987 mm, -1.516 mm], [-0.839 mm, -1.712 mm], [-0.659 mm, -1.873 mm], [-0.454 mm, -1.993 mm], [-0.232 mm, -2.067 mm], [0, -2.092 mm], [0.232 mm, -2.067 mm], [0.454 mm, -1.993 mm], [0.659 mm, -1.873 mm], [0.839 mm, -1.712 mm], [0.987 mm, -1.516 mm], [1.097 mm, -1.291 mm], [1.164 mm, -1.048 mm], [1.187 mm, -0.795 mm]]
+KA011-KA017: [[1.189 mm, -0.614 mm], [0.67 mm, -0.01 mm], [1.091 mm, 0.5 mm], [-1.189 mm, 0.5 mm], [-1.189 mm, -0.776 mm], [-1.166 mm, -1.029 mm], [-1.099 mm, -1.273 mm], [-0.989 mm, -1.498 mm], [-0.842 mm, -1.695 mm], [-0.662 mm, -1.857 mm], [-0.456 mm, -1.977 mm], [-0.234 mm, -2.051 mm], [0, -2.076 mm], [0.234 mm, -2.051 mm], [0.456 mm, -1.977 mm], [0.662 mm, -1.857 mm], [0.842 mm, -1.695 mm], [0.989 mm, -1.498 mm], [1.099 mm, -1.273 mm], [1.166 mm, -1.029 mm], [1.189 mm, -0.776 mm]]
+```
+
+```
+sketch groove_section on yz(-60 mm) {
+  groove = polygon(OUTLINE)
+}
+groove = cut(groove_section, along: [[-60 mm, 0, 0], [0, 0, 0], [40 mm, 30 mm, 0]], bend: 20 mm)
+```
+
+## Wireless Lighting Kit
+
+- KC023 is the control board, the 77 mm transmitter coil, their 100 mm cable and 20 beads. Receivers KC024 (50 mm) and KC025 (15 mm) and the strips KA011-KA017 are sold on their own, and so are the beads.
+- Keep every receiver and bead 10 mm or more above the transmitter coil, parallel to it. The page gives a range of up to 140 mm; light fades with distance.
+- Bambu's limit for everything lit at once is 1 W. Don't let two receivers touch.
+- No metal near the coils: no screws, magnets or heat inserts between or beside them.
+- The board needs 5 V, 2 A over USB-C. Leave its port and button in reach, and air above its silver heatsink.
+- A receiver connects to its strip with a 50 mm SH1.0 cable. That short cable decides where the strip can start.
+
+## Wireless Charger Kit K012
+
+- One box holds the charger board (K012-A) with its coil (K012-B), a switch board (K012-C), two power splitter boards (K012-D), ten LED lights (K012-E: eight with a 45 mm wire, two with 150 mm), three connecting wires (one short, two long), two clear light guide rods (K012-F), four foam feet (K012-G), a gear motor, and screws. None of these is sold on its own under that ID, so list the kit K012 once under bought parts.
+- Board and coil are one piece: the coil hangs on two 90 mm wires. Plan both places together, and put them in together.
+- The coil lies flat, winding toward the phone, under a thin flat plate. No metal, magnets or screws in the area of the coil.
+- The board has a red capacitor that Bambu's 3D model lacks. It is drawn 6 mm high, which is an estimate: leave 7.5 mm above the board there, or ask the person to measure it.
+- The gear motor has the body of LA002 to LA004: `add LA002` for its cradle.
+- The kit charges phones with 5 to 15 W over USB-C. Leave the port, the slide switch and some air around the board.
+
+## Music boxes K014 and K015
+
+- K014 is wound with a key from behind, K015 is turned with a crank. Both stand on a flat wall and are held by the three M3x8 screws from their box, put in from the other side of that wall. Don't buy screws for them.
+- The wall has to be 4 mm thick at the screws. In a thicker wall the cut file widens the holes behind that, so that the heads sink in.
+- K014: the key hole has to stay reachable. K015: the crank needs a free circle of about 24 mm beside the box, and an opening in any side wall that it passes.
+- Let the wall be the sound board: thin, wide and in one piece with the box.
+
+## Wind-up walker MD001
+
+- `add MD001` gives a cut for the underside of a figure. Its Z = 0 is that underside. It follows Bambu's own cut-out for this part, so figures made for it work the same way.
+- Keep the figure light and its weight low and centered over the feet, and let nothing hang lower than the rim of the hole.
+- The knob sits on the +X side of the cut. Turn the cut so that the knob comes out where fingers can reach it, and don't make the wall there thicker than 4 mm.
+- The knob does not come off. It slides in with the walker through a slot that is open at the rim; don't close that slot. In the build steps: turn the walker so that the knob points at the slot, then push it in. Say not to wind it too tight.
+
+## Levitation kit ZC008
+
+- `add ZC008-A` gives posts for the base, `ZC008-B` the seat in the thing that floats, `ZC008-C` the touch switch behind a wall, `ZC008-D` the power socket.
+- The floating thing weighs about 80 g with its magnet, 200 g at most, and its weight sits low and on the axis. Its underside hangs about 15 mm above the base.
+- No iron or magnets within 20 cm: no steel screws, inserts or bearings in the base's lid or in the floating part. The M3 or BT screws that hold the base sit at its corners and have to be non-magnetic (stainless 316 or nylon).
+- The base gets warm. Holes in the bottom and in the side walls, and no plastic against its metal plates.
+- In the steps: the person holds the magnet level above the middle until it is caught. That takes a few tries.
+
+## Clock movement MH011 and watch movement ZC037
+
+- MH011: dial 2 mm thick at the hole. The hands reach 47 mm from the middle, so make the dial 100 mm wide or more, and keep marks lower than 3 mm. The back stays open for the knob and the AA cell. A hole near the top of the back hangs it on a screw.
+- ZC037: for a printed watch of 40 mm. Order from the front: crystal, hands, dial, movement, back. Leave 3 mm between dial and crystal for the hands.
+
+## Mouse MH002
+
+- The height of the board above the table decides if the sensor works. Keep the base plate 2 mm thick and the posts as they are.
+- The cover is 1.2 mm thick at the buttons and free on three sides, so a click bends it. It touches each switch without pressing it.
+- The AA cell lies beside the board. Put its lid where the hand doesn't press.
+
+## Boat motor MH010
+
+- The back wall of the boat is 3 mm at the clip. A motor hangs low and far back: put weight, such as the cabin, toward the front.
+- Print the hull in one piece with 4 walls, or seal it. Check the float line in the design: weight in grams equals the water it pushes aside in cubic centimeters.
+
+## Bubble machine ZC006, water pump ZC004
+
+- Soap and water run down: keep cells, switches and boards above or in their own room, and lead the tube with a low loop so drops fall off.
+- The kits ZC004 and ZC005 also hold a ready pump gearbox made for toy pistols. It isn't in this library.
+
+## Vacuum ZC011
+
+- Order of the air: nozzle, dust chamber, filter ZC011-E, fan ZC011-A, a wide way out. Every joint in front of the fan has to be tight: a lip with foam or a printed TPU ring.
+- The board ZC011-B sits in the air that comes out of the fan. The pack ZC011-D goes low in the handle side, for balance.
+
+## Sound and motion electronics ZC007 and ZC010
+
+- Main board, button board, speaker, one 18650 cell (cradle PC001) and two LED strips of 435 x 10 mm, 5 mm screws included. For any project that lights up or makes a sound when it is moved.
+- The motion sensor is on the main board: fix that board firmly to the part that moves.
+- The sounds are files on its TF card. Bambu's manual on the store page says how to change them.
+- The metal tubes that come with these kits aren't modeled here.

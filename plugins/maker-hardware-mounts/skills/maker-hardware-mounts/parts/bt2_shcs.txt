@@ -1,0 +1,279 @@
+=== facts.json ===
+{
+ "code": "BT2-SHCS",
+ "name": "BT2 SHCS",
+ "category": "Screws",
+ "about": "`_cut` is a pass-through with the head flush: 3.7 mm pocket 1.45 mm deep, 2.5 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. `_cut_thread` is the 1.8 mm hole the threads cut into, in the part behind. `_cut_onepart` is a flush head pocket on that thread hole, for a screw that stays in one part. Set `reach` for the depth. Lengths sold: 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30 mm. This includes the 2x6.",
+ "files": {"cut": {"part": "bt2_shcs_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_inset": {"part": "bt2_shcs_cut_inset", "use": "the same, head 1 mm below the surface", "tested": false}, "cut_surface": {"part": "bt2_shcs_cut_surface", "use": "the same, head on top: clearance hole only", "tested": false}, "cut_thread": {"part": "bt2_shcs_cut_thread", "use": "thread hole in the part behind", "tested": false}, "cut_onepart": {"part": "bt2_shcs_cut_onepart", "use": "one part that holds both: head pocket on a thread hole", "tested": false}},
+ "buy": [{"id": "AA191", "name": "BT2x5 SHCS Self Tapping Screw", "size": "BT2x5", "part": "aa191", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA093", "name": "BT2x6 SHCS Self Tapping Screw", "size": "BT2x6", "part": "aa093", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA019", "name": "BT2x8 SHCS", "size": "BT2x8", "part": "aa019", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs"}, {"id": "AA094", "name": "BT2x8 SHCS Self Tapping Screw", "size": "BT2x8", "part": "aa094", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA192", "name": "BT2x10 SHCS Self Tapping Screw", "size": "BT2x10", "part": "aa192", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA095", "name": "BT2x12 SHCS Self Tapping Screw", "size": "BT2x12", "part": "aa095", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA193", "name": "BT2x14 SHCS Self Tapping Screw", "size": "BT2x14", "part": "aa193", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA096", "name": "BT2x16 SHCS Self Tapping Screw", "size": "BT2x16", "part": "aa096", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA194", "name": "BT2x18 SHCS Self Tapping Screw", "size": "BT2x18", "part": "aa194", "pack": 10, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA097", "name": "BT2x20 SHCS Self Tapping Screw", "size": "BT2x20", "part": "aa097", "pack": 10, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA098", "name": "BT2x25 SHCS Self Tapping Screw", "size": "BT2x25", "part": "aa098", "pack": 10, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA099", "name": "BT2x30 SHCS Self Tapping Screw", "size": "BT2x30", "part": "aa099", "pack": 10, "page": "https://us.store.bambulab.com/products/bt2-socket-head-cap-self-tapping-screws-shcs-new"}]
+}
+=== bt2_shcs_cut.part.txt ===
+partdown 3
+// BT2-SHCS BT2 SHCS: flush.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BT2-SHCS flush cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-1.45 mm) { shape = circle(d: 3.7 mm + fit) }
+  body_2 = extrude(outline_1, 1.95 mm)
+  sketch outline_3 on xy { shape = circle(d: 2.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bt2_shcs_cut_inset.part.txt ===
+partdown 3
+// BT2-SHCS BT2 SHCS: inset.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BT2-SHCS inset cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-2.45 mm) { shape = circle(d: 3.7 mm + fit) }
+  body_2 = extrude(outline_1, 2.95 mm)
+  sketch outline_3 on xy { shape = circle(d: 2.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bt2_shcs_cut_surface.part.txt ===
+partdown 3
+// BT2-SHCS BT2 SHCS: surface.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BT2-SHCS surface cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 2.5 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bt2_shcs_cut_thread.part.txt ===
+partdown 3
+// BT2-SHCS BT2 SHCS: thread hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BT2-SHCS thread hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 1.8 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bt2_shcs_cut_onepart.part.txt ===
+partdown 3
+// BT2-SHCS BT2 SHCS: one part.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BT2-SHCS one part cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-1.45 mm) { shape = circle(d: 3.7 mm + fit) }
+  body_2 = extrude(outline_1, 1.95 mm)
+  sketch outline_3 on xy { shape = circle(d: 1.8 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa191.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA191 BT2x5 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA191 BT2x5 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 5 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa093.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA093 BT2x6 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA093 BT2x6 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 6 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa019.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA019 BT2x8 SHCS" {
+  bought
+  designation "Bambu Lab AA019 BT2x8 SHCS"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-8 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 8 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa094.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA094 BT2x8 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA094 BT2x8 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-8 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 8 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa192.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA192 BT2x10 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA192 BT2x10 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 10 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa095.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA095 BT2x12 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA095 BT2x12 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-12 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 12 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa193.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA193 BT2x14 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA193 BT2x14 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-14 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 14 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa096.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA096 BT2x16 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA096 BT2x16 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-16 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 16 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa194.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA194 BT2x18 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA194 BT2x18 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-18 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 18 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa097.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA097 BT2x20 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA097 BT2x20 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-20 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 20 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa098.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA098 BT2x25 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA098 BT2x25 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-25 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 25 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa099.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA099 BT2x30 SHCS Self Tapping Screw" {
+  bought
+  designation "Bambu Lab AA099 BT2x30 SHCS Self Tapping Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-30 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 30 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm) }
+  body_4 = extrude(outline_3, 1.25 mm)
+  sketch outline_5 on xy(1.75 mm) { shape = circle(d: 1.24 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

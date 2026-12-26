@@ -1,0 +1,41 @@
+=== facts.json ===
+{
+ "code": "HA001",
+ "name": "20 mm suction cap, flat head",
+ "category": "Suction caps",
+ "about": "Keyhole slot: push the head in through the 7.1 mm hole and slide it 6.3 mm along Y until it sits behind the 0.9 mm lip. The wall must be at least 4.7 mm thick. Print it with the surface upright or facing down.",
+ "files": {"cut": {"part": "ha001_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "HA001", "name": "20 mm suction cap, flat head", "part": "ha001", "pack": 10, "page": "https://us.store.bambulab.com/products/pvc-suction-caps-with-flat-head"}],
+ "outline_mm": {"x": [-10.0, 10.0], "y": [-10.0, 10.0], "z": [-3.5, 7.5]}
+}
+=== ha001_cut.part.txt ===
+partdown 3
+// HA001 20 mm suction cap, flat head: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "HA001 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-0.9 mm) { shape = offset(polygon([[3.459 mm, -7.227 mm], [3.581 mm, -6.3 mm], [3.459 mm, -5.373 mm], [3.101 mm, -4.51 mm], [2.532 mm, -3.768 mm], [1.8 mm, -3.207 mm], [1.8 mm, -0.118 mm], [1.816 mm, 0], [1.754 mm, 0.47 mm], [1.572 mm, 0.908 mm], [1.284 mm, 1.284 mm], [0.908 mm, 1.572 mm], [0.47 mm, 1.754 mm], [0, 1.816 mm], [-0.47 mm, 1.754 mm], [-0.908 mm, 1.572 mm], [-1.284 mm, 1.284 mm], [-1.572 mm, 0.908 mm], [-1.754 mm, 0.47 mm], [-1.816 mm, 0], [-1.8 mm, -0.118 mm], [-1.8 mm, -3.207 mm], [-2.532 mm, -3.768 mm], [-3.101 mm, -4.51 mm], [-3.459 mm, -5.373 mm], [-3.581 mm, -6.3 mm], [-3.459 mm, -7.227 mm], [-3.101 mm, -8.09 mm], [-2.532 mm, -8.832 mm], [-1.79 mm, -9.401 mm], [-0.927 mm, -9.759 mm], [0, -9.881 mm], [0.927 mm, -9.759 mm], [1.79 mm, -9.401 mm], [2.532 mm, -8.832 mm], [3.101 mm, -8.09 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 1.4 mm)
+  sketch outline_3 on xy(-3.7 mm) { shape = offset(polygon([[3.459 mm, -7.227 mm], [3.581 mm, -6.3 mm], [3.55 mm, -6.067 mm], [3.55 mm, -0.233 mm], [3.581 mm, 0], [3.459 mm, 0.927 mm], [3.101 mm, 1.79 mm], [2.532 mm, 2.532 mm], [1.79 mm, 3.101 mm], [0.927 mm, 3.459 mm], [0, 3.581 mm], [-0.927 mm, 3.459 mm], [-1.79 mm, 3.101 mm], [-2.532 mm, 2.532 mm], [-3.101 mm, 1.79 mm], [-3.459 mm, 0.927 mm], [-3.581 mm, 0], [-3.55 mm, -0.233 mm], [-3.55 mm, -6.067 mm], [-3.581 mm, -6.3 mm], [-3.459 mm, -7.227 mm], [-3.101 mm, -8.09 mm], [-2.532 mm, -8.832 mm], [-1.79 mm, -9.401 mm], [-0.927 mm, -9.759 mm], [0, -9.881 mm], [0.927 mm, -9.759 mm], [1.79 mm, -9.401 mm], [2.532 mm, -8.832 mm], [3.101 mm, -8.09 mm]]), fit / 2) }
+  body_4 = extrude(outline_3, 2.8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ha001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "HA001 20 mm suction cap, flat head" {
+  bought
+  designation "Bambu Lab HA001 20 mm suction cap, flat head"
+  material "PVC" (density: 1300 kg/m3)
+  color "#e4e9ee"
+  sketch outline_1 on xy(-3.5 mm) { shape = circle(d: 6.5 mm) }
+  body_2 = extrude(outline_1, 2.5 mm)
+  sketch outline_3 on xy(-1.01 mm) { shape = circle(d: 3.3 mm) }
+  body_4 = extrude(outline_3, 1.02 mm)
+  sketch section_5 on xz { shape = polygon([[0, 0], [3.25 mm, 0], [8 mm, 3.375 mm], [0, 3.375 mm]]) }
+  body_6 = revolve(section_5, axis: y)
+  sketch section_7 on xz { shape = polygon([[0, 3.375 mm], [8 mm, 3.375 mm], [10 mm, 7.5 mm], [0, 7.5 mm]]) }
+  body_8 = revolve(section_7, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,51 @@
+=== facts.json ===
+{
+ "code": "KC012",
+ "name": "Y Shape LED Magnetic Switch Light",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.2 mm clearance each side.",
+ "files": {"mount": {"part": "kc012_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KC012", "name": "Y Shape LED Magnetic Switch Light", "part": "kc012", "page": "https://us.store.bambulab.com/products/y-shape-led-light-with-magnetic-control-switch"}],
+ "outline_mm": {"x": [-8.87, 8.87], "y": [-9.2, 9.2], "z": [2.29, 7.44]},
+ "what_is_where_mm": ["nickel: x -8..8, y -8.7..8.7, z 2.3..5.6", "board_green: x -8.9..8.9, y -9.2..9.2, z 5.6..6.4", "black: x -5.2..7.1, y -5.4..6.1, z 6.4..7.4"]
+}
+=== kc012_mount.part.txt ===
+partdown 3
+// KC012 Y Shape LED Magnetic Switch Light. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KC012 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-10.877 mm, -4.087 mm], [-9.898 mm, -6.082 mm], [-8.584 mm, -7.828 mm], [-6.966 mm, -9.297 mm], [-5.102 mm, -10.437 mm], [-3.042 mm, -11.211 mm], [-0.947 mm, -11.563 mm], [1.221 mm, -11.538 mm], [3.417 mm, -11.104 mm], [5.437 mm, -10.267 mm], [7.264 mm, -9.067 mm], [8.833 mm, -7.546 mm], [10.09 mm, -5.758 mm], [10.877 mm, -4.087 mm], [11.068 mm, -3.235 mm], [11.068 mm, 3.235 mm], [10.877 mm, 4.087 mm], [9.898 mm, 6.082 mm], [8.584 mm, 7.828 mm], [6.966 mm, 9.297 mm], [5.102 mm, 10.437 mm], [3.042 mm, 11.211 mm], [0.947 mm, 11.563 mm], [-1.221 mm, 11.538 mm], [-3.417 mm, 11.104 mm], [-5.437 mm, 10.267 mm], [-7.264 mm, 9.067 mm], [-8.833 mm, 7.546 mm], [-10.09 mm, 5.758 mm], [-10.877 mm, 4.087 mm], [-11.068 mm, 3.235 mm], [-11.068 mm, -3.235 mm]]) }
+  body_2 = extrude(outline_1, 7 mm)
+  sketch outline_3 on xy(6.5 mm) { shape = offset(polygon([[-9.068 mm, -3.235 mm], [-8.281 mm, -4.906 mm], [-7.216 mm, -6.37 mm], [-5.895 mm, -7.608 mm], [-4.366 mm, -8.578 mm], [-2.682 mm, -9.244 mm], [-0.94 mm, -9.563 mm], [0.868 mm, -9.569 mm], [2.682 mm, -9.244 mm], [4.366 mm, -8.578 mm], [5.895 mm, -7.608 mm], [7.216 mm, -6.37 mm], [8.281 mm, -4.906 mm], [9.068 mm, -3.235 mm], [9.068 mm, 3.235 mm], [8.281 mm, 4.906 mm], [7.216 mm, 6.37 mm], [5.895 mm, 7.608 mm], [4.366 mm, 8.578 mm], [2.682 mm, 9.244 mm], [0.94 mm, 9.563 mm], [-0.868 mm, 9.569 mm], [-2.682 mm, 9.244 mm], [-4.366 mm, 8.578 mm], [-5.895 mm, 7.608 mm], [-7.216 mm, 6.37 mm], [-8.281 mm, 4.906 mm], [-9.068 mm, 3.235 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 4.9 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kc012.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KC012 Y Shape LED Magnetic Switch Light" {
+  bought
+  designation "Bambu Lab KC012 Y Shape LED Magnetic Switch Light"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(2.29 mm) { shape = polygon([[-7.856 mm, 0.756 mm], [-7.773 mm, -1.566 mm], [-6.547 mm, -4.471 mm], [-4.302 mm, -6.661 mm], [-1.28 mm, -7.846 mm], [-1.28 mm, -8.704 mm], [1.28 mm, -8.704 mm], [1.28 mm, -7.836 mm], [2.659 mm, -7.472 mm], [4.947 mm, -6.196 mm], [6.833 mm, -4.285 mm], [7.88 mm, -1.633 mm], [7.88 mm, 1.633 mm], [6.835 mm, 4.281 mm], [3.85 mm, 6.931 mm], [1.284 mm, 7.843 mm], [1.284 mm, 8.704 mm], [-1.276 mm, 8.704 mm], [-1.276 mm, 7.843 mm], [-3.581 mm, 7.032 mm], [-5.537 mm, 5.674 mm], [-7.312 mm, 3.071 mm]]) }
+  body_2 = extrude(outline_1, 0.35 mm)
+  sketch outline_3 on xy(2.64 mm) { shape = circle(d: 15.962 mm, center: [0.001 mm, 0.001 mm]) }
+  body_4 = extrude(outline_3, 3 mm)
+  sketch outline_5 on xy(5.64 mm) { shape = polygon([[8.498 mm, -3.52 mm], [8.87 mm, -2.295 mm], [8.87 mm, 2.295 mm], [8.498 mm, 3.52 mm], [7.648 mm, 5.11 mm], [6.504 mm, 6.504 mm], [5.11 mm, 7.648 mm], [3.52 mm, 8.498 mm], [1.795 mm, 9.022 mm], [0, 9.198 mm], [-1.795 mm, 9.022 mm], [-3.52 mm, 8.498 mm], [-5.11 mm, 7.648 mm], [-6.504 mm, 6.504 mm], [-7.648 mm, 5.11 mm], [-8.498 mm, 3.52 mm], [-8.87 mm, 2.295 mm], [-8.87 mm, -2.295 mm], [-8.498 mm, -3.52 mm], [-7.648 mm, -5.11 mm], [-6.504 mm, -6.504 mm], [-5.11 mm, -7.648 mm], [-3.52 mm, -8.498 mm], [-1.795 mm, -9.022 mm], [0, -9.198 mm], [1.795 mm, -9.022 mm], [3.52 mm, -8.498 mm], [5.11 mm, -7.648 mm], [6.504 mm, -6.504 mm], [7.648 mm, -5.11 mm]]) }
+  body_6 = extrude(outline_5, 0.79 mm)
+  sketch outline_7 on xy(6.43 mm) { shape = polygon([[-5.207 mm, 5.185 mm], [-3.433 mm, 3.069 mm], [-2.393 mm, 3.943 mm], [-4.167 mm, 6.055 mm]]) }
+  body_8 = extrude(outline_7, 1.01 mm)
+  sketch outline_9 on xy(6.43 mm) { shape = rect(1.396 mm, 3 mm, center: [6.45 mm, 0.004 mm]) }
+  body_10 = extrude(outline_9, 1.01 mm)
+  sketch outline_11 on xy(6.43 mm) { shape = polygon([[-4.551 mm, -3.311 mm], [-2.781 mm, -5.427 mm], [-1.894 mm, -4.686 mm], [-3.667 mm, -2.569 mm]]) }
+  body_12 = extrude(outline_11, 1.01 mm)
+  color body_6 "#12804a"
+  color body_8 "#1d1e21"
+  color body_10 "#1d1e21"
+  color body_12 "#1d1e21"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

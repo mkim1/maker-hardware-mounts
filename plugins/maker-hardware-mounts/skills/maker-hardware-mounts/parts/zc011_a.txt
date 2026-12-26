@@ -1,0 +1,87 @@
+=== facts.json ===
+{
+ "code": "ZC011-A",
+ "name": "Vacuum Fan Motor",
+ "category": "Motors and motion",
+ "about": "The brushless fan stands on three legs, 14.1 mm from the middle. Each leg has a 3.3 mm pin that goes into its hole; a BT2x5 screw from the other side goes through 1.2 mm of wall into the pin. In a wall thicker than 3.6 mm the holes widen for the screw heads. The rubber collar, 48.8 mm wide, seals against the tube around it: make that tube 48.4 mm wide where it touches the collar. The fan stands 48.3 mm high and sucks air in at the top. It takes three wires from the board ZC011-B. Leave air a wide way out behind it.",
+ "files": {"cut": {"part": "zc011_a_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "ZC011", "name": "Handheld Vacuum Cleaner Kit", "part": "zc011_a", "page": "https://us.store.bambulab.com/products/handheld-vacuum-cleaner-kit"}],
+ "outline_mm": {"x": [-24.4, 24.4], "y": [-24.4, 24.4], "z": [-2.2, 48.3]}
+}
+=== zc011_a_cut.part.txt ===
+partdown 3
+// ZC011-A Vacuum Fan Motor: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC011-A hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-2.4 mm) { shape = circle(d: 3.5 mm + fit, center: [-8.55 mm, 11.21 mm]) }
+  body_2 = extrude(outline_1, 2.9 mm)
+  sketch outline_3 on xy(-3.7 mm) { shape = circle(d: 2.4 mm + fit, center: [-8.55 mm, 11.21 mm]) }
+  body_4 = extrude(outline_3, 2 mm)
+  sketch outline_5 on xy(-23.6 mm) { shape = circle(d: 5 mm + fit, center: [-8.55 mm, 11.21 mm]) }
+  body_6 = extrude(outline_5, 20 mm)
+  sketch outline_7 on xy(-2.4 mm) { shape = circle(d: 3.5 mm + fit, center: [-5.43 mm, -13.01 mm]) }
+  body_8 = extrude(outline_7, 2.9 mm)
+  sketch outline_9 on xy(-3.7 mm) { shape = circle(d: 2.4 mm + fit, center: [-5.43 mm, -13.01 mm]) }
+  body_10 = extrude(outline_9, 2 mm)
+  sketch outline_11 on xy(-23.6 mm) { shape = circle(d: 5 mm + fit, center: [-5.43 mm, -13.01 mm]) }
+  body_12 = extrude(outline_11, 20 mm)
+  sketch outline_13 on xy(-2.4 mm) { shape = circle(d: 3.5 mm + fit, center: [13.99 mm, 1.8 mm]) }
+  body_14 = extrude(outline_13, 2.9 mm)
+  sketch outline_15 on xy(-3.7 mm) { shape = circle(d: 2.4 mm + fit, center: [13.99 mm, 1.8 mm]) }
+  body_16 = extrude(outline_15, 2 mm)
+  sketch outline_17 on xy(-23.6 mm) { shape = circle(d: 5 mm + fit, center: [13.99 mm, 1.8 mm]) }
+  body_18 = extrude(outline_17, 20 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc011_a.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC011-A Vacuum Fan Motor" {
+  bought
+  designation "Bambu Lab ZC011-A Vacuum Fan Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(18.2 mm) { shape = circle(d: 48.8 mm) }
+  body_2 = extrude(outline_1, 23.2 mm)
+  sketch section_3 on xz { shape = polygon([[0, 41.3 mm], [24.4 mm, 41.3 mm], [20.5 mm, 45.9 mm], [0, 45.9 mm]]) }
+  body_4 = revolve(section_3, axis: y)
+  sketch outline_5 on xy(45.7 mm) { shape = circle(d: 27 mm) }
+  body_6 = extrude(outline_5, 2.6 mm)
+  sketch outline_7 on xy(3 mm) { shape = circle(d: 30 mm) }
+  body_8 = extrude(outline_7, 16 mm)
+  sketch outline_9 on xy(11.3 mm) { shape = circle(d: 36 mm) }
+  body_10 = extrude(outline_9, 7 mm)
+  sketch outline_11 on xy(-2.2 mm) { shape = circle(d: 3.3 mm, center: [-8.55 mm, 11.21 mm]) }
+  body_12 = extrude(outline_11, 3 mm)
+  sketch outline_13 on xy { shape = circle(d: 6 mm, center: [-8.55 mm, 11.21 mm]) }
+  body_14 = extrude(outline_13, 8 mm)
+  sketch outline_15 on xy(3.5 mm) { shape = polygon([[-6.105 mm, 12.951 mm], [-10.876 mm, 9.312 mm], [-3.598 mm, -0.229 mm], [1.172 mm, 3.41 mm]]) }
+  body_16 = extrude(outline_15, 4 mm)
+  sketch outline_17 on xy(-2.2 mm) { shape = circle(d: 3.3 mm, center: [-5.43 mm, -13.01 mm]) }
+  body_18 = extrude(outline_17, 3 mm)
+  sketch outline_19 on xy { shape = circle(d: 6 mm, center: [-5.43 mm, -13.01 mm]) }
+  body_20 = extrude(outline_19, 8 mm)
+  sketch outline_21 on xy(3.5 mm) { shape = polygon([[-8.161 mm, -11.764 mm], [-2.624 mm, -14.075 mm], [1.998 mm, -3.001 mm], [-3.539 mm, -0.69 mm]]) }
+  body_22 = extrude(outline_21, 4 mm)
+  sketch outline_23 on xy(-2.2 mm) { shape = circle(d: 3.3 mm, center: [13.99 mm, 1.8 mm]) }
+  body_24 = extrude(outline_23, 3 mm)
+  sketch outline_25 on xy { shape = circle(d: 6 mm, center: [13.99 mm, 1.8 mm]) }
+  body_26 = extrude(outline_25, 8 mm)
+  sketch outline_27 on xy(3.5 mm) { shape = polygon([[14.268 mm, -1.189 mm], [13.503 mm, 4.762 mm], [1.601 mm, 3.231 mm], [2.366 mm, -2.72 mm]]) }
+  body_28 = extrude(outline_27, 4 mm)
+  color body_6 "#6b7078"
+  color body_8 "#33363d"
+  color body_12 "#33363d"
+  color body_14 "#33363d"
+  color body_16 "#33363d"
+  color body_18 "#33363d"
+  color body_20 "#33363d"
+  color body_22 "#33363d"
+  color body_24 "#33363d"
+  color body_26 "#33363d"
+  color body_28 "#33363d"
+  color body_10 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

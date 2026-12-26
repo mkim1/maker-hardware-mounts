@@ -1,0 +1,138 @@
+=== facts.json ===
+{
+ "code": "XA009",
+ "name": "Single-Axis Joystick",
+ "category": "Boards and modules",
+ "about": "2 x BT2x6 screws. Board sits 6 mm up.",
+ "files": {"mount": {"part": "xa009_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "XA009", "name": "Single-Axis Joystick", "part": "xa009", "pack": 1, "page": "https://us.store.bambulab.com/products/single-axis-joystick-module-with-3pin-sh1-0-connector-1pcs"}],
+ "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": true},
+ "board_height_mm": 6.0,
+ "board_thickness_mm": 1.7,
+ "outline_mm": {"x": [-17.0, 17.0], "y": [-11.0, 16.0], "z": [2.91, 26.05]},
+ "what_is_where_mm": ["socket (ivory): x -2.7..2.7, y 11.6..16, z 2.9..6", "plastic: x -7.4..9.2, y -6.5..6.5, z 4..8.3", "gold: x -17..17, y -3..3, z 6..7.7", "board (black): x -13.6..13.6, y -11..16, z 6..7.7", "teal: x 6.7..10.5, y -5.4..5.4, z 8.3..18.6", "nickel: x -7.4..6.7, y -7.4..7.4, z 8.3..18.6", "steel: x -0.9..0.9, y -0.6..0.6, z 18.6..26.1"],
+ "connectors": [{"frame": "socket_1", "kind": "SH1.0, 3 pins", "at": [0.0, 16.0, 4.48], "faces": "+y"}],
+ "one_piece": "It arrives assembled: the stick is part of it. Show it as one piece and add it in one step."
+}
+=== xa009_mount.part.txt ===
+partdown 3
+// XA009 Single-Axis Joystick. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "XA009 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param seat = 6 mm in 6..36 mm "Board height above the surface"
+  param post_d = 6 mm in 5..8 mm "Post width"
+  param thread_d = 1.8 mm in 1.5..2.4 mm "Thread hole"
+  let screws = [[-14 mm, 0], [14 mm, 0]]
+  sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
+  posts = extrude(post_outline, seat + 1 mm)
+  // BT2x6 self-tapping screws cut their own thread here.
+  sketch thread_outline on xy(seat) { holes = repeat(circle(d: thread_d), at: screws) }
+  thread_holes = cut(thread_outline, depth: 5.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== xa009.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "XA009 Single-Axis Joystick" {
+  bought
+  designation "Bambu Lab XA009 Single-Axis Joystick"
+  material "Circuit board" (density: 1850 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(3.95 mm) { shape = rect(1.76 mm, 1.644 mm, center: [5.384 mm, -5.674 mm]) }
+  body_2 = extrude(outline_1, 4.35 mm)
+  sketch outline_3 on xy(3.95 mm) { shape = rect(1.76 mm, 1.652 mm, center: [5.384 mm, 5.678 mm]) }
+  body_4 = extrude(outline_3, 4.35 mm)
+  sketch outline_5 on xy(3.95 mm) { shape = rect(1.764 mm, 1.644 mm, center: [-5.378 mm, -5.674 mm]) }
+  body_6 = extrude(outline_5, 4.35 mm)
+  sketch outline_7 on xy(3.95 mm) { shape = rect(1.764 mm, 1.652 mm, center: [-5.378 mm, 5.678 mm]) }
+  body_8 = extrude(outline_7, 4.35 mm)
+  sketch outline_9 on xy(7.65 mm) { shape = polygon([[-7.392 mm, 4.68 mm], [-7.392 mm, -4.676 mm], [-0.668 mm, -5.48 mm], [-0.66 mm, -4.796 mm], [0.664 mm, -4.796 mm], [0.668 mm, -5.48 mm], [7.392 mm, -4.676 mm], [7.392 mm, -3.508 mm], [5.976 mm, -3.508 mm], [5.64 mm, -3.284 mm], [6.504 mm, -3.396 mm], [6.504 mm, 3.4 mm], [5.616 mm, 3.176 mm], [5.972 mm, 3.512 mm], [7.392 mm, 3.512 mm], [7.392 mm, 4.68 mm], [0.668 mm, 5.48 mm], [0.664 mm, 4.804 mm], [-0.66 mm, 4.804 mm], [-0.664 mm, 5.484 mm]]) }
+  body_10 = extrude(outline_9, 0.65 mm)
+  sketch outline_11 on xy(7.65 mm) { shape = rect(1.548 mm, 9.564 mm, center: [8.426 mm, 0.002 mm]) }
+  body_12 = extrude(outline_11, 0.65 mm)
+  sketch outline_13 on xy(8.3 mm) { shape = polygon([[7.4 mm, 4.696 mm], [6.7 mm, 5.396 mm], [6.7 mm, 4.112 mm]]) }
+  body_14 = extrude(outline_13, 1.15 mm)
+  sketch outline_15 on xy(8.3 mm) { shape = polygon([[7.4 mm, -4.696 mm], [6.7 mm, -4.11 mm], [6.7 mm, -5.395 mm]]) }
+  body_16 = extrude(outline_15, 1.15 mm)
+  sketch outline_17 on xy(8.3 mm) { shape = polygon([[-4.696 mm, 7.4 mm], [-7.396 mm, 4.696 mm], [-7.396 mm, -4.696 mm], [-4.696 mm, -7.396 mm], [-3.5 mm, -5.972 mm], [3.504 mm, -5.972 mm], [4.696 mm, -7.396 mm], [6.7 mm, -5.395 mm], [6.7 mm, -4.11 mm], [5.972 mm, -3.5 mm], [5.972 mm, 3.504 mm], [6.7 mm, 4.112 mm], [6.7 mm, 5.396 mm], [4.696 mm, 7.4 mm], [3.504 mm, 5.972 mm], [-3.5 mm, 5.972 mm]]) }
+  body_18 = extrude(outline_17, 1.15 mm)
+  sketch outline_19 on xy(8.3 mm) { shape = polygon([[7.652 mm, -4.796 mm], [9.2 mm, -4.796 mm], [9.2 mm, 4.804 mm], [7.652 mm, 4.804 mm]]) }
+  body_20 = extrude(outline_19, 1.15 mm)
+  sketch outline_21 on xy(9.45 mm) { shape = polygon([[9.2 mm, 4.804 mm], [6.7 mm, 4.804 mm], [6.7 mm, -4.796 mm], [9.2 mm, -4.796 mm], [8.404 mm, -1.064 mm], [10.544 mm, 0.46 mm], [8.652 mm, 0.496 mm], [9.592 mm, 0.952 mm], [8.404 mm, 1.076 mm]]) }
+  body_22 = extrude(outline_21, 3.04 mm)
+  sketch outline_23 on xy(9.45 mm) { shape = polygon([[-7.332 mm, 2.084 mm], [-6.296 mm, -6.496 mm], [6.304 mm, -6.496 mm], [6.304 mm, -4.796 mm], [6.7 mm, -4.796 mm], [6.7 mm, 4.804 mm], [6.304 mm, 4.804 mm], [6.304 mm, 6.504 mm], [-6.296 mm, 6.504 mm], [-6.296 mm, 2.084 mm]]) }
+  body_24 = extrude(outline_23, 3.04 mm)
+  sketch outline_25 on xy(12.49 mm) { shape = polygon([[9.2 mm, 4.804 mm], [6.7 mm, 4.804 mm], [6.7 mm, -4.796 mm], [9.2 mm, -4.796 mm], [9.2 mm, -1.744 mm], [8.404 mm, -1.6 mm], [9.652 mm, -0.952 mm], [6.704 mm, -0.496 mm], [7.304 mm, 0.404 mm], [6.704 mm, 0.504 mm], [9.652 mm, 0.952 mm], [8.404 mm, 1.6 mm], [9.2 mm, 1.748 mm]]) }
+  body_26 = extrude(outline_25, 5.66 mm)
+  sketch outline_27 on xy(12.49 mm) { shape = polygon([[-6.296 mm, 6.504 mm], [-6.496 mm, 1.168 mm], [-7.348 mm, 1.168 mm], [-7.348 mm, -1.164 mm], [-6.496 mm, -1.164 mm], [-6.296 mm, -6.496 mm], [6.304 mm, -6.496 mm], [6.304 mm, -4.796 mm], [6.7 mm, -4.796 mm], [6.7 mm, 4.804 mm], [6.304 mm, 4.804 mm], [6.304 mm, 6.504 mm]]) }
+  body_28 = extrude(outline_27, 5.66 mm)
+  sketch outline_29 on xy(18.15 mm) { shape = polygon([[-5.836 mm, -6.432 mm], [-4.748 mm, -6.432 mm], [-4.748 mm, -5.748 mm], [2.752 mm, -6.432 mm], [2.752 mm, -5.748 mm], [4.752 mm, -5.748 mm], [4.752 mm, -6.432 mm], [5.84 mm, -6.432 mm], [6.436 mm, 2.752 mm], [5.752 mm, 2.752 mm], [5.752 mm, 4.752 mm], [6.436 mm, 5.728 mm], [5.84 mm, 6.436 mm], [-5.84 mm, 6.436 mm]]) }
+  body_30 = extrude(outline_29, 0.49 mm)
+  sketch outline_31 on xy(18.15 mm) { shape = rect(2.5 mm, 7.064 mm, center: [7.95 mm, 0]) }
+  body_32 = extrude(outline_31, 0.49 mm)
+  sketch outline_33 on xy(18.15 mm) { shape = rect(0.196 mm, 7.064 mm, center: [6.602 mm, 0]) }
+  body_34 = extrude(outline_33, 0.49 mm)
+  sketch outline_35 on xy(18.64 mm) { shape = rect(1.852 mm, 1.151 mm) }
+  body_36 = extrude(outline_35, 7.41 mm)
+  sketch outline_37 on xy(6 mm) { shape = polygon([[-15.664 mm, 2.496 mm], [-17 mm, 0.012 mm], [-15.624 mm, -2.52 mm], [-13.476 mm, -2.967 mm], [-13.057 mm, -2.901 mm], [-12.207 mm, -2.468 mm], [-11.532 mm, -1.793 mm], [-11.099 mm, -0.943 mm], [-10.95 mm, 0], [-11.099 mm, 0.943 mm], [-11.532 mm, 1.793 mm], [-12.207 mm, 2.468 mm], [-13.057 mm, 2.901 mm], [-13.632 mm, 2.992 mm]]) }
+  body_38 = extrude(outline_37, 1.7 mm)
+  sketch outline_39 on xy(6 mm) { shape = polygon([[15.66 mm, 2.5 mm], [13.637 mm, 2.993 mm], [13.057 mm, 2.901 mm], [12.207 mm, 2.468 mm], [11.532 mm, 1.793 mm], [11.099 mm, 0.943 mm], [10.95 mm, 0], [11.099 mm, -0.943 mm], [11.532 mm, -1.793 mm], [12.207 mm, -2.468 mm], [13.057 mm, -2.901 mm], [13.457 mm, -2.964 mm], [15.676 mm, -2.492 mm], [17 mm, 0]]) }
+  body_40 = extrude(outline_39, 1.7 mm)
+  sketch outline_41 on xy(6 mm) { shape = polygon([[-10.556 mm, 15.832 mm], [-11.072 mm, 3.616 mm], [-13.632 mm, 2.992 mm], [-13.057 mm, 2.901 mm], [-12.207 mm, 2.468 mm], [-11.532 mm, 1.793 mm], [-11.099 mm, 0.943 mm], [-10.95 mm, 0], [-11.099 mm, -0.943 mm], [-11.532 mm, -1.793 mm], [-12.207 mm, -2.468 mm], [-13.057 mm, -2.901 mm], [-13.476 mm, -2.967 mm], [-11.164 mm, -3.448 mm], [-10.984 mm, -10.192 mm], [-10.028 mm, -11 mm], [10.376 mm, -10.928 mm], [10.988 mm, -10.172 mm], [11.164 mm, -3.452 mm], [13.457 mm, -2.964 mm], [13.057 mm, -2.901 mm], [12.207 mm, -2.468 mm], [11.532 mm, -1.793 mm], [11.099 mm, -0.943 mm], [10.95 mm, 0], [11.099 mm, 0.943 mm], [11.532 mm, 1.793 mm], [12.207 mm, 2.468 mm], [13.057 mm, 2.901 mm], [13.637 mm, 2.993 mm], [11.076 mm, 3.616 mm], [11.004 mm, 15.004 mm], [10.004 mm, 16 mm]]) }
+  body_42 = extrude(outline_41, 1.7 mm)
+  sketch outline_43 on xy(2.91 mm) { shape = rect(5.348 mm, 3.804 mm, center: [0, 14.1 mm]) }
+  body_44 = extrude(outline_43, 0.52 mm)
+  sketch outline_45 on xy(3.43 mm) { shape = polygon([[-2.674 mm, 12.25 mm], [-2.233 mm, 12.232 mm], [-2.226 mm, 11.598 mm], [1.126 mm, 11.834 mm], [2.226 mm, 11.598 mm], [2.233 mm, 12.232 mm], [2.674 mm, 12.25 mm], [2.674 mm, 16.002 mm], [1.802 mm, 15.851 mm], [1.784 mm, 13.105 mm], [-1.762 mm, 13.098 mm], [-1.798 mm, 15.848 mm], [-2.674 mm, 16.002 mm]]) }
+  body_46 = extrude(outline_45, 0.3 mm)
+  sketch outline_47 on xy(3.73 mm) { shape = polygon([[-2.674 mm, 12.25 mm], [-2.226 mm, 12.25 mm], [-2.226 mm, 11.598 mm], [2.226 mm, 11.598 mm], [2.226 mm, 12.25 mm], [2.674 mm, 12.25 mm], [2.674 mm, 16.002 mm], [2.202 mm, 15.951 mm], [2.226 mm, 12.502 mm], [1.974 mm, 13.098 mm], [1.102 mm, 13.098 mm], [1.058 mm, 14.85 mm], [0.902 mm, 13.098 mm], [0.102 mm, 13.098 mm], [-0.058 mm, 14.85 mm], [-0.102 mm, 13.098 mm], [-0.902 mm, 13.098 mm], [-1.058 mm, 14.85 mm], [-1.102 mm, 13.098 mm], [-1.974 mm, 13.098 mm], [-2.226 mm, 12.502 mm], [-2.2 mm, 15.95 mm], [-2.674 mm, 16.002 mm]]) }
+  body_48 = extrude(outline_47, 0.7 mm)
+  sketch outline_49 on xy(4.43 mm) { shape = polygon([[-2.674 mm, 12.25 mm], [-2.235 mm, 12.235 mm], [-2.226 mm, 11.698 mm], [2.226 mm, 11.698 mm], [2.235 mm, 12.235 mm], [2.674 mm, 12.25 mm], [2.674 mm, 16.002 mm], [1.798 mm, 15.848 mm], [1.784 mm, 13.105 mm], [-1.762 mm, 13.098 mm], [-1.798 mm, 15.848 mm], [-2.674 mm, 16.002 mm]]) }
+  body_50 = extrude(outline_49, 1.07 mm)
+  sketch outline_51 on xy(5.5 mm) { shape = polygon([[-2.674 mm, 12.25 mm], [-2.235 mm, 12.235 mm], [-2.226 mm, 11.698 mm], [2.226 mm, 11.698 mm], [2.235 mm, 12.235 mm], [2.674 mm, 12.25 mm], [2.674 mm, 16.002 mm], [-2.674 mm, 16.002 mm]]) }
+  body_52 = extrude(outline_51, 0.3 mm)
+  sketch outline_53 on xy(5.8 mm) { shape = polygon([[-2.224 mm, 14.128 mm], [-1.972 mm, 14.092 mm], [-1.972 mm, 12.196 mm], [1.976 mm, 12.196 mm], [2.228 mm, 15.952 mm], [-2.224 mm, 15.952 mm]]) }
+  body_54 = extrude(outline_53, 0.25 mm)
+  sketch outline_55 on xy(9.5 mm) { shape = rect(1.496 mm, 1.844 mm, center: [7.25 mm, 0]) }
+  body_56 = extrude(outline_55, 0.23 mm)
+  sketch outline_57 on xy(9.73 mm) { shape = rect(1.496 mm, 3.276 mm, center: [7.25 mm, 0]) }
+  body_58 = extrude(outline_57, 0.22 mm)
+  sketch outline_59 on xy(12.25 mm) { shape = rect(0.2 mm, 3 mm, center: [6.4 mm, 0]) }
+  body_60 = extrude(outline_59, 3 mm)
+  sketch outline_61 on xy(30 mm) { shape = circle(d: 2.4 mm, center: [-14 mm, 0]) }
+  cut_62 = cut(outline_61, depth: 60 mm)
+  sketch outline_63 on xy(30 mm) { shape = circle(d: 2.4 mm, center: [14 mm, 0]) }
+  cut_64 = cut(outline_63, depth: 60 mm)
+  color body_2 "#6b7078"
+  color body_4 "#6b7078"
+  color body_6 "#6b7078"
+  color body_8 "#6b7078"
+  color body_10 "#6b7078"
+  color body_12 "#6b7078"
+  color body_56 "#6b7078"
+  color body_58 "#6b7078"
+  color body_60 "#6b7078"
+  color body_14 "#1fc4b4"
+  color body_16 "#1fc4b4"
+  color body_20 "#1fc4b4"
+  color body_22 "#1fc4b4"
+  color body_26 "#1fc4b4"
+  color body_32 "#1fc4b4"
+  color body_36 "#9ea3aa"
+  color body_38 "#c9a24b"
+  color body_40 "#c9a24b"
+  color body_42 "#1f2127"
+  color body_44 "#efe6cf"
+  color body_46 "#efe6cf"
+  color body_48 "#efe6cf"
+  color body_50 "#efe6cf"
+  color body_52 "#efe6cf"
+  color body_54 "#efe6cf"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-14 mm, 0, 7.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [14 mm, 0, 7.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame socket_1 = place(origin: [0, 16 mm, 4.48 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame screws = axis(cut_62 + cut_64, at: body_38.end)
+}

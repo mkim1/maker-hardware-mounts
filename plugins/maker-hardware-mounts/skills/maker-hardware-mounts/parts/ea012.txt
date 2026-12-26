@@ -1,0 +1,42 @@
+=== facts.json ===
+{
+ "code": "EA012",
+ "name": "4x13x5 bearing",
+ "category": "Bearings, bushings and balls",
+ "about": "Press-fit pocket 5 mm deep with 6 crush ribs. The ribs start loose at the mouth and tighten to 0.25 mm under size at the floor. The param `squeeze` sets how hard the ribs press. The 9.6 mm hole behind clears the inner ring.",
+ "files": {"cut": {"part": "ea012_cut", "use": "press-fit pocket", "tested": false}},
+ "buy": [{"id": "EA012", "name": "4x13x5 bearing", "part": "ea012", "pack": 6, "page": "https://us.store.bambulab.com/products/micro-steel-deep-groove-ball-bearings"}],
+ "outline_mm": {"x": [-6.5, 6.5], "y": [-6.5, 6.5], "z": [-5.0, 0.0]}
+}
+=== ea012_cut.part.txt ===
+partdown 3
+// 4x13x5 bearing: tapered pocket with 6 crush ribs.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into. Print with 4 walls.
+part "EA012 press-fit pocket" {
+  material "PLA"
+  param squeeze = 0.25 mm in 0..0.55 mm "Rib squeeze at the floor, across"
+  sketch pocket_section on xz { shape = polygon([[0, -15 mm], [4.8 mm, -15 mm], [4.8 mm, -5 mm], [6.65 mm, -5 mm], [6.75 mm, -0.6 mm], [7.85 mm, 0.5 mm], [0, 0.5 mm]]) }
+  pocket = revolve(pocket_section, axis: y)
+  // Crush ribs: they clear the part by 0.05 mm at the mouth and squeeze it at the floor.
+  let drop = 4.4 mm
+  let low = 7.1 mm - squeeze / 2 - (squeeze / 2 + 0.05 mm) * 0.3 mm / drop
+  sketch rib_top on xy(-0.6 mm) { shape = circle(d: 1.2 mm, center: [7.15 mm, 0]) }
+  sketch rib_foot on xy(-5.3 mm) { shape = circle(d: 1.2 mm, center: [low, 0]) }
+  rib = cut(loft: [rib_foot, rib_top])
+  ribs = spin(rib, count: 6, about: z)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ea012.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "EA012 4x13x5 bearing" {
+  bought
+  designation "Bambu Lab EA012 4x13x5 bearing"
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 13 mm) }
+  body_2 = extrude(outline_1, 5 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 4 mm) }
+  cut_4 = cut(outline_3, depth: 7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

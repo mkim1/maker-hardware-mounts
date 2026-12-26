@@ -1,0 +1,49 @@
+=== facts.json ===
+{
+ "code": "MH001-B",
+ "name": "LED Lamp Kit Cable Switch",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.2 mm clearance each side. The switch in the cable of the lamp puck, button up. The cable runs through at both ends. It is 45 mm long and stays at its place: 705 mm from the puck. A drop of glue or a lid holds it. Skip this pocket if the switch may hang free.",
+ "files": {"mount": {"part": "mh001_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "MH001", "name": "LED Lamp Kit (1PCS)", "part": "mh001_b", "pack": 1, "page": "https://us.store.bambulab.com/products/led-lamp-kit-001"}],
+ "outline_mm": {"x": [-7.9, 7.9], "y": [-22.5, 22.5], "z": [1.6, 16.1]}
+}
+=== mh001_b_mount.part.txt ===
+partdown 3
+// MH001-B LED Lamp Kit Cable Switch. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "MH001-B mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-10.193 mm, -10.003 mm], [-9.795 mm, -21.142 mm], [-9.183 mm, -22.512 mm], [-7.807 mm, -23.836 mm], [-7.092 mm, -24.279 mm], [-5.122 mm, -24.862 mm], [4.49 mm, -24.907 mm], [6.922 mm, -24.338 mm], [7.823 mm, -23.822 mm], [9.23 mm, -22.423 mm], [9.819 mm, -21.051 mm], [10.304 mm, -0.085 mm], [9.819 mm, 21.051 mm], [9.23 mm, 22.423 mm], [7.823 mm, 23.822 mm], [6.922 mm, 24.338 mm], [4.49 mm, 24.907 mm], [-5.122 mm, 24.862 mm], [-7.092 mm, 24.279 mm], [-7.807 mm, 23.836 mm], [-9.183 mm, 22.512 mm], [-9.795 mm, 21.142 mm], [-10.196 mm, 9.876 mm]]) }
+  body_2 = extrude(outline_1, 12.1 mm)
+  sketch outline_3 on xy(11.6 mm) { shape = offset(polygon([[-8.194 mm, -9.932 mm], [-7.796 mm, -21.071 mm], [-6.42 mm, -22.395 mm], [-5.113 mm, -22.862 mm], [4.499 mm, -22.907 mm], [6.413 mm, -22.404 mm], [7.82 mm, -21.005 mm], [8.305 mm, -0.039 mm], [7.82 mm, 21.005 mm], [6.413 mm, 22.404 mm], [4.499 mm, 22.907 mm], [-5.113 mm, 22.862 mm], [-6.42 mm, 22.395 mm], [-7.796 mm, 21.071 mm], [-8.197 mm, 9.805 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 10 mm)
+  sketch outline_5 on xy(11.6 mm) { shape = rect(3.8 mm + fit, 53.2 mm + fit) }
+  cut_6 = cut(outline_5, depth: 6.6 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== mh001_b.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "MH001-B LED Lamp Kit Cable Switch" {
+  bought
+  designation "Bambu Lab MH001-B LED Lamp Kit Cable Switch"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f3f3f0"
+  sketch outline_1 on xy(1.6 mm) { shape = polygon([[-7.9 mm, 0.042 mm], [-7.792 mm, -9.847 mm], [-7.398 mm, -20.899 mm], [-6.195 mm, -22.048 mm], [-5.115 mm, -22.447 mm], [5.078 mm, -22.449 mm], [6.191 mm, -22.05 mm], [7.094 mm, -21.3 mm], [7.421 mm, -20.751 mm], [7.793 mm, -9.798 mm], [7.9 mm, -0.038 mm], [7.792 mm, 9.844 mm], [7.421 mm, 20.752 mm], [7.094 mm, 21.3 mm], [6.19 mm, 22.05 mm], [5.113 mm, 22.448 mm], [4.537 mm, 22.47 mm], [-5.115 mm, 22.447 mm], [-6.195 mm, 22.048 mm], [-7.398 mm, 20.899 mm], [-7.793 mm, 9.798 mm]]) }
+  body_2 = extrude(outline_1, 2.51 mm)
+  sketch outline_3 on xy(4.1 mm) { shape = polygon([[-7.9 mm, -0.042 mm], [-7.79 mm, -9.924 mm], [-7.398 mm, -20.899 mm], [-6.211 mm, -22.041 mm], [-5.042 mm, -22.458 mm], [4.454 mm, -22.503 mm], [5.613 mm, -22.315 mm], [6.203 mm, -22.046 mm], [7.051 mm, -21.352 mm], [7.42 mm, -20.844 mm], [7.793 mm, -9.798 mm], [7.9 mm, -0.038 mm], [7.79 mm, 9.921 mm], [7.42 mm, 20.844 mm], [7.051 mm, 21.352 mm], [6.203 mm, 22.046 mm], [5.613 mm, 22.315 mm], [4.454 mm, 22.503 mm], [-5.042 mm, 22.458 mm], [-6.211 mm, 22.041 mm], [-7.398 mm, 20.899 mm], [-7.793 mm, 9.798 mm]]) }
+  body_4 = extrude(outline_3, 2.51 mm)
+  sketch outline_5 on xy(6.6 mm) { shape = polygon([[-7.9 mm, -0.042 mm], [-7.79 mm, -9.924 mm], [-7.398 mm, -20.899 mm], [-6.211 mm, -22.041 mm], [-5.042 mm, -22.458 mm], [4.454 mm, -22.503 mm], [5.613 mm, -22.315 mm], [6.203 mm, -22.046 mm], [7.051 mm, -21.352 mm], [7.42 mm, -20.844 mm], [7.793 mm, -9.798 mm], [7.9 mm, -0.038 mm], [7.79 mm, 9.921 mm], [7.42 mm, 20.844 mm], [7.051 mm, 21.352 mm], [6.203 mm, 22.046 mm], [5.613 mm, 22.315 mm], [4.454 mm, 22.503 mm], [-5.042 mm, 22.458 mm], [-6.211 mm, 22.041 mm], [-7.398 mm, 20.899 mm], [-7.793 mm, 9.798 mm]]) }
+  body_6 = extrude(outline_5, 2.51 mm)
+  sketch outline_7 on xy(9.1 mm) { shape = polygon([[-7.9 mm, -0.042 mm], [-7.79 mm, -9.924 mm], [-7.398 mm, -20.899 mm], [-6.211 mm, -22.041 mm], [-5.042 mm, -22.458 mm], [4.454 mm, -22.503 mm], [5.613 mm, -22.315 mm], [6.203 mm, -22.046 mm], [7.051 mm, -21.352 mm], [7.42 mm, -20.844 mm], [7.793 mm, -9.798 mm], [7.9 mm, -0.038 mm], [7.79 mm, 9.921 mm], [7.42 mm, 20.844 mm], [7.051 mm, 21.352 mm], [6.203 mm, 22.046 mm], [5.613 mm, 22.315 mm], [4.454 mm, 22.503 mm], [-5.042 mm, 22.458 mm], [-6.211 mm, 22.041 mm], [-7.398 mm, 20.899 mm], [-7.793 mm, 9.798 mm]]) }
+  body_8 = extrude(outline_7, 2.51 mm)
+  sketch outline_9 on xy(11.6 mm) { shape = polygon([[-7.81 mm, -9.879 mm], [-7.478 mm, -19.236 mm], [-6.576 mm, -19.324 mm], [-5.932 mm, -19.61 mm], [-4.439 mm, -20.886 mm], [4.438 mm, -20.886 mm], [5.937 mm, -19.551 mm], [7.477 mm, -19.238 mm], [7.814 mm, -9.849 mm], [7.902 mm, 0.087 mm], [7.813 mm, 9.897 mm], [7.477 mm, 19.238 mm], [6.576 mm, 19.324 mm], [5.932 mm, 19.61 mm], [4.439 mm, 20.886 mm], [-4.438 mm, 20.886 mm], [-5.923 mm, 19.56 mm], [-6.562 mm, 19.326 mm], [-6.908 mm, 18.879 mm], [-7.48 mm, 19.142 mm], [-7.813 mm, 9.851 mm]]) }
+  body_10 = extrude(outline_9, 2.5 mm)
+  sketch outline_11 on xy(14 mm) { shape = circle(d: 5.4 mm) }
+  body_12 = extrude(outline_11, 2.1 mm)
+  color body_12 "#e4e9ee"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

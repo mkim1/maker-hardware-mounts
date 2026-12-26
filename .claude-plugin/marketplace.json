@@ -1,0 +1,19 @@
+{
+  "name": "maker-hardware-mounts",
+  "owner": {
+    "name": "mkim1",
+    "url": "https://github.com/mkim1"
+  },
+  "metadata": {
+    "description": "Mounts, holes and look-alike models for Maker's Supply hardware, with tested fits, store IDs, pack sizes and wire lengths, for designing 3D prints."
+  },
+  "plugins": [
+    {
+      "name": "maker-hardware-mounts",
+      "source": "./plugins/maker-hardware-mounts",
+      "description": "Mounts, holes and look-alike models for Maker's Supply hardware, with tested fits, store IDs, pack sizes and wire lengths, for designing 3D prints.",
+      "version": "0.4.0",
+      "license": "MIT"
+    }
+  ]
+}

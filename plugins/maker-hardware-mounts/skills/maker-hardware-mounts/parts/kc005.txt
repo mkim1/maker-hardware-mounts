@@ -1,0 +1,50 @@
+=== facts.json ===
+{
+ "code": "KC005",
+ "name": "Single LED Magnetic Switch Light",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.2 mm clearance each side.",
+ "files": {"mount": {"part": "kc005_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KC005", "name": "Single LED Magnetic Switch Light", "part": "kc005", "page": "https://us.store.bambulab.com/products/single-led-magnetic-control-switch-light"}],
+ "outline_mm": {"x": [-3.89, 3.89], "y": [-3.89, 3.89], "z": [1.6, 8.25]},
+ "what_is_where_mm": ["nickel: x -3.8..3.8, y -3.7..3.7, z 1.6..6.2", "nickel: x -3.4..3.4, y -3.4..3.4, z 1.9..4", "board_green: x -3.9..3.9, y -3.9..3.9, z 6.2..7.2", "black: x -0.8..0.9, y -3.5..3.7, z 7.2..8.2"]
+}
+=== kc005_mount.part.txt ===
+partdown 3
+// KC005 Single LED Magnetic Switch Light. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KC005 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-6.099 mm, 1.585 mm], [-6.099 mm, -1.372 mm], [-5.595 mm, -2.699 mm], [-5.279 mm, -2.865 mm], [-4.049 mm, -4.434 mm], [-3.418 mm, -4.931 mm], [-2.712 mm, -5.286 mm], [-2.575 mm, -5.536 mm], [-1.267 mm, -6.024 mm], [1.209 mm, -6.025 mm], [2.416 mm, -5.621 mm], [2.61 mm, -5.337 mm], [4.05 mm, -4.433 mm], [5.332 mm, -2.775 mm], [5.629 mm, -2.595 mm], [6.079 mm, -1.331 mm], [6.079 mm, 1.546 mm], [5.591 mm, 2.855 mm], [5.039 mm, 3.157 mm], [3.8 mm, 4.646 mm], [2.029 mm, 5.633 mm], [1.323 mm, 5.84 mm], [-0.859 mm, 5.929 mm], [-2.336 mm, 5.532 mm], [-3.059 mm, 5.168 mm], [-4.241 mm, 4.23 mm], [-5.004 mm, 3.214 mm], [-5.562 mm, 2.948 mm]]) }
+  body_2 = extrude(outline_1, 6.6 mm)
+  sketch outline_3 on xy(6.1 mm) { shape = offset(polygon([[-4.099 mm, 1.585 mm], [-4.099 mm, -1.372 mm], [-3.736 mm, -1.416 mm], [-3.523 mm, -1.955 mm], [-2.52 mm, -3.144 mm], [-1.305 mm, -3.755 mm], [-1.266 mm, -4.024 mm], [1.21 mm, -4.025 mm], [1.284 mm, -3.765 mm], [2.521 mm, -3.143 mm], [3.523 mm, -1.955 mm], [3.742 mm, -1.401 mm], [4.079 mm, -1.331 mm], [4.079 mm, 1.546 mm], [3.639 mm, 1.61 mm], [3.005 mm, 2.653 mm], [2.437 mm, 3.182 mm], [1.123 mm, 3.85 mm], [-0.34 mm, 3.997 mm], [-1.816 mm, 3.6 mm], [-2.999 mm, 2.663 mm], [-3.635 mm, 1.617 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 4.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kc005.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KC005 Single LED Magnetic Switch Light" {
+  bought
+  designation "Bambu Lab KC005 Single LED Magnetic Switch Light"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(1.6 mm) { shape = polygon([[-3.772 mm, 1.299 mm], [-3.772 mm, -1.1 mm], [-3.528 mm, -1.114 mm], [-2.296 mm, -2.904 mm], [-0.996 mm, -3.704 mm], [1.004 mm, -3.7 mm], [2.296 mm, -2.904 mm], [3.528 mm, -1.111 mm], [3.776 mm, -1.096 mm], [3.776 mm, 1.304 mm], [3.46 mm, 1.316 mm], [2.24 mm, 2.944 mm], [1.028 mm, 3.556 mm], [-0.352 mm, 3.684 mm], [-1.653 mm, 3.312 mm], [-2.748 mm, 2.48 mm], [-3.46 mm, 1.312 mm]]) }
+  body_2 = extrude(outline_1, 2.55 mm)
+  sketch outline_3 on xy(4.15 mm) { shape = circle(d: 6.878 mm) }
+  body_4 = extrude(outline_3, 2 mm)
+  sketch outline_5 on xy(6.15 mm) { shape = circle(d: 7.783 mm, center: [0, -0.001 mm]) }
+  body_6 = extrude(outline_5, 1.1 mm)
+  sketch outline_7 on xy(7.25 mm) { shape = rect(1.7 mm, 3 mm, center: [0.002 mm, -1.996 mm]) }
+  body_8 = extrude(outline_7, 1 mm)
+  sketch outline_9 on xy(7.25 mm) { shape = rect(1.5 mm, 3.004 mm, center: [0.002 mm, 2.202 mm]) }
+  body_10 = extrude(outline_9, 1 mm)
+  sketch outline_11 on xy(1.95 mm) { shape = circle(d: 6.878 mm) }
+  body_12 = extrude(outline_11, 2 mm)
+  color body_6 "#12804a"
+  color body_8 "#1d1e21"
+  color body_10 "#1d1e21"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

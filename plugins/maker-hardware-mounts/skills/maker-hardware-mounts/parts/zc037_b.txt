@@ -1,0 +1,39 @@
+=== facts.json ===
+{
+ "code": "ZC037-B",
+ "name": "Domed Watch Crystal 40.5 mm",
+ "category": "Motors and motion",
+ "about": "Seat in the front of the case: 40.7 mm wide and 1.5 mm deep, with a 37.5 mm opening behind it. The crystal is 40.5 mm wide with a 1.5 mm edge; its dome stands 3.5 mm above the case. Glue it with a thin line of clear glue that does not fog, for example UV glue or silicone; superglue leaves white haze.",
+ "files": {"cut": {"part": "zc037_b_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "ZC037", "name": "40.5mm Diameter Watch Movement Kit", "part": "zc037_b", "page": "https://us.store.bambulab.com/products/watch-movement-kit"}],
+ "outline_mm": {"x": [-20.25, 20.25], "y": [-20.25, 20.25], "z": [-1.5, 3.5]}
+}
+=== zc037_b_cut.part.txt ===
+partdown 3
+// ZC037-B Domed Watch Crystal 40.5 mm: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC037-B hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1.5 mm) { shape = circle(d: 40.7 mm + fit) }
+  body_2 = extrude(outline_1, 2 mm)
+  sketch outline_3 on xy(-31.4 mm) { shape = circle(d: 37.5 mm + fit) }
+  body_4 = extrude(outline_3, 30 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc037_b.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC037-B Domed Watch Crystal 40.5 mm" {
+  bought
+  designation "Bambu Lab ZC037-B Domed Watch Crystal 40.5 mm"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#e4e9ee"
+  sketch outline_1 on xy(-1.5 mm) { shape = circle(d: 40.5 mm) }
+  body_2 = extrude(outline_1, 1.5 mm)
+  sketch section_3 on xz { shape = polygon([[0, -0.05 mm], [19.05 mm, -0.05 mm], [18.25 mm, 2.15 mm], [0, 2.15 mm]]) }
+  body_4 = revolve(section_3, axis: y)
+  sketch section_5 on xz { shape = polygon([[0, 2.1 mm], [18.25 mm, 2.1 mm], [13.5 mm, 3.5 mm], [0, 3.5 mm]]) }
+  body_6 = revolve(section_5, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

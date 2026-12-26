@@ -1,0 +1,33 @@
+=== facts.json ===
+{
+ "code": "CD006",
+ "name": "35x45x1.5 rounded magnetic sticker",
+ "category": "Magnets",
+ "about": "Pocket 35.4 x 45.4 x 1.6 mm deep. Corners are left square because the listing gives no radius.",
+ "files": {"cut": {"part": "cd006_cut", "use": "glue socket", "tested": false}},
+ "buy": [{"id": "CD006", "name": "35x45x1.5 rounded magnetic sticker", "part": "cd006", "pack": 5, "page": "https://us.store.bambulab.com/products/rectangle-magnetic-stickers-with-round-corners"}],
+ "outline_mm": {"x": [-17.5, 17.5], "y": [-22.5, 22.5], "z": [-1.6, -0.1]}
+}
+=== cd006_cut.part.txt ===
+partdown 3
+// CD006 35x45x1.5 rounded magnetic sticker: glue.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "CD006 glue cutter" {
+  material "PLA"
+  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1.6 mm) { shape = offset(polygon([[17.7 mm, -22.7 mm], [17.7 mm, 22.7 mm], [-17.7 mm, 22.7 mm], [-17.7 mm, -22.7 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 2.1 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== cd006.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "CD006 35x45x1.5 rounded magnetic sticker" {
+  bought
+  designation "Bambu Lab CD006 35x45x1.5 rounded magnetic sticker"
+  material "NdFeB magnet" (density: 7500 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-1.6 mm) { shape = polygon([[17.5 mm, -22.5 mm], [17.5 mm, 22.5 mm], [-17.5 mm, 22.5 mm], [-17.5 mm, -22.5 mm]]) }
+  body_2 = extrude(outline_1, 1.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

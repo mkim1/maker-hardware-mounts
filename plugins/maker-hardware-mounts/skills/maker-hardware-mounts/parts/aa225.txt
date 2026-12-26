@@ -1,0 +1,66 @@
+=== facts.json ===
+{
+ "code": "AA225",
+ "name": "M6 SHCS",
+ "category": "Screws",
+ "about": "`_cut` is a pass-through with the head flush: 10.4 mm pocket 6.2 mm deep, 6.5 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. Set `reach` for the depth. Lengths sold: 35 mm.",
+ "files": {"cut": {"part": "aa225_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_inset": {"part": "aa225_cut_inset", "use": "the same, head 1 mm below the surface", "tested": false}, "cut_surface": {"part": "aa225_cut_surface", "use": "the same, head on top: clearance hole only", "tested": false}},
+ "buy": [{"id": "AA225", "name": "M6x35 Socket Head Cap Machine Screw-B", "size": "M6x35", "part": "aa225", "pack": 5, "page": "https://us.store.bambulab.com/products/m6-carbon-steel-socket-head-cap-machine-screws-shcs"}]
+}
+=== aa225_cut.part.txt ===
+partdown 3
+// AA225 M6 SHCS: flush.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AA225 flush cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-6.2 mm) { shape = circle(d: 10.4 mm + fit) }
+  body_2 = extrude(outline_1, 6.7 mm)
+  sketch outline_3 on xy { shape = circle(d: 6.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa225_cut_inset.part.txt ===
+partdown 3
+// AA225 M6 SHCS: inset.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AA225 inset cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-7.2 mm) { shape = circle(d: 10.4 mm + fit) }
+  body_2 = extrude(outline_1, 7.7 mm)
+  sketch outline_3 on xy { shape = circle(d: 6.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa225_cut_surface.part.txt ===
+partdown 3
+// AA225 M6 SHCS: surface.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AA225 surface cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 6.5 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa225.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA225 M6x35 Socket Head Cap Machine Screw-B" {
+  bought
+  designation "Bambu Lab AA225 M6x35 Socket Head Cap Machine Screw-B"
+  material "Steel" (density: 7850 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-35 mm) { shape = circle(d: 6 mm) }
+  body_2 = extrude(outline_1, 35 mm)
+  sketch outline_3 on xy { shape = circle(d: 10.2 mm) }
+  body_4 = extrude(outline_3, 6 mm)
+  sketch outline_5 on xy(6.5 mm) { shape = circle(d: 3.72 mm) }
+  cut_6 = cut(outline_5, depth: 1.22 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

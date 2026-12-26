@@ -1,0 +1,39 @@
+=== facts.json ===
+{
+ "code": "KA003",
+ "name": "White CCT COB LED Strip",
+ "category": "Lights and displays",
+ "about": "Channel for a 12 mm wide strip, 50 mm long. Stretch along Y. 5 m long, 24 V, 432 LEDs per meter, warm to cold white. A smooth line of light, so a diffuser is not needed. Width is from the store page; the height, about 2 mm with its glowing layer, is an estimate. Cut it only at the marks, every 16.7 cm. There is a solder joint every 50 cm: keep joints out of bends. It bends up and down, not sideways: radius 30 mm or more. It takes 16 W per meter and gets warm: use PETG or ABS, or an aluminum strip behind it, not PLA in a closed channel. At most 3 m on the adapter of the combo ZH059, which holds this strip, a dimmer with remote and that adapter.",
+ "files": {"mount": {"part": "ka003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KA003", "name": "White CCT COB LED Strip", "part": "ka003", "pack": 1, "page": "https://us.store.bambulab.com/products/white-cct-tunable-cob-led-strip-light"}],
+ "outline_mm": {"x": [-6.0, 6.0], "y": [-25.0, 25.0], "z": [1.21, 3.2]}
+}
+=== ka003_mount.part.txt ===
+partdown 3
+// KA003 White CCT COB LED Strip. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KA003 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(15.6 mm, 50 mm) }
+  body_2 = extrude(outline_1, 4.7 mm)
+  sketch outline_3 on xy(4.2 mm) { shape = rect(12.4 mm + fit, 52 mm + fit) }
+  cut_4 = cut(outline_3, depth: 3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA003 White CCT COB LED Strip" {
+  bought
+  designation "Bambu Lab KA003 White CCT COB LED Strip"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f3ee86"
+  sketch outline_1 on xy(1.21 mm) { shape = rect(12 mm, 50 mm) }
+  body_2 = extrude(outline_1, 0.39 mm)
+  sketch outline_3 on xy(1.55 mm) { shape = rect(8 mm, 50 mm) }
+  body_4 = extrude(outline_3, 1.65 mm)
+  color body_2 "#e4e9ee"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

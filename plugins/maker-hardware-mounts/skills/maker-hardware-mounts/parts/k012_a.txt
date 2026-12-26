@@ -1,0 +1,103 @@
+=== facts.json ===
+{
+ "code": "K012-A",
+ "name": "Wireless Charger Board",
+ "category": "Batteries and power",
+ "about": "4 x BT2x6 screws. Board sits 7 mm up. Its charging coil K012-B hangs on two 90 mm wires, and a small black temperature sensor on two 60 mm wires: tape the sensor to the coil. USB-C goes in at the other end. Keep the slide switch beside it in reach: it sets the charging power. Bambu's 3D model is not complete: the store photo also shows a red capacitor, about 9 x 9 mm, at one edge near the coil end, reaching 0.5 mm past the board. Its height is an estimate, 6 mm above the board, the usual size of such a part lying flat: leave 7.5 mm free there, or measure it. Leave 1 mm around the board.",
+ "files": {"mount": {"part": "k012_a_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "K012", "name": "Wireless Charger Kit", "part": "k012_a", "page": "https://us.store.bambulab.com/products/wireless-charger-kit-k012"}],
+ "screws": {"size": "BT2x6", "count": 4, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": true},
+ "board_height_mm": 7.0,
+ "board_thickness_mm": 1,
+ "outline_mm": {"x": [-18.3, 16.7], "y": [-19.0, 20.5], "z": [7.0, 14.0]},
+ "what_is_where_mm": ["board_green: x -18.3..16.7, y -19..19, z 7..8", "nickel: x -12.1..3.9, y 13..20.5, z 8..11.2", "socket (ivory): x -4..10.8, y -19..7.3, z 8..13"]
+}
+=== k012_a_mount.part.txt ===
+partdown 3
+// K012-A Wireless Charger Board. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "K012-A mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param seat = 7 mm in 7..37 mm "Board height above the surface"
+  param post_d = 6 mm in 5..8 mm "Post width"
+  param thread_d = 1.8 mm in 1.5..2.4 mm "Thread hole"
+  let screws = [[-15 mm, 16.5 mm], [-15 mm, -16.5 mm], [15 mm, 16.5 mm], [15 mm, -16.5 mm]]
+  sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
+  posts = extrude(post_outline, seat + 1 mm)
+  // BT2x6 self-tapping screws cut their own thread here.
+  sketch thread_outline on xy(seat) { holes = repeat(circle(d: thread_d), at: screws) }
+  thread_holes = cut(thread_outline, depth: 5.9 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== k012_a.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "K012-A Wireless Charger Board" {
+  bought
+  designation "Bambu Lab K012-A Wireless Charger Board"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#12804a"
+  sketch outline_1 on xy(7 mm) { shape = polygon([[-18.284 mm, 17.211 mm], [-18.3 mm, -16.995 mm], [-17.847 mm, -18.269 mm], [-17.288 mm, -18.74 mm], [-16.331 mm, -18.996 mm], [14.771 mm, -18.996 mm], [16.04 mm, -18.48 mm], [16.58 mm, -17.688 mm], [16.704 mm, -16.995 mm], [16.704 mm, 17.003 mm], [16.18 mm, 18.34 mm], [15.392 mm, 18.88 mm], [14.699 mm, 19.004 mm], [-16.299 mm, 19.004 mm], [-17.584 mm, 18.532 mm]]) }
+  body_2 = extrude(outline_1, 1 mm)
+  sketch outline_3 on xy(8 mm) { shape = rect(7.644 mm, 7.504 mm, center: [-0.598 mm, 16.752 mm]) }
+  body_4 = extrude(outline_3, 0.4 mm)
+  sketch outline_5 on xy(8 mm) { shape = rect(6 mm, 3.8 mm, center: [-1 mm, -0.396 mm]) }
+  body_6 = extrude(outline_5, 5 mm)
+  sketch outline_7 on xy(8 mm) { shape = polygon([[-12.1 mm, 16 mm], [-7.1 mm, 16 mm], [-7.1 mm, 19.004 mm], [-9.684 mm, 19.006 mm], [-9.712 mm, 20.204 mm], [-10.972 mm, 20.204 mm], [-10.984 mm, 19.016 mm], [-12.1 mm, 19.004 mm]]) }
+  body_8 = extrude(outline_7, 1.31 mm)
+  sketch outline_9 on xy(8 mm) { shape = rect(2.096 mm, 3.8 mm, center: [-1.352 mm, 5.404 mm]) }
+  body_10 = extrude(outline_9, 2.4 mm)
+  sketch outline_11 on xy(8 mm) { shape = polygon([[6.9 mm, -18.996 mm], [7.576 mm, -18.996 mm], [7.594 mm, -17.003 mm], [10.06 mm, -16.996 mm], [10.1 mm, -18.996 mm], [10.804 mm, -18.996 mm], [10.804 mm, -15.996 mm], [6.9 mm, -15.996 mm]]) }
+  body_12 = extrude(outline_11, 1.31 mm)
+  sketch outline_13 on xy(8 mm) { shape = polygon([[1.7 mm, -18.996 mm], [2.38 mm, -18.996 mm], [2.398 mm, -17.003 mm], [4.864 mm, -16.996 mm], [4.904 mm, -18.996 mm], [5.6 mm, -18.996 mm], [5.6 mm, -15.996 mm], [1.7 mm, -15.996 mm]]) }
+  body_14 = extrude(outline_13, 1.31 mm)
+  sketch outline_15 on xy(8.4 mm) { shape = polygon([[-4.848 mm, 20.504 mm], [-4.848 mm, 13 mm], [3.652 mm, 13 mm], [3.652 mm, 20.504 mm], [3.144 mm, 20.504 mm], [3.126 mm, 15.511 mm], [-4.304 mm, 15.504 mm], [-4.344 mm, 20.504 mm]]) }
+  body_16 = extrude(outline_15, 0.91 mm)
+  sketch outline_17 on xy(9.31 mm) { shape = polygon([[-5.08 mm, 20.504 mm], [-5.08 mm, 13 mm], [3.884 mm, 13 mm], [3.884 mm, 20.504 mm], [3.48 mm, 20.504 mm], [3.459 mm, 15.509 mm], [2.345 mm, 15.536 mm], [2.344 mm, 20.504 mm], [-3.543 mm, 20.504 mm], [-3.545 mm, 15.536 mm], [-4.64 mm, 15.504 mm], [-4.68 mm, 20.504 mm]]) }
+  body_18 = extrude(outline_17, 0.49 mm)
+  sketch outline_19 on xy(9.31 mm) { shape = rect(3.904 mm, 3 mm, center: [8.852 mm, -17.496 mm]) }
+  body_20 = extrude(outline_19, 0.79 mm)
+  sketch outline_21 on xy(9.31 mm) { shape = rect(3.9 mm, 3 mm, center: [3.65 mm, -17.496 mm]) }
+  body_22 = extrude(outline_21, 0.79 mm)
+  sketch outline_23 on xy(9.8 mm) { shape = polygon([[-5.072 mm, 20.504 mm], [-5.072 mm, 13 mm], [3.876 mm, 13 mm], [3.876 mm, 20.504 mm], [3.46 mm, 20.504 mm], [3.439 mm, 15.509 mm], [-4.62 mm, 15.504 mm], [-4.66 mm, 20.504 mm]]) }
+  body_24 = extrude(outline_23, 0.3 mm)
+  sketch outline_25 on xy(10.1 mm) { shape = polygon([[-4.988 mm, 20.504 mm], [-4.988 mm, 13 mm], [3.792 mm, 13 mm], [3.792 mm, 20.504 mm], [3.348 mm, 20.504 mm], [3.33 mm, 15.511 mm], [-4.508 mm, 15.504 mm], [-4.548 mm, 20.504 mm]]) }
+  body_26 = extrude(outline_25, 0.3 mm)
+  sketch outline_27 on xy(10.4 mm) { shape = polygon([[-4.66 mm, 20.503 mm], [-4.66 mm, 13 mm], [3.464 mm, 13 mm], [3.464 mm, 20.504 mm], [2.784 mm, 20.504 mm], [2.744 mm, 15.504 mm], [-3.966 mm, 15.511 mm], [-3.984 mm, 20.504 mm]]) }
+  body_28 = extrude(outline_27, 0.39 mm)
+  sketch outline_29 on xy(10.79 mm) { shape = rect(7.66 mm, 7.504 mm, center: [-0.598 mm, 16.752 mm]) }
+  body_30 = extrude(outline_29, 0.39 mm)
+  sketch outline_31 on xy(7.98 mm) { shape = rect(9.8 mm, 9.5 mm, center: [-13 mm, -9.35 mm]) }
+  body_32 = extrude(outline_31, 6.02 mm)
+  sketch outline_33 on xy(30 mm) { shape = circle(d: 2.1 mm, center: [-15 mm, 16.5 mm]) }
+  cut_34 = cut(outline_33, depth: 60 mm)
+  sketch outline_35 on xy(30 mm) { shape = circle(d: 2.1 mm, center: [-15 mm, -16.5 mm]) }
+  cut_36 = cut(outline_35, depth: 60 mm)
+  sketch outline_37 on xy(30 mm) { shape = circle(d: 2.1 mm, center: [15 mm, 16.5 mm]) }
+  cut_38 = cut(outline_37, depth: 60 mm)
+  sketch outline_39 on xy(30 mm) { shape = circle(d: 2.1 mm, center: [15 mm, -16.5 mm]) }
+  cut_40 = cut(outline_39, depth: 60 mm)
+  color body_4 "#c9ccd0"
+  color body_8 "#c9ccd0"
+  color body_16 "#c9ccd0"
+  color body_18 "#c9ccd0"
+  color body_24 "#c9ccd0"
+  color body_26 "#c9ccd0"
+  color body_28 "#c9ccd0"
+  color body_30 "#c9ccd0"
+  color body_6 "#efe6cf"
+  color body_10 "#efe6cf"
+  color body_12 "#efe6cf"
+  color body_14 "#efe6cf"
+  color body_20 "#efe6cf"
+  color body_22 "#efe6cf"
+  color body_32 "#c4262e"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-15 mm, 16.5 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [-15 mm, -16.5 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_3 = place(origin: [15 mm, 16.5 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_4 = place(origin: [15 mm, -16.5 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(cut_34 + cut_36 + cut_38 + cut_40, at: body_2.end)
+}

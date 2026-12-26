@@ -1,0 +1,100 @@
+=== facts.json ===
+{
+ "code": "K014",
+ "name": "Piano Music Box Bottom Winding Movement",
+ "category": "Motors and motion",
+ "about": "Stands on a flat wall. Three M3x8 screws from the box go through the wall from behind into its frame. The wall is 4 mm thick at the screws; in a thicker wall the holes widen behind that for the screw heads. The 8 mm hole is for the winding key, which screws in from behind; in a thicker wall it widens to 27 mm so that the 23 mm key can turn. Hole pattern checked against the drawings of the piano. A thin, wide wall makes it louder.",
+ "files": {"cut": {"part": "k014_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "K014", "name": "Piano Music Box Bottom Winding Movement", "part": "k014", "page": "https://us.store.bambulab.com/products/piano-music-box-winding-kit"}],
+ "outline_mm": {"x": [-12.83, 37.8], "y": [-31.3, 12.82], "z": [0.0, 21.3]}
+}
+=== k014_cut.part.txt ===
+partdown 3
+// K014 Piano Music Box Bottom Winding Movement: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "K014 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-4.01 mm) { shape = circle(d: 3.4 mm + fit, center: [-10 mm, -17 mm]) }
+  body_2 = extrude(outline_1, 4.51 mm)
+  sketch outline_3 on xy(-24 mm) { shape = circle(d: 6.4 mm + fit, center: [-10 mm, -17 mm]) }
+  body_4 = extrude(outline_3, 20 mm)
+  sketch outline_5 on xy(-4.01 mm) { shape = circle(d: 3.4 mm + fit, center: [35 mm, -16 mm]) }
+  body_6 = extrude(outline_5, 4.51 mm)
+  sketch outline_7 on xy(-24 mm) { shape = circle(d: 6.4 mm + fit, center: [35 mm, -16 mm]) }
+  body_8 = extrude(outline_7, 20 mm)
+  sketch outline_9 on xy(-4.01 mm) { shape = circle(d: 3.4 mm + fit, center: [18 mm, 10 mm]) }
+  body_10 = extrude(outline_9, 4.51 mm)
+  sketch outline_11 on xy(-24 mm) { shape = circle(d: 6.4 mm + fit, center: [18 mm, 10 mm]) }
+  body_12 = extrude(outline_11, 20 mm)
+  sketch outline_13 on xy(-4.01 mm) { shape = circle(d: 8 mm + fit) }
+  body_14 = extrude(outline_13, 4.51 mm)
+  sketch outline_15 on xy(-24 mm) { shape = circle(d: 27 mm + fit) }
+  body_16 = extrude(outline_15, 20 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== k014.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "K014 Piano Music Box Bottom Winding Movement" {
+  bought
+  designation "Bambu Lab K014 Piano Music Box Bottom Winding Movement"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy { shape = polygon([[-12.826 mm, -16.964 mm], [-8.513 mm, -28.546 mm], [-5.91 mm, -30.717 mm], [24.54 mm, -31.02 mm], [26.798 mm, -30.819 mm], [30.98 mm, -29.297 mm], [34.501 mm, -26.342 mm], [36.726 mm, -22.486 mm], [37.332 mm, -20.224 mm], [37.524 mm, 4.82 mm], [36.457 mm, 8.794 mm], [33.529 mm, 11.738 mm], [29.48 mm, 12.823 mm], [-0.04 mm, 12.82 mm], [-2.264 mm, 12.622 mm], [-6.394 mm, 11.114 mm], [-9.847 mm, 8.214 mm], [-12.037 mm, 4.421 mm], [-12.624 mm, 2.246 mm]]) }
+  body_2 = extrude(outline_1, 4.2 mm)
+  sketch outline_3 on xy(4.1 mm) { shape = rect(15.5 mm, 10.8 mm, center: [22.45 mm, -24.9 mm]) }
+  body_4 = extrude(outline_3, 7.6 mm)
+  sketch outline_5 on xy(4.1 mm) { shape = rect(3.3 mm, 4.6 mm, center: [35.75 mm, -4.1 mm]) }
+  body_6 = extrude(outline_5, 6.9 mm)
+  sketch outline_7 on xy(4.1 mm) { shape = rect(3.3 mm, 3.5 mm, center: [35.75 mm, 3.55 mm]) }
+  body_8 = extrude(outline_7, 6.9 mm)
+  sketch outline_9 on xy(4.1 mm) { shape = polygon([[7.084 mm, -10.601 mm], [9 mm, -9.028 mm], [9 mm, 9.028 mm], [7.084 mm, 10.601 mm], [4.879 mm, 11.779 mm], [2.487 mm, 12.505 mm], [0, 12.75 mm], [-2.487 mm, 12.505 mm], [-4.879 mm, 11.779 mm], [-7.084 mm, 10.601 mm], [-9.016 mm, 9.016 mm], [-10.601 mm, 7.084 mm], [-11.779 mm, 4.879 mm], [-12.505 mm, 2.487 mm], [-12.75 mm, 0], [-12.505 mm, -2.487 mm], [-11.779 mm, -4.879 mm], [-10.601 mm, -7.084 mm], [-9.016 mm, -9.016 mm], [-7.084 mm, -10.601 mm], [-4.879 mm, -11.779 mm], [-2.487 mm, -12.505 mm], [0, -12.75 mm], [2.487 mm, -12.505 mm], [4.879 mm, -11.779 mm]]) }
+  body_10 = extrude(outline_9, 15.7 mm)
+  sketch outline_11 on xy(19.7 mm) { shape = polygon([[-12.739 mm, -0.485 mm], [-11.26 mm, -5.936 mm], [-9.797 mm, -8.144 mm], [-6.921 mm, -10.684 mm], [-6.92 mm, -20.219 mm], [-6.12 mm, -29.25 mm], [-4.949 mm, -30.234 mm], [-3.68 mm, -30.35 mm], [-3.65 mm, -25.848 mm], [-0.362 mm, -26.659 mm], [2.836 mm, -25.844 mm], [2.88 mm, -30.35 mm], [4.5 mm, -30.07 mm], [5.586 mm, -28.519 mm], [5.62 mm, -22.686 mm], [6.225 mm, -20.206 mm], [6.968 mm, -19.738 mm], [13.6 mm, -19.097 mm], [13.923 mm, -18.692 mm], [13.835 mm, -10.15 mm], [9.859 mm, -10.08 mm], [9.061 mm, -9.393 mm], [9.02 mm, 4.189 mm], [8.254 mm, 5.874 mm], [7.293 mm, 7.18 mm], [5.075 mm, 8.331 mm], [3.92 mm, 10.943 mm], [2.047 mm, 12.519 mm], [-0.02 mm, 12.821 mm], [-3.989 mm, 12.107 mm], [-7.608 mm, 10.229 mm], [-10.448 mm, 7.304 mm], [-12.239 mm, 3.56 mm]]) }
+  body_12 = extrude(outline_11, 1.1 mm)
+  sketch outline_13 on xy(4.1 mm) { shape = rect(12 mm, 2.6 mm, center: [-0.4 mm, -29 mm]) }
+  body_14 = extrude(outline_13, 15.7 mm)
+  sketch outline_15 on xy(15.6 mm) { shape = circle(d: 13 mm, center: [-0.4 mm, -20.2 mm]) }
+  body_16 = extrude(outline_15, 5.6 mm)
+  frame place_19 = place(origin: [12.4 mm, 0, 11.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_17 on place_19 { shape = circle(d: 13.2 mm) }
+  body_18 = extrude(outline_17, 18.6 mm)
+  frame place_22 = place(origin: [8.9 mm, 0, 11.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_20 on place_22 { shape = circle(d: 8.4 mm) }
+  body_21 = extrude(outline_20, 3.6 mm)
+  frame place_25 = place(origin: [11 mm, 0, 11.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_23 on place_25 { shape = circle(d: 19.2 mm) }
+  body_24 = extrude(outline_23, 1.4 mm)
+  frame place_28 = place(origin: [31 mm, 0, 11.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_26 on place_28 { shape = circle(d: 15.4 mm) }
+  body_27 = extrude(outline_26, 1.4 mm)
+  frame place_31 = place(origin: [32.3 mm, 0, 11.7 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_29 on place_31 { shape = circle(d: 5.4 mm) }
+  body_30 = extrude(outline_29, 5.5 mm)
+  sketch outline_32 on xy(11.6 mm) { shape = rect(16.5 mm, 24 mm, center: [22.45 mm, -19.3 mm]) }
+  body_33 = extrude(outline_32, 1.6 mm)
+  sketch outline_34 on xy(13.1 mm) { shape = circle(d: 5 mm, center: [18.15 mm, -27 mm]) }
+  body_35 = extrude(outline_34, 1.5 mm)
+  sketch outline_36 on xy(13.1 mm) { shape = circle(d: 5 mm, center: [27.15 mm, -24 mm]) }
+  body_37 = extrude(outline_36, 1.5 mm)
+  sketch outline_38 on xy(5 mm) { shape = circle(d: 2.7 mm, center: [-10 mm, -17 mm]) }
+  cut_39 = cut(outline_38, depth: 6 mm)
+  sketch outline_40 on xy(5 mm) { shape = circle(d: 2.7 mm, center: [35 mm, -16 mm]) }
+  cut_41 = cut(outline_40, depth: 6 mm)
+  sketch outline_42 on xy(5 mm) { shape = circle(d: 2.7 mm, center: [18 mm, 10 mm]) }
+  cut_43 = cut(outline_42, depth: 6 mm)
+  sketch outline_44 on xy(4 mm) { shape = circle(d: 4.5 mm) }
+  cut_45 = cut(outline_44, depth: 5 mm)
+  color body_10 "#f3f3f0"
+  color body_12 "#f3f3f0"
+  color body_14 "#f3f3f0"
+  color body_16 "#f3f3f0"
+  color body_21 "#f3f3f0"
+  color body_24 "#f3f3f0"
+  color body_27 "#f3f3f0"
+  color body_18 "#c9ccd0"
+  color body_35 "#c9ccd0"
+  color body_37 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,57 @@
+=== facts.json ===
+{
+ "code": "FC006-FC008",
+ "name": "1.0x4x10 eye bolt",
+ "category": "Pins, studs and plungers",
+ "about": "Pilot 1.25 mm x 6.7 mm deep for the self-tapping thread. The pilot size is my choice; Bambu lists none.",
+ "files": {"cut": {"part": "fc006_fc008_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "FC006", "name": "1.0x4x10 eye bolt", "part": "fc006", "pack": 20, "page": "https://us.store.bambulab.com/products/eye-bolt-with-self-tapping-thread"}, {"id": "FC008", "name": "1.0x4x10 mm Eye Bolt-FC006", "part": "fc008", "pack": 20, "page": "https://us.store.bambulab.com/products/eye-bolt-with-self-tapping-thread"}],
+ "outline_mm": {"x": [-2.0, 2.0], "y": [-0.62, 0.62], "z": [-5.7, 4.0]}
+}
+=== fc006_fc008_cut.part.txt ===
+partdown 3
+// FC006-FC008 1.0x4x10 eye bolt: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "FC006-FC008 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-6.7 mm) { shape = circle(d: 1.25 mm + fit) }
+  body_2 = extrude(outline_1, 7.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== fc006.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "FC006 1.0x4x10 eye bolt" {
+  bought
+  designation "Bambu Lab FC006 1.0x4x10 eye bolt"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-5.7 mm) { shape = circle(d: 1.25 mm) }
+  body_2 = extrude(outline_1, 5.7 mm)
+  frame place_5 = place(origin: [0, 0.5 mm, 2 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_3 on place_5 { shape = circle(d: 4 mm) }
+  body_4 = extrude(outline_3, 1 mm)
+  frame place_8 = place(origin: [0, -1.5 mm, 2 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_6 on place_8 { shape = circle(d: 2 mm) }
+  cut_7 = cut(outline_6, depth: 3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== fc008.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "FC008 1.0x4x10 mm Eye Bolt-FC006" {
+  bought
+  designation "Bambu Lab FC008 1.0x4x10 mm Eye Bolt-FC006"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-5.7 mm) { shape = circle(d: 1.25 mm) }
+  body_2 = extrude(outline_1, 5.7 mm)
+  frame place_5 = place(origin: [0, 0.5 mm, 2 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_3 on place_5 { shape = circle(d: 4 mm) }
+  body_4 = extrude(outline_3, 1 mm)
+  frame place_8 = place(origin: [0, -1.5 mm, 2 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_6 on place_8 { shape = circle(d: 2 mm) }
+  cut_7 = cut(outline_6, depth: 3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

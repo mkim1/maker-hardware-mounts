@@ -1,0 +1,35 @@
+=== facts.json ===
+{
+ "code": "AB012",
+ "name": "M3x5x4 heat insert",
+ "category": "Nuts, inserts and washers",
+ "about": "Hole 4.5 mm x 5 mm deep. The insert is 5 mm, so 0.5 mm of plastic melts into the knurl. Bambu gives no hole size.",
+ "files": {"cut": {"part": "ab012_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "AB012", "name": "M3x5x4 heat insert", "part": "ab012", "pack": 20, "page": "https://us.store.bambulab.com/products/round-threaded-brass-heat-insert-nut"}],
+ "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [-4.0, 0.0]}
+}
+=== ab012_cut.part.txt ===
+partdown 3
+// AB012 M3x5x4 heat insert: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AB012 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-5 mm) { shape = circle(d: 4.5 mm + fit) }
+  body_2 = extrude(outline_1, 5.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ab012.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AB012 M3x5x4 heat insert" {
+  bought
+  designation "Bambu Lab AB012 M3x5x4 heat insert"
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a14a"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 4 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 2.9 mm) }
+  cut_4 = cut(outline_3, depth: 6 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

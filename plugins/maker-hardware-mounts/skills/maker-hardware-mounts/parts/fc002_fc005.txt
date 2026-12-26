@@ -1,0 +1,85 @@
+=== facts.json ===
+{
+ "code": "FC002-FC005",
+ "name": "Universal Joint Shaft Coupling",
+ "category": "Motors and motion",
+ "about": "Clearance bore 8.4 mm wide and 14.6 mm deep: the joint joins two shafts and turns freely in it. Widen the bore if the shafts meet at an angle. The joint is 7 mm wide and 13.6 mm long. Bores: FC002 2 and 3 mm, FC003 2 and 2 mm, FC004 3 and 3 mm, FC005 1.5 and 2 mm. Leave a hole in the wall to reach the set screws.",
+ "files": {"cut": {"part": "fc002_fc005_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "FC002", "name": "Universal Joint Shaft Coupling", "part": "fc002", "pack": 4, "page": "https://us.store.bambulab.com/products/universal-joint-shaft-coupling-with-screws"}, {"id": "FC003", "name": "Universal Joint Shaft Coupling", "part": "fc003", "pack": 4, "page": "https://us.store.bambulab.com/products/universal-joint-shaft-coupling-with-screws"}, {"id": "FC004", "name": "Universal Joint Shaft Coupling", "part": "fc004", "pack": 4, "page": "https://us.store.bambulab.com/products/universal-joint-shaft-coupling-with-screws"}, {"id": "FC005", "name": "Universal Joint Shaft Coupling", "part": "fc005", "pack": 4, "page": "https://us.store.bambulab.com/products/universal-joint-shaft-coupling-with-screws"}],
+ "outline_mm": {"x": [-3.5, 3.5], "y": [-3.5, 3.5], "z": [-13.8, -0.2]}
+}
+=== fc002_fc005_cut.part.txt ===
+partdown 3
+// FC002-FC005 Universal Joint Shaft Coupling: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "FC002-FC005 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-14.6 mm) { shape = circle(d: 8.4 mm + fit) }
+  body_2 = extrude(outline_1, 15.1 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== fc002.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "FC002 Universal Joint Shaft Coupling" {
+  bought
+  designation "Bambu Lab FC002 Universal Joint Shaft Coupling"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-5.4 mm) { shape = circle(d: 7 mm) }
+  body_2 = extrude(outline_1, 5.2 mm)
+  sketch outline_3 on xy(-9 mm) { shape = circle(d: 4.4 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy(-13.8 mm) { shape = circle(d: 7 mm) }
+  body_6 = extrude(outline_5, 5.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== fc003.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "FC003 Universal Joint Shaft Coupling" {
+  bought
+  designation "Bambu Lab FC003 Universal Joint Shaft Coupling"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-5.4 mm) { shape = circle(d: 7 mm) }
+  body_2 = extrude(outline_1, 5.2 mm)
+  sketch outline_3 on xy(-9 mm) { shape = circle(d: 4.4 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy(-13.8 mm) { shape = circle(d: 7 mm) }
+  body_6 = extrude(outline_5, 5.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== fc004.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "FC004 Universal Joint Shaft Coupling" {
+  bought
+  designation "Bambu Lab FC004 Universal Joint Shaft Coupling"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-5.4 mm) { shape = circle(d: 7 mm) }
+  body_2 = extrude(outline_1, 5.2 mm)
+  sketch outline_3 on xy(-9 mm) { shape = circle(d: 4.4 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy(-13.8 mm) { shape = circle(d: 7 mm) }
+  body_6 = extrude(outline_5, 5.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== fc005.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "FC005 Universal Joint Shaft Coupling" {
+  bought
+  designation "Bambu Lab FC005 Universal Joint Shaft Coupling"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-5.4 mm) { shape = circle(d: 7 mm) }
+  body_2 = extrude(outline_1, 5.2 mm)
+  sketch outline_3 on xy(-9 mm) { shape = circle(d: 4.4 mm) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy(-13.8 mm) { shape = circle(d: 7 mm) }
+  body_6 = extrude(outline_5, 5.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

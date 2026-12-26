@@ -1,0 +1,33 @@
+=== facts.json ===
+{
+ "code": "K012-G",
+ "name": "Wireless Charger Foam Foot Pad",
+ "category": "Batteries and power",
+ "about": "Round recess, 20 mm wide and 0.8 mm deep, for a stick-on foam foot of 19.6 x 2 mm. The foot sticks out 1.2 mm.",
+ "files": {"cut": {"part": "k012_g_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "K012", "name": "Wireless Charger Kit", "part": "k012_g", "page": "https://us.store.bambulab.com/products/wireless-charger-kit-k012"}],
+ "outline_mm": {"x": [-9.8, 9.8], "y": [-9.8, 9.8], "z": [-0.8, 1.2]}
+}
+=== k012_g_cut.part.txt ===
+partdown 3
+// K012-G Wireless Charger Foam Foot Pad: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "K012-G hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-0.8 mm) { shape = circle(d: 20 mm + fit) }
+  body_2 = extrude(outline_1, 1.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== k012_g.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "K012-G Wireless Charger Foam Foot Pad" {
+  bought
+  designation "Bambu Lab K012-G Wireless Charger Foam Foot Pad"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-0.8 mm) { shape = circle(d: 19.6 mm) }
+  body_2 = extrude(outline_1, 2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

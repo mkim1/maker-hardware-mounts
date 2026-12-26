@@ -1,0 +1,33 @@
+=== facts.json ===
+{
+ "code": "XD001",
+ "name": "NFC Tag Sticker 25mm",
+ "category": "Lights and displays",
+ "about": "Round recess, 25.4 mm wide and 0.4 mm deep. Thickness is not listed, so the depth is a guess to check.",
+ "files": {"cut": {"part": "xd001_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "XD001", "name": "NFC Tag Sticker 25mm", "part": "xd001", "pack": 20, "page": "https://us.store.bambulab.com/products/nfc-tag-sticker"}],
+ "outline_mm": {"x": [-12.5, 12.5], "y": [-12.5, 12.5], "z": [-0.4, -0.2]}
+}
+=== xd001_cut.part.txt ===
+partdown 3
+// XD001 NFC Tag Sticker 25mm: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "XD001 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-0.4 mm) { shape = circle(d: 25.4 mm + fit) }
+  body_2 = extrude(outline_1, 0.9 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== xd001.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "XD001 NFC Tag Sticker 25mm" {
+  bought
+  designation "Bambu Lab XD001 NFC Tag Sticker 25mm"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-0.4 mm) { shape = circle(d: 25 mm) }
+  body_2 = extrude(outline_1, 0.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

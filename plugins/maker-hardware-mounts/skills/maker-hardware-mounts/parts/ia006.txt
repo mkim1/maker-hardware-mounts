@@ -1,0 +1,106 @@
+=== facts.json ===
+{
+ "code": "IA006",
+ "name": "Self-Locking Button Switch",
+ "category": "Boards and modules",
+ "about": "2 x BT2x6 screws. Board sits 6.5 mm up.",
+ "files": {"mount": {"part": "ia006_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "IA006", "name": "Self-Locking Button Switch", "part": "ia006", "pack": 2, "page": "https://us.store.bambulab.com/products/self-locking-button-switch-with-sh1-0-connector"}],
+ "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": true},
+ "board_height_mm": 6.5,
+ "board_thickness_mm": 1.6,
+ "outline_mm": {"x": [-10.49, 10.49], "y": [-3.98, 3.99], "z": [3.54, 18.55]},
+ "what_is_where_mm": ["socket (ivory): x -2..2, y -2.8..2.4, z 3.5..6.3", "board (black): x -10.5..10.5, y -4..4, z 6.5..8.1", "nickel: x -2.9..2.9, y -2.9..2.9, z 8.6..12.6", "black: x -1.7..1.7, y -2.9..-2.6, z 8.8..12.6", "black: x -1.7..1.7, y 2.6..2.9, z 8.8..12.6", "white: x -1.5..1.5, y -1.8..1.8, z 12.6..18.6", "black: x -2.9..2.9, y -2.9..2.9, z 12.6..13.6"],
+ "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [0.0, -2.76, 4.92], "faces": "-y"}],
+ "one_piece": "It arrives assembled: the plunger is part of it. Show it as one piece and add it in one step."
+}
+=== ia006_mount.part.txt ===
+partdown 3
+// IA006 Self-Locking Button Switch. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "IA006 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param seat = 6.5 mm in 6.5..36.5 mm "Board height above the surface"
+  param post_d = 5 mm in 4..7 mm "Post width"
+  param thread_d = 1.8 mm in 1.5..2.4 mm "Thread hole"
+  let screws = [[-8 mm, 0], [8 mm, 0]]
+  sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
+  posts = extrude(post_outline, seat + 1 mm)
+  // BT2x6 self-tapping screws cut their own thread here.
+  sketch thread_outline on xy(seat) { holes = repeat(circle(d: thread_d), at: screws) }
+  thread_holes = cut(thread_outline, depth: 5.3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ia006.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "IA006 Self-Locking Button Switch" {
+  bought
+  designation "Bambu Lab IA006 Self-Locking Button Switch"
+  material "Circuit board" (density: 1850 kg/m3)
+  color "#1f2127"
+  sketch outline_1 on xy(6.5 mm) { shape = polygon([[-10.488 mm, 0.016 mm], [-9.388 mm, -2.068 mm], [-5.812 mm, -2.52 mm], [-5.204 mm, -3.692 mm], [-4.5 mm, -3.984 mm], [4.7 mm, -3.964 mm], [5.804 mm, -2.528 mm], [9.384 mm, -2.068 mm], [10.488 mm, -0.016 mm], [9.388 mm, 2.068 mm], [5.8 mm, 2.524 mm], [5.208 mm, 3.692 mm], [4.528 mm, 3.988 mm], [-4.692 mm, 3.968 mm], [-5.804 mm, 2.524 mm], [-9.384 mm, 2.068 mm]]) }
+  body_2 = extrude(outline_1, 1.6 mm)
+  sketch outline_3 on xy(8.55 mm) { shape = polygon([[-2.902 mm, 2.806 mm], [-2.873 mm, -2.87 mm], [-1.75 mm, -2.898 mm], [-1.71 mm, -2.598 mm], [1.714 mm, -2.598 mm], [1.75 mm, -2.898 mm], [2.885 mm, -2.856 mm], [2.857 mm, 2.886 mm], [1.75 mm, 2.898 mm], [1.71 mm, 2.598 mm]]) }
+  body_4 = extrude(outline_3, 4 mm)
+  sketch outline_5 on xy(12.55 mm) { shape = polygon([[-1.498 mm, 1.716 mm], [-1.486 mm, -1.757 mm], [-1.15 mm, -1.798 mm], [-1.114 mm, -1.45 mm], [1.11 mm, -1.45 mm], [1.15 mm, -1.798 mm], [1.46 mm, -1.782 mm], [1.474 mm, 1.773 mm]]) }
+  body_6 = extrude(outline_5, 3.42 mm)
+  sketch outline_7 on xy(15.97 mm) { shape = rect(1.996 mm, 2.5 mm) }
+  body_8 = extrude(outline_7, 0.68 mm)
+  sketch outline_9 on xy(16.65 mm) { shape = rect(1.996 mm, 1.996 mm) }
+  body_10 = extrude(outline_9, 1 mm)
+  sketch outline_11 on xy(17.65 mm) { shape = rect(1.996 mm, 2.5 mm) }
+  body_12 = extrude(outline_11, 0.9 mm)
+  sketch outline_13 on xy(3.54 mm) { shape = polygon([[-1.998 mm, -2.762 mm], [2.002 mm, -2.762 mm], [2.002 mm, 0.838 mm], [1.705 mm, 0.863 mm], [1.702 mm, 1.638 mm], [0.81 mm, 1.54 mm], [0.574 mm, 0.938 mm], [0.192 mm, 1.538 mm], [-0.19 mm, 1.54 mm], [-0.57 mm, 0.938 mm], [-0.808 mm, 1.538 mm], [-1.698 mm, 1.638 mm], [-1.701 mm, 0.863 mm], [-1.998 mm, 0.838 mm]]) }
+  body_14 = extrude(outline_13, 0.39 mm)
+  sketch outline_15 on xy(3.93 mm) { shape = polygon([[-1.998 mm, -2.762 mm], [-1.05 mm, -2.612 mm], [-1.05 mm, 0.238 mm], [-0.598 mm, 0.238 mm], [-0.454 mm, -1.71 mm], [-0.398 mm, 0.238 mm], [0.402 mm, 0.238 mm], [0.547 mm, -1.71 mm], [0.602 mm, 0.238 mm], [1.05 mm, 0.238 mm], [1.05 mm, -2.612 mm], [2.002 mm, -2.762 mm], [2.002 mm, 0.838 mm], [1.702 mm, 0.838 mm], [1.702 mm, 1.638 mm], [-0.398 mm, 1.31 mm], [-1.698 mm, 1.638 mm], [-1.698 mm, 0.838 mm], [-1.998 mm, 0.838 mm]]) }
+  body_16 = extrude(outline_15, 0.46 mm)
+  sketch outline_17 on xy(4.39 mm) { shape = polygon([[-1.998 mm, -2.762 mm], [-1.55 mm, -2.612 mm], [-1.538 mm, -0.174 mm], [-1.05 mm, -0.162 mm], [-1.018 mm, 0.237 mm], [1.01 mm, 0.238 mm], [1.05 mm, -0.162 mm], [1.549 mm, -0.194 mm], [1.55 mm, -2.612 mm], [2.002 mm, -2.762 mm], [2.002 mm, 0.838 mm], [1.705 mm, 0.863 mm], [1.702 mm, 1.638 mm], [-0.638 mm, 1.384 mm], [-1.698 mm, 1.638 mm], [-1.701 mm, 0.863 mm], [-1.998 mm, 0.838 mm]]) }
+  body_18 = extrude(outline_17, 0.67 mm)
+  sketch outline_19 on xy(5.06 mm) { shape = polygon([[-1.998 mm, -2.762 mm], [-1.05 mm, -2.612 mm], [-1.05 mm, 0.238 mm], [1.05 mm, 0.238 mm], [1.05 mm, -2.612 mm], [2.002 mm, -2.762 mm], [2.002 mm, 0.838 mm], [1.702 mm, 0.838 mm], [1.702 mm, 1.438 mm], [-1.698 mm, 1.438 mm], [-1.698 mm, 0.838 mm], [-1.998 mm, 0.838 mm]]) }
+  body_20 = extrude(outline_19, 1.02 mm)
+  sketch outline_21 on xy(6.08 mm) { shape = polygon([[-1.698 mm, 1.398 mm], [-1.698 mm, -2.642 mm], [1.702 mm, -2.642 mm], [1.702 mm, 1.398 mm], [0.617 mm, 1.397 mm], [0.602 mm, 2.418 mm], [0.403 mm, 2.418 mm], [0.393 mm, 1.399 mm], [-0.373 mm, 1.391 mm], [-0.398 mm, 2.418 mm], [-0.597 mm, 2.418 mm], [-0.61 mm, 1.396 mm]]) }
+  body_22 = extrude(outline_21, 0.22 mm)
+  sketch outline_23 on xy(12.55 mm) { shape = rect(5.804 mm, 5.804 mm, center: [0.002 mm, 0.002 mm]) }
+  body_24 = extrude(outline_23, 1 mm)
+  sketch outline_25 on xy(8.85 mm) { shape = rect(3.46 mm, 0.3 mm, center: [0, -2.748 mm]) }
+  body_26 = extrude(outline_25, 2 mm)
+  sketch outline_27 on xy(10.85 mm) { shape = rect(1.996 mm, 0.3 mm, center: [0, -2.748 mm]) }
+  body_28 = extrude(outline_27, 1.7 mm)
+  sketch outline_29 on xy(8.85 mm) { shape = rect(3.46 mm, 0.3 mm, center: [0, 2.748 mm]) }
+  body_30 = extrude(outline_29, 2 mm)
+  sketch outline_31 on xy(10.85 mm) { shape = rect(1.996 mm, 0.3 mm, center: [0, 2.748 mm]) }
+  body_32 = extrude(outline_31, 1.7 mm)
+  sketch outline_33 on xy(6 mm) { shape = rect(1.7 mm, 2.53 mm, center: [0.002 mm, -0.112 mm]) }
+  body_34 = extrude(outline_33, 0.54 mm)
+  sketch outline_35 on xy(8.07 mm) { shape = rect(4.63 mm, 4.637 mm, center: [-0.008 mm, 0]) }
+  body_36 = extrude(outline_35, 0.78 mm)
+  sketch outline_37 on xy(30 mm) { shape = circle(d: 2.2 mm, center: [-8 mm, 0]) }
+  cut_38 = cut(outline_37, depth: 60 mm)
+  sketch outline_39 on xy(30 mm) { shape = circle(d: 2.2 mm, center: [8 mm, 0]) }
+  cut_40 = cut(outline_39, depth: 60 mm)
+  color body_4 "#c9ccd0"
+  color body_36 "#c9ccd0"
+  color body_6 "#f3f3f0"
+  color body_8 "#f3f3f0"
+  color body_10 "#f3f3f0"
+  color body_12 "#f3f3f0"
+  color body_14 "#efe6cf"
+  color body_16 "#efe6cf"
+  color body_18 "#efe6cf"
+  color body_20 "#efe6cf"
+  color body_22 "#efe6cf"
+  color body_34 "#efe6cf"
+  color body_24 "#1d1e21"
+  color body_26 "#1d1e21"
+  color body_28 "#1d1e21"
+  color body_30 "#1d1e21"
+  color body_32 "#1d1e21"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-8 mm, 0, 8.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [8 mm, 0, 8.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame socket_1 = place(origin: [0, -2.76 mm, 4.92 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screws = axis(cut_38 + cut_40, at: body_2.end)
+}

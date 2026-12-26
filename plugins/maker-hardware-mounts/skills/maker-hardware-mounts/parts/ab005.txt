@@ -1,0 +1,38 @@
+=== facts.json ===
+{
+ "code": "AB005",
+ "name": "M3 hex nut",
+ "category": "Nuts, inserts and washers",
+ "about": "Pocket 5.7 mm across flats x 2.6 mm deep, 3.5 mm bolt hole.",
+ "files": {"cut": {"part": "ab005_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "AB005", "name": "M3 hex nut", "part": "ab005", "pack": 20, "page": "https://us.store.bambulab.com/products/hex-nut"}],
+ "outline_mm": {"x": [-3.18, 3.18], "y": [-2.75, 2.75], "z": [-2.5, -0.1]}
+}
+=== ab005_cut.part.txt ===
+partdown 3
+// AB005 M3 hex nut: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AB005 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-2.6 mm) { shape = offset(polygon([[3.291 mm, 0], [1.645 mm, 2.85 mm], [-1.645 mm, 2.85 mm], [-3.291 mm, 0], [-1.645 mm, -2.85 mm], [1.645 mm, -2.85 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 3.1 mm)
+  sketch outline_3 on xy { shape = circle(d: 3.5 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ab005.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "AB005 M3 hex nut" {
+  bought
+  designation "Bambu Lab AB005 M3 hex nut"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-2.5 mm) { shape = polygon([[3.175 mm, 0], [1.588 mm, 2.75 mm], [-1.588 mm, 2.75 mm], [-3.175 mm, 0], [-1.588 mm, -2.75 mm], [1.588 mm, -2.75 mm]]) }
+  body_2 = extrude(outline_1, 2.4 mm)
+  sketch outline_3 on xy(1 mm) { shape = circle(d: 3 mm) }
+  cut_4 = cut(outline_3, depth: 4.4 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

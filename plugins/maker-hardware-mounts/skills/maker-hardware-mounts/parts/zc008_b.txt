@@ -1,0 +1,41 @@
+=== facts.json ===
+{
+ "code": "ZC008-B",
+ "name": "Levitation Floating Magnet with Light",
+ "category": "Motors and motion",
+ "about": "Seat in the bottom of the thing that floats: 47.9 mm wide, with a 49.4 mm step for the top ring, 14 mm deep in all. Z = 0 is the inside of the floating object, so the magnet goes in from above. Close the bottom fully under it, 1 to 1.5 mm thick, and mark the bottom: the magnet works only this way up. Its light faces up; the coil inside takes its power from the base. Leave 4 mm free above it. Balance decides if it floats: keep the middle of the weight on the axis and low. Keep magnets, iron screws and other metal 20 cm away while it floats; screws near it have to be stainless 316 or nylon.",
+ "files": {"cut": {"part": "zc008_b_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "ZC008", "name": "Magnetic Levitation DIY Kit", "part": "zc008_b", "page": "https://us.store.bambulab.com/products/magnetic-levitation-diy-kit"}],
+ "outline_mm": {"x": [-24.3, 24.3], "y": [-24.3, 24.3], "z": [-14.0, 0.1]}
+}
+=== zc008_b_cut.part.txt ===
+partdown 3
+// ZC008-B Levitation Floating Magnet with Light: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC008-B hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-14.1 mm) { shape = circle(d: 47.9 mm + fit) }
+  body_2 = extrude(outline_1, 11.6 mm)
+  sketch outline_3 on xy(-3.1 mm) { shape = circle(d: 49.4 mm + fit) }
+  body_4 = extrude(outline_3, 3.6 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc008_b.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC008-B Levitation Floating Magnet with Light" {
+  bought
+  designation "Bambu Lab ZC008-B Levitation Floating Magnet with Light"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-14 mm) { shape = circle(d: 46.4 mm) }
+  body_2 = extrude(outline_1, 11.2 mm)
+  sketch outline_3 on xy(-3 mm) { shape = circle(d: 48.6 mm) }
+  body_4 = extrude(outline_3, 2.9 mm)
+  sketch outline_5 on xy(-0.2 mm) { shape = circle(d: 25 mm) }
+  body_6 = extrude(outline_5, 0.3 mm)
+  color body_4 "#6b7078"
+  color body_6 "#12804a"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

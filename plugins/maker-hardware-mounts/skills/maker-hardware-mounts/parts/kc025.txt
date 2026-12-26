@@ -1,0 +1,64 @@
+=== facts.json ===
+{
+ "code": "KC025",
+ "name": "Wireless Lighting Receiver Coil, 15 mm",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.3 mm clearance each side. The winding faces down, the socket up. Drives one LED strip. Keep the winding 10 mm or more above the transmitter coil, parallel to it, and do not let two receivers touch.",
+ "files": {"mount": {"part": "kc025_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KC025", "name": "Wireless Lighting Receiver Coil, 15 mm", "part": "kc025", "pack": 2, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}],
+ "outline_mm": {"x": [-7.49, 7.49], "y": [-7.49, 7.49], "z": [1.6, 8.15]},
+ "what_is_where_mm": ["copper: x -7.3..7.3, y -7.3..7.3, z 1.6..2.8", "board (black): x -7.5..7.5, y -7.5..7.5, z 2.8..3.8", "socket (ivory): x -2.2..2.2, y -2.1..0.9, z 3.8..8.2", "nickel: x -1..1, y 3.2..4.5, z 3.8..5"],
+ "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [0.0, -0.58, 8.15], "faces": "+z"}]
+}
+=== kc025_mount.part.txt ===
+partdown 3
+// KC025 Wireless Lighting Receiver Coil, 15 mm. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KC025 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-9.891 mm, -0.154 mm], [-9.668 mm, -2.079 mm], [-9.028 mm, -4.039 mm], [-7.939 mm, -5.902 mm], [-6.824 mm, -7.162 mm], [-5.357 mm, -8.311 mm], [-3.62 mm, -9.204 mm], [-2.033 mm, -9.684 mm], [0.172 mm, -9.882 mm], [2.023 mm, -9.685 mm], [3.93 mm, -9.071 mm], [5.684 mm, -8.094 mm], [7.111 mm, -6.875 mm], [8.347 mm, -5.301 mm], [9.232 mm, -3.564 mm], [9.743 mm, -1.702 mm], [9.891 mm, 0.154 mm], [9.67 mm, 2.072 mm], [9.1 mm, 3.883 mm], [8.333 mm, 5.337 mm], [6.851 mm, 7.158 mm], [5.356 mm, 8.312 mm], [3.558 mm, 9.224 mm], [1.689 mm, 9.743 mm], [-0.187 mm, 9.884 mm], [-2.074 mm, 9.668 mm], [-3.924 mm, 9.074 mm], [-5.675 mm, 8.101 mm], [-7.139 mm, 6.855 mm], [-8.318 mm, 5.373 mm], [-9.203 mm, 3.626 mm], [-9.742 mm, 1.703 mm]]) }
+  body_2 = extrude(outline_1, 4.8 mm)
+  sketch outline_3 on xy(4.3 mm) { shape = offset(polygon([[-7.9 mm, 0.037 mm], [-7.753 mm, -1.503 mm], [-7.285 mm, -3.059 mm], [-6.416 mm, -4.606 mm], [-5.558 mm, -5.614 mm], [-4.418 mm, -6.546 mm], [-2.99 mm, -7.305 mm], [-1.811 mm, -7.696 mm], [-0.04 mm, -7.894 mm], [1.811 mm, -7.696 mm], [2.99 mm, -7.305 mm], [4.418 mm, -6.546 mm], [5.561 mm, -5.611 mm], [6.585 mm, -4.354 mm], [7.313 mm, -3 mm], [7.753 mm, -1.502 mm], [7.9 mm, -0.037 mm], [7.753 mm, 1.502 mm], [7.31 mm, 2.992 mm], [6.752 mm, 4.112 mm], [5.601 mm, 5.597 mm], [4.416 mm, 6.546 mm], [2.985 mm, 7.308 mm], [1.501 mm, 7.752 mm], [0.001 mm, 7.893 mm], [-1.501 mm, 7.752 mm], [-2.985 mm, 7.308 mm], [-4.417 mm, 6.546 mm], [-5.574 mm, 5.611 mm], [-6.752 mm, 4.128 mm], [-7.288 mm, 3.05 mm], [-7.752 mm, 1.504 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 2.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kc025.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KC025 Wireless Lighting Receiver Coil, 15 mm" {
+  bought
+  designation "Bambu Lab KC025 Wireless Lighting Receiver Coil, 15 mm"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#b8734a"
+  sketch outline_1 on xy(1.6 mm) { shape = circle(d: 14.563 mm, center: [0, 0.001 mm]) }
+  body_2 = extrude(outline_1, 1.15 mm)
+  sketch outline_3 on xy(2.75 mm) { shape = circle(d: 14.973 mm) }
+  body_4 = extrude(outline_3, 1 mm)
+  frame place_7 = place(origin: [0, -2.11 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_5 on place_7 { shape = polygon([[3.85 mm, 1.397 mm], [3.85 mm, -1.398 mm], [7.849 mm, -1.43 mm], [4.402 mm, -1.602 mm], [4.402 mm, -2.174 mm], [8.15 mm, -2.174 mm], [8.15 mm, 2.174 mm], [4.402 mm, 2.174 mm], [4.402 mm, 1.602 mm], [7.814 mm, 1.602 mm], [7.818 mm, 1.399 mm]]) }
+  body_6 = extrude(outline_5, 0.3 mm)
+  frame place_10 = place(origin: [0, -1.81 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_8 on place_10 { shape = polygon([[3.85 mm, -0.7 mm], [3.85 mm, -1.398 mm], [7.85 mm, -1.398 mm], [7.85 mm, -1.602 mm], [4.402 mm, -1.602 mm], [4.402 mm, -2.174 mm], [8.15 mm, -2.174 mm], [8.056 mm, -1.102 mm], [5.15 mm, -1.102 mm], [5.15 mm, 1.102 mm], [8.052 mm, 1.102 mm], [8.15 mm, 2.174 mm], [4.402 mm, 2.174 mm], [4.402 mm, 1.602 mm], [7.85 mm, 1.602 mm], [7.85 mm, 1.398 mm], [3.85 mm, 1.398 mm], [3.85 mm, 0.698 mm], [4.15 mm, 0.402 mm], [3.85 mm, 0.302 mm], [3.85 mm, -0.302 mm], [4.15 mm, -0.602 mm]]) }
+  body_9 = extrude(outline_8, 0.52 mm)
+  frame place_13 = place(origin: [0, -1.29 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_11 on place_13 { shape = polygon([[3.85 mm, -1.398 mm], [7.849 mm, -1.43 mm], [4.402 mm, -1.602 mm], [4.402 mm, -2.174 mm], [8.15 mm, -2.174 mm], [8.052 mm, -1.35 mm], [5.159 mm, -1.335 mm], [5.168 mm, -0.609 mm], [6.454 mm, -0.602 mm], [6.454 mm, -0.403 mm], [5.168 mm, -0.395 mm], [5.157 mm, 0.384 mm], [6.454 mm, 0.402 mm], [6.454 mm, 0.601 mm], [5.171 mm, 0.607 mm], [5.15 mm, 1.31 mm], [8.05 mm, 1.35 mm], [8.15 mm, 2.174 mm], [4.402 mm, 2.174 mm], [4.402 mm, 1.602 mm], [7.849 mm, 1.43 mm], [3.85 mm, 1.398 mm]]) }
+  body_12 = extrude(outline_11, 0.6 mm)
+  frame place_16 = place(origin: [0, -0.69 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch outline_14 on place_16 { shape = polygon([[3.85 mm, -1.398 mm], [7.849 mm, -1.43 mm], [4.402 mm, -1.602 mm], [4.402 mm, -2.174 mm], [8.15 mm, -2.174 mm], [8.052 mm, -1.102 mm], [5.162 mm, -1.09 mm], [5.15 mm, 1.062 mm], [8.052 mm, 1.102 mm], [8.15 mm, 2.174 mm], [4.402 mm, 2.174 mm], [4.402 mm, 1.602 mm], [7.849 mm, 1.43 mm], [3.85 mm, 1.398 mm]]) }
+  body_15 = extrude(outline_14, 1.63 mm)
+  sketch outline_17 on xy(3.75 mm) { shape = rect(2 mm, 1.3 mm, center: [0, 3.81 mm]) }
+  body_18 = extrude(outline_17, 1.3 mm)
+  sketch outline_19 on xy(3.73 mm) { shape = rect(0.951 mm, 1.037 mm, center: [0, -0.585 mm]) }
+  body_20 = extrude(outline_19, 0.42 mm)
+  color body_4 "#1f2127"
+  color body_6 "#efe6cf"
+  color body_9 "#efe6cf"
+  color body_12 "#efe6cf"
+  color body_15 "#efe6cf"
+  color body_20 "#efe6cf"
+  color body_18 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame socket_1 = place(origin: [0, -0.58 mm, 8.15 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

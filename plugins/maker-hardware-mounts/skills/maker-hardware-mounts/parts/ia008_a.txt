@@ -1,0 +1,36 @@
+=== facts.json ===
+{
+ "code": "IA008-A",
+ "name": "AAA Battery Contact Plate A",
+ "category": "Batteries and power",
+ "about": "Vertical slot for the contact plate with a window for the spring. Cut into a wall at least 4 mm thick.",
+ "files": {"cut": {"part": "ia008_a_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "IA008", "name": "AAA Battery Spring Contact Plate with PH2.0 (1PCS)", "part": "ia008_a", "pack": 1, "page": "https://us.store.bambulab.com/products/aaa-battery-spring-contact-plate-with-ph2-0-connector"}],
+ "outline_mm": {"x": [-4.8, 4.8], "y": [-0.12, 0.12], "z": [-20.0, 0.0]}
+}
+=== ia008_a_cut.part.txt ===
+partdown 3
+// IA008-A AAA Battery Contact Plate A: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "IA008-A hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = rect(10 mm + fit, 0.6 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  sketch outline_3 on xy(-12 mm) { shape = rect(7.8 mm + fit, 5 mm + fit, center: [0, -2.5 mm]) }
+  body_4 = extrude(outline_3, 12.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ia008_a.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "IA008-A AAA Battery Contact Plate A" {
+  bought
+  designation "Bambu Lab IA008-A AAA Battery Contact Plate A"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-20 mm) { shape = rect(9.6 mm, 0.24 mm) }
+  body_2 = extrude(outline_1, 20 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

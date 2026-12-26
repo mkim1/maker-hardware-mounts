@@ -1,0 +1,47 @@
+=== facts.json ===
+{
+ "code": "KA009",
+ "name": "COB LED Strip 1mm, 300 mm",
+ "category": "Lights and displays",
+ "about": "Press-fit groove for this strip, 2.37 mm wide and 2.09 mm deep, 50 mm long. The strip's end board needs the pocket of KA007. For another length or a curve, sweep the outline along the path (reference/fits.md). One side has a leaning lip that holds the LED. `_rail` is the same groove as a thin rail. Print it lying along the path of the LED, flat side (the open side) down. The LED itself was not measured: it is drawn the size of the groove.",
+ "files": {"cut": {"part": "ka009_cut", "use": "hole for the part", "tested": true}, "rail": {"part": "ka009_rail", "use": "the groove as a thin rail to add to your part, or a print of its own", "tested": false}},
+ "buy": [{"id": "KA009", "name": "COB LED Strip 1mm, 300 mm", "part": "ka009", "pack": 1, "page": "https://us.store.bambulab.com/products/cob-led-strip-light"}],
+ "outline_mm": {"x": [-1.18, 1.18], "y": [-25.0, 25.0], "z": [-2.08, -0.01]}
+}
+=== ka009_cut.part.txt ===
+partdown 3
+// KA009 COB LED Strip 1mm, 300 mm: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "KA009 hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  frame place_3 = place(origin: [0, -26 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = offset(polygon([[1.187 mm, -0.634 mm], [0.65 mm, -0.01 mm], [1.072 mm, 0.5 mm], [-1.187 mm, 0.5 mm], [-1.187 mm, -0.795 mm], [-1.164 mm, -1.048 mm], [-1.097 mm, -1.291 mm], [-0.987 mm, -1.516 mm], [-0.839 mm, -1.712 mm], [-0.659 mm, -1.873 mm], [-0.454 mm, -1.993 mm], [-0.232 mm, -2.067 mm], [0, -2.092 mm], [0.232 mm, -2.067 mm], [0.454 mm, -1.993 mm], [0.659 mm, -1.873 mm], [0.839 mm, -1.712 mm], [0.987 mm, -1.516 mm], [1.097 mm, -1.291 mm], [1.164 mm, -1.048 mm], [1.187 mm, -0.795 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 52 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka009_rail.part.txt ===
+partdown 3
+// KA009 COB LED Strip 1mm, 300 mm: the groove as a thin rail, 50 mm long, for import(...).
+// Print it lying along the path of the LED, with the flat open side down.
+part "KA009 rail" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[1.797 mm, -0.408 mm], [1.68 mm, -0.211 mm], [1.499 mm, 0], [0.659 mm, 0], [0.65 mm, -0.01 mm], [0.65 mm, -0.01 mm], [1.187 mm, -0.634 mm], [1.187 mm, -0.795 mm], [1.164 mm, -1.048 mm], [1.097 mm, -1.291 mm], [0.987 mm, -1.516 mm], [0.839 mm, -1.712 mm], [0.659 mm, -1.873 mm], [0.454 mm, -1.993 mm], [0.232 mm, -2.067 mm], [0, -2.092 mm], [-0.232 mm, -2.067 mm], [-0.454 mm, -1.993 mm], [-0.659 mm, -1.873 mm], [-0.839 mm, -1.712 mm], [-0.987 mm, -1.516 mm], [-1.097 mm, -1.291 mm], [-1.164 mm, -1.048 mm], [-1.187 mm, -0.795 mm], [-1.187 mm, -0.01 mm], [-1.187 mm, 0], [-1.837 mm, 0], [-1.837 mm, -0.795 mm], [-1.834 mm, -0.853 mm], [-1.812 mm, -1.106 mm], [-1.791 mm, -1.222 mm], [-1.723 mm, -1.465 mm], [-1.681 mm, -1.577 mm], [-1.571 mm, -1.801 mm], [-1.507 mm, -1.906 mm], [-1.359 mm, -2.102 mm], [-1.273 mm, -2.196 mm], [-1.093 mm, -2.357 mm], [-0.987 mm, -2.435 mm], [-0.782 mm, -2.555 mm], [-0.659 mm, -2.61 mm], [-0.436 mm, -2.684 mm], [-0.301 mm, -2.713 mm], [-0.07 mm, -2.738 mm], [0.07 mm, -2.738 mm], [0.301 mm, -2.713 mm], [0.436 mm, -2.684 mm], [0.659 mm, -2.61 mm], [0.782 mm, -2.555 mm], [0.987 mm, -2.435 mm], [1.093 mm, -2.357 mm], [1.273 mm, -2.196 mm], [1.359 mm, -2.102 mm], [1.507 mm, -1.906 mm], [1.571 mm, -1.801 mm], [1.681 mm, -1.577 mm], [1.723 mm, -1.465 mm], [1.791 mm, -1.222 mm], [1.812 mm, -1.106 mm], [1.834 mm, -0.853 mm], [1.837 mm, -0.795 mm], [1.837 mm, -0.634 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== ka009.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KA009 COB LED Strip 1mm, 300 mm" {
+  bought
+  designation "Bambu Lab KA009 COB LED Strip 1mm, 300 mm"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f2a51f"
+  frame place_3 = place(origin: [0, -25 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch outline_1 on place_3 { shape = polygon([[0.637 mm, -0.01 mm], [-1.177 mm, -0.01 mm], [-1.177 mm, -0.795 mm], [-1.154 mm, -1.046 mm], [-1.087 mm, -1.288 mm], [-0.978 mm, -1.51 mm], [-0.832 mm, -1.705 mm], [-0.654 mm, -1.865 mm], [-0.45 mm, -1.984 mm], [-0.229 mm, -2.057 mm], [0, -2.082 mm], [0.229 mm, -2.057 mm], [0.45 mm, -1.984 mm], [0.654 mm, -1.865 mm], [0.832 mm, -1.705 mm], [0.978 mm, -1.51 mm], [1.087 mm, -1.288 mm], [1.154 mm, -1.046 mm], [1.177 mm, -0.795 mm], [1.177 mm, -0.638 mm]]) }
+  body_2 = extrude(outline_1, 50 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

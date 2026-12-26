@@ -1,0 +1,278 @@
+#!/usr/bin/env node
+// Finds parts in this skill and copies their files into a project folder.
+// It reads only this skill's own folder, writes only *.part.txt files into the folder you name, and uses no network.
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (f) => readFileSync(join(HERE, f), 'utf8');
+const json = (f) => JSON.parse(read(f));
+const [cmd, ...rest] = process.argv.slice(2);
+const flags = Object.fromEntries(rest.filter((a) => a.startsWith('--')).map((a) => { const [k, v] = a.slice(2).split('='); return [k, v ?? true]; }));
+const args = rest.filter((a) => !a.startsWith('--'));
+const index = json('data/index.json');
+const store = json('data/store.json');
+const stop = (m) => { console.error(m); process.exit(1); };
+
+const HELP = `usage: node get.mjs COMMAND
+  find WORDS                      search by code, store ID or name, for example: find joystick
+  info CODE                       everything about one part: sizes, screws, fits, tested or not, sockets, wires
+  add CODE FOLDER                 copy its part files into FOLDER (a 3D Builds "project" folder)
+      --fits=cut_side,cut_thread  which hole files (default: the main one, or the tested one)
+      --screw=AA128               which screw (default: the button head)
+      --replace                   overwrite files that differ
+  packs AA128=10 AA222=4 ...      packs to buy, what is left over, and hints
+  wires CODE                      cables on the part, in its box, and sold on their own that fit its sockets; or one cable, by its ID
+  cable ID FOLDER A B             copy the plugs of a cable or lead into FOLDER and print the lines that place, draw and plug it in.
+      --name=joy_cable            A and B are its two ends in your assembly: a socket such as radio.socket_2, or the name
+                                  of the part that the lead is fixed to. --name is what to call the cable
+  belt RD006 20 40                distance between two pulleys with 20 and 40 teeth on that belt, and how many teeth grip.
+                                  A smooth roller inside the loop is d and its diameter, for example: belt RD006 20 d30
+  pulley RD006 FOLDER             write a pulley for that belt into FOLDER
+      --teeth=20                  how many teeth, or --smooth=30 for a roller of 30 mm without teeth
+      --bore=3.4                  hole in the middle, mm; 0 for none, to cut your own
+      --rims=2                    rims that keep the belt on: 0, 1 (below) or 2`;
+
+function bundle(code) {
+  const at = index.codes[code];
+  const out = {};
+  for (const s of read(at.file).split(/^=== (?=\S+ ===$)/m).slice(1)) { const n = s.indexOf(' ===\n'); out[s.slice(0, n)] = s.slice(n + 5); }
+  return { facts: JSON.parse(out['facts.json']), parts: out };
+}
+// A kit such as K012 has one entry for each of its parts: K012-A, K012-B ...
+const kitParts = (w) => Object.keys(index.codes).filter((c) => c.startsWith(`${w}-`) && /^[A-G]$/.test(c.slice(w.length + 1))).sort();
+function codeOf(word) {
+  const w = String(word ?? '').toUpperCase();
+  const kit = kitParts(w);
+  if (kit.length > 1) stop(`${w} is a kit with several parts. Use one of these:\n${kit.map((c) => `  ${c}  ${index.codes[c].name}`).join('\n')}`);
+  const code = index.ids[w] ?? Object.keys(index.codes).find((c) => c.toUpperCase() === w);
+  if (!code) stop(`No part "${word}". Try: node get.mjs find ${word}`);
+  return code;
+}
+const pack = (id) => { const s = store[id]; return s ? `${s[0]}, ${s[2] ? `sold in packs of ${s[2]}` : 'pack size not listed'}` : id; };
+
+function find() {
+  const words = args.map((a) => a.toLowerCase());
+  if (!words.length) stop(HELP);
+  const hit = Object.entries(index.codes).filter(([c, e]) => words.every((w) => `${c} ${e.name} ${e.category} ${e.words}`.toLowerCase().includes(w)));
+  for (const [c, e] of hit.slice(0, 40)) console.log(`${c}  ${e.name}  (${e.category})  ${e.tested.length ? 'TESTED: ' + e.tested.join(', ') : 'not tested yet'}`);
+  const other = Object.entries(index.ids).filter(([id, c]) => words.every((w) => id.toLowerCase().includes(w)) && !hit.some(([h]) => h === c));
+  for (const [id, c] of other.slice(0, 15)) console.log(`${id}  ${store[id]?.[0] ?? ''}  uses the files of ${c}  ${index.codes[c].name}  ${index.codes[c].tested.length ? 'TESTED: ' + index.codes[c].tested.join(', ') : 'not tested yet'}`);
+  const more = Object.entries(store).filter(([id, s]) => !index.ids[id] && words.every((w) => `${id} ${s[0]}`.toLowerCase().includes(w)));
+  for (const [id, s] of more.slice(0, 15)) console.log(`${id}  ${s[0]}  (store item without files here)`);
+  const out = json('data/not_covered.json');
+  const left = Object.entries(out.items).filter(([id, s]) => !store[id] && words.every((w) => `${id} ${s[0]}`.toLowerCase().includes(w)));
+  for (const [id, s] of left.slice(0, 15)) console.log(`${id}  ${s[0]}  NOT IN THIS LIBRARY: ${out.why[s[1]]}`);
+  if (!hit.length && !other.length && !more.length && !left.length) console.log(`Nothing found. Try one shorter word. The store was last compared on ${out.checked}: newer items are missing here.`);
+}
+
+const say = (l) => `${l.id}: ${l.what}, ${l.mm ? l.mm + ' mm' : 'length not known'} (${l.how}), ${l.ends.join(' to ')}, ${l.colors ? l.colors.join(' + ') : l.sheath + ' sheath'}${l.wire_d ? `, each wire ${l.wire_d} mm thick` : ''}${l.note ? '. ' + l.note : ''}`;
+
+function cable(id) {
+  const c = json('data/wires.json').cables.find((x) => x.id.toUpperCase() === id?.toUpperCase());
+  if (c) console.log(`${say(c).replace(/\.$/, '')} ${c.pack ? `(pack of ${c.pack})` : ''}  ${store[c.id] ? `https://us.store.bambulab.com/products/${store[c.id][1]}` : ''}`.trimEnd());
+  return Boolean(c);
+}
+
+function wires(code, facts) {
+  const W = json('data/wires.json');
+  const lead = W.leads_on_parts.filter((l) => [code, ...facts.buy.map((b) => b.id)].some((c) => l.id === c || l.id.startsWith(`${c} `)));
+  const seen = new Set([code, ...facts.buy.map((b) => b.id)]);
+  const box = [...seen].flatMap((id) => W.in_the_box[id] ?? []);
+  const kinds = new Set([...(facts.connectors ?? []).map((c) => c.kind), ...lead.flatMap((l) => l.ends)]);
+  if (facts.connectors) { console.log('Sockets on the part (x, y, z in the part\'s own axes, and the side they face):'); for (const c of facts.connectors) console.log(`  ${c.frame}: ${c.kind} at [${c.at.join(', ')}] facing ${c.faces}`); }
+  if (lead.length) { console.log('Fixed to the part:'); lead.forEach((l) => console.log('  ' + say(l))); }
+  if (box.length) { console.log('In the box:'); for (const [id, n] of box) { const c = W.cables.find((x) => x.id === id); console.log(`  ${n} x ${c ? say(c) : id}`); } }
+  const fit = W.cables.filter((c) => c.pack && c.ends.some((e) => kinds.has(e.replace(' twice', ''))));
+  if (fit.length) { console.log('Sold on their own, with a plug that fits:'); fit.forEach((l) => console.log(`  ${say(l).replace(/\.$/, '')} (pack of ${l.pack})`)); }
+  if (!lead.length && !box.length && !fit.length && !facts.connectors) console.log('No wires are listed for this part.');
+}
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+
+function plugAndDraw() {
+  const [id, folder, ...ends] = args;
+  const W = json('data/wires.json');
+  const want = String(id ?? '').toUpperCase();
+  const l = [...W.cables, ...W.leads_on_parts].find((x) => x.id.toUpperCase() === want);
+  if (!l) stop(`No cable or lead "${id}". Cables: ${W.cables.map((c) => c.id).join(', ')}. Leads on parts: ${W.leads_on_parts.map((c) => c.id).join(', ')}`);
+  const dir = folder && resolve(folder);
+  if (!dir || !existsSync(dir) || !statSync(dir).isDirectory()) stop('Name a folder that exists, for example: cable XC006 project joystick.socket_1 radio.socket_2');
+  const kinds = l.ends.flatMap((e) => (e.endsWith(' twice') ? [e.slice(0, -6), e.slice(0, -6)] : [e]));
+  const name = slug(String(flags.name ?? `cable_${l.id}`));
+  const all = JSON.parse(read('data/plugs.json'));
+  const place = []; const points = []; const notes = [];
+  kinds.forEach((k, i) => {
+    const p = W.plugs[k]; const at = ends[i]; const body = `${name}_plug_${i + 1}`;
+    if (!p) {
+      points.push(null);
+      notes.push(k === 'on the part' ? `End ${i + 1} is fixed to ${at ?? 'its part'}: start the wires where the lead leaves that part. Look at the stand-in, and give one point for each wire.` : `End ${i + 1} is a ${k}. There is no body for it here: say so in the step's note, and draw the wires up to it.`);
+      return;
+    }
+    const to = join(dir, `${p.file}.part.txt`);
+    if (!existsSync(to)) { writeFileSync(to, all[p.file]); console.log(`wrote ${p.file}.part.txt`); }
+    place.push(`  use ${body} = part("${p.file}.part")`, at ? `  joint ${body}_in = fixed(${at}, ${body}.mate, same_way: true)` : `  // join ${body}.mate to the frame it goes into: a socket_N of a part, or a frame of your own for a loose end`);
+    points.push(p.wires_at.map(([x, y, z]) => [body, `${x} mm`, `${y} mm`, `${z} mm`]));
+  });
+  const colors = l.colors ?? [String(l.sheath ?? 'black').split(' ')[0]];
+  // One flat pair or trio: as many wires at the plug as the cable has. A sheathed cable is one thick wire.
+  const wires = { color: colors, d: `${l.wire_d ?? 3} mm`, ends: ['attached', 'attached'], from: points[0]?.length === colors.length ? points[0] : ['PART', 'x', 'y', 'z'], to: points[1]?.length === colors.length ? points[1] : ['PART', 'x', 'y', 'z'], via: [['tray', 'x', 'y', 'z']] };
+  console.log(`\n${say(l)}\n`);
+  if (place.length) console.log(`In the assembly:\n${place.join('\n')}\n`);
+  const show = (x) => JSON.stringify(x, null, 1).replace(/\[\s*("[^\[\]{}]*")\s*\]/g, (m, y) => `[${y.replace(/\s*\n\s*/g, ' ')}]`);
+  const moves = place.filter((p) => p.startsWith('  use')).map((p) => ({ add: p.split(' ')[3], on: 'the part it goes into' }));
+  // The page plays a step's moves before its wires, so the wires need an earlier step. After that they follow the plugs.
+  console.log(`In the step "Lay out the cables", which has no moves and comes before any plug or lead goes in:\n${show({ wires: [wires] })}\n`);
+  if (moves.length) console.log(`In the later step that plugs it in, with no wires:\n${show({ moves })}\n`);
+  notes.forEach((n) => console.log(n));
+  if (l.mm) console.log(`The real cable is ${l.mm} mm. Set "via" so that the printed length comes to about that, and at least 85 % of it: the extra wire has to lie somewhere, so draw it where the design stores it.`);
+  else console.log('Its length is not known: ask the person to measure it.');
+}
+
+function info() {
+  const code = codeOf(args[0]);
+  const { facts, parts } = bundle(code);
+  console.log(JSON.stringify(facts, null, 1));
+  const p = Object.entries(parts).filter(([k]) => /_(mount|cut\w*|rail|strap)\.part\.txt$/.test(k));
+  for (const [k, t] of p) { const q = [...t.matchAll(/^ {2}param (.*)$/gm)].map((m) => m[1]); if (q.length) console.log(`${k.slice(0, -9)} can be changed: ${q.join(' | ')}`); }
+  wires(code, facts);
+}
+
+function add() {
+  const code = codeOf(args[0]);
+  const dir = args[1] && resolve(args[1]);
+  if (!dir || !existsSync(dir) || !statSync(dir).isDirectory()) stop('Name a folder that exists, for example: add XA011 project');
+  const { facts, parts } = bundle(code);
+  const F = facts.files;
+  const holes = Object.keys(F).filter((k) => k.startsWith('cut') || k === 'rail');
+  let want = flags.fits ? String(flags.fits).split(',') : F.mount ? holes.filter((k) => k === 'cut') : [holes.find((k) => F[k].tested) ?? 'cut'];
+  for (const k of want) if (!F[k]) stop(`${code} has no "${k}". It has: ${Object.keys(F).join(', ')}`);
+  want = [...(F.mount ? ['mount'] : []), ...(F.strap ? ['strap'] : []), ...want];
+  const id = args[0].toUpperCase();
+  const buy = facts.buy.find((b) => b.id === id && b.part) ?? facts.buy.find((b) => b.part);
+  const files = want.map((k) => F[k].part);
+  if (buy) files.push(buy.part);
+  let screw;
+  if (facts.screws) {
+    screw = String(flags.screw ?? facts.screws.ids.BHCS ?? Object.values(facts.screws.ids)[0]).toUpperCase();
+    if (!Object.values(facts.screws.ids).includes(screw)) stop(`${code} takes ${facts.screws.size}: ${Object.entries(facts.screws.ids).map(([h, i]) => `${i} (${h})`).join(', ')}`);
+  }
+  const out = files.map((f) => [f, parts[`${f}.part.txt`]]);
+  if (screw) { const b = bundle(codeOf(screw)); const s = b.facts.buy.find((x) => x.id === screw); out.push([s.part, b.parts[`${s.part}.part.txt`]]); }
+  for (const [f, t] of out) {
+    if (!/^[a-z0-9_]+$/.test(f)) stop(`Odd file name: ${f}`);
+    const to = join(dir, `${f}.part.txt`);
+    if (existsSync(to) && readFileSync(to, 'utf8') !== t && !flags.replace) stop(`${to} is there already and differs. Add --replace to overwrite it.`);
+  }
+  for (const [f, t] of out) { writeFileSync(join(dir, `${f}.part.txt`), t); console.log(`wrote ${f}.part.txt`); }
+  const say = [];
+  for (const k of want) {
+    const u = F[k];
+    say.push(k === 'strap' ? `${u.part}: ${u.use}. A separate print: put it in the assembly, joined at its frame "surface" like the stand-in.` : `${u.part}: ${u.use}. In your part: ${k === 'mount' || k === 'rail' ? 'import' : 'cut'}(${k === 'mount' || k === 'rail' ? '' : 'import: '}"${u.part}.part", origin: [-X, -Y, -Z])  // the spot is at X, Y on a surface at height Z`);
+    say.push(`   ${u.tested ? 'Tested with real hardware.' : 'Not tested with real hardware yet: tell the person, and suggest a small test print.'}`);
+  }
+  if (buy) say.push(`${buy.part}: the bought part ${[buy.id, buy.name].filter(Boolean).join(' ')}. Its frame "surface" goes on that same spot.`);
+  if (facts.one_piece) say.push(`   ${facts.one_piece}`);
+  if (screw) say.push(`${screw.toLowerCase()}: ${facts.screws.count} x ${pack(screw)}. ${facts.screws.set ? `One set: use s = part("${screw.toLowerCase()}.part", copies: ${facts.screws.count}), joint k = fixed(${buy.part}.screws, s.seat, same_way: true)` : `One by one, at the frames screw_1 to screw_${facts.screws.count} of ${F.strap ? 'the strap' : 'the part'}, each to the screw's "seat"`}. Then fit t = threaded(s, your_part).`);
+  console.log(say.join('\n'));
+  wires(code, facts);
+}
+
+function packs() {
+  const rows = args.map((a) => { const [id, n] = a.toUpperCase().split('='); return [id, Number(n)]; });
+  if (!rows.length || rows.some(([, n]) => !(n > 0))) stop('usage: node get.mjs packs AA128=10 AA222=4');
+  for (const [id, n] of rows) {
+    const s = store[id];
+    if (!s) { console.log(`${id}: not in the store list`); continue; }
+    if (!s[2]) { console.log(`${id} ${s[0]}: ${n} needed, pack size not listed`); continue; }
+    const p = Math.ceil(n / s[2]); const over = n - (p - 1) * s[2];
+    console.log(`${id} ${s[0]}: ${n} needed = ${p} pack${p > 1 ? 's' : ''} of ${s[2]}, ${p * s[2] - n} left over${p > 1 && over <= Math.max(1, s[2] * 0.2) ? `. HINT: ${over} fewer would save a whole pack` : ''}  https://us.store.bambulab.com/products/${s[1]}`);
+  }
+  const screws = rows.filter(([id]) => /^AA/.test(id));
+  if (screws.length > 2) console.log(`HINT: ${screws.length} kinds of screws. See whether one of them can do the work of another without making a joint weaker.`);
+}
+
+const round = (v, k = 3) => Number(v.toFixed(k));
+function beltOf(word) {
+  const B = json('data/belts.json');
+  const id = String(word ?? '').toUpperCase();
+  const b = B.belts[id];
+  if (!b) stop(`No belt "${word}". Belts: ${Object.entries(B.belts).map(([k, v]) => `${k} (${v.type}, ${v.teeth} teeth, ${v.width_mm} mm wide)`).join(', ')}`);
+  return { id, room: B.room_mm, ...b, ...B.types[b.type], teeth: b.teeth };
+}
+const rim = (b, n) => (n * b.pitch) / Math.PI - 2 * b.pld;
+function count(v, b) {
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < 6 || n > 200) stop('A pulley needs a whole number of teeth from 6 to 200.');
+  if (n < b.least) console.log(`HINT: ${n} teeth bend this belt sharply. ${b.least} or more last longer.`);
+  return n;
+}
+
+// How far apart two pulleys stand, for an open loop.
+function belt() {
+  const b = beltOf(args[0]);
+  const about = `${b.id} ${b.type}: ${b.teeth} teeth, ${b.length_mm} mm around, ${b.width_mm} mm wide, ${b.pitch} mm from tooth to tooth, ${round(b.back + b.tooth, 2)} mm thick (${b.back} mm without its teeth)`;
+  if (args.length < 2) { console.log(about); return; }
+  const two = [args[1], args[2] ?? args[1]].map((a) => {
+    if (/^d/i.test(a)) { const d = Number(a.slice(1)); if (!(d >= 3)) stop('A smooth roller is d and its diameter in mm, for example d30'); return { what: `smooth roller ${d} mm`, line: d + 2 * (b.tooth + b.pld) }; }
+    const n = count(a, b); return { what: `pulley with ${n} teeth, ${round(rim(b, n), 2)} mm across the teeth`, n, line: (n * b.pitch) / Math.PI };
+  });
+  const [r, R] = two.map((t) => t.line / 2).sort((x, y) => x - y);
+  const around = (c) => { const a = Math.asin((R - r) / c); return 2 * c * Math.cos(a) + Math.PI * (R + r) + 2 * a * (R - r); };
+  let lo = R - r + 1e-6; let hi = b.length_mm;
+  if (around(lo) > b.length_mm) stop('The two are too large for this belt.');
+  for (let i = 0; i < 80; i += 1) { const m = (lo + hi) / 2; if (around(m) > b.length_mm) hi = m; else lo = m; }
+  if (lo < R + r + 2 * b.back) stop(`They would stand ${round(lo, 1)} mm apart and touch each other. Take smaller ones or a longer belt.`);
+  console.log(about); two.forEach((t, i) => console.log(`${i + 1}: ${t.what}`));
+  console.log(`Distance between the two axes: ${round(lo, 2)} mm. Make it adjustable by 1 to 2 mm, or press a smooth roller on the back of the belt.`);
+  const a = Math.asin((R - r) / lo);
+  for (const t of two) if (t.n) { const g = Math.floor((t.n * (Math.PI + (t.line / 2 === r && R > r ? -2 : R > r ? 2 : 0) * a)) / (2 * Math.PI)); console.log(`${g} teeth of the pulley with ${t.n} grip${g < 6 ? '. HINT: 6 or more hold better: move the pulleys apart, or take more teeth' : ''}`); }
+  if (two[0].n && two[1].n && two[0].n !== two[1].n) console.log(`Ratio 1 : ${round(Math.max(two[0].n, two[1].n) / Math.min(two[0].n, two[1].n), 2)}`);
+}
+
+function pulley() {
+  const b = beltOf(args[0]);
+  const dir = args[1] && resolve(args[1]);
+  if (!dir || !existsSync(dir) || !statSync(dir).isDirectory()) stop('Name a folder that exists, for example: pulley RD006 project --teeth=20');
+  const smooth = flags.smooth === undefined ? 0 : Number(flags.smooth);
+  if (flags.smooth !== undefined && !(smooth >= 3 && smooth <= 300)) stop('--smooth is the diameter of the roller in mm, for example --smooth=30');
+  const n = smooth ? 0 : count(flags.teeth ?? 20, b);
+  const bore = Number(flags.bore ?? 3.4); const rims = Number(flags.rims ?? 2);
+  if (![0, 1, 2].includes(rims)) stop('--rims is 0, 1 or 2');
+  const r = smooth ? smooth / 2 : rim(b, n) / 2; const deep = smooth ? 0 : b.tooth + b.room;
+  if (!(bore >= 0) || bore / 2 > r - deep - 1.2) stop(`The hole leaves less than 1.2 mm of plastic. The largest one here is ${round(2 * (r - deep - 1.2), 1)} mm.`);
+  const wide = b.width_mm + 0.6; const out = r + 1.5; const low = rims ? 1.2 : 0; const lean = round(out - r + deep + 0.1, 2); const top = low + wide + (rims === 2 ? lean + 0.8 : 0);
+  const mm = (v) => (round(v) === 0 ? '0' : `${round(v)} mm`); const L = [];
+  let shape = `circle(d: ${mm(2 * r)})`;
+  if (!smooth) {
+    const g = b.outline.map(([d, w]) => [w / 2 + b.room, d]); g[g.length - 1][1] = b.tooth + b.room;
+    const P = [];
+    for (let i = 0; i < n; i += 1) {
+      const a = (2 * Math.PI * i) / n; const c = Math.cos(a); const s = Math.sin(a);
+      const at = (x, q) => P.push(`[${mm(c * q - s * x)}, ${mm(s * q + c * x)}]`);
+      const x0 = g[0][0]; const q0 = Math.sqrt(r * r - x0 * x0);
+      at(-x0, q0); g.slice(1).forEach(([x, d]) => at(-x, r - d)); g.slice(1).reverse().forEach(([x, d]) => at(x, r - d)); at(x0, q0);
+    }
+    shape = `polygon([${P.join(', ')}])`;
+  }
+  const over = rims ? 0.01 : 0;
+  if (rims) L.push(`sketch rim_low on xy { shape = circle(d: ${mm(2 * out)}) }`, 'rim_below = extrude(rim_low, 1.2 mm)');
+  L.push(`sketch run on xy${low ? `(${mm(low - over)})` : ''} { shape = ${shape} }`, `wheel = extrude(run, ${mm(wide + over + (rims === 2 ? 0.01 : 0))})`);
+  if (rims === 2) {
+    const z = low + wide; const q = r - deep - 0.1;
+    L.push(`sketch lean on xz { shape = polygon([[0, ${mm(z)}], [${mm(q)}, ${mm(z)}], [${mm(out)}, ${mm(z + lean)}], [0, ${mm(z + lean)}]]) }`, 'rim_lean = revolve(lean, axis: y)', `sketch rim_top on xy(${mm(z + lean - 0.01)}) { shape = circle(d: ${mm(2 * out)}) }`, 'rim_above = extrude(rim_top, 0.81 mm)');
+  }
+  if (bore) L.push(`sketch hole on xy(${mm(top + 1)}) { shape = circle(d: bore) }`, `through = cut(hole, depth: ${mm(top + 2)})`);
+  const name = `${b.id.toLowerCase()}_${smooth ? `roller_${String(round(smooth, 2)).replace('.', '_')}` : `pulley_${n}t`}`;
+  const kind = smooth ? `smooth roller ${round(smooth, 2)} mm` : `pulley, ${n} teeth`;
+  const text = `partdown 3\n// ${kind} for the belt ${b.id} (${b.type}, ${b.width_mm} mm wide). Z = 0 is its underside. Print it lying down, as it is drawn.\npart "${kind} for ${b.id}" {\n  material "PLA"\n  made by print(walls: 4, infill: 40)\n${bore ? `  param bore = ${round(bore, 2)} mm in 1..${round(2 * (r - deep - 1.2), 1)} mm "Hole in the middle"\n` : ''}${L.map((l) => `  ${l}\n`).join('')}  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])\n}\n`;
+  const to = join(dir, `${name}.part.txt`);
+  if (existsSync(to) && readFileSync(to, 'utf8') !== text && !flags.replace) stop(`${to} is there already and differs. Add --replace to overwrite it.`);
+  writeFileSync(to, text);
+  console.log(`wrote ${name}.part.txt: ${kind}, ${round(2 * r, 2)} mm across${smooth ? '' : ' its teeth'}, ${round(2 * (rims ? out : r), 2)} mm in all, ${round(top, 2)} mm high. The middle of the belt is ${round(low + wide / 2, 2)} mm above its underside.`);
+  console.log(smooth ? 'It suits the back of the belt, or the toothed side where nothing has to be in step.' : 'The room around the teeth has not been tried with a real belt yet: tell the person, and suggest printing one pulley first.');
+}
+
+({ find, info, add, packs, belt, pulley, cable: plugAndDraw, wires: () => { if (cable(args[0])) return; const w = String(args[0] ?? '').toUpperCase(); const kit = kitParts(w);
+  if (kit.length > 1) wires(w, { buy: [...kit, w].map((id) => ({ id })) }); else { const c = codeOf(args[0]); wires(c, bundle(c).facts); } } }[cmd] ?? (() => { console.log(HELP); process.exit(cmd ? 1 : 0); }))();

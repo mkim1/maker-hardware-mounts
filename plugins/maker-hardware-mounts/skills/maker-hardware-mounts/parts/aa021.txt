@@ -1,0 +1,66 @@
+=== facts.json ===
+{
+ "code": "AA021",
+ "name": "M1.6 SHCS",
+ "category": "Screws",
+ "about": "`_cut` is a pass-through with the head flush: 3.2 mm pocket 1.3 mm deep, 2.1 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. Set `reach` for the depth. Lengths sold: 4 mm.",
+ "files": {"cut": {"part": "aa021_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_inset": {"part": "aa021_cut_inset", "use": "the same, head 1 mm below the surface", "tested": false}, "cut_surface": {"part": "aa021_cut_surface", "use": "the same, head on top: clearance hole only", "tested": false}},
+ "buy": [{"id": "AA021", "name": "M1.6x4 SHCS Machine Screw", "size": "M1.6x4", "part": "aa021", "pack": 20, "page": "https://us.store.bambulab.com/products/m1-6-socket-head-cap-machine-screws-shcs-1"}]
+}
+=== aa021_cut.part.txt ===
+partdown 3
+// AA021 M1.6 SHCS: flush.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AA021 flush cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-1.3 mm) { shape = circle(d: 3.2 mm + fit) }
+  body_2 = extrude(outline_1, 1.8 mm)
+  sketch outline_3 on xy { shape = circle(d: 2.1 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa021_cut_inset.part.txt ===
+partdown 3
+// AA021 M1.6 SHCS: inset.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AA021 inset cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-2.3 mm) { shape = circle(d: 3.2 mm + fit) }
+  body_2 = extrude(outline_1, 2.8 mm)
+  sketch outline_3 on xy { shape = circle(d: 2.1 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa021_cut_surface.part.txt ===
+partdown 3
+// AA021 M1.6 SHCS: surface.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "AA021 surface cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 2.1 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== aa021.part.txt ===
+partdown 3
+// Simple stand-in without thread. Z = 0 is where the head rests.
+part "AA021 M1.6x4 SHCS Machine Screw" {
+  bought
+  designation "Bambu Lab AA021 M1.6x4 SHCS Machine Screw"
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ea3aa"
+  sketch outline_1 on xy(-4 mm) { shape = circle(d: 1.6 mm) }
+  body_2 = extrude(outline_1, 4 mm)
+  sketch outline_3 on xy { shape = circle(d: 3 mm) }
+  body_4 = extrude(outline_3, 1.1 mm)
+  sketch outline_5 on xy(1.6 mm) { shape = circle(d: 0.99 mm) }
+  cut_6 = cut(outline_5, depth: 1.16 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

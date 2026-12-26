@@ -1,0 +1,318 @@
+=== facts.json ===
+{
+ "code": "LA012-LA022",
+ "name": "Single-Axis Gear Kit for 030 Motor",
+ "category": "Motors and motion",
+ "about": "Open gearbox for the motor LA024 and the gears of one kit: two walls 16 mm apart with holes for the shafts, 11.15 mm between the two axes, 11.2 mm above the surface, and a bed for the motor. The distances are those of Bambu's own gearbox, and all twelve kits share them. LA012 1:21, LA014 1:37, LA016 1:48, LA018 1:60, LA020 1:85, LA022 1:105. All gears are module 0.5. The 2 mm rod goes in from the +X side and carries the crown gear and gear 2; the gears turn on it. The output shaft comes out at the +X side. The output shaft is 5.3 mm wide with two flats and takes an M2.5x6 set screw. Slide the motor until its pinion meets the crown gear with a little play, then hold it with a strap or a drop of glue. Grease the gears a little, and cover them against dust. The picture shows the 1:48 set; the other sets differ only in the sizes of the gears.",
+ "files": {"mount": {"part": "la012_la022_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "LA012", "name": "Single-Axis Gear Kit for 030 Motor", "part": "la012", "pack": 1, "page": "https://us.store.bambulab.com/products/single-axis-plastic-reduction-gear-kit"}, {"id": "LA014", "name": "Single-Axis Gear Kit for 030 Motor", "part": "la014", "pack": 1, "page": "https://us.store.bambulab.com/products/single-axis-plastic-reduction-gear-kit"}, {"id": "LA016", "name": "Single-Axis Gear Kit for 030 Motor", "part": "la016", "pack": 1, "page": "https://us.store.bambulab.com/products/single-axis-plastic-reduction-gear-kit"}, {"id": "LA018", "name": "Single-Axis Gear Kit for 030 Motor", "part": "la018", "pack": 1, "page": "https://us.store.bambulab.com/products/single-axis-plastic-reduction-gear-kit"}, {"id": "LA020", "name": "Single-Axis Gear Kit for 030 Motor", "part": "la020", "pack": 1, "page": "https://us.store.bambulab.com/products/single-axis-plastic-reduction-gear-kit"}, {"id": "LA022", "name": "Single-Axis Gear Kit for 030 Motor", "part": "la022", "pack": 1, "page": "https://us.store.bambulab.com/products/single-axis-plastic-reduction-gear-kit"}],
+ "outline_mm": {"x": [-2.8, 23.3], "y": [-9.6, 20.55], "z": [1.8, 20.6]}
+}
+=== la012_la022_mount.part.txt ===
+partdown 3
+// LA012-LA022 Single-Axis Gear Kit for 030 Motor. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "LA012-LA022 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = rect(2.6 mm, 30.15 mm, center: [-2.97 mm, 5.575 mm]) }
+  body_2 = extrude(outline_1, 16.4 mm)
+  sketch outline_3 on xy(-1 mm) { shape = rect(2.6 mm, 30.15 mm, center: [15.63 mm, 5.575 mm]) }
+  body_4 = extrude(outline_3, 16.4 mm)
+  frame place_7 = place(origin: [-1.7 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_5 on place_7 { shape = circle(d: 4.4 mm) }
+  body_6 = extrude(outline_5, 1.8 mm)
+  frame place_10 = place(origin: [13 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_8 on place_10 { shape = circle(d: 4.6 mm) }
+  body_9 = extrude(outline_8, 1.4 mm)
+  frame place_13 = place(origin: [-1.7 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_11 on place_13 { shape = circle(d: 4.4 mm) }
+  body_12 = extrude(outline_11, 5.6 mm)
+  sketch outline_14 on xy(-1 mm) { shape = rect(21.2 mm, 19.8 mm, center: [6.33 mm, -23.1 mm]) }
+  body_15 = extrude(outline_14, 12.2 mm)
+  frame place_18 = place(origin: [30 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_16 on place_18 { shape = circle(d: 2.1 mm + fit) }
+  cut_17 = cut(outline_16, depth: 33.1 mm)
+  frame place_21 = place(origin: [4 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_19 on place_21 { shape = circle(d: 2.1 mm + fit) }
+  cut_20 = cut(outline_19, depth: 7.1 mm)
+  frame place_24 = place(origin: [20 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_22 on place_24 { shape = circle(d: 5.6 mm + fit) }
+  cut_23 = cut(outline_22, depth: 6 mm)
+  sketch outline_25 on xy(11.7 mm) { shape = rect(12.3 mm + fit, 16.2 mm + fit, center: [4.33 mm, -21.1 mm]) }
+  cut_26 = cut(outline_25, depth: 8.4 mm)
+  sketch outline_27 on xy(11.7 mm) { shape = rect(6.4 mm + fit, 22 mm + fit, center: [4.33 mm, -23 mm]) }
+  cut_28 = cut(outline_27, depth: 3.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la012.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA012 Single-Axis Gear Kit for 030 Motor" {
+  bought
+  designation "Bambu Lab LA012 Single-Axis Gear Kit for 030 Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#f3f3f0"
+  frame place_3 = place(origin: [-2.8 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_1 on place_3 { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 18.1 mm)
+  frame place_6 = place(origin: [5.3 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_4 on place_6 { shape = circle(d: 13.9 mm) }
+  body_5 = extrude(outline_4, 1.8 mm)
+  frame place_9 = place(origin: [0.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_7 on place_9 { shape = circle(d: 5.4 mm) }
+  body_8 = extrude(outline_7, 5.2 mm)
+  frame place_12 = place(origin: [7.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_10 on place_12 { shape = circle(d: 14.8 mm) }
+  body_11 = extrude(outline_10, 2 mm)
+  frame place_15 = place(origin: [9.1 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_13 on place_15 { shape = circle(d: 7.9 mm) }
+  body_14 = extrude(outline_13, 3.7 mm)
+  frame place_18 = place(origin: [-2.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_16 on place_18 { shape = circle(d: 2 mm) }
+  body_17 = extrude(outline_16, 19.1 mm)
+  frame place_21 = place(origin: [4.1 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_19 on place_21 { shape = circle(d: 18.8 mm) }
+  body_20 = extrude(outline_19, 1.75 mm)
+  frame place_24 = place(origin: [5.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_22 on place_24 { shape = circle(d: 8.9 mm) }
+  body_23 = extrude(outline_22, 3.9 mm)
+  frame place_27 = place(origin: [9.9 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_25 on place_27 { shape = circle(d: 15.8 mm) }
+  body_26 = extrude(outline_25, 2.8 mm)
+  frame place_30 = place(origin: [12.6 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_28 on place_30 { shape = circle(d: 5.3 mm) }
+  body_29 = extrude(outline_28, 10.7 mm)
+  frame place_33 = place(origin: [4.33 mm, -9.6 mm, 11.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_31 on place_33 { shape = circle(d: 4.5 mm) }
+  body_32 = extrude(outline_31, 5 mm)
+  color body_2 "#c9ccd0"
+  color body_17 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la014.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA014 Single-Axis Gear Kit for 030 Motor" {
+  bought
+  designation "Bambu Lab LA014 Single-Axis Gear Kit for 030 Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#f3f3f0"
+  frame place_3 = place(origin: [-2.8 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_1 on place_3 { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 18.1 mm)
+  frame place_6 = place(origin: [5.3 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_4 on place_6 { shape = circle(d: 13.9 mm) }
+  body_5 = extrude(outline_4, 1.8 mm)
+  frame place_9 = place(origin: [0.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_7 on place_9 { shape = circle(d: 5.4 mm) }
+  body_8 = extrude(outline_7, 5.2 mm)
+  frame place_12 = place(origin: [7.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_10 on place_12 { shape = circle(d: 14.8 mm) }
+  body_11 = extrude(outline_10, 2 mm)
+  frame place_15 = place(origin: [9.1 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_13 on place_15 { shape = circle(d: 7.9 mm) }
+  body_14 = extrude(outline_13, 3.7 mm)
+  frame place_18 = place(origin: [-2.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_16 on place_18 { shape = circle(d: 2 mm) }
+  body_17 = extrude(outline_16, 19.1 mm)
+  frame place_21 = place(origin: [4.1 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_19 on place_21 { shape = circle(d: 18.8 mm) }
+  body_20 = extrude(outline_19, 1.75 mm)
+  frame place_24 = place(origin: [5.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_22 on place_24 { shape = circle(d: 8.9 mm) }
+  body_23 = extrude(outline_22, 3.9 mm)
+  frame place_27 = place(origin: [9.9 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_25 on place_27 { shape = circle(d: 15.8 mm) }
+  body_26 = extrude(outline_25, 2.8 mm)
+  frame place_30 = place(origin: [12.6 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_28 on place_30 { shape = circle(d: 5.3 mm) }
+  body_29 = extrude(outline_28, 10.7 mm)
+  frame place_33 = place(origin: [4.33 mm, -9.6 mm, 11.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_31 on place_33 { shape = circle(d: 4.5 mm) }
+  body_32 = extrude(outline_31, 5 mm)
+  color body_2 "#c9ccd0"
+  color body_17 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la016.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA016 Single-Axis Gear Kit for 030 Motor" {
+  bought
+  designation "Bambu Lab LA016 Single-Axis Gear Kit for 030 Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#f3f3f0"
+  frame place_3 = place(origin: [-2.8 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_1 on place_3 { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 18.1 mm)
+  frame place_6 = place(origin: [5.3 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_4 on place_6 { shape = circle(d: 13.9 mm) }
+  body_5 = extrude(outline_4, 1.8 mm)
+  frame place_9 = place(origin: [0.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_7 on place_9 { shape = circle(d: 5.4 mm) }
+  body_8 = extrude(outline_7, 5.2 mm)
+  frame place_12 = place(origin: [7.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_10 on place_12 { shape = circle(d: 14.8 mm) }
+  body_11 = extrude(outline_10, 2 mm)
+  frame place_15 = place(origin: [9.1 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_13 on place_15 { shape = circle(d: 7.9 mm) }
+  body_14 = extrude(outline_13, 3.7 mm)
+  frame place_18 = place(origin: [-2.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_16 on place_18 { shape = circle(d: 2 mm) }
+  body_17 = extrude(outline_16, 19.1 mm)
+  frame place_21 = place(origin: [4.1 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_19 on place_21 { shape = circle(d: 18.8 mm) }
+  body_20 = extrude(outline_19, 1.75 mm)
+  frame place_24 = place(origin: [5.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_22 on place_24 { shape = circle(d: 8.9 mm) }
+  body_23 = extrude(outline_22, 3.9 mm)
+  frame place_27 = place(origin: [9.9 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_25 on place_27 { shape = circle(d: 15.8 mm) }
+  body_26 = extrude(outline_25, 2.8 mm)
+  frame place_30 = place(origin: [12.6 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_28 on place_30 { shape = circle(d: 5.3 mm) }
+  body_29 = extrude(outline_28, 10.7 mm)
+  frame place_33 = place(origin: [4.33 mm, -9.6 mm, 11.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_31 on place_33 { shape = circle(d: 4.5 mm) }
+  body_32 = extrude(outline_31, 5 mm)
+  color body_2 "#c9ccd0"
+  color body_17 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la018.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA018 Single-Axis Gear Kit for 030 Motor" {
+  bought
+  designation "Bambu Lab LA018 Single-Axis Gear Kit for 030 Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#f3f3f0"
+  frame place_3 = place(origin: [-2.8 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_1 on place_3 { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 18.1 mm)
+  frame place_6 = place(origin: [5.3 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_4 on place_6 { shape = circle(d: 13.9 mm) }
+  body_5 = extrude(outline_4, 1.8 mm)
+  frame place_9 = place(origin: [0.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_7 on place_9 { shape = circle(d: 5.4 mm) }
+  body_8 = extrude(outline_7, 5.2 mm)
+  frame place_12 = place(origin: [7.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_10 on place_12 { shape = circle(d: 14.8 mm) }
+  body_11 = extrude(outline_10, 2 mm)
+  frame place_15 = place(origin: [9.1 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_13 on place_15 { shape = circle(d: 7.9 mm) }
+  body_14 = extrude(outline_13, 3.7 mm)
+  frame place_18 = place(origin: [-2.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_16 on place_18 { shape = circle(d: 2 mm) }
+  body_17 = extrude(outline_16, 19.1 mm)
+  frame place_21 = place(origin: [4.1 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_19 on place_21 { shape = circle(d: 18.8 mm) }
+  body_20 = extrude(outline_19, 1.75 mm)
+  frame place_24 = place(origin: [5.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_22 on place_24 { shape = circle(d: 8.9 mm) }
+  body_23 = extrude(outline_22, 3.9 mm)
+  frame place_27 = place(origin: [9.9 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_25 on place_27 { shape = circle(d: 15.8 mm) }
+  body_26 = extrude(outline_25, 2.8 mm)
+  frame place_30 = place(origin: [12.6 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_28 on place_30 { shape = circle(d: 5.3 mm) }
+  body_29 = extrude(outline_28, 10.7 mm)
+  frame place_33 = place(origin: [4.33 mm, -9.6 mm, 11.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_31 on place_33 { shape = circle(d: 4.5 mm) }
+  body_32 = extrude(outline_31, 5 mm)
+  color body_2 "#c9ccd0"
+  color body_17 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la020.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA020 Single-Axis Gear Kit for 030 Motor" {
+  bought
+  designation "Bambu Lab LA020 Single-Axis Gear Kit for 030 Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#f3f3f0"
+  frame place_3 = place(origin: [-2.8 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_1 on place_3 { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 18.1 mm)
+  frame place_6 = place(origin: [5.3 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_4 on place_6 { shape = circle(d: 13.9 mm) }
+  body_5 = extrude(outline_4, 1.8 mm)
+  frame place_9 = place(origin: [0.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_7 on place_9 { shape = circle(d: 5.4 mm) }
+  body_8 = extrude(outline_7, 5.2 mm)
+  frame place_12 = place(origin: [7.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_10 on place_12 { shape = circle(d: 14.8 mm) }
+  body_11 = extrude(outline_10, 2 mm)
+  frame place_15 = place(origin: [9.1 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_13 on place_15 { shape = circle(d: 7.9 mm) }
+  body_14 = extrude(outline_13, 3.7 mm)
+  frame place_18 = place(origin: [-2.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_16 on place_18 { shape = circle(d: 2 mm) }
+  body_17 = extrude(outline_16, 19.1 mm)
+  frame place_21 = place(origin: [4.1 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_19 on place_21 { shape = circle(d: 18.8 mm) }
+  body_20 = extrude(outline_19, 1.75 mm)
+  frame place_24 = place(origin: [5.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_22 on place_24 { shape = circle(d: 8.9 mm) }
+  body_23 = extrude(outline_22, 3.9 mm)
+  frame place_27 = place(origin: [9.9 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_25 on place_27 { shape = circle(d: 15.8 mm) }
+  body_26 = extrude(outline_25, 2.8 mm)
+  frame place_30 = place(origin: [12.6 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_28 on place_30 { shape = circle(d: 5.3 mm) }
+  body_29 = extrude(outline_28, 10.7 mm)
+  frame place_33 = place(origin: [4.33 mm, -9.6 mm, 11.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_31 on place_33 { shape = circle(d: 4.5 mm) }
+  body_32 = extrude(outline_31, 5 mm)
+  color body_2 "#c9ccd0"
+  color body_17 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== la022.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "LA022 Single-Axis Gear Kit for 030 Motor" {
+  bought
+  designation "Bambu Lab LA022 Single-Axis Gear Kit for 030 Motor"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#f3f3f0"
+  frame place_3 = place(origin: [-2.8 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_1 on place_3 { shape = circle(d: 2 mm) }
+  body_2 = extrude(outline_1, 18.1 mm)
+  frame place_6 = place(origin: [5.3 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_4 on place_6 { shape = circle(d: 13.9 mm) }
+  body_5 = extrude(outline_4, 1.8 mm)
+  frame place_9 = place(origin: [0.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_7 on place_9 { shape = circle(d: 5.4 mm) }
+  body_8 = extrude(outline_7, 5.2 mm)
+  frame place_12 = place(origin: [7.2 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_10 on place_12 { shape = circle(d: 14.8 mm) }
+  body_11 = extrude(outline_10, 2 mm)
+  frame place_15 = place(origin: [9.1 mm, 0, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_13 on place_15 { shape = circle(d: 7.9 mm) }
+  body_14 = extrude(outline_13, 3.7 mm)
+  frame place_18 = place(origin: [-2.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_16 on place_18 { shape = circle(d: 2 mm) }
+  body_17 = extrude(outline_16, 19.1 mm)
+  frame place_21 = place(origin: [4.1 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_19 on place_21 { shape = circle(d: 18.8 mm) }
+  body_20 = extrude(outline_19, 1.75 mm)
+  frame place_24 = place(origin: [5.8 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_22 on place_24 { shape = circle(d: 8.9 mm) }
+  body_23 = extrude(outline_22, 3.9 mm)
+  frame place_27 = place(origin: [9.9 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_25 on place_27 { shape = circle(d: 15.8 mm) }
+  body_26 = extrude(outline_25, 2.8 mm)
+  frame place_30 = place(origin: [12.6 mm, 11.15 mm, 11.2 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_28 on place_30 { shape = circle(d: 5.3 mm) }
+  body_29 = extrude(outline_28, 10.7 mm)
+  frame place_33 = place(origin: [4.33 mm, -9.6 mm, 11.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch outline_31 on place_33 { shape = circle(d: 4.5 mm) }
+  body_32 = extrude(outline_31, 5 mm)
+  color body_2 "#c9ccd0"
+  color body_17 "#c9ccd0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

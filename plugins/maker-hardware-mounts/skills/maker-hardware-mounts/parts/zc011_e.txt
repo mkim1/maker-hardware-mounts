@@ -1,0 +1,39 @@
+=== facts.json ===
+{
+ "code": "ZC011-E",
+ "name": "Vacuum Filter",
+ "category": "Motors and motion",
+ "about": "Round socket, 45.0 mm wide and 5.3 mm deep, for the base of the washable filter. The cone stands 42.5 mm above it, in the dust chamber: leave 5 mm of air around it. The base is 12.3 mm high, so its grip stays outside. Make a small rib or a ring of foam under it, so no dust passes beside the filter.",
+ "files": {"cut": {"part": "zc011_e_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "ZC011", "name": "Handheld Vacuum Cleaner Kit", "part": "zc011_e", "page": "https://us.store.bambulab.com/products/handheld-vacuum-cleaner-kit"}],
+ "outline_mm": {"x": [-22.2, 22.2], "y": [-22.2, 22.2], "z": [-5.2, 42.5]}
+}
+=== zc011_e_cut.part.txt ===
+partdown 3
+// ZC011-E Vacuum Filter: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC011-E hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-5.3 mm) { shape = circle(d: 45 mm + fit) }
+  body_2 = extrude(outline_1, 5.8 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc011_e.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC011-E Vacuum Filter" {
+  bought
+  designation "Bambu Lab ZC011-E Vacuum Filter"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-5.2 mm) { shape = circle(d: 44.4 mm) }
+  body_2 = extrude(outline_1, 12.2 mm)
+  sketch section_3 on xz { shape = polygon([[0, 6.9 mm], [19.3 mm, 6.9 mm], [13 mm, 39.9 mm], [0, 39.9 mm]]) }
+  body_4 = revolve(section_3, axis: y)
+  sketch outline_5 on xy(39.8 mm) { shape = circle(d: 27 mm) }
+  body_6 = extrude(outline_5, 2.7 mm)
+  color body_2 "#6b7078"
+  color body_6 "#6b7078"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

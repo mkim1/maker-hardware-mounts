@@ -1,0 +1,55 @@
+=== facts.json ===
+{
+ "code": "KC020",
+ "name": "Mini Waterproof RGB Tea Light",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.2 mm clearance each side.",
+ "files": {"mount": {"part": "kc020_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KC020", "name": "Mini Waterproof RGB Tea Light", "part": "kc020", "pack": 6, "page": "https://us.store.bambulab.com/products/mini-waterproof-rgb-led-tea-lights-with-remote-control"}],
+ "outline_mm": {"x": [-15.29, 15.29], "y": [-15.29, 15.29], "z": [1.6, 23.6]},
+ "what_is_where_mm": ["milk: x -15.3..15.3, y -15.3..15.3, z 1.6..8.6", "milk: x -15.3..15.3, y -15.3..15.3, z 8.7..23.6"]
+}
+=== kc020_mount.part.txt ===
+partdown 3
+// KC020 Mini Waterproof RGB Tea Light. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KC020 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-17.594 mm, -0.284 mm], [-17.201 mm, -3.72 mm], [-16.22 mm, -6.828 mm], [-14.674 mm, -9.712 mm], [-12.467 mm, -12.42 mm], [-9.948 mm, -14.515 mm], [-6.88 mm, -16.197 mm], [-3.761 mm, -17.19 mm], [-0.284 mm, -17.595 mm], [3.062 mm, -17.328 mm], [6.425 mm, -16.383 mm], [9.35 mm, -14.908 mm], [12.101 mm, -12.779 mm], [14.052 mm, -10.594 mm], [15.762 mm, -7.842 mm], [17.017 mm, -4.481 mm], [17.593 mm, -0.915 mm], [17.391 mm, 2.683 mm], [16.496 mm, 6.125 mm], [14.908 mm, 9.349 mm], [12.754 mm, 12.124 mm], [9.947 mm, 14.543 mm], [7.173 mm, 16.068 mm], [3.762 mm, 17.19 mm], [0.284 mm, 17.595 mm], [-3.067 mm, 17.327 mm], [-6.522 mm, 16.343 mm], [-9.641 mm, 14.72 mm], [-12.41 mm, 12.478 mm], [-14.565 mm, 9.908 mm], [-16.366 mm, 6.466 mm], [-17.337 mm, 3.02 mm]]) }
+  body_2 = extrude(outline_1, 8.6 mm)
+  sketch outline_3 on xy(8.1 mm) { shape = offset(polygon([[-15.605 mm, -0.077 mm], [-15.287 mm, -3.138 mm], [-14.446 mm, -5.903 mm], [-13.11 mm, -8.465 mm], [-11.171 mm, -10.897 mm], [-8.968 mm, -12.771 mm], [-6.252 mm, -14.298 mm], [-3.508 mm, -15.206 mm], [-0.421 mm, -15.6 mm], [2.541 mm, -15.397 mm], [5.544 mm, -14.587 mm], [8.141 mm, -13.314 mm], [10.623 mm, -11.432 mm], [12.366 mm, -9.518 mm], [13.896 mm, -7.123 mm], [15.047 mm, -4.136 mm], [15.595 mm, -1.006 mm], [15.449 mm, 2.203 mm], [14.692 mm, 5.261 mm], [13.315 mm, 8.14 mm], [11.431 mm, 10.624 mm], [8.964 mm, 12.8 mm], [6.526 mm, 14.175 mm], [3.509 mm, 15.206 mm], [0.421 mm, 15.6 mm], [-2.541 mm, 15.397 mm], [-5.62 mm, 14.559 mm], [-8.398 mm, 13.154 mm], [-10.896 mm, 11.171 mm], [-12.803 mm, 8.961 mm], [-14.446 mm, 5.903 mm], [-15.344 mm, 2.843 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 6.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kc020.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KC020 Mini Waterproof RGB Tea Light" {
+  bought
+  designation "Bambu Lab KC020 Mini Waterproof RGB Tea Light"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#e4e9ee"
+  sketch outline_1 on xy(8.7 mm) { shape = circle(d: 30.581 mm) }
+  body_2 = extrude(outline_1, 8.3 mm)
+  sketch outline_3 on xy(17 mm) { shape = circle(d: 25.566 mm) }
+  body_4 = extrude(outline_3, 2.75 mm)
+  sketch outline_5 on xy(19.75 mm) { shape = circle(d: 23.691 mm) }
+  body_6 = extrude(outline_5, 1.1 mm)
+  sketch outline_7 on xy(20.85 mm) { shape = circle(d: 20.982 mm) }
+  body_8 = extrude(outline_7, 0.55 mm)
+  sketch outline_9 on xy(21.4 mm) { shape = circle(d: 19.651 mm, center: [0.001 mm, 0]) }
+  body_10 = extrude(outline_9, 0.55 mm)
+  sketch outline_11 on xy(21.95 mm) { shape = circle(d: 18.422 mm) }
+  body_12 = extrude(outline_11, 0.55 mm)
+  sketch outline_13 on xy(22.5 mm) { shape = circle(d: 17.18 mm) }
+  body_14 = extrude(outline_13, 0.55 mm)
+  sketch outline_15 on xy(23.05 mm) { shape = circle(d: 15.922 mm) }
+  body_16 = extrude(outline_15, 0.55 mm)
+  sketch outline_17 on xy(1.6 mm) { shape = circle(d: 30.581 mm) }
+  body_18 = extrude(outline_17, 7 mm)
+  sketch outline_19 on xy(8.3 mm) { shape = rect(20.183 mm, 20.183 mm) }
+  body_20 = extrude(outline_19, 0.42 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

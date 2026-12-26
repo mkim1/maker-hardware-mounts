@@ -1,0 +1,62 @@
+=== facts.json ===
+{
+ "code": "KC008",
+ "name": "LED Flame Tea Light",
+ "category": "Lights and displays",
+ "about": "Drop-in pocket, 0.2 mm clearance each side. Also fits KC017 and KC018.",
+ "files": {"mount": {"part": "kc008_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "buy": [{"id": "KC008", "name": "LED Flame Tea Light", "part": "kc008", "page": "https://us.store.bambulab.com/products/led-flame-tea-light-candle-set-warm-yellow"}],
+ "outline_mm": {"x": [-18.44, 18.44], "y": [-18.44, 18.44], "z": [3.8, 36.66]},
+ "what_is_where_mm": ["white: x -18.4..18.4, y -18.4..18.4, z 3.8..21.4", "warm: x -4.9..4.9, y -4.1..2, z 22.4..31.7", "warm: x -2..2, y -3.5..0.6, z 33.8..34.7"]
+}
+=== kc008_mount.part.txt ===
+partdown 3
+// KC008 LED Flame Tea Light. Z = 0 is the surface that carries it.
+// Use it with import(...), which joins it to your part.
+part "KC008 mount" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-20.798 mm, -0.211 mm], [-20.374 mm, -4.229 mm], [-19.155 mm, -8.128 mm], [-17.198 mm, -11.697 mm], [-14.555 mm, -14.871 mm], [-11.378 mm, -17.411 mm], [-7.761 mm, -19.307 mm], [-3.845 mm, -20.45 mm], [0.218 mm, -20.807 mm], [4.274 mm, -20.365 mm], [8.17 mm, -19.137 mm], [11.732 mm, -17.175 mm], [14.866 mm, -14.561 mm], [17.401 mm, -11.409 mm], [19.296 mm, -7.762 mm], [20.45 mm, -3.845 mm], [20.808 mm, 0.216 mm], [20.372 mm, 4.238 mm], [19.133 mm, 8.156 mm], [17.18 mm, 11.741 mm], [14.554 mm, 14.871 mm], [11.378 mm, 17.411 mm], [7.761 mm, 19.307 mm], [3.845 mm, 20.45 mm], [-0.224 mm, 20.807 mm], [-4.266 mm, 20.357 mm], [-8.164 mm, 19.14 mm], [-11.742 mm, 17.179 mm], [-14.871 mm, 14.554 mm], [-17.411 mm, 11.378 mm], [-19.306 mm, 7.763 mm], [-20.443 mm, 3.881 mm]]) }
+  body_2 = extrude(outline_1, 12.6 mm)
+  sketch outline_3 on xy(12.1 mm) { shape = offset(polygon([[-18.807 mm, -0.02 mm], [-18.46 mm, -3.651 mm], [-17.393 mm, -7.183 mm], [-15.649 mm, -10.432 mm], [-13.292 mm, -13.32 mm], [-10.432 mm, -15.649 mm], [-7.183 mm, -17.393 mm], [-3.651 mm, -18.46 mm], [0.02 mm, -18.817 mm], [3.691 mm, -18.452 mm], [7.22 mm, -17.377 mm], [10.466 mm, -15.626 mm], [13.32 mm, -13.292 mm], [15.635 mm, -10.471 mm], [17.383 mm, -7.179 mm], [18.46 mm, -3.652 mm], [18.817 mm, 0.02 mm], [18.46 mm, 3.652 mm], [17.368 mm, 7.216 mm], [15.635 mm, 10.471 mm], [13.291 mm, 13.32 mm], [10.432 mm, 15.649 mm], [7.183 mm, 17.393 mm], [3.651 mm, 18.46 mm], [-0.021 mm, 18.817 mm], [-3.689 mm, 18.442 mm], [-7.219 mm, 17.377 mm], [-10.471 mm, 15.635 mm], [-13.32 mm, 13.291 mm], [-15.649 mm, 10.432 mm], [-17.392 mm, 7.183 mm], [-18.452 mm, 3.69 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 10.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== kc008.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "KC008 LED Flame Tea Light" {
+  bought
+  designation "Bambu Lab KC008 LED Flame Tea Light"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#f3f3f0"
+  sketch outline_1 on xy(3.8 mm) { shape = circle(d: 36.881 mm, center: [0.001 mm, 0]) }
+  body_2 = extrude(outline_1, 17.6 mm)
+  sketch outline_3 on xy(22.391 mm) { shape = rect(9.885 mm, 6.05 mm, center: [-0.004 mm, -1.033 mm]) }
+  body_4 = extrude(outline_3, 9.358 mm)
+  frame place_7 = place(origin: [-1.76 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_5 on place_7 { shape = polygon([[-1.66 mm, 35.423 mm], [-1.381 mm, 35.018 mm], [-0.578 mm, 35.494 mm], [-0.271 mm, 36.042 mm], [-0.305 mm, 36.663 mm], [-1.297 mm, 36.112 mm]]) }
+  body_6 = extrude(outline_5, 0.24 mm)
+  sketch outline_8 on xy(33.82 mm) { shape = polygon([[-2.034 mm, -1.849 mm], [-1.584 mm, -2.805 mm], [-0.961 mm, -3.328 mm], [0.575 mm, -3.484 mm], [1.832 mm, -2.43 mm], [1.956 mm, -0.774 mm], [1.394 mm, 0.144 mm], [0.789 mm, 0.582 mm], [-0.668 mm, 0.64 mm], [-1.82 mm, -0.492 mm]]) }
+  body_9 = extrude(outline_8, 0.22 mm)
+  sketch outline_10 on xy(34.04 mm) { shape = polygon([[-1.89 mm, -1.652 mm], [-1.268 mm, -2.87 mm], [0.01 mm, -3.368 mm], [1.101 mm, -3.005 mm], [1.658 mm, -2.368 mm], [1.879 mm, -1.505 mm], [1.727 mm, -0.589 mm], [1.254 mm, 0.129 mm], [-0.005 mm, 0.639 mm], [-1.25 mm, 0.131 mm], [-1.714 mm, -0.552 mm]]) }
+  body_11 = extrude(outline_10, 0.44 mm)
+  sketch outline_12 on xy(34.48 mm) { shape = polygon([[-1.696 mm, -1.394 mm], [-1.177 mm, -2.709 mm], [-0.011 mm, -3.219 mm], [1.027 mm, -2.848 mm], [1.696 mm, -1.45 mm], [1.128 mm, 0.081 mm], [0, 0.586 mm], [-1.138 mm, 0.072 mm]]) }
+  body_13 = extrude(outline_12, 0.22 mm)
+  sketch outline_14 on xy(34.658 mm) { shape = rect(0.141 mm, 0.08 mm, center: [-1.608 mm, -1.36 mm]) }
+  body_15 = extrude(outline_14, 0.66 mm)
+  sketch outline_16 on xy(31.72 mm) { shape = rect(2.633 mm, 2.722 mm, center: [-0.039 mm, -1.422 mm]) }
+  body_17 = extrude(outline_16, 2.4 mm)
+  sketch outline_18 on xy(21.371 mm) { shape = rect(7.908 mm, 4.84 mm, center: [-0.004 mm, -1.033 mm]) }
+  body_19 = extrude(outline_18, 1.32 mm)
+  color body_4 "#ffd27a"
+  color body_6 "#ffd27a"
+  color body_9 "#ffd27a"
+  color body_11 "#ffd27a"
+  color body_13 "#ffd27a"
+  color body_15 "#ffd27a"
+  color body_17 "#ffd27a"
+  color body_19 "#ffd27a"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

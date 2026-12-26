@@ -1,0 +1,49 @@
+=== facts.json ===
+{
+ "code": "ZC006-A",
+ "name": "Bubble Machine Module",
+ "category": "Motors and motion",
+ "about": "Motor, fan and soap pump in one block, 53 mm long. The round head goes through a 38.3 mm hole with a small bay for a rib, from behind; its rim, 39.3 mm, stops at the wall. The head is 15 mm deep, so a wall up to 12 mm keeps it free in front. Behind the wall it needs 38 mm of depth and a rest that keeps it from turning. Print the hole in a wall that stands upright, or face up. Keep the battery and the switch above the soap water, and leave the air openings behind the head free. The soap comes up through the 60 mm tube from a bottle: the kit has caps for bottles with a 24-tooth ring (30 mm) and a 30-tooth ring (36 mm).",
+ "files": {"cut": {"part": "zc006_a_cut", "use": "hole for the part", "tested": false}},
+ "buy": [{"id": "ZC006", "name": "Electric Bubble Maker Kit 01", "part": "zc006_a", "page": "https://us.store.bambulab.com/products/electric-bubble-maker-kit-01"}],
+ "outline_mm": {"x": [-19.6, 19.6], "y": [-19.6, 19.6], "z": [-14.9, 37.9]}
+}
+=== zc006_a_cut.part.txt ===
+partdown 3
+// ZC006-A Bubble Machine Module: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC006-A hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-29.5 mm) { shape = circle(d: 38.3 mm + fit) }
+  body_2 = extrude(outline_1, 30 mm)
+  sketch outline_3 on xy(-29.4 mm) { shape = offset(polygon([[12.929 mm, 6.817 mm], [17.423 mm, 11.233 mm], [11.535 mm, 17.224 mm], [7.042 mm, 12.808 mm]]), fit / 2) }
+  body_4 = extrude(outline_3, 29.85 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc006_a.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC006-A Bubble Machine Module" {
+  bought
+  designation "Bambu Lab ZC006-A Bubble Machine Module"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#f3f3f0"
+  sketch outline_1 on xy(-14.9 mm) { shape = circle(d: 37.6 mm) }
+  body_2 = extrude(outline_1, 14.9 mm)
+  sketch outline_3 on xy(0.02 mm) { shape = circle(d: 39.2 mm) }
+  body_4 = extrude(outline_3, 0.65 mm)
+  sketch outline_5 on xy(6.4 mm) { shape = rect(23.8 mm, 7.8 mm, center: [6.8 mm, -0.9 mm]) }
+  body_6 = extrude(outline_5, 31.3 mm)
+  sketch outline_7 on xy(10.9 mm) { shape = rect(10 mm, 13.1 mm, center: [4.4 mm, 9.45 mm]) }
+  body_8 = extrude(outline_7, 27 mm)
+  sketch outline_9 on xy(11.4 mm) { shape = rect(14.5 mm, 12.9 mm, center: [10.65 mm, 9.35 mm]) }
+  body_10 = extrude(outline_9, 22.5 mm)
+  sketch outline_11 on xy(-0.1 mm) { shape = rect(2.8 mm, 4.8 mm, center: [-17 mm, 0]) }
+  body_12 = extrude(outline_11, 15 mm)
+  sketch outline_13 on xy(-0.1 mm) { shape = rect(3.2 mm, 4.8 mm, center: [17 mm, 0]) }
+  body_14 = extrude(outline_13, 7 mm)
+  sketch outline_15 on xy(6.5 mm) { shape = rect(15 mm, 17.2 mm, center: [-10.1 mm, 0]) }
+  body_16 = extrude(outline_15, 26.9 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
