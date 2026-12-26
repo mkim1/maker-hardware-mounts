@@ -2,7 +2,7 @@
 
 Mounts, holes and look-alike models for the parts in Bambu Lab's Maker's Supply store, for people who design 3D prints with Claude. Ask for a remote control, a lamp or a small robot, and Claude uses real sizes instead of guessing: where the screws go, how wide a bearing pocket is, how long the cable is.
 
-This is an unofficial project. It isn't made or supported by Bambu Lab. Bambu Lab said that it's OK to share these shapes.
+This is an unofficial project. It isn't made or supported by Bambu Lab. 
 
 ## What you get
 
