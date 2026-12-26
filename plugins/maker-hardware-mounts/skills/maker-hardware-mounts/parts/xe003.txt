@@ -11,6 +11,7 @@
  "board_thickness_mm": 0.9,
  "outline_mm": {"x": [-3.9, 3.8], "y": [-9.5, 9.5], "z": [3.04, 10.4]},
  "what_is_where_mm": ["socket (ivory): x -2.1..3.1, y -2..2, z 3..5.8", "board (black): x -3.9..3.8, y -9.5..9.5, z 6..6.9", "nickel: x -3.5..3.4, y -3.5..3.5, z 6.9..10.4"],
+ "know_first": "One kind of half connects only to the other kind: two of the same kind don't. A pack holds two of each. Plan which kind goes where before you design. Very sensitive to misalignment: leave out the mount and its screws, and let it float in a pocket with about 0.3 mm of play. How: reference/fits.md, Magnetic power connector XE003. At most 5 V and 1 A.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [3.05, -0.0, 4.42], "faces": "+x"}]
 }
 === xe003_mount.part.txt ===

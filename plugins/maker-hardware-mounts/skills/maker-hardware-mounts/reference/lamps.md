@@ -17,6 +17,11 @@ The usual way to light a printed lamp. One box holds a round light puck, 59.6 x 
 - **Shade:** the ring is 64 mm wide outside, so the shade's opening is 64.4 mm, with three or four small ribs inside that reach 0.1 mm past the ring. It then lifts off for cleaning.
 - The light spreads best when the shade starts 10 mm or more above the puck and nothing stands in front of it.
 
+## Lights that join together
+
+- Modules that snap together: the magnetic power connector XE003 (`fits.md`), an adapter XA016 where the power splits, and a Power Distribution Board IA005 in the base (`wires.md`, "Power").
+- All lights on one board share its 1 A. Say in the guide how many modules that allows.
+
 ## How to print a shade
 
 - A wall of 0.8 mm in white or light PLA glows evenly and hides the LEDs. 1.2 mm is dimmer and stronger. Keep the thickness the same everywhere, or the light gets spots.

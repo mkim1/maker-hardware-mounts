@@ -8,6 +8,7 @@
  "buy": [{"id": "XA016", "name": "SH1.0 to Dual SH1.0 Adapter", "part": "xa016", "pack": 2, "page": "https://us.store.bambulab.com/products/sh1-0-to-dual-sh1-0-adapter-2pcs"}],
  "outline_mm": {"x": [-8.15, 8.15], "y": [-3.25, 3.25], "z": [1.73, 6.39]},
  "what_is_where_mm": ["board (black): x -8.1..8.2, y -3.2..3.2, z 1.7..3.1", "socket (ivory): x 3.3..7.7, y -2.8..1.6, z 3.4..6.4", "socket (ivory): x -7.7..-3.3, y -2.8..1.6, z 3.4..6.4", "socket (ivory): x -2.2..2.2, y -1.6..2.8, z 3.4..6.4"],
+ "know_first": "At most 1 A.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [5.5, -2.77, 4.87], "faces": "-y"}, {"frame": "socket_2", "kind": "SH1.0, 2 pins", "at": [-5.5, -2.77, 4.87], "faces": "-y"}, {"frame": "socket_3", "kind": "SH1.0, 2 pins", "at": [0.0, 2.77, 4.87], "faces": "+y"}]
 }
 === xa016_mount.part.txt ===

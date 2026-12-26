@@ -54,6 +54,7 @@
 - `_mount` gives posts, a cradle or a pocket that becomes part of your print. The screws bite straight into the posts.
 - A motor also has a `_strap`, a separate print held by two screws.
 - XA004 and XA005 are shields. The core board XA003 is bought separately and plugs in at the shield's frame `core`: `joint core_on = fixed(shield.core, core.surface, same_way: true)`. In the assembly steps it goes on after the shield is screwed down.
+- Shield and core board often come already pressed together, for example out of a kit. Say so in the step that adds the core board: "The core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on."
 - On the XA004 the core board hangs below the shield, so plug it in before you screw the shield down.
 
 ## LED channels
@@ -83,6 +84,33 @@ sketch groove_section on yz(-60 mm) {
 }
 groove = cut(groove_section, along: [[-60 mm, 0, 0], [0, 0, 0], [40 mm, 30 mm, 0]], bend: 20 mm)
 ```
+
+## Magnetic power connector XE003
+
+Two round halves of 7 mm that snap together and carry power, 5 V and 1 A at most. For modules that people join and rearrange.
+
+**Two kinds.** One half has a small pin in the middle, the other a flat contact. Bambu calls them male and female. Each connects only to the other kind.
+- Give every module the same kind where power comes in, and the other kind where it goes out. The base has only "out". Then any module fits on any other.
+- Two outputs, or two inputs, never connect. Make them look different in the print, so nobody has to try: a foot against a socket, a step, a mark.
+- A pack holds two of each kind. Modules with one "in" and one "out" use packs up evenly. Every extra "out" leaves an "in" over. Count both kinds before you give the number of packs.
+- The contacts are round, one inside the other, so a module may be turned to any angle. It needs no key for polarity.
+
+**Let it float.** The halves have to meet squarely, and small errors in a print are enough to spoil that. Don't screw them down and don't glue them. Give each one a pocket with 0.3 mm of play on every side, in depth too. The magnets then pull the two halves in line. This pocket was checked on the computer, not in a print yet: suggest printing one pair first.
+
+```
+// Z = 0 is the outside face. The connector goes in from behind.
+sketch board_plan on xy(-3.2 mm) { room = rect(8.3 mm, 19.6 mm, center: [-0.05 mm, 0]) }
+board_room = cut(board_plan, depth: 20 mm)
+sketch can_plan on xy(1 mm) { room = circle(d: 7.6 mm, center: [-0.05 mm, 0]) }
+can_room = cut(can_plan, depth: 10 mm)
+frame contact = place(origin: [0, 0, -10.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+```
+
+- Join the stand-in's frame `surface` to `contact`. Its round end is then flush with the outside face, so two halves touch when two prints do.
+- Behind the board, a cover with two ribs of 5 x 4 mm at Y = 7 and -7 keeps it in. They end at Z = -4.7, which is 0.3 mm behind the board.
+- The socket stands in the middle of the back and faces +X. Leave 12 x 6 mm there for the plug, and a loose bend in the cable, so that it doesn't pull the connector to one side.
+- The print carries the load, not the connector: a lip, a step or extra magnets hold a module in place. If extra magnets are used, check that they pull the same way as the connector.
+- In the steps: "It should wiggle a little. Don't glue it."
 
 ## Wireless Lighting Kit
 

@@ -26,9 +26,26 @@ Colors are what the photos show. They don't prove polarity. Say so where power i
 7. **Hold the wire** near a plug that can be pulled: a hook, a post or a zip-tie slot 20 to 30 mm from the socket. Always do this for wires that leave the case.
 8. **Moving parts** need a loop that never goes tight and never reaches the mechanism. For endless turning, use a slip ring (XA001 or XA002).
 
+## Power
+
+Without a CyberBrick board, power goes through the Power Distribution Board IA005. Its USB cable, a cable to a second board and five jumpers are in the box.
+
+| Sockets | Frames of the stand-in | What goes in |
+|---|---|---|
+| IN | `socket_2` | USB cable IC001 (in the box) or a battery case, up to 7.4 V |
+| OUT | `socket_1` | the next IA005, for more channels |
+| SW0 | `socket_3` | the main switch, or a jumper IC006 |
+| SW1, SW2, SW3, SW4 | `socket_11`, `_10`, `_9`, `_8` | a switch, a dimmer (potentiometer board) or a jumper for the channel with the same number |
+| CH1, CH2, CH3, CH4 | `socket_7`, `_4`, `_5`, `_6` | lights, motors, fans |
+
+- **Close the switches.** With SW0 open nothing works, and with SW1 open CH1 is dead. Give each socket in use a switch or a jumper, and write that in the steps.
+- **Never plug a light or motor into SW0 to SW4,** or a switch into CH1 to CH4. Bambu warns of short circuits. On its posts, the five SW sockets are on top, and IN, OUT and CH1 to CH4 are underneath: plug those in first if a hand can't get there later.
+- **Protection is built in.** Above 1 A in total, or with a short circuit on a channel, the board switches off and its white light goes out. So no part behind it, such as a 1 A connector or splitter, needs a fuse. Say in the guide how to get going again: take away the cause, then turn SW0 off and on, or pull the USB plug if SW0 has a jumper.
+- **Stay below 1 A.** Add up what everything draws, and leave some room, about 0.8 A for a light that stays on. At 5 V: KA007 70 mA, KA008 110 mA, KA009 220 mA. Others are on their store pages. Four KA009 already draw 880 mA. If people can add modules, say how many fit. For more, use a second board with a USB cable of its own.
+
 ## Plugs
 
-Draw the plug that the cable has. These files are in `data/plugs.json`, and `cable` copies them:
+`cable` draws the plug that the cable has. As single part files, for another use, they are in `data/plugs.json`:
 
 | File | Plug | Used by |
 |---|---|---|
@@ -40,46 +57,48 @@ Draw the plug that the cable has. These files are in `data/plugs.json`, and `cab
 
 A servo's cable is flat: orange, red and brown side by side. The push rods LA010, LA011 and PG003 start with a twisted pair, then have a small board in shrink tube, then a servo cable. That board needs room of its own (the size is in the note).
 
+## Draw the cable
+
+A real cable is one thing: two plugs with wires between them. So it is one part in the design, lying where it ends up. The person sees it whole on the table in "Gather the other parts", and it goes in as a whole.
+
+1. Place the boards and modules first. Save where they are with the 3D Builds command: `... project --places > places.txt`.
+2. Draw each cable from socket to socket:
+
+```
+node SKILL/scripts/get.mjs cable XC006 project joystick.socket_1 radio.socket_2 --places=places.txt --name=joy_a --in=XA011 --via="20,-5,9 post:42,-12,8,5"
+```
+
+- In a sub-assembly, name the part inside it: `joystick.board.socket_1`.
+- `--via` lists the places that the cable passes. They are in the axes of the assembly, or of the part named in `--axes=tray`: use that when the tray is moved or stands at a slant, because its posts do too. Without `--via`, the cable goes straight. Two to four points are enough. Keep them 8 mm or more from a plug and from each other, or the bends get sharp.
+- `post:x,y,z,r` leads it around an upright round post of radius r from height z on, and winds up what is left of the length. A fifth value sets the turns yourself, as in `post:42,-12,8,5,1`; `cw` there winds the other way.
+- `--in=XA011` is for a cable that comes in that part's box. Leave it out for one that has to be bought.
+- A cable with three ends takes three places, and `--via2` for its second branch.
+
+3. Read what it says. It names a cable that is too long, too short, too sharply bent or that runs into itself, and where. Change the points until it's content. **The drawn length should come to 85 to 100 % of the real one.** Much less means that the extra is missing from the design too.
+4. Add the printed lines to the assembly and build. An overlap of the cable with a wall, a post or the lid is real: move a point.
+5. When a part at one of its ends moves, save the places again and run the same line again. It stands at the top of the cable's file. This also holds for a slider that moves a socket: say in your reply that the cables show the default sizes.
+
+**A lead that is fixed to a part**, such as the battery case's, starts at the spot where it leaves the part, in the part's own axes, with the side it leaves from. For the XA012 that is `battery_case@11.5,31.5,8,+y`:
+
+```
+node SKILL/scripts/get.mjs cable XA012 project battery_case@11.5,31.5,8,+y radio.socket_1 --places=places.txt --name=battery_lead --via="30,1,5 post:51,-12,5,4"
+```
+
+It also writes a small sub-assembly of the part with its lead, so that both lie on the table as one thing and go in together. On the next run the part is called `battery_case.unit`.
+
 ## In Build it
 
-`cable XC006 project joystick.socket_1 radio.socket_2 --name=joy_a` copies the plugs and prints everything below, filled in. The plugs are bodies of the design, joined to the sockets:
-
-```
-use joy_a_plug_1 = part("plug_sh3.part")
-joint joy_a_plug_1_in = fixed(joystick.socket_1, joy_a_plug_1.mate, same_way: true)
-use joy_a_plug_2 = part("plug_sh3.part")
-joint joy_a_plug_2_in = fixed(radio.socket_2, joy_a_plug_2.mate, same_way: true)
-```
-
-In a sub-assembly, name the part inside it: `joystick.board.socket_1`.
-
-**A cable is one piece, so show it as one piece: lay it out first, then plug it in.** Within a step, the page always plays the moves before the wires. A step with both puts a bare plug into the board, and its wires grow out of it afterward. Wires that are already there follow their plugs through every later step. So use two kinds of step:
-
-1. **"Lay out the cables"**: a step with `wires` and no `moves`. The plugs lie loose on the table, and the page draws the wires between them. Put it before the first step that adds a plug, or a part with a lead fixed to it, such as a battery case. One such step can hold all the cables.
-2. **"Connect ..."**: a step with only `moves`, which add the plugs. It has no `wires`.
+One step for each connection, with one move. The step names nothing but the cable, because the plugs are part of it:
 
 ```json
-{"title": "Lay out the cables",
- "note": "Each cable is one piece with its plugs. Nothing is plugged in yet.\n1 × XC006 (100 mm, 3-pin SH1.0, black), in the box with XA011.",
- "wires": [{"color": ["black", "black", "black"], "d": "1 mm", "ends": ["attached", "attached"],
-   "from": [["joy_a_plug_1", "-1 mm", "0 mm", "2.1 mm"], ["joy_a_plug_1", "0 mm", "0 mm", "2.1 mm"], ["joy_a_plug_1", "1 mm", "0 mm", "2.1 mm"]],
-   "to": [["joy_a_plug_2", "-1 mm", "0 mm", "2.1 mm"], ["joy_a_plug_2", "0 mm", "0 mm", "2.1 mm"], ["joy_a_plug_2", "1 mm", "0 mm", "2.1 mm"]],
-   "via": [["tray", "-48 mm", "26 mm", "4 mm"], ["tray", "-42 mm", "32 mm", "4.5 mm"], ["tray", "-36 mm", "26 mm", "5 mm"], ["tray", "-42 mm", "20 mm", "5.5 mm"], ["tray", "-48 mm", "26 mm", "6 mm"]]}]},
 {"title": "Connect the joystick",
- "note": "The XC006 cable you laid out. The plugs go in only one way round. Don't force them.",
- "moves": [{"add": "joy_a_plug_1", "on": "joystick", "from": "+y", "by": "press"},
-           {"add": "joy_a_plug_2", "on": "radio", "from": "-x", "by": "press"}]}
+ "note": "1 × XC006 (100 mm, 3-pin SH1.0, black), in the box with XA011.\nPlug one end into the joystick and the other into the shield. The plugs go in only one way round. Don't force them.\nWind the spare length once around the round post.",
+ "moves": [{"add": "joy_a", "on": "joystick", "from": "+z", "by": "press"}]}
 ```
 
-- Give the points, `via` included, where the cable lies in the finished design. The page bends the wires to reach plugs that are still loose.
-- The two plugs of a cable can go in at different steps. Until then, the free one stays on the table with its wires.
-- Draw each cable once. The command's "Some are joined while their parts lie apart" is expected here.
-
-- `ends` are `attached`, because the plug is a body of its own. The page's own `plug` end draws a servo-like plug, which is wrong for all these cables. `solder` and `screw` are for bare wires.
-- `color` has one color for each wire, in order. `d` is the thickness of one wire. Twisted pairs are drawn as two wires.
-- `via` takes at most 12 points. For a winding post, put four or five around it, on a circle of the post's radius plus 1.5 to 2 mm, rising a little with each. Points for three wires side by side need more room: go one wire further out.
-- The command prints the longest wire of each entry. **It should come to 85 to 100 % of the real length.** Much shorter means that the extra is missing from the picture and probably from the design. Longer means that the cable doesn't reach.
-- The picture can't show a wire around a corner that is too tight. Look at the result from above.
-- Plug a cable in while its socket is easy to reach, often before the board goes onto its posts. If the socket would then face a wall, the step order is wrong.
-- Name the cable (ID, length, plug, colors) in the note where it's laid out, and its ID again where it's plugged in. Say where the extra goes in the step that puts it there: "Wind it once around the round post behind the joystick." List cables that come in the box as "in the box with XA011", and put only the others in `buy`.
+- Name every cable, and every part with a lead, in `"flexible": ["joy_a", "battery_case"]` beside `steps`: they bend into place in real life, and the page would otherwise call their way blocked.
+- Add a cable after the parts at **both** ends are in place, and don't move those parts afterward. The one exception is a socket that can't be reached then: add the cable first, and start the note of the step that adds the board with "Plug in the cable, then set the board down."
+- **Don't draw a cable with the `wires` of a step.** Its plugs would lie on the table as bare plugs, and the page bends such wires while parts still move, so that they swing to a wrong place first and then jump. `wires` are right only for a part that comes with bare wire ends.
+- A cable across a hinge or a slide is drawn for the position in which the thing is built. Say so, and leave it a loop.
+- Name the cable (ID, length, plug, colors) in the note, and say where the extra goes: "Wind it once around the round post behind the joystick."
 - If you don't know which socket is right, say so in the note and name the manual.

@@ -41,7 +41,7 @@ claude plugin install maker-hardware-mounts@maker-hardware-mounts
 
 ## How it works
 
-The plugin holds one skill: instructions, a list of parts, and text files with the shapes. It has one small script, `skills/maker-hardware-mounts/scripts/get.mjs`, which finds parts and copies their files into your project folder. It needs Node, reads only the plugin's own folder, and doesn't use the network. The plugin collects nothing.
+The plugin holds one skill: instructions, a list of parts, and text files with the shapes. It has one small script in two files, `get.mjs` and `cable.mjs` in `skills/maker-hardware-mounts/scripts/`, which finds parts, copies their files into your project folder and draws cables there. It needs Node, reads only the plugin's own folder and your project, and doesn't use the network. The plugin collects nothing.
 
 ## Test pieces
 

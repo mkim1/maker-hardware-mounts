@@ -27,15 +27,28 @@ The person builds from this tab, and looks up each part in the store. So every b
 
 ## Order of the steps
 
-1. "Lay out the cables": every cable and fixed lead, plugs included, drawn in one step with `wires` and no `moves`, so each one is a single piece from the start (`wires.md`).
-2. Things that sit at the bottom or that wires pass over: battery case, straps.
-3. Boards, each with its screws in the next step.
-4. Plugging in, in steps of its own: only `moves` that add the plugs, no `wires`. The note says where the extra length is stored. If a socket can't be reached once its board is in, such as one on the underside, put this before the step that adds the board.
-5. A test before the case is closed.
-6. Lid, then printed caps.
+1. Boards and other parts that cables plug into, each with its screws in the next step.
+2. Parts with a lead fixed to them, such as a battery case. The lead is drawn on the part and its plug goes in with it, so the board that it plugs into comes first. If the part has to go in earlier, because it sits below the board, put the board's step right after it and say in that step: "Plug in the lead of the battery case before you set the board down."
+3. Cables, one step for each connection. A cable is one part and goes in with one move (`wires.md`). The note says where the extra length is stored. If a socket can't be reached once its board is in, such as one on the underside, put the cable before the step that adds the board.
+4. A test before the case is closed.
+5. Lid, then printed caps.
+
+## The core board on a shield
+
+The core board XA003 often comes already pressed onto its shield, the transmitter XA005 or the receiver XA004. In every guide with one of them, the step that adds the core board says so:
+
+```json
+{"title": "Press the core board on",
+ "note": "Core board XA003.\nThe core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on.\nCheck that every pin is in its hole before you press.",
+ "moves": [{"add": "core", "on": "radio", "from": "+z", "by": "press"}]}
+```
+
+## Tools
+
+A hex key or screwdriver, and glue where a magnet needs it. No soldering iron, wire stripper or multimeter: everything plugs in. To check a light, plug it in and see that it glows.
 
 ## `buy`
 
-Only what isn't modeled: filament for each color, cells, cables. The plugs are bodies, but they count as nothing, so a cable that isn't in a box has to be listed here with its ID, length and plug. If one comes in the box with a module, say so and don't list it.
+Only what isn't modeled: filament for each color and cells. A cable from `cable` is a part with its ID in the title, so the page lists and counts it by itself. For one that comes in the box with a module, use `--in=XA011`: it is then named so and isn't counted.
 
 Order counts come from the copies, not packs. So give the pack count in the note of the step, or in your reply: `packs AA128=10` works it out.

@@ -7,7 +7,8 @@
  "files": {"mount": {"part": "xa003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
  "buy": [{"id": "XA003", "name": "Multi-Function Core Board", "part": "xa003", "pack": 1, "page": "https://us.store.bambulab.com/products/multi-function-controller-core-1pcs"}],
  "outline_mm": {"x": [-10.98, 10.98], "y": [-13.95, 13.92], "z": [5.6, 11.98]},
- "what_is_where_mm": ["black: x -8..8, y -8.6..7.4, z 5.6..7", "board (black): x -11..11, y -13..13.9, z 7..8.7", "nickel: x -4.5..4.5, y -13.9..-6.6, z 7.6..12", "nickel: x -9..9, y -7.6..-2.7, z 8.7..10.7", "dark: x -9.7..9.8, y -3..7.5, z 8.7..10.7"]
+ "what_is_where_mm": ["black: x -8..8, y -8.6..7.4, z 5.6..7", "board (black): x -11..11, y -13..13.9, z 7..8.7", "nickel: x -4.5..4.5, y -13.9..-6.6, z 7.6..12", "nickel: x -9..9, y -7.6..-2.7, z 8.7..10.7", "dark: x -9.7..9.8, y -3..7.5, z 8.7..10.7"],
+ "one_piece": "On a shield (XA004 or XA005): Write this in the step that adds the core board: \"The core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on.\""
 }
 === xa003_mount.part.txt ===
 partdown 3

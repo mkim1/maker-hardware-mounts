@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Finds parts in this skill and copies their files into a project folder.
-// It reads only this skill's own folder, writes only *.part.txt files into the folder you name, and uses no network.
+// It reads this skill's own folder and, for cables, the project folder and places file you name. It writes only .part.txt and .asm.txt files
+// into the folder you name, and uses no network.
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { drawCable } from './cable.mjs';
 
 const HERE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(join(HERE, f), 'utf8');
@@ -24,9 +26,15 @@ const HELP = `usage: node get.mjs COMMAND
       --replace                   overwrite files that differ
   packs AA128=10 AA222=4 ...      packs to buy, what is left over, and hints
   wires CODE                      cables on the part, in its box, and sold on their own that fit its sockets; or one cable, by its ID
-  cable ID FOLDER A B             copy the plugs of a cable or lead into FOLDER and print the lines that place, draw and plug it in.
-      --name=joy_cable            A and B are its two ends in your assembly: a socket such as radio.socket_2, or the name
-                                  of the part that the lead is fixed to. --name is what to call the cable
+  cable ID FOLDER A B             draw a cable or a fixed lead as one part, plugs included, the way it lies in your design.
+                                  A and B are its two ends in your assembly: a socket such as radio.socket_2. For a lead, A is
+                                  the spot where it leaves its part, in that part's own axes, and the side: case@11.5,31.5,8,+y
+      --places=places.txt         what the 3D Builds command printed with --places
+      --via="x,y,z x,y,z"         points that the cable passes. post:x,y,z,5 goes around an upright post of 5 mm radius from
+                                  height z on, and winds up the length that is left
+      --axes=tray                 the part whose axes --via uses; without it, those of the assembly
+      --name=joy_cable            what to call the cable
+      --in=XA011                  the cable comes in the box of that part, so it isn't bought
   belt RD006 20 40                distance between two pulleys with 20 and 40 teeth on that belt, and how many teeth grip.
                                   A smooth roller inside the loop is d and its diameter, for example: belt RD006 20 d30
   pulley RD006 FOLDER             write a pulley for that belt into FOLDER
@@ -81,7 +89,7 @@ function wires(code, facts) {
   const seen = new Set([code, ...facts.buy.map((b) => b.id)]);
   const box = [...seen].flatMap((id) => W.in_the_box[id] ?? []);
   const kinds = new Set([...(facts.connectors ?? []).map((c) => c.kind), ...lead.flatMap((l) => l.ends)]);
-  if (facts.connectors) { console.log('Sockets on the part (x, y, z in the part\'s own axes, and the side they face):'); for (const c of facts.connectors) console.log(`  ${c.frame}: ${c.kind} at [${c.at.join(', ')}] facing ${c.faces}`); }
+  if (facts.connectors) { console.log('Sockets on the part (x, y, z in the part\'s own axes, and the side they face):'); for (const c of facts.connectors) console.log(`  ${c.frame}${c.name ? ` (${c.name})` : ''}: ${c.kind} at [${c.at.join(', ')}] facing ${c.faces}`); }
   if (lead.length) { console.log('Fixed to the part:'); lead.forEach((l) => console.log('  ' + say(l))); }
   if (box.length) { console.log('In the box:'); for (const [id, n] of box) { const c = W.cables.find((x) => x.id === id); console.log(`  ${n} x ${c ? say(c) : id}`); } }
   const fit = W.cables.filter((c) => c.pack && c.ends.some((e) => kinds.has(e.replace(' twice', ''))));
@@ -91,43 +99,49 @@ function wires(code, facts) {
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 
-function plugAndDraw() {
+function cablePart() {
   const [id, folder, ...ends] = args;
   const W = json('data/wires.json');
   const want = String(id ?? '').toUpperCase();
   const l = [...W.cables, ...W.leads_on_parts].find((x) => x.id.toUpperCase() === want);
   if (!l) stop(`No cable or lead "${id}". Cables: ${W.cables.map((c) => c.id).join(', ')}. Leads on parts: ${W.leads_on_parts.map((c) => c.id).join(', ')}`);
   const dir = folder && resolve(folder);
-  if (!dir || !existsSync(dir) || !statSync(dir).isDirectory()) stop('Name a folder that exists, for example: cable XC006 project joystick.socket_1 radio.socket_2');
-  const kinds = l.ends.flatMap((e) => (e.endsWith(' twice') ? [e.slice(0, -6), e.slice(0, -6)] : [e]));
+  if (!dir || !existsSync(dir) || !statSync(dir).isDirectory()) stop('Name a folder that exists, for example: cable XC006 project joystick.socket_1 radio.socket_2 --places=places.txt');
+  const fixed = W.leads_on_parts.includes(l);
   const name = slug(String(flags.name ?? `cable_${l.id}`));
-  const all = JSON.parse(read('data/plugs.json'));
-  const place = []; const points = []; const notes = [];
-  kinds.forEach((k, i) => {
-    const p = W.plugs[k]; const at = ends[i]; const body = `${name}_plug_${i + 1}`;
-    if (!p) {
-      points.push(null);
-      notes.push(k === 'on the part' ? `End ${i + 1} is fixed to ${at ?? 'its part'}: start the wires where the lead leaves that part. Look at the stand-in, and give one point for each wire.` : `End ${i + 1} is a ${k}. There is no body for it here: say so in the step's note, and draw the wires up to it.`);
-      return;
-    }
-    const to = join(dir, `${p.file}.part.txt`);
-    if (!existsSync(to)) { writeFileSync(to, all[p.file]); console.log(`wrote ${p.file}.part.txt`); }
-    place.push(`  use ${body} = part("${p.file}.part")`, at ? `  joint ${body}_in = fixed(${at}, ${body}.mate, same_way: true)` : `  // join ${body}.mate to the frame it goes into: a socket_N of a part, or a frame of your own for a loose end`);
-    points.push(p.wires_at.map(([x, y, z]) => [body, `${x} mm`, `${y} mm`, `${z} mm`]));
+  const box = flags.in && String(flags.in).toUpperCase();
+  const title = `${fixed ? `Lead of ${l.id}` : `${l.id.replace(/ cable$/, '')} cable`}${l.mm ? `, ${l.mm} mm` : ''}, ${[...new Set(l.ends.filter((e) => W.plugs[e.replace(' twice', '')]))].join(' to ') || l.ends.at(-1)}${box ? `, in the box with ${box}` : ''}`;
+  const c = drawCable({ l, W, dir, ends, name, flags, title, designation: fixed || box || !l.pack ? '' : `Bambu Lab ${title} (pack of ${l.pack})`, stop });
+  console.log(`${say(l)}\nwrote ${name}.part.txt: the whole cable as one part, with its plugs\n`);
+  let ok = true;
+  c.report.forEach((r) => {
+    const t = Math.round(r.total);
+    console.log(`Drawn length to ${r.to}: ${t} mm${l.mm ? ` of ${l.mm} mm` : ''}.`);
+    if (l.mm && t > l.mm) { ok = false; console.log(`  TOO LONG by ${t - l.mm} mm: the real cable doesn't reach. Take a shorter way, move a part, or use a longer cable.`); }
+    else if (l.mm && t < 0.85 * l.mm) { ok = false; console.log(`  ${l.mm - t} mm are missing from the drawing. They have to lie somewhere: wind them on a post, or fold them in a pocket.${r.wound.some((w) => w.auto) ? ` One more turn would make it ${Math.round(r.next)} mm. Try the other way round (post:x,y,z,r,cw), a shorter way to the post, a thinner post or a second one.` : ' Add a round post to the design and name it: --via="... post:x,y,z,5 ..." winds the right number of turns by itself.'}`); }
+    r.wound.forEach((w) => console.log(`  Around the post: ${w.turns.toFixed(1)} turns, ${(2 * w.r + r.width).toFixed(0)} mm across, ${w.height.toFixed(1)} mm high.`));
+    if (r.bend.r < Math.max(1.5, 1.5 * r.d)) { ok = false; console.log(`  Bends too sharply (radius ${r.bend.r.toFixed(1)} mm) near [${r.bend.at.map((v) => v.toFixed(1)).join(', ')}]: move or leave out a point there.`); }
+    if (r.near.best < r.width * 0.95) { ok = false; console.log(`  Runs into itself near [${r.near.at.map((v) => v.toFixed(1)).join(', ')}]: give the loops more height, or move a point.`); }
   });
-  const colors = l.colors ?? [String(l.sheath ?? 'black').split(' ')[0]];
-  // One flat pair or trio: as many wires at the plug as the cable has. A sheathed cable is one thick wire.
-  const wires = { color: colors, d: `${l.wire_d ?? 3} mm`, ends: ['attached', 'attached'], from: points[0]?.length === colors.length ? points[0] : ['PART', 'x', 'y', 'z'], to: points[1]?.length === colors.length ? points[1] : ['PART', 'x', 'y', 'z'], via: [['tray', 'x', 'y', 'z']] };
-  console.log(`\n${say(l)}\n`);
-  if (place.length) console.log(`In the assembly:\n${place.join('\n')}\n`);
-  const show = (x) => JSON.stringify(x, null, 1).replace(/\[\s*("[^\[\]{}]*")\s*\]/g, (m, y) => `[${y.replace(/\s*\n\s*/g, ' ')}]`);
-  const moves = place.filter((p) => p.startsWith('  use')).map((p) => ({ add: p.split(' ')[3], on: 'the part it goes into' }));
-  // The page plays a step's moves before its wires, so the wires need an earlier step. After that they follow the plugs.
-  console.log(`In the step "Lay out the cables", which has no moves and comes before any plug or lead goes in:\n${show({ wires: [wires] })}\n`);
-  if (moves.length) console.log(`In the later step that plugs it in, with no wires:\n${show({ moves })}\n`);
-  notes.forEach((n) => console.log(n));
-  if (l.mm) console.log(`The real cable is ${l.mm} mm. Set "via" so that the printed length comes to about that, and at least 85 % of it: the extra wire has to lie somewhere, so draw it where the design stores it.`);
-  else console.log('Its length is not known: ask the person to measure it.');
+  if (ok) console.log('Length, bends and loops are fine. Whether it runs into another part is for the 3D Builds command to say.');
+  if (c.lead) {
+    const [top, ...inner] = c.home.body.split('.');
+    const file = join(dir, `${top}.asm.txt`); const there = existsSync(file) ? readFileSync(file, 'utf8') : '';
+    const lines = `  use ${name} = part("${c.file}")\n  joint ${name}_on = fixed(${inner.join('.') || 'unit'}.surface, ${name}.mate, same_way: true)`;
+    if (there.includes(`"${c.file}"`)) console.log(`\n${top}.asm.txt already holds it.`);
+    else if (inner.length || there) console.log(`\nIn the sub-assembly that holds ${c.home.body}, once:\n${lines}`);
+    else {
+      const main = readFileSync(join(dir, 'main.asm.txt'), 'utf8'); const unit = main.match(new RegExp(`use ${top} = part\\("([a-z0-9_]+\\.part)"\\)`))?.[1] ?? (main.includes(`"${top}.asm"`) && existsSync(join(dir, `${slug(l.id)}.part.txt`)) ? `${slug(l.id)}.part` : stop(`Put ${top} and its lead into a sub-assembly of their own:\n${lines}`));
+      writeFileSync(file, `partdown 3\n// The part and the lead that is fixed to it: one thing on the table, added in one step.\nassembly "${index.codes[l.id]?.name ?? l.what}" {\n  use unit = part("${unit}")\n${lines}\n}\n`);
+      console.log(`wrote ${top}.asm.txt: the part with its lead, as one thing\n\nIn main.asm.txt, change the part to that sub-assembly, and "${top}." to "${top}.unit." in every joint and fit:\n  use ${top} = assembly("${top}.asm")`);
+    }
+    console.log(`\nIn Build it, the lead comes with its part, in the same move. So add ${c.back.map((b) => b.body).join(' and ')} first, and then ${top}: the plug goes in with it.\n  "flexible": ["${top}"]   beside "steps"`);
+  } else {
+    console.log(`\nIn main.asm.txt:\n  use ${name} = part("${c.file}")\n  joint ${name}_in = fixed(${ends[0]}, ${name}.mate, same_way: true)`);
+    console.log(`\nIn Build it, one step after the parts at both ends are in place:\n  "moves": [{"add": "${name}", "on": "${c.home.body.split('.')[0]}", "from": "+z", "by": "press"}]\n  "flexible": ["${name}"]   beside "steps"`);
+  }
+  c.notes.forEach((n) => console.log(n));
+  if (!l.mm) console.log('Its length is not known: ask the person to measure it.');
 }
 
 function info() {
@@ -173,6 +187,7 @@ function add() {
     say.push(`   ${u.tested ? 'Tested with real hardware.' : 'Not tested with real hardware yet: tell the person, and suggest a small test print.'}`);
   }
   if (buy) say.push(`${buy.part}: the bought part ${[buy.id, buy.name].filter(Boolean).join(' ')}. Its frame "surface" goes on that same spot.`);
+  if (facts.know_first) say.push(`   Know first: ${facts.know_first}`);
   if (facts.one_piece) say.push(`   ${facts.one_piece}`);
   if (screw) say.push(`${screw.toLowerCase()}: ${facts.screws.count} x ${pack(screw)}. ${facts.screws.set ? `One set: use s = part("${screw.toLowerCase()}.part", copies: ${facts.screws.count}), joint k = fixed(${buy.part}.screws, s.seat, same_way: true)` : `One by one, at the frames screw_1 to screw_${facts.screws.count} of ${F.strap ? 'the strap' : 'the part'}, each to the screw's "seat"`}. Then fit t = threaded(s, your_part).`);
   console.log(say.join('\n'));
@@ -274,5 +289,5 @@ function pulley() {
   console.log(smooth ? 'It suits the back of the belt, or the toothed side where nothing has to be in step.' : 'The room around the teeth has not been tried with a real belt yet: tell the person, and suggest printing one pulley first.');
 }
 
-({ find, info, add, packs, belt, pulley, cable: plugAndDraw, wires: () => { if (cable(args[0])) return; const w = String(args[0] ?? '').toUpperCase(); const kit = kitParts(w);
+({ find, info, add, packs, belt, pulley, cable: cablePart, wires: () => { if (cable(args[0])) return; const w = String(args[0] ?? '').toUpperCase(); const kit = kitParts(w);
   if (kit.length > 1) wires(w, { buy: [...kit, w].map((id) => ({ id })) }); else { const c = codeOf(args[0]); wires(c, bundle(c).facts); } } }[cmd] ?? (() => { console.log(HELP); process.exit(cmd ? 1 : 0); }))();

@@ -12,7 +12,7 @@ Don't guess a size for one of these parts and don't redraw one. Look it up here.
 
 ## Find and copy parts
 
-`scripts/get.mjs` needs only Node. It reads this folder, writes part files into the project folder you name, and uses no network. SKILL below is the folder that holds this file.
+`scripts/get.mjs` needs only Node. It reads this folder and the project folder you name, writes part files there, and uses no network. SKILL below is the folder that holds this file.
 
 ```
 node SKILL/scripts/get.mjs find joystick
@@ -20,7 +20,7 @@ node SKILL/scripts/get.mjs info XA011
 node SKILL/scripts/get.mjs add XA011 project
 node SKILL/scripts/get.mjs packs AA128=10 AA222=4
 node SKILL/scripts/get.mjs wires XA011
-node SKILL/scripts/get.mjs cable XC006 project joystick.socket_1 radio.socket_2 --name=joy_a
+node SKILL/scripts/get.mjs cable XC006 project joystick.socket_1 radio.socket_2 --places=places.txt --name=joy_a
 node SKILL/scripts/get.mjs belt RD006 20 40
 node SKILL/scripts/get.mjs pulley RD006 project --teeth=20 --bore=5
 ```
@@ -39,6 +39,8 @@ These hold for any design that uses bought parts. The list will grow.
 6. **Plan the wires.** Every cable gets its real plugs, its real length, its colors, a way to go, and a place for the length that is left over. See below.
 7. **Leave room to work.** A screwdriver has to reach each screw straight on, a plug has to reach its socket with the part in place or in an earlier step, and a USB port or battery has to stay reachable.
 8. **Say what isn't known.** Which socket a cable goes to, how a board is programmed, and polarity are in Bambu's manuals. Name the manual. Don't draw a guessed circuit.
+9. **Plug and play.** Maker's Supply projects need no soldering. Connect everything with the store's cables, splitters and boards. Never ask for solder, a cut or stripped wire, heat-shrink, a fuse, a resistor, a multimeter or loose electronic parts. The Power Distribution Board IA005 already cuts the power on overload or a short circuit, so add no protection of your own. Plan the current instead: `reference/wires.md`, "Power". If an idea can't work without soldering, say so and offer one that can.
+10. **Read "Know first".** `add` and `info` print it for parts that have a catch, such as the magnetic power connectors XE003.
 
 ## Place a mount or a hole in 3D Builds
 
@@ -77,10 +79,11 @@ A kit with several parts has one entry for each: `info MH001` lists MH001-A, MH0
 
 The person should see every bought part on the table with its ID and name, then see it go in at the step that needs it. `reference/build-it.md` has the pattern and an example. In short:
 
-- Model every bought part with a stand-in. Only what can't be modeled goes in `buy`: filament, cells, a cable.
+- Model every bought part with a stand-in. Only what can't be modeled goes in `buy`: filament and cells.
 - Write the ID, the name and the count in the note of the step that uses it, as in "2 × AA128 (BT2x6 BHCS)".
 - Give each group of screws its own body, so that each step adds only the ones it uses.
-- Lay out the cables in a step of their own, with `wires` and no `moves`, before any plug goes in. Later steps only move the plugs, and the wires follow. With both in one step, the plug goes in bare and its wires appear afterward.
+- A cable is one part, plugs and wires together, drawn by `cable`. It lies on the table whole, and goes in with one move. Don't use the `wires` of a Build it step for cables with plugs: the plugs then lie on the table bare, and the wires jump while they move.
+- Wherever the core board XA003 goes onto a shield (XA004 or XA005), write: "The core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on."
 
 ## Wires
 
@@ -88,7 +91,7 @@ Run `wires CODE` for each part with a plug or a lead, and read `reference/wires.
 
 - The lengths are real, and you can't cut them. Place parts so that the cable reaches along the way it will really take. Whatever is left over needs a home: a round post to wind it on, or a pocket.
 - Use the plug the cable has. Board cables have small white plugs and plain wires. Only servos and push rods have the flat orange, red and brown cable with a black servo plug.
-- `cable ID FOLDER A B` copies the plugs and prints the joints and the `wires` for Build it. Draw the cable at its full length, wound on its post, never just long enough.
+- `cable ID FOLDER A B` draws the cable as one part, at its full length, from socket to socket, and winds the spare length around a post that you name. Run it when the parts at both ends have their final places, and again when one of them moves.
 
 ## LED channels
 
