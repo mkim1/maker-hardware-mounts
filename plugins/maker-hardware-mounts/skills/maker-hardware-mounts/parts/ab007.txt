@@ -4,7 +4,7 @@
  "name": "M2.5 self-locking nut",
  "category": "Nuts, inserts and washers",
  "about": "Pocket 5.2 mm across flats x 3.7 mm deep, 3 mm bolt hole.",
- "files": {"cut": {"part": "ab007_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ab007_cut", "use": "hole for the part", "tested": false, "expected": true}},
  "buy": [{"id": "AB007", "name": "M2.5 self-locking nut", "part": "ab007", "pack": 20, "page": "https://us.store.bambulab.com/products/self-locking-hex-nut"}],
  "outline_mm": {"x": [-2.89, 2.89], "y": [-2.5, 2.5], "z": [-3.6, -0.1]}
 }

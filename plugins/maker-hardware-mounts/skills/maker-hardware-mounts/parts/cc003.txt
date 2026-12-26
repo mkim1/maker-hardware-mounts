@@ -3,8 +3,8 @@
  "code": "CC003",
  "name": "10x4x3 ring magnet",
  "category": "Magnets",
- "about": "Pocket 10.2 mm x 3.2 mm deep with a 0.4 mm chamfer, and a 2.57 mm pilot under the 4 mm hole for a BT3 screw. `_cut_side` has a 45 degree roof for a socket in a vertical wall: turn its +Y up as printed.",
- "files": {"cut": {"part": "cc003_cut", "use": "glue socket", "tested": false}, "cut_side": {"part": "cc003_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": false}},
+ "about": "Pocket 10.2 mm x 3.2 mm deep with a 0.4 mm chamfer, and a 2.8 mm pilot under the 4 mm hole for a BT3 screw. `_cut_side` has a 45 degree roof for a socket in a vertical wall: turn its +Y up as printed.",
+ "files": {"cut": {"part": "cc003_cut", "use": "glue socket", "tested": true}, "cut_side": {"part": "cc003_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": false}},
  "buy": [{"id": "CC003", "name": "10x4x3 ring magnet", "part": "cc003", "pack": 5, "page": "https://us.store.bambulab.com/products/ring-magnets"}],
  "outline_mm": {"x": [-5.0, 5.0], "y": [-5.0, 5.0], "z": [-3.2, -0.2]}
 }
@@ -19,7 +19,7 @@ part "CC003 glue cutter" {
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
   sketch wall_outline on xy(-3.2 mm) { shape = circle(d: 10.2 mm + fit) }
   walls = extrude(wall_outline, 2.8 mm)
-  sketch outline_1 on xy(-11 mm) { shape = circle(d: 2.57 mm) }
+  sketch outline_1 on xy(-11 mm) { shape = circle(d: 2.8 mm) }
   body_2 = extrude(outline_1, 8 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
@@ -34,7 +34,7 @@ part "CC003 glue, sideways cutter" {
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
   sketch wall_outline on xy(-3.2 mm) { shape = circle(d: 10.2 mm + fit) + polygon([[0, 0], [0.7071 * (10.2 mm + fit) / 2, 0.7071 * (10.2 mm + fit) / 2], [0, 1.4142 * (10.2 mm + fit) / 2], [-0.7071 * (10.2 mm + fit) / 2, 0.7071 * (10.2 mm + fit) / 2]]) }
   walls = extrude(wall_outline, 2.8 mm)
-  sketch outline_1 on xy(-11 mm) { shape = circle(d: 2.57 mm) }
+  sketch outline_1 on xy(-11 mm) { shape = circle(d: 2.8 mm) }
   body_2 = extrude(outline_1, 8 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

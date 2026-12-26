@@ -4,7 +4,7 @@
  "name": "1/4in thumb screw",
  "category": "Pins, studs and plungers",
  "about": "6.6 mm clearance hole for the 1/4in thread, recess 20.6 x 3 mm for the head.",
- "files": {"cut": {"part": "fc011_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "fc011_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "FC011", "name": "1/4in thumb screw", "pack": 3, "page": "https://us.store.bambulab.com/products/1-4-aluminium-alloy-screw-3pcs-fc011"}]
 }
 === fc011_cut.part.txt ===

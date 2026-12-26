@@ -3,8 +3,8 @@
  "code": "DA026-DA035",
  "name": "D5 dowel pin",
  "category": "Pins, studs and plungers",
- "about": "`_cut` is a push fit at 5.05 mm, 10 mm deep. `_cut_loose` is a turning fit at 5.3 mm. Lengths sold: 6 to 40 mm. `_cut_ribs` holds a pin for good: the hole is 0.3 mm wider than the pin and three crush ribs squeeze it, which works across printers and filaments; press the pin in straight, for example in a vice.",
- "files": {"cut": {"part": "da026_da035_cut", "use": "hole for the part", "tested": false}, "cut_loose": {"part": "da026_da035_cut_loose", "use": "loose hole that lets it turn", "tested": false}, "cut_ribs": {"part": "da026_da035_cut_ribs", "use": "hole with three crush ribs that hold it for good", "tested": false}},
+ "about": "`_cut` is 5.3 mm wide and 10 mm deep: the best fit in the test print. `_cut_tight` is 5.05 mm, for a pin that is pressed in. Lengths sold: 6 to 50 mm. `_cut_ribs` holds a pin for good: the hole is 0.3 mm wider than the pin and three crush ribs squeeze it, which works across printers and filaments; press the pin in straight, for example in a vice.",
+ "files": {"cut": {"part": "da026_da035_cut", "use": "hole for the part", "tested": true}, "cut_tight": {"part": "da026_da035_cut_tight", "use": "tighter hole, for a pin that is pressed in", "tested": true}, "cut_ribs": {"part": "da026_da035_cut_ribs", "use": "hole with three crush ribs that hold it for good", "tested": true}},
  "buy": [{"id": "DA026", "name": "5x6 mm Stainless Steel Dowel Pin", "part": "da026", "pack": 10, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA027", "name": "5x8 mm Stainless Steel Dowel Pin", "part": "da027", "pack": 10, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA028", "name": "5x10 mm Stainless Steel Dowel Pin", "part": "da028", "pack": 10, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA029", "name": "5x12 mm Stainless Steel Dowel Pin", "part": "da029", "pack": 10, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA030", "name": "5x16 mm Stainless Steel Dowel Pin", "part": "da030", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA031", "name": "5x20 mm Stainless Steel Dowel Pin", "part": "da031", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA032", "name": "5x25 mm Stainless Steel Dowel Pin", "part": "da032", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA033", "name": "5x30 mm Stainless Steel Dowel Pin", "part": "da033", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA034", "name": "5x35 mm Stainless Steel Dowel Pin", "part": "da034", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}, {"id": "DA035", "name": "5x40 mm Stainless Steel Dowel Pin", "part": "da035", "pack": 5, "page": "https://us.store.bambulab.com/products/d5-stainless-steel-dowel-pin"}],
  "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [-10.0, 10.0]}
 }
@@ -15,18 +15,18 @@ partdown 3
 part "DA026-DA035 hole cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5.05 mm + fit) }
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5.3 mm + fit) }
   body_2 = extrude(outline_1, 10.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
-=== da026_da035_cut_loose.part.txt ===
+=== da026_da035_cut_tight.part.txt ===
 partdown 3
-// DA026-DA035 D5 dowel pin: loose.
+// DA026-DA035 D5 dowel pin: tight.
 // Use it with cut(import: ...). Z = 0 is the surface that it goes into.
-part "DA026-DA035 loose cutter" {
+part "DA026-DA035 tight cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5.3 mm + fit) }
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 5.05 mm + fit) }
   body_2 = extrude(outline_1, 10.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

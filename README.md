@@ -11,7 +11,7 @@ This is an unofficial project. It isn't made or supported by Bambu Lab. Bambu La
 - Models of the real parts in their real colors, so the assembly steps look like what is on your desk.
 - Store IDs, pack sizes and wire lengths.
 - Short guides: magnets, crush ribs, bridges, lamps, belts and pulleys.
-- An honest mark on each fit: tried with real hardware, or not yet. So far 17 of 374 entries have a fit that was tried and works. See [the tested list](TESTED.md).
+- An honest mark on each fit: tried with real hardware, expected to fit because the same design was tried in another size, or not tried yet. So far 79 of 374 entries have a fit that was tried and works. See [the tested list](TESTED.md).
 
 ## Try it
 
@@ -41,11 +41,11 @@ claude plugin install maker-hardware-mounts@maker-hardware-mounts
 
 ## How it works
 
-The plugin holds one skill: instructions, a list of parts, and text files with the shapes. It has one small script in two files, `get.mjs` and `cable.mjs` in `skills/maker-hardware-mounts/scripts/`, which finds parts, copies their files into your project folder and draws cables there. It needs Node, reads only the plugin's own folder and your project, and doesn't use the network. The plugin collects nothing.
+The plugin holds one skill: instructions, a list of parts, and text files with the shapes. It has one small script in two files, `get.mjs` and `cable.mjs` in `skills/maker-hardware-mounts/scripts/`, which finds parts, copies their files into your project folder, draws cables there and checks the build steps. It needs Node, reads only the plugin's own folder and your project, and doesn't use the network. The plugin collects nothing.
 
 ## Test pieces
 
-`test-plates/` holds two Bambu Studio projects with small labeled pieces, so you can check the fits on your own printer: one plate for bearings, and six plates for everything else. They are set up for an H2C with a 0.4 mm nozzle and PLA.
+`test-plates/` holds three Bambu Studio projects with small labeled pieces, so you can check the fits on your own printer: one plate for bearings, one that compares magnet sockets without glue, and six plates for everything else. They are set up for an H2C with a 0.4 mm nozzle and PLA.
 
 ## Good to know
 

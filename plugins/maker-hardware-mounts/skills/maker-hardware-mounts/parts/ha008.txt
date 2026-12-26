@@ -6,7 +6,8 @@
  "about": "Keyhole slot: push the head in through the 8.6 mm hole and slide it 8.2 mm along Y until it sits behind the 1.9 mm lip. The wall must be at least 6.2 mm thick. Print it with the surface upright or facing down.",
  "files": {"cut": {"part": "ha008_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "HA008", "name": "25 mm suction cap, mushroom head", "part": "ha008", "pack": 10, "page": "https://us.store.bambulab.com/products/suction-caps-with-mushroom-head"}],
- "outline_mm": {"x": [-12.5, 12.5], "y": [-12.5, 12.5], "z": [-5.0, 8.5]}
+ "outline_mm": {"x": [-12.5, 12.5], "y": [-12.5, 12.5], "z": [-5.0, 8.5]},
+ "know_first": "Print the keyhole in an upright wall, or facing the bed. With the opening up, its lip hangs in the air and strings (it still worked in the test print)."
 }
 === ha008_cut.part.txt ===
 partdown 3

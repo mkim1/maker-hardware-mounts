@@ -18,12 +18,43 @@ The person builds from this tab, and looks up each part in the store. So every b
 
 ```json
 {"title": "Set the joystick on its posts",
- "note": "Joystick XA011. It comes assembled.\nIts sockets face the back.",
+ "note": "Joystick (XA011). It comes assembled.\nIts sockets face the back.",
  "moves": [{"on": "tray"}, {"add": "joystick", "on": "tray", "from": "+z"}]},
 {"title": "Screw the joystick down",
- "note": "2 × AA128 (BT2x6 BHCS).\nThey cut their own thread. Stop when the head touches the board.",
+ "note": "2 × BT2x6 button-head screw (AA128).\nThey cut their own thread. Stop when the head touches the board.",
  "moves": [{"add": "joy_screws", "on": "joystick", "from": "+z", "by": "screw", "with": "hex_key"}]}
 ```
+
+## Names in the steps
+
+Someone who reads a step has a handful of parts in front of them. So write what it looks like first, then the ID in brackets: "1 × 3x20 mm steel pin (DA020)", "2 × ball bearing, 3x6x2.5 mm (EA006)", "servo (PG001)". Do so in every step, also when the part was named before. `add` prints a name for each part.
+
+Leave out pack sizes and totals ("one pack has 20", "13 in all"). Pack sizes do their work earlier: they decide how many screws the design gets (rule 3 of the skill). After that they belong in the shopping list of your reply: `packs AA128=13` works it out.
+
+## Lay every part down
+
+People build on a table: the part lies on its back and things go in from above. The page doesn't know that by itself. It handles waiting parts like this:
+
+- A part that nothing is added to lies down flat by itself.
+- A part that something **is** added to waits the way it stands in the finished design, until a move turns it. In a design that stands or hangs, such as a wall clock, that leaves its cover, gears, levers, brackets and boards standing on edge.
+- `up` turns only the part named in `on`, with what is already joined to it. Turning the case doesn't turn the cover.
+
+So, for **every** part that gets something added, make a turn its first move, with `up` on the side that the first thing comes from:
+
+```json
+{"title": "Tap the lever pin into the bridge",
+ "note": "1 × 3x20 mm steel pin (DA020).\nLay the bridge flat, long socket up. Tap the pin in until it stops.",
+ "moves": [{"on": "bridge", "up": "-y"},
+           {"add": "lever_pin", "on": "bridge", "from": "-y", "by": "press", "with": "hammer"}]}
+```
+
+- Then the part lies flat from the first moment, also while it waits.
+- Directions are those of the finished design. A clock whose front faces -y is built with `"up": "-y"`.
+- Something goes in from the other side later? Turn the part over first, `{"on": "gear", "up": "+y"}`, and say "Turn the gear over" in the note.
+- Work that ends upright gets one last turn, `"up": "+z"`, in the step where the person stands it up.
+- If the finished design already lies with its open side up, such as a tray, nothing has to be turned.
+
+`node SKILL/scripts/get.mjs steps project` checks this, the names and pack sizes, and whether anything comes from elsewhere than the store or the printer. Run it before you finish.
 
 ## Order of the steps
 
@@ -39,16 +70,38 @@ The core board XA003 often comes already pressed onto its shield, the transmitte
 
 ```json
 {"title": "Press the core board on",
- "note": "Core board XA003.\nThe core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on.\nCheck that every pin is in its hole before you press.",
+ "note": "Core board (XA003).\nThe core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on.\nCheck that every pin is in its hole before you press.",
  "moves": [{"add": "core", "on": "radio", "from": "+z", "by": "press"}]}
 ```
 
+## Screws out of the box
+
+The 9g servos PG001 and PG002 come with three small Phillips screws: two for the body, one short one for the horn or the printed arm on the shaft. Use them, or the design's own BT2x6 screws (AA128) for the body if the design has them anyway and a pack leaves two over. Those are easier to drive with a hex key. Never open a pack just for the servo. Say in the step where they come from: "2 × small Phillips screw, from the servo's box". `add PG001-SCREW` and `add PG001-HORN-SCREW` write their models, and print the hole that they need.
+
 ## Tools
 
-A hex key or screwdriver, and glue where a magnet needs it. No soldering iron, wire stripper or multimeter: everything plugs in. To check a light, plug it in and see that it glows.
+A hex key or screwdriver, and glue where a magnet needs it. Tweezers, pliers, a knife or sandpaper are fine too. No saw, drill or vise: nothing gets cut from bought stock (rule 1 of the skill). No wire stripper, solder or multimeter: everything plugs in. A soldering iron only presses in heat inserts. To check a light, plug it in and see that it glows.
+
+## The Power Distribution Board IA005
+
+Its two sides are easy to mix up, so its steps name the side and the socket. After the board is screwed down, the jumpers get a step of their own. Without them nothing works:
+
+```json
+{"title": "Push in the jumpers",
+ "note": "3 × jumper (IC006), the small plugs with a wire loop, from the box of the power board (IA005).\nThey go into the side with five small sockets: SW0, SW1 and SW2.\nHold the plug, not the wire. Leave SW3 and SW4 empty.",
+ "moves": [{"add": "jumper_sw0", "on": "ia005", "from": "+y", "by": "press"},
+           {"add": "jumper_sw1", "on": "ia005", "from": "+y", "by": "press"},
+           {"add": "jumper_sw2", "on": "ia005", "from": "+y", "by": "press"}]}
+```
+
+- `from` is the side that the board's sockets face in your design.
+- Steps for lights and motors say: "Into CH1, on the side with the two large sockets."
+- Which sockets need a jumper, and which a switch: `wires.md`, "Jumpers: when and where".
+- The jumpers don't go into `buy`: five are in the box.
+- In the step that tests it: "The white light on the board shines. If it doesn't, check the jumper in SW0. If only one device stays off, check the jumper in the SW with its number."
 
 ## `buy`
 
-Only what isn't modeled: filament for each color and cells. A cable from `cable` is a part with its ID in the title, so the page lists and counts it by itself. For one that comes in the box with a module, use `--in=XA011`: it is then named so and isn't counted.
+Only what isn't modeled: filament for each color, cells, glue and tape. The store has tape too, so give its ID (`find tape`). Never stock to cut, and nothing from another shop. A cable from `cable` is a part with its ID in the title, so the page lists and counts it by itself. For one that comes in the box with a module, use `--in=XA011`: it is then named so and isn't counted.
 
-Order counts come from the copies, not packs. So give the pack count in the note of the step, or in your reply: `packs AA128=10` works it out.
+Order counts come from the copies, not packs. So give the number of packs in the shopping list of your reply: `packs AA128=10` works it out. Not in the steps.

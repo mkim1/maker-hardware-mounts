@@ -4,7 +4,7 @@
  "name": "M6 self-locking nut",
  "category": "Nuts, inserts and washers",
  "about": "Pocket 10.2 mm across flats x 6.2 mm deep, 6.5 mm bolt hole.",
- "files": {"cut": {"part": "ab027_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ab027_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "AB027", "name": "M6 self-locking nut", "part": "ab027", "pack": 5, "page": "https://us.store.bambulab.com/products/self-locking-hex-nut"}],
  "outline_mm": {"x": [-5.77, 5.77], "y": [-5.0, 5.0], "z": [-6.1, -0.1]}
 }

@@ -28,7 +28,7 @@ part "XA006 mount" {
   body_6 = extrude(outline_5, 1.2 mm)
   sketch outline_7 on xy(6 mm) { shape = rect(1.2 mm, 4 mm, center: [3.8 mm, -21.5 mm]) }
   body_8 = extrude(outline_7, 1.2 mm)
-  sketch outline_9 on xy(6.5 mm) { shape = circle(d: 1.8 mm) }
+  sketch outline_9 on xy(6.5 mm) { shape = circle(d: 1.95 mm) }
   cut_10 = cut(outline_9, depth: 5.7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

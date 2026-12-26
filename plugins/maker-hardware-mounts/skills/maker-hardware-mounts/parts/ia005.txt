@@ -11,8 +11,9 @@
  "board_thickness_mm": 1.6,
  "outline_mm": {"x": [-26.49, 26.49], "y": [-4.98, 4.99], "z": [1.0, 11.06]},
  "what_is_where_mm": ["socket (ivory): x -19.9..-12, y -4.1..4.4, z 1..6.3", "socket (ivory): x 12..20, y -4.1..4.4, z 1..6.3", "socket (ivory): x 1..5, y -1.8..3.3, z 3.5..6.3", "socket (ivory): x -4.9..-0.9, y -1.8..3.3, z 3.5..6.3", "socket (ivory): x -10.9..-6.9, y -1.8..3.3, z 3.5..6.3", "socket (ivory): x 6.8..10.9, y -1.8..3.3, z 3.5..6.3", "board (black): x -26.5..26.5, y -5..5, z 6.5..8.1", "black: x -17.9..-15, y -1.4..1.4, z 8.1..9.6", "socket (ivory): x 12.8..16.8, y -1.9..3.3, z 8.2..11.1", "socket (ivory): x -10.9..-6.9, y -1.9..3.3, z 8.2..11.1", "socket (ivory): x -5..-1, y -1.9..3.3, z 8.2..11.1", "socket (ivory): x 1..5, y -1.9..3.3, z 8.2..11.1", "socket (ivory): x 6.9..10.9, y -1.9..3.3, z 8.2..11.1"],
- "know_first": "Protects itself and what is plugged into CH1 to CH4: over 1 A in total, or with a short circuit on CH1 to CH4, it switches off. Never add a fuse. Loads go to CH1 to CH4 only, never to SW0 to SW4: that can cause a short circuit. It gives power only when SW0 (the main switch) is closed, and each channel only when the SW of the same number is closed: put a switch or a jumper IC006 (5 are in the box) in SW0 and in each SW you use. After a cut-out: remove the cause, then turn SW0 off and on. At most 7.4 V. Details: reference/wires.md, Power.",
- "connectors": [{"frame": "socket_1", "kind": "PH2.0, 2 pins", "at": [-16.0, 4.4, 3.67], "faces": "+y", "name": "OUT, to the next board"}, {"frame": "socket_2", "kind": "PH2.0, 2 pins", "at": [16.0, 4.4, 3.67], "faces": "+y", "name": "IN, power"}, {"frame": "socket_3", "kind": "SH1.0, 2 pins", "at": [14.75, 3.33, 9.66], "faces": "+y", "name": "SW0, main switch"}, {"frame": "socket_4", "kind": "SH1.0, 2 pins", "at": [2.95, 3.33, 4.92], "faces": "+y", "name": "CH2"}, {"frame": "socket_5", "kind": "SH1.0, 2 pins", "at": [-2.92, 3.34, 4.92], "faces": "+y", "name": "CH3"}, {"frame": "socket_6", "kind": "SH1.0, 2 pins", "at": [-8.85, 3.33, 4.92], "faces": "+y", "name": "CH4"}, {"frame": "socket_7", "kind": "SH1.0, 2 pins", "at": [8.85, 3.33, 4.92], "faces": "+y", "name": "CH1"}, {"frame": "socket_8", "kind": "SH1.0, 2 pins", "at": [-8.85, 3.33, 9.66], "faces": "+y", "name": "SW4"}, {"frame": "socket_9", "kind": "SH1.0, 2 pins", "at": [-2.95, 3.33, 9.66], "faces": "+y", "name": "SW3"}, {"frame": "socket_10", "kind": "SH1.0, 2 pins", "at": [2.95, 3.33, 9.66], "faces": "+y", "name": "SW2"}, {"frame": "socket_11", "kind": "SH1.0, 2 pins", "at": [8.85, 3.33, 9.66], "faces": "+y", "name": "SW1"}]
+ "know_first": "It has two sides. SWITCH SIDE (on top, five small sockets SW0 to SW4): only jumpers IC006, switches IA006 and potentiometers IA007. DEVICE SIDE (underneath): lights, motors and fans in CH1 to CH4, power in IN, the next board in OUT. Never mix them up: that can cause a short circuit. JUMPERS: an empty SW socket means off. SW0 is the main switch, and SW1 to SW4 each belong to the CH of the same number. So SW0 and the SW of every CH in use need a switch or, where no switch is wanted, a jumper. Five are in the box. Show them in the design and give them a step. Never add a fuse: over 1 A in total, or with a short circuit on CH1 to CH4, the board switches off. After that: remove the cause, then turn SW0 off and on. At most 7.4 V. Details: reference/wires.md, Power.",
+ "extra": [{"part": "ic006", "count": 5, "id": "IC006"}],
+ "connectors": [{"frame": "socket_1", "kind": "PH2.0, 2 pins", "at": [-16.0, 4.4, 3.67], "faces": "+y", "name": "OUT, to the next board"}, {"frame": "socket_2", "kind": "PH2.0, 2 pins", "at": [16.0, 4.4, 3.67], "faces": "+y", "name": "IN, power"}, {"frame": "socket_3", "kind": "SH1.0, 2 pins", "at": [14.75, 3.33, 9.66], "faces": "+y", "name": "SW0, main switch"}, {"frame": "socket_4", "kind": "SH1.0, 2 pins", "at": [2.95, 3.33, 4.92], "faces": "+y", "name": "CH2, device"}, {"frame": "socket_5", "kind": "SH1.0, 2 pins", "at": [-2.92, 3.34, 4.92], "faces": "+y", "name": "CH3, device"}, {"frame": "socket_6", "kind": "SH1.0, 2 pins", "at": [-8.85, 3.33, 4.92], "faces": "+y", "name": "CH4, device"}, {"frame": "socket_7", "kind": "SH1.0, 2 pins", "at": [8.85, 3.33, 4.92], "faces": "+y", "name": "CH1, device"}, {"frame": "socket_8", "kind": "SH1.0, 2 pins", "at": [-8.85, 3.33, 9.66], "faces": "+y", "name": "SW4, switch or jumper for CH4"}, {"frame": "socket_9", "kind": "SH1.0, 2 pins", "at": [-2.95, 3.33, 9.66], "faces": "+y", "name": "SW3, switch or jumper for CH3"}, {"frame": "socket_10", "kind": "SH1.0, 2 pins", "at": [2.95, 3.33, 9.66], "faces": "+y", "name": "SW2, switch or jumper for CH2"}, {"frame": "socket_11", "kind": "SH1.0, 2 pins", "at": [8.85, 3.33, 9.66], "faces": "+y", "name": "SW1, switch or jumper for CH1"}]
 }
 === ia005_mount.part.txt ===
 partdown 3
@@ -23,7 +24,7 @@ part "IA005 mount" {
   made by print(walls: 4, infill: 20)
   param seat = 6.5 mm in 6.5..36.5 mm "Board height above the surface"
   param post_d = 5 mm in 4..7 mm "Post width"
-  param thread_d = 1.8 mm in 1.5..2.4 mm "Thread hole"
+  param thread_d = 1.95 mm in 1.65..2.55 mm "Thread hole"
   let screws = [[-24 mm, 0], [24 mm, 0]]
   sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
   posts = extrude(post_outline, seat + 1 mm)
@@ -285,4 +286,26 @@ part "IA005 Power Distribution Board" {
   frame socket_10 = place(origin: [2.95 mm, 3.33 mm, 9.66 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame socket_11 = place(origin: [8.85 mm, 3.33 mm, 9.66 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame screws = axis(cut_154 + cut_156, at: body_2.end)
+}
+=== ic006.part.txt ===
+partdown 3
+// A plug with a loop of wire. It closes a switch socket (SW0 to SW4) of the Power Distribution Board IA005. Five are in that box.
+// Join `mate` to the socket's frame.
+part "IC006 jumper, in the box with IA005" {
+  bought
+  designation ""
+  material "Plastic" (density: 1200 kg/m3)
+  color "#1d1e21"
+  sketch outline_1 on xy(-1 mm) { shape = rect(2 mm, 1 mm) }
+  body_2 = extrude(outline_1, 1 mm)
+  sketch outline_3 on xy { shape = rect(2.7 mm, 1.8 mm) }
+  body_4 = extrude(outline_3, 0.9 mm)
+  sketch outline_5 on xy(0.9 mm) { shape = rect(4.7 mm, 2.2 mm) }
+  body_6 = extrude(outline_5, 1.1 mm)
+  loop = tube(along: spline([[-0.5 mm, 0 mm, 1.4 mm], [-0.55 mm, 0 mm, 2.2 mm], [-1.25 mm, 0 mm, 4 mm], [-2.05 mm, 0 mm, 6.3 mm], [-1.4 mm, 0 mm, 8.05 mm], [0 mm, 0 mm, 8.6 mm], [1.4 mm, 0 mm, 8.05 mm], [2.05 mm, 0 mm, 6.3 mm], [1.25 mm, 0 mm, 4 mm], [0.55 mm, 0 mm, 2.2 mm], [0.5 mm, 0 mm, 1.4 mm]]), d: 0.8 mm)
+  color body_2 "#f3f3f0"
+  color body_4 "#f3f3f0"
+  color body_6 "#f3f3f0"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mate = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

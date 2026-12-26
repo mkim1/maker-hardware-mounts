@@ -4,9 +4,10 @@
  "name": "25x15x5 rectangular magnet",
  "category": "Magnets",
  "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: the sides lean in 0.2 mm under size at their middles and the corners stay clear. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
- "files": {"cut": {"part": "cb005_cut", "use": "glue socket", "tested": false}, "cut_friction": {"part": "cb005_cut_friction", "use": "friction socket, no glue", "tested": false}},
+ "files": {"cut": {"part": "cb005_cut", "use": "glue socket", "tested": true}, "cut_friction": {"part": "cb005_cut_friction", "use": "friction socket, no glue", "tested": true}},
  "buy": [{"id": "CB005", "name": "25x15x5 rectangular magnet", "part": "cb005", "pack": 10, "page": "https://us.store.bambulab.com/products/rectangular-magnet"}],
- "outline_mm": {"x": [-12.5, 12.5], "y": [-7.5, 7.5], "z": [-5.2, -0.2]}
+ "outline_mm": {"x": [-12.5, 12.5], "y": [-7.5, 7.5], "z": [-5.2, -0.2]},
+ "know_first": "Two ways to hold it. Glue: `_cut` or `_cut_side`. No glue, pressed in with a thumb: `_cut_friction` or `_cut_side_friction`. Take the glue files when the magnet gets pulled hard or often, or when a loose magnet could be swallowed."
 }
 === cb005_cut.part.txt ===
 partdown 3
@@ -29,7 +30,7 @@ partdown 3
 // Use it with cut(import: ...). Z = 0 is the surface that it goes into.
 part "CB005 friction cutter" {
   material "PLA"
-  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  param fit = 0 mm in -0.2..0.8 mm "Extra room, across"
   sketch mouth_outline on xy(0.5 mm) { shape = polygon([[13.5 mm + fit / 2, 8.5 mm + fit / 2], [0, 8.3 mm + fit / 2], [-13.5 mm - fit / 2, 8.5 mm + fit / 2], [-13.3 mm - fit / 2, 0], [-13.5 mm - fit / 2, -8.5 mm - fit / 2], [0, -8.3 mm - fit / 2], [13.5 mm + fit / 2, -8.5 mm - fit / 2], [13.3 mm + fit / 2, 0]]) }
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
   sketch wall_outline on xy(-5.2 mm) { shape = polygon([[12.6 mm + fit / 2, 7.6 mm + fit / 2], [0, 7.4 mm + fit / 2], [-12.6 mm - fit / 2, 7.6 mm + fit / 2], [-12.4 mm - fit / 2, 0], [-12.6 mm - fit / 2, -7.6 mm - fit / 2], [0, -7.4 mm - fit / 2], [12.6 mm + fit / 2, -7.6 mm - fit / 2], [12.4 mm + fit / 2, 0]]) }

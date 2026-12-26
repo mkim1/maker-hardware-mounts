@@ -24,9 +24,9 @@ part "MH001-C mount" {
   cut_6 = cut(outline_5, depth: 13.1 mm)
   sketch outline_7 on xy(0.5 mm) { shape = rect(18 mm + fit, 17.5 mm + fit, center: [0, -18.25 mm]) }
   cut_8 = cut(outline_7, depth: 13.1 mm)
-  sketch outline_9 on xy(0.51 mm) { shape = circle(d: 2.57 mm, center: [-14 mm, 0]) }
+  sketch outline_9 on xy(0.51 mm) { shape = circle(d: 2.8 mm, center: [-14 mm, 0]) }
   cut_10 = cut(outline_9, depth: 11 mm)
-  sketch outline_11 on xy(0.51 mm) { shape = circle(d: 2.57 mm, center: [14 mm, 0]) }
+  sketch outline_11 on xy(0.51 mm) { shape = circle(d: 2.8 mm, center: [14 mm, 0]) }
   cut_12 = cut(outline_11, depth: 11 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
@@ -43,9 +43,9 @@ part "MH001-C openings" {
   body_4 = extrude(outline_3, 13.1 mm)
   sketch outline_5 on xy(-12.6 mm) { shape = rect(18 mm + fit, 17.5 mm + fit, center: [0, -18.25 mm]) }
   body_6 = extrude(outline_5, 13.1 mm)
-  sketch outline_7 on xy(-10.49 mm) { shape = circle(d: 2.57 mm, center: [-14 mm, 0]) }
+  sketch outline_7 on xy(-10.49 mm) { shape = circle(d: 2.8 mm, center: [-14 mm, 0]) }
   body_8 = extrude(outline_7, 11 mm)
-  sketch outline_9 on xy(-10.49 mm) { shape = circle(d: 2.57 mm, center: [14 mm, 0]) }
+  sketch outline_9 on xy(-10.49 mm) { shape = circle(d: 2.8 mm, center: [14 mm, 0]) }
   body_10 = extrude(outline_9, 11 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

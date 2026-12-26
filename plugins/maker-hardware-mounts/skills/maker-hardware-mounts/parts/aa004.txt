@@ -3,8 +3,8 @@
  "code": "AA004",
  "name": "BT2.6 SHCS",
  "category": "Screws",
- "about": "`_cut` is a pass-through with the head flush: 5.7 mm pocket 1.7 mm deep, 3.1 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. `_cut_thread` is the 2.25 mm hole the threads cut into, in the part behind. `_cut_onepart` is a flush head pocket on that thread hole, for a screw that stays in one part. Set `reach` for the depth. Lengths sold: 8 mm.",
- "files": {"cut": {"part": "aa004_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_inset": {"part": "aa004_cut_inset", "use": "the same, head 1 mm below the surface", "tested": false}, "cut_surface": {"part": "aa004_cut_surface", "use": "the same, head on top: clearance hole only", "tested": false}, "cut_thread": {"part": "aa004_cut_thread", "use": "thread hole in the part behind", "tested": false}, "cut_onepart": {"part": "aa004_cut_onepart", "use": "one part that holds both: head pocket on a thread hole", "tested": false}},
+ "about": "`_cut` is a pass-through with the head flush: 5.7 mm pocket 1.7 mm deep, 3.1 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. `_cut_thread` is the 2.45 mm hole the threads cut into, in the part behind. `_cut_onepart` is a flush head pocket on that thread hole, for a screw that stays in one part. Set `reach` for the depth. Lengths sold: 8 mm.",
+ "files": {"cut": {"part": "aa004_cut", "use": "hole in the part that the screw passes through, head flush", "tested": true}, "cut_inset": {"part": "aa004_cut_inset", "use": "the same, head 1 mm below the surface", "tested": true}, "cut_surface": {"part": "aa004_cut_surface", "use": "the same, head on top: clearance hole only", "tested": true}, "cut_thread": {"part": "aa004_cut_thread", "use": "thread hole in the part behind", "tested": true}, "cut_onepart": {"part": "aa004_cut_onepart", "use": "one part that holds both: head pocket on a thread hole", "tested": true}},
  "buy": [{"id": "AA004", "name": "BT2.6x8 SHCS Self Tapping Screw", "size": "BT2.6x8", "part": "aa004", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-6-socket-head-cap-self-tapping-screw-shcs"}]
 }
 === aa004_cut.part.txt ===
@@ -55,7 +55,7 @@ part "AA004 thread hole cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
   param reach = 20 mm in 1..200 mm "How far the hole goes down"
-  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 2.25 mm + fit) }
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 2.45 mm + fit) }
   body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
@@ -69,7 +69,7 @@ part "AA004 one part cutter" {
   param reach = 20 mm in 1..200 mm "How far the hole goes down"
   sketch outline_1 on xy(-1.7 mm) { shape = circle(d: 5.7 mm + fit) }
   body_2 = extrude(outline_1, 2.2 mm)
-  sketch outline_3 on xy { shape = circle(d: 2.25 mm + fit) }
+  sketch outline_3 on xy { shape = circle(d: 2.45 mm + fit) }
   body_4 = extrude(outline_3, reach, down: true)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

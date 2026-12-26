@@ -4,7 +4,7 @@
  "name": "M4 hex nut",
  "category": "Nuts, inserts and washers",
  "about": "Pocket 7.2 mm across flats x 3.4 mm deep, 4.5 mm bolt hole.",
- "files": {"cut": {"part": "ab028_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ab028_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "AB028", "name": "M4 hex nut", "part": "ab028", "pack": 10, "page": "https://us.store.bambulab.com/products/hex-nut"}],
  "outline_mm": {"x": [-4.04, 4.04], "y": [-3.5, 3.5], "z": [-3.3, -0.1]}
 }

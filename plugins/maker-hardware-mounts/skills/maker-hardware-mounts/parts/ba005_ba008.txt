@@ -3,10 +3,12 @@
  "code": "BA005-BA008",
  "name": "0.5x5 extension spring",
  "category": "Springs",
- "about": "Anchor post for one end: hook the loop under the head of a BT2x6 screw. Use one post at each end.",
- "files": {"mount": {"part": "ba005_ba008_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Anchor post for one end. The loop goes around the thin neck. Then a BT2x6 button-head screw with an M2 washer (AC002) closes the top: without them the loop slips off, and the head alone is narrower than the loop (4 mm inside). Use one post at each end.",
+ "files": {"mount": {"part": "ba005_ba008_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
  "buy": [{"id": "BA005", "name": "0.5x5x10 extension spring", "part": "ba005", "pack": 10, "page": "https://us.store.bambulab.com/products/extension-springs"}, {"id": "BA006", "name": "0.5x5x20 extension spring", "part": "ba006", "pack": 5, "page": "https://us.store.bambulab.com/products/extension-springs"}, {"id": "BA007", "name": "0.5x5x30 extension spring", "part": "ba007", "pack": 5, "page": "https://us.store.bambulab.com/products/extension-springs"}, {"id": "BA008", "name": "0.5x5x40 extension spring", "part": "ba008", "pack": 5, "page": "https://us.store.bambulab.com/products/extension-springs"}],
- "screws": {"size": "BT2x6", "count": 1, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false}
+ "needs_retest": ["main"],
+ "screws": {"size": "BT2x6", "count": 1, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
+ "know_first": "Never leave the top of the post open: the loop slips off easily. The screw goes in last, on top of the loop, with an M2 washer AC002 under its head (put it on the list)."
 }
 === ba005_ba008_mount.part.txt ===
 partdown 3
@@ -19,8 +21,8 @@ part "BA005-BA008 mount" {
   body_2 = extrude(outline_1, 6.2 mm)
   sketch outline_3 on xy(-1 mm) { shape = circle(d: 3.4 mm) }
   body_4 = extrude(outline_3, 8 mm)
-  sketch outline_5 on xy(7.5 mm) { shape = circle(d: 1.8 mm) }
-  cut_6 = cut(outline_5, depth: 5.7 mm)
+  sketch outline_5 on xy(7.5 mm) { shape = circle(d: 1.95 mm) }
+  cut_6 = cut(outline_5, depth: 6.7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === ba005.part.txt ===
@@ -31,20 +33,20 @@ part "BA005 0.5x5x10 extension spring" {
   designation "Bambu Lab BA005 0.5x5x10 extension spring"
   material "Spring steel" (density: 7850 kg/m3)
   color "#9ea3aa"
-  frame place_3 = place(origin: [3.5 mm, 0, 7.25 mm], z: [1, 0, 0], x: [0, 0, -1])
+  frame place_3 = place(origin: [3.7 mm, 0, 6.5 mm], z: [1, 0, 0], x: [0, 0, -1])
   sketch outline_1 on place_3 { shape = circle(d: 5 mm) }
-  body_2 = extrude(outline_1, 5.99 mm)
-  sketch outline_4 on xy(7 mm) { shape = circle(d: 5 mm, center: [1 mm, 0]) }
+  body_2 = extrude(outline_1, 5.09 mm)
+  sketch outline_4 on xy(6.25 mm) { shape = circle(d: 5 mm, center: [0.3 mm, 0]) }
   body_5 = extrude(outline_4, 0.5 mm)
-  sketch outline_6 on xy(8.5 mm) { shape = circle(d: 4 mm, center: [1 mm, 0]) }
+  sketch outline_6 on xy(7.75 mm) { shape = circle(d: 4 mm, center: [0.3 mm, 0]) }
   cut_7 = cut(outline_6, depth: 2.5 mm)
-  sketch outline_8 on xy(7 mm) { shape = circle(d: 5 mm, center: [11.99 mm, 0]) }
+  sketch outline_8 on xy(6.25 mm) { shape = circle(d: 5 mm, center: [11.29 mm, 0]) }
   body_9 = extrude(outline_8, 0.5 mm)
-  sketch outline_10 on xy(8.5 mm) { shape = circle(d: 4 mm, center: [11.99 mm, 0]) }
+  sketch outline_10 on xy(7.75 mm) { shape = circle(d: 4 mm, center: [11.29 mm, 0]) }
   cut_11 = cut(outline_10, depth: 2.5 mm)
-  sketch outline_12 on xy(7 mm) { shape = rect(0.6 mm, 1 mm, center: [3.3 mm, 0]) }
+  sketch outline_12 on xy(6.25 mm) { shape = rect(1.5 mm, 1 mm, center: [3.05 mm, 0]) }
   body_13 = extrude(outline_12, 0.5 mm)
-  sketch outline_14 on xy(7 mm) { shape = rect(0.6 mm, 1 mm, center: [9.69 mm, 0]) }
+  sketch outline_14 on xy(6.25 mm) { shape = rect(0.6 mm, 1 mm, center: [8.99 mm, 0]) }
   body_15 = extrude(outline_14, 0.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_1 = place(origin: [0, 0, 7.5 mm], z: [0, 0, 1], x: [1, 0, 0])
@@ -57,20 +59,20 @@ part "BA006 0.5x5x20 extension spring" {
   designation "Bambu Lab BA006 0.5x5x20 extension spring"
   material "Spring steel" (density: 7850 kg/m3)
   color "#9ea3aa"
-  frame place_3 = place(origin: [3.5 mm, 0, 7.25 mm], z: [1, 0, 0], x: [0, 0, -1])
+  frame place_3 = place(origin: [3.7 mm, 0, 6.5 mm], z: [1, 0, 0], x: [0, 0, -1])
   sketch outline_1 on place_3 { shape = circle(d: 5 mm) }
-  body_2 = extrude(outline_1, 20.98 mm)
-  sketch outline_4 on xy(7 mm) { shape = circle(d: 5 mm, center: [1 mm, 0]) }
+  body_2 = extrude(outline_1, 20.08 mm)
+  sketch outline_4 on xy(6.25 mm) { shape = circle(d: 5 mm, center: [0.3 mm, 0]) }
   body_5 = extrude(outline_4, 0.5 mm)
-  sketch outline_6 on xy(8.5 mm) { shape = circle(d: 4 mm, center: [1 mm, 0]) }
+  sketch outline_6 on xy(7.75 mm) { shape = circle(d: 4 mm, center: [0.3 mm, 0]) }
   cut_7 = cut(outline_6, depth: 2.5 mm)
-  sketch outline_8 on xy(7 mm) { shape = circle(d: 5 mm, center: [26.98 mm, 0]) }
+  sketch outline_8 on xy(6.25 mm) { shape = circle(d: 5 mm, center: [26.28 mm, 0]) }
   body_9 = extrude(outline_8, 0.5 mm)
-  sketch outline_10 on xy(8.5 mm) { shape = circle(d: 4 mm, center: [26.98 mm, 0]) }
+  sketch outline_10 on xy(7.75 mm) { shape = circle(d: 4 mm, center: [26.28 mm, 0]) }
   cut_11 = cut(outline_10, depth: 2.5 mm)
-  sketch outline_12 on xy(7 mm) { shape = rect(0.6 mm, 1 mm, center: [3.3 mm, 0]) }
+  sketch outline_12 on xy(6.25 mm) { shape = rect(1.5 mm, 1 mm, center: [3.05 mm, 0]) }
   body_13 = extrude(outline_12, 0.5 mm)
-  sketch outline_14 on xy(7 mm) { shape = rect(0.6 mm, 1 mm, center: [24.68 mm, 0]) }
+  sketch outline_14 on xy(6.25 mm) { shape = rect(0.6 mm, 1 mm, center: [23.98 mm, 0]) }
   body_15 = extrude(outline_14, 0.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_1 = place(origin: [0, 0, 7.5 mm], z: [0, 0, 1], x: [1, 0, 0])
@@ -83,20 +85,20 @@ part "BA007 0.5x5x30 extension spring" {
   designation "Bambu Lab BA007 0.5x5x30 extension spring"
   material "Spring steel" (density: 7850 kg/m3)
   color "#9ea3aa"
-  frame place_3 = place(origin: [3.5 mm, 0, 7.25 mm], z: [1, 0, 0], x: [0, 0, -1])
+  frame place_3 = place(origin: [3.7 mm, 0, 6.5 mm], z: [1, 0, 0], x: [0, 0, -1])
   sketch outline_1 on place_3 { shape = circle(d: 5 mm) }
-  body_2 = extrude(outline_1, 30.98 mm)
-  sketch outline_4 on xy(7 mm) { shape = circle(d: 5 mm, center: [1 mm, 0]) }
+  body_2 = extrude(outline_1, 30.08 mm)
+  sketch outline_4 on xy(6.25 mm) { shape = circle(d: 5 mm, center: [0.3 mm, 0]) }
   body_5 = extrude(outline_4, 0.5 mm)
-  sketch outline_6 on xy(8.5 mm) { shape = circle(d: 4 mm, center: [1 mm, 0]) }
+  sketch outline_6 on xy(7.75 mm) { shape = circle(d: 4 mm, center: [0.3 mm, 0]) }
   cut_7 = cut(outline_6, depth: 2.5 mm)
-  sketch outline_8 on xy(7 mm) { shape = circle(d: 5 mm, center: [36.98 mm, 0]) }
+  sketch outline_8 on xy(6.25 mm) { shape = circle(d: 5 mm, center: [36.28 mm, 0]) }
   body_9 = extrude(outline_8, 0.5 mm)
-  sketch outline_10 on xy(8.5 mm) { shape = circle(d: 4 mm, center: [36.98 mm, 0]) }
+  sketch outline_10 on xy(7.75 mm) { shape = circle(d: 4 mm, center: [36.28 mm, 0]) }
   cut_11 = cut(outline_10, depth: 2.5 mm)
-  sketch outline_12 on xy(7 mm) { shape = rect(0.6 mm, 1 mm, center: [3.3 mm, 0]) }
+  sketch outline_12 on xy(6.25 mm) { shape = rect(1.5 mm, 1 mm, center: [3.05 mm, 0]) }
   body_13 = extrude(outline_12, 0.5 mm)
-  sketch outline_14 on xy(7 mm) { shape = rect(0.6 mm, 1 mm, center: [34.68 mm, 0]) }
+  sketch outline_14 on xy(6.25 mm) { shape = rect(0.6 mm, 1 mm, center: [33.98 mm, 0]) }
   body_15 = extrude(outline_14, 0.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_1 = place(origin: [0, 0, 7.5 mm], z: [0, 0, 1], x: [1, 0, 0])
@@ -109,20 +111,20 @@ part "BA008 0.5x5x40 extension spring" {
   designation "Bambu Lab BA008 0.5x5x40 extension spring"
   material "Spring steel" (density: 7850 kg/m3)
   color "#9ea3aa"
-  frame place_3 = place(origin: [3.5 mm, 0, 7.25 mm], z: [1, 0, 0], x: [0, 0, -1])
+  frame place_3 = place(origin: [3.7 mm, 0, 6.5 mm], z: [1, 0, 0], x: [0, 0, -1])
   sketch outline_1 on place_3 { shape = circle(d: 5 mm) }
-  body_2 = extrude(outline_1, 37.27 mm)
-  sketch outline_4 on xy(7 mm) { shape = circle(d: 5 mm, center: [1 mm, 0]) }
+  body_2 = extrude(outline_1, 36.37 mm)
+  sketch outline_4 on xy(6.25 mm) { shape = circle(d: 5 mm, center: [0.3 mm, 0]) }
   body_5 = extrude(outline_4, 0.5 mm)
-  sketch outline_6 on xy(8.5 mm) { shape = circle(d: 4 mm, center: [1 mm, 0]) }
+  sketch outline_6 on xy(7.75 mm) { shape = circle(d: 4 mm, center: [0.3 mm, 0]) }
   cut_7 = cut(outline_6, depth: 2.5 mm)
-  sketch outline_8 on xy(7 mm) { shape = circle(d: 5 mm, center: [43.27 mm, 0]) }
+  sketch outline_8 on xy(6.25 mm) { shape = circle(d: 5 mm, center: [42.57 mm, 0]) }
   body_9 = extrude(outline_8, 0.5 mm)
-  sketch outline_10 on xy(8.5 mm) { shape = circle(d: 4 mm, center: [43.27 mm, 0]) }
+  sketch outline_10 on xy(7.75 mm) { shape = circle(d: 4 mm, center: [42.57 mm, 0]) }
   cut_11 = cut(outline_10, depth: 2.5 mm)
-  sketch outline_12 on xy(7 mm) { shape = rect(0.6 mm, 1 mm, center: [3.3 mm, 0]) }
+  sketch outline_12 on xy(6.25 mm) { shape = rect(1.5 mm, 1 mm, center: [3.05 mm, 0]) }
   body_13 = extrude(outline_12, 0.5 mm)
-  sketch outline_14 on xy(7 mm) { shape = rect(0.6 mm, 1 mm, center: [40.97 mm, 0]) }
+  sketch outline_14 on xy(6.25 mm) { shape = rect(0.6 mm, 1 mm, center: [40.27 mm, 0]) }
   body_15 = extrude(outline_14, 0.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_1 = place(origin: [0, 0, 7.5 mm], z: [0, 0, 1], x: [1, 0, 0])

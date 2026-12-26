@@ -4,7 +4,7 @@
  "name": "M3 square nut",
  "category": "Nuts, inserts and washers",
  "about": "Pocket 5.6 mm across flats x 2.6 mm deep, 3.5 mm bolt hole.",
- "files": {"cut": {"part": "ab015_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ab015_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "AB015", "name": "M3 square nut", "part": "ab015", "pack": 20, "page": "https://us.store.bambulab.com/products/square-nut"}],
  "outline_mm": {"x": [-2.7, 2.7], "y": [-2.7, 2.7], "z": [-2.5, -0.1]}
 }

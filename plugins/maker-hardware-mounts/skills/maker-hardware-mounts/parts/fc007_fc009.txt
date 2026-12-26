@@ -4,7 +4,7 @@
  "name": "1.8x8.5x17 eye bolt",
  "category": "Pins, studs and plungers",
  "about": "Pilot 2.05 mm x 10 mm deep for the self-tapping thread. The pilot size is my choice; Bambu lists none.",
- "files": {"cut": {"part": "fc007_fc009_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "fc007_fc009_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "FC007", "name": "1.8x8.5x17 eye bolt", "part": "fc007", "pack": 10, "page": "https://us.store.bambulab.com/products/eye-bolt-with-self-tapping-thread"}, {"id": "FC009", "name": "1.8x8.5x17 mm Eye Bolt-FC007", "part": "fc009", "pack": 10, "page": "https://us.store.bambulab.com/products/eye-bolt-with-self-tapping-thread"}],
  "outline_mm": {"x": [-3.8, 3.8], "y": [-1.12, 1.12], "z": [-9.0, 7.6]}
 }

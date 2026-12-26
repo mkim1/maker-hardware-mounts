@@ -9,7 +9,9 @@
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": true},
  "board_height_mm": 16.5,
  "board_thickness_mm": 1.9,
- "outline_mm": {"x": [-16.25, 16.25], "y": [-6.0, 6.0], "z": [0.2, 31.6]}
+ "outline_mm": {"x": [-16.25, 16.25], "y": [-6.0, 6.0], "z": [0.2, 31.6]},
+ "know_first": "In its box: three horns and three small Phillips screws, two longer ones for the body and a short one for the horn or a printed arm on the shaft. So no screw has to be bought for it. If the design already uses BT2x6 screws (AA128) and two are left over in the pack, take those for the body: a hex key is easier. If not, use the ones from the box: `add PG001-SCREW FOLDER`. They need a narrower and deeper hole than BT2x6. The short one: `add PG001-HORN-SCREW FOLDER`.",
+ "extra": [{"part": "pg001_screw", "count": 2, "name": "small Phillips screws from the servo's box", "say": ["  use servo_screws = part(\"pg001_screw.part\", copies: 2)", "  joint servo_held = fixed(servo.screws, servo_screws.seat, same_way: true), then fit servo_threads = threaded(servo_screws, your_part)", "  The mount needs other holes for them. In your part: use servo_mount = part(\"pg001_pg002_mount.part\", thread_d: 1.6 mm, thread_deep: 6 mm), then import(servo_mount, origin: [-X, -Y, -Z])", "  In Build it: \"2 × small Phillips screw, from the servo's box\", with \"by\": \"screw\", \"with\": \"screwdriver\". They are not on the shopping list.", "  Sizes measured in a store photo and not tried yet: tell the person, and suggest a test print of the two posts."], "id": "PG001-SCREW"}, {"part": "pg001_horn_screw", "count": 1, "name": "short Phillips screw from the servo's box, for the horn", "say": ["  use arm_screw = part(\"pg001_horn_screw.part\")", "  Join its `seat` to the spot on your arm or horn where the head rests, on the axis of the shaft (x 5.4, y 0 in the axes of the servo; the shaft ends at z 31.6). The shaft in the model has no hole, so an exact check says that this screw and the servo share room. That is expected", "  In Build it: \"1 × short Phillips screw, from the servo's box\", with \"by\": \"screw\", \"with\": \"screwdriver\".", "  Size measured in a store photo."], "id": "PG001-HORN-SCREW"}]
 }
 === pg001_pg002_mount.part.txt ===
 partdown 3
@@ -18,6 +20,8 @@ partdown 3
 part "PG001-PG002 mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
+  param thread_d = 1.95 mm in 1.4..2.2 mm "Screw hole, across: 1.95 for BT2x6, 1.6 for the screws in the servo's box"
+  param thread_deep = 5 mm in 4.5..10 mm "Screw hole, depth: 5 for BT2x6, 6 for the screws in the servo's box"
   sketch outline_1 on xy(-1 mm) { shape = circle(d: 4.2 mm, center: [-13.9 mm, 0]) }
   body_2 = extrude(outline_1, 17.5 mm)
   sketch outline_3 on xy(-1 mm) { shape = circle(d: 4.2 mm, center: [13.9 mm, 0]) }
@@ -26,10 +30,10 @@ part "PG001-PG002 mount" {
   body_6 = extrude(outline_5, 17.5 mm)
   sketch outline_7 on xy(-1 mm) { shape = rect(5.6 mm, 12 mm, center: [-14.6 mm, 0]) }
   body_8 = extrude(outline_7, 17.5 mm)
-  sketch outline_9 on xy(17 mm) { shape = circle(d: 1.8 mm, center: [-13.9 mm, 0]) }
-  cut_10 = cut(outline_9, depth: 5.5 mm)
-  sketch outline_11 on xy(17 mm) { shape = circle(d: 1.8 mm, center: [13.9 mm, 0]) }
-  cut_12 = cut(outline_11, depth: 5.5 mm)
+  sketch outline_9 on xy(17 mm) { shape = circle(d: thread_d, center: [-13.9 mm, 0]) }
+  cut_10 = cut(outline_9, depth: thread_deep + 0.5 mm)
+  sketch outline_11 on xy(17 mm) { shape = circle(d: thread_d, center: [13.9 mm, 0]) }
+  cut_12 = cut(outline_11, depth: thread_deep + 0.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === pg001.part.txt ===
@@ -87,4 +91,46 @@ part "PG002 9g Servo Motor" {
   frame screw_1 = place(origin: [-13.9 mm, 0, 18.4 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_2 = place(origin: [13.9 mm, 0, 18.4 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame screws = axis(cut_12 + cut_14, at: body_4.end)
+}
+=== pg001_screw.part.txt ===
+partdown 3
+// Small Phillips screw, in the box with the servo. Measured in a store photo, not on the real part. Simple stand-in without thread. Z = 0 is where the head rests.
+part "Small Phillips screw, in the box with the servo" {
+  bought
+  designation ""
+  material "Steel" (density: 7850 kg/m3)
+  color "#c6c9cd"
+  sketch thread on xy(-7 mm) { shape = circle(d: 1.8 mm) }
+  body_2 = extrude(thread, 7 mm)
+  sketch washer on xy { shape = circle(d: 4.7 mm) }
+  body_4 = extrude(washer, 0.8 mm)
+  sketch head on xy(0.8 mm) { shape = circle(d: 3.3 mm) }
+  body_6 = extrude(head, 1 mm)
+  sketch slot_a on xy(1.8 mm) { shape = rect(1.8 mm, 0.45 mm) }
+  cut_8 = cut(slot_a, depth: 0.7 mm)
+  sketch slot_b on xy(1.8 mm) { shape = rect(0.45 mm, 1.8 mm) }
+  cut_10 = cut(slot_b, depth: 0.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== pg001_horn_screw.part.txt ===
+partdown 3
+// Short Phillips screw for the horn, in the box with the servo. Measured in a store photo, not on the real part. Simple stand-in without thread. Z = 0 is where the head rests.
+part "Short Phillips screw for the horn, in the box with the servo" {
+  bought
+  designation ""
+  material "Steel" (density: 7850 kg/m3)
+  color "#c6c9cd"
+  sketch thread on xy(-3.6 mm) { shape = circle(d: 2.1 mm) }
+  body_2 = extrude(thread, 3.6 mm)
+  sketch washer on xy { shape = circle(d: 4.5 mm) }
+  body_4 = extrude(washer, 1 mm)
+  sketch head on xy(1 mm) { shape = circle(d: 3.6 mm) }
+  body_6 = extrude(head, 1.1 mm)
+  sketch slot_a on xy(2.1 mm) { shape = rect(1.8 mm, 0.45 mm) }
+  cut_8 = cut(slot_a, depth: 0.7 mm)
+  sketch slot_b on xy(2.1 mm) { shape = rect(0.45 mm, 1.8 mm) }
+  cut_10 = cut(slot_b, depth: 0.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -3,10 +3,11 @@
  "code": "CA019",
  "name": "D20x2 round magnet",
  "category": "Magnets",
- "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: 11 flat sides 0.2 mm under size grip the magnet and its corners stay clear. `_cut_side` and `_cut_side_friction` are the same two with a 45 degree roof, for a socket in a vertical wall: turn the cutter so its +Y points up as printed. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
- "files": {"cut": {"part": "ca019_cut", "use": "glue socket", "tested": false}, "cut_friction": {"part": "ca019_cut_friction", "use": "friction socket, no glue", "tested": false}, "cut_side": {"part": "ca019_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": false}, "cut_side_friction": {"part": "ca019_cut_side_friction", "use": "friction socket for an upright wall, Y up as printed", "tested": false}},
+ "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: the same shape, +0.05 mm on the diameter, so its wall gives a little and grips. `_cut_side` and `_cut_side_friction` are for a socket in a vertical wall and have a 45 degree roof: turn the cutter so its +Y points up as printed. `_cut_side_friction` grips with 11 flat sides, 0.2 mm under size. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
+ "files": {"cut": {"part": "ca019_cut", "use": "glue socket", "tested": false, "expected": true}, "cut_friction": {"part": "ca019_cut_friction", "use": "friction socket, no glue", "tested": false, "expected": true}, "cut_side": {"part": "ca019_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": false, "expected": true}, "cut_side_friction": {"part": "ca019_cut_side_friction", "use": "friction socket for an upright wall, Y up as printed", "tested": false, "expected": true}},
  "buy": [{"id": "CA019", "name": "D20x2 round magnet", "part": "ca019", "pack": 10, "page": "https://us.store.bambulab.com/products/round-magnet"}],
- "outline_mm": {"x": [-10.0, 10.0], "y": [-10.0, 10.0], "z": [-2.2, -0.2]}
+ "outline_mm": {"x": [-10.0, 10.0], "y": [-10.0, 10.0], "z": [-2.2, -0.2]},
+ "know_first": "Two ways to hold it. Glue: `_cut` or `_cut_side`. No glue, pressed in with a thumb: `_cut_friction` or `_cut_side_friction`. Take the glue files when the magnet gets pulled hard or often, or when a loose magnet could be swallowed."
 }
 === ca019_cut.part.txt ===
 partdown 3
@@ -29,11 +30,13 @@ partdown 3
 // Use it with cut(import: ...). Z = 0 is the surface that it goes into.
 part "CA019 friction cutter" {
   material "PLA"
-  param fit = 0 mm in 0..0.8 mm "Extra room, across"
-  sketch mouth_outline on xy(0.5 mm) { shape = offset(polygon([[11.256 mm, 0], [9.469 mm, 6.085 mm], [4.676 mm, 10.239 mm], [-1.602 mm, 11.141 mm], [-7.371 mm, 8.507 mm], [-10.8 mm, 3.171 mm], [-10.8 mm, -3.171 mm], [-7.371 mm, -8.507 mm], [-1.602 mm, -11.141 mm], [4.676 mm, -10.239 mm], [9.469 mm, -6.085 mm]]), fit / 2) }
+  param fit = 0 mm in -0.2..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = circle(d: 21.85 mm + fit) }
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
-  sketch wall_outline on xy(-2.2 mm) { shape = offset(polygon([[10.318 mm, 0], [8.68 mm, 5.578 mm], [4.286 mm, 9.386 mm], [-1.468 mm, 10.213 mm], [-6.757 mm, 7.798 mm], [-9.9 mm, 2.907 mm], [-9.9 mm, -2.907 mm], [-6.757 mm, -7.798 mm], [-1.468 mm, -10.213 mm], [4.286 mm, -9.386 mm], [8.68 mm, -5.578 mm]]), fit / 2) }
+  sketch wall_outline on xy(-2.2 mm) { shape = circle(d: 20.05 mm + fit) }
   walls = extrude(wall_outline, 1.8 mm)
+  sketch relief_outline on xy(-2.2 mm) { shape = rect(24.85 mm, 0.6 mm, turn: 45 deg) + rect(24.85 mm, 0.6 mm, turn: -45 deg) }
+  relief_cuts = extrude(relief_outline, 2.7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === ca019_cut_side.part.txt ===
@@ -57,7 +60,7 @@ partdown 3
 // Use it with cut(import: ...). Z = 0 is the surface that it goes into.
 part "CA019 friction, sideways cutter" {
   material "PLA"
-  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  param fit = 0 mm in -0.2..0.8 mm "Extra room, across"
   sketch mouth_outline on xy(0.5 mm) { shape = offset(polygon([[9.469 mm, 6.085 mm], [0, 15.878 mm], [-7.371 mm, 8.507 mm], [-10.8 mm, 3.171 mm], [-10.8 mm, -3.171 mm], [-7.371 mm, -8.507 mm], [-1.602 mm, -11.141 mm], [4.676 mm, -10.239 mm], [9.469 mm, -6.085 mm], [11.256 mm, 0]]), fit / 2) }
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
   sketch wall_outline on xy(-2.2 mm) { shape = offset(polygon([[8.68 mm, 5.578 mm], [0, 14.555 mm], [-6.757 mm, 7.798 mm], [-9.9 mm, 2.907 mm], [-9.9 mm, -2.907 mm], [-6.757 mm, -7.798 mm], [-1.468 mm, -10.213 mm], [4.286 mm, -9.386 mm], [8.68 mm, -5.578 mm], [10.318 mm, 0]]), fit / 2) }

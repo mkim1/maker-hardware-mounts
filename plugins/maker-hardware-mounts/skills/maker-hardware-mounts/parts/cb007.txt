@@ -4,9 +4,10 @@
  "name": "30x10x3 rectangular magnet",
  "category": "Magnets",
  "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: the sides lean in 0.2 mm under size at their middles and the corners stay clear. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
- "files": {"cut": {"part": "cb007_cut", "use": "glue socket", "tested": false}, "cut_friction": {"part": "cb007_cut_friction", "use": "friction socket, no glue", "tested": false}},
+ "files": {"cut": {"part": "cb007_cut", "use": "glue socket", "tested": false, "expected": true}, "cut_friction": {"part": "cb007_cut_friction", "use": "friction socket, no glue", "tested": false, "expected": true}},
  "buy": [{"id": "CB007", "name": "30x10x3 rectangular magnet", "part": "cb007", "pack": 5, "page": "https://us.store.bambulab.com/products/rectangular-magnet"}],
- "outline_mm": {"x": [-15.0, 15.0], "y": [-5.0, 5.0], "z": [-3.2, -0.2]}
+ "outline_mm": {"x": [-15.0, 15.0], "y": [-5.0, 5.0], "z": [-3.2, -0.2]},
+ "know_first": "Two ways to hold it. Glue: `_cut` or `_cut_side`. No glue, pressed in with a thumb: `_cut_friction` or `_cut_side_friction`. Take the glue files when the magnet gets pulled hard or often, or when a loose magnet could be swallowed."
 }
 === cb007_cut.part.txt ===
 partdown 3
@@ -29,7 +30,7 @@ partdown 3
 // Use it with cut(import: ...). Z = 0 is the surface that it goes into.
 part "CB007 friction cutter" {
   material "PLA"
-  param fit = 0 mm in 0..0.8 mm "Extra room, across"
+  param fit = 0 mm in -0.2..0.8 mm "Extra room, across"
   sketch mouth_outline on xy(0.5 mm) { shape = polygon([[16 mm + fit / 2, 6 mm + fit / 2], [0, 5.8 mm + fit / 2], [-16 mm - fit / 2, 6 mm + fit / 2], [-15.8 mm - fit / 2, 0], [-16 mm - fit / 2, -6 mm - fit / 2], [0, -5.8 mm - fit / 2], [16 mm + fit / 2, -6 mm - fit / 2], [15.8 mm + fit / 2, 0]]) }
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
   sketch wall_outline on xy(-3.2 mm) { shape = polygon([[15.1 mm + fit / 2, 5.1 mm + fit / 2], [0, 4.9 mm + fit / 2], [-15.1 mm - fit / 2, 5.1 mm + fit / 2], [-14.9 mm - fit / 2, 0], [-15.1 mm - fit / 2, -5.1 mm - fit / 2], [0, -4.9 mm - fit / 2], [15.1 mm + fit / 2, -5.1 mm - fit / 2], [14.9 mm + fit / 2, 0]]) }

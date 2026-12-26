@@ -4,7 +4,7 @@
  "name": "M5 FHCS",
  "category": "Screws",
  "about": "`_cut` is a pass-through with the head flush: 9.7 mm pocket 1.5 mm deep, 5.5 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. Set `reach` for the depth. Lengths sold: 12 mm. Listed as flat head, but the official model has a thin flat-bottomed head, so this is a recess and not a countersink.",
- "files": {"cut": {"part": "aa001_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_inset": {"part": "aa001_cut_inset", "use": "the same, head 1 mm below the surface", "tested": false}, "cut_surface": {"part": "aa001_cut_surface", "use": "the same, head on top: clearance hole only", "tested": false}},
+ "files": {"cut": {"part": "aa001_cut", "use": "hole in the part that the screw passes through, head flush", "tested": true}, "cut_inset": {"part": "aa001_cut_inset", "use": "the same, head 1 mm below the surface", "tested": true}, "cut_surface": {"part": "aa001_cut_surface", "use": "the same, head on top: clearance hole only", "tested": true}},
  "buy": [{"id": "AA001", "name": "M5x12 Flat Head Socket Cap Machine Screw", "size": "M5x12", "part": "aa001", "pack": 5, "page": "https://us.store.bambulab.com/products/m5-socket-head-cap-machine-screws-shcs"}]
 }
 === aa001_cut.part.txt ===

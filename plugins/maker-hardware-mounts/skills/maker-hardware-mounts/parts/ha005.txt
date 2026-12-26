@@ -4,9 +4,10 @@
  "name": "40 mm suction cap, flat head",
  "category": "Suction caps",
  "about": "Keyhole slot: push the head in through the 8.6 mm hole and slide it 7.8 mm along Y until it sits behind the 1.9 mm lip. The wall must be at least 5.7 mm thick. Print it with the surface upright or facing down.",
- "files": {"cut": {"part": "ha005_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ha005_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "HA005", "name": "40 mm suction cap, flat head", "part": "ha005", "pack": 10, "page": "https://us.store.bambulab.com/products/pvc-suction-caps-with-flat-head"}],
- "outline_mm": {"x": [-20.0, 20.0], "y": [-20.0, 20.0], "z": [-4.5, 10.5]}
+ "outline_mm": {"x": [-20.0, 20.0], "y": [-20.0, 20.0], "z": [-4.5, 10.5]},
+ "know_first": "Print the keyhole in an upright wall, or facing the bed. With the opening up, its lip hangs in the air and strings (it still worked in the test print)."
 }
 === ha005_cut.part.txt ===
 partdown 3

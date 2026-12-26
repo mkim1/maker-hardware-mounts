@@ -4,7 +4,7 @@
  "name": "0.6x12x70 compression spring",
  "category": "Springs",
  "about": "Seat 12.5 mm wide x 4 mm deep. Size from the listing; the linked model is a different spring.",
- "files": {"cut": {"part": "bb001_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "bb001_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "BB001", "name": "0.6x12x70 compression spring", "part": "bb001", "pack": 5, "page": "https://us.store.bambulab.com/products/compression-spring"}],
  "outline_mm": {"x": [-6.0, 6.0], "y": [-6.0, 6.0], "z": [-4.0, 6.0]}
 }

@@ -3,7 +3,7 @@
  "code": "BT2.5-SHCS",
  "name": "BT2.5 SHCS",
  "category": "Screws",
- "about": "`_cut` is a pass-through with the head flush: 4.8 mm pocket 1.8 mm deep, 3 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. `_cut_thread` is the 2.17 mm hole the threads cut into, in the part behind. `_cut_onepart` is a flush head pocket on that thread hole, for a screw that stays in one part. Set `reach` for the depth. Lengths sold: 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30 mm.",
+ "about": "`_cut` is a pass-through with the head flush: 4.8 mm pocket 1.8 mm deep, 3 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. `_cut_thread` is the 2.4 mm hole the threads cut into, in the part behind. `_cut_onepart` is a flush head pocket on that thread hole, for a screw that stays in one part. Set `reach` for the depth. Lengths sold: 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30 mm.",
  "files": {"cut": {"part": "bt2_5_shcs_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_inset": {"part": "bt2_5_shcs_cut_inset", "use": "the same, head 1 mm below the surface", "tested": false}, "cut_surface": {"part": "bt2_5_shcs_cut_surface", "use": "the same, head on top: clearance hole only", "tested": false}, "cut_thread": {"part": "bt2_5_shcs_cut_thread", "use": "thread hole in the part behind", "tested": false}, "cut_onepart": {"part": "bt2_5_shcs_cut_onepart", "use": "one part that holds both: head pocket on a thread hole", "tested": false}},
  "buy": [{"id": "AA195", "name": "BT2.5x5 SHCS Self Tapping Screw", "size": "BT2.5x5", "part": "aa195", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA100", "name": "BT2.5x6 SHCS Self Tapping Screw", "size": "BT2.5x6", "part": "aa100", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA101", "name": "BT2.5x8 SHCS Self Tapping Screw", "size": "BT2.5x8", "part": "aa101", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA196", "name": "BT2.5x10 SHCS Self Tapping Screw", "size": "BT2.5x10", "part": "aa196", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA102", "name": "BT2.5x12 SHCS Self Tapping Screw", "size": "BT2.5x12", "part": "aa102", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA197", "name": "BT2.5x14 SHCS Self Tapping Screw", "size": "BT2.5x14", "part": "aa197", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA103", "name": "BT2.5x16 SHCS Self Tapping Screw", "size": "BT2.5x16", "part": "aa103", "pack": 20, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA198", "name": "BT2.5x18 SHCS Self Tapping Screw", "size": "BT2.5x18", "part": "aa198", "pack": 10, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA104", "name": "BT2.5x20 SHCS Self Tapping Screw", "size": "BT2.5x20", "part": "aa104", "pack": 10, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA105", "name": "BT2.5x25 SHCS Self Tapping Screw", "size": "BT2.5x25", "part": "aa105", "pack": 10, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA106", "name": "BT2.5x30 SHCS Self Tapping Screw", "size": "BT2.5x30", "part": "aa106", "pack": 10, "page": "https://us.store.bambulab.com/products/bt2-5-socket-head-cap-self-tapping-screws-shcs-new"}]
 }
@@ -55,7 +55,7 @@ part "BT2.5-SHCS thread hole cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
   param reach = 20 mm in 1..200 mm "How far the hole goes down"
-  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 2.17 mm + fit) }
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 2.4 mm + fit) }
   body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
@@ -69,7 +69,7 @@ part "BT2.5-SHCS one part cutter" {
   param reach = 20 mm in 1..200 mm "How far the hole goes down"
   sketch outline_1 on xy(-1.8 mm) { shape = circle(d: 4.8 mm + fit) }
   body_2 = extrude(outline_1, 2.3 mm)
-  sketch outline_3 on xy { shape = circle(d: 2.17 mm + fit) }
+  sketch outline_3 on xy { shape = circle(d: 2.4 mm + fit) }
   body_4 = extrude(outline_3, reach, down: true)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -31,7 +31,7 @@ part "PG003 mount" {
   sketch outline_11 on place_13 { shape = circle(d: 2.9 mm + fit) }
   cut_12 = cut(outline_11, depth: 4.15 mm)
   frame place_16 = place(origin: [0, 8.1 mm, 9.5 mm], z: [0, 1, 0], x: [1, 0, 0])
-  sketch outline_14 on place_16 { shape = circle(d: 2.17 mm) }
+  sketch outline_14 on place_16 { shape = circle(d: 2.4 mm + fit) }
   cut_15 = cut(outline_14, depth: 4.15 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

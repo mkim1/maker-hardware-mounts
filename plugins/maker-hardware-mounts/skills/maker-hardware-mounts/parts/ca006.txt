@@ -3,10 +3,11 @@
  "code": "CA006",
  "name": "D5x3 round magnet",
  "category": "Magnets",
- "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: 6 flat sides 0.2 mm under size grip the magnet and its corners stay clear. `_cut_side` and `_cut_side_friction` are the same two with a 45 degree roof, for a socket in a vertical wall: turn the cutter so its +Y points up as printed. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
- "files": {"cut": {"part": "ca006_cut", "use": "glue socket", "tested": false}, "cut_friction": {"part": "ca006_cut_friction", "use": "friction socket, no glue", "tested": false}, "cut_side": {"part": "ca006_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": false}, "cut_side_friction": {"part": "ca006_cut_side_friction", "use": "friction socket for an upright wall, Y up as printed", "tested": false}},
+ "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: the same shape, +0.05 mm on the diameter, so its wall gives a little and grips. `_cut_side` and `_cut_side_friction` are for a socket in a vertical wall and have a 45 degree roof: turn the cutter so its +Y points up as printed. `_cut_side_friction` is 0.05 mm under size, because upright holes print wider. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
+ "files": {"cut": {"part": "ca006_cut", "use": "glue socket", "tested": true}, "cut_friction": {"part": "ca006_cut_friction", "use": "friction socket, no glue", "tested": false, "expected": true}, "cut_side": {"part": "ca006_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": true}, "cut_side_friction": {"part": "ca006_cut_side_friction", "use": "friction socket for an upright wall, Y up as printed", "tested": false, "expected": true}},
  "buy": [{"id": "CA006", "name": "D5x3 round magnet", "part": "ca006", "pack": 20, "page": "https://us.store.bambulab.com/products/round-magnet"}],
- "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [-3.2, -0.2]}
+ "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [-3.2, -0.2]},
+ "know_first": "Two ways to hold it. Glue: `_cut` or `_cut_side`. No glue, pressed in with a thumb: `_cut_friction` or `_cut_side_friction`. Take the glue files when the magnet gets pulled hard or often, or when a loose magnet could be swallowed."
 }
 === ca006_cut.part.txt ===
 partdown 3
@@ -29,11 +30,13 @@ partdown 3
 // Use it with cut(import: ...). Z = 0 is the surface that it goes into.
 part "CA006 friction cutter" {
   material "PLA"
-  param fit = 0 mm in 0..0.8 mm "Extra room, across"
-  sketch mouth_outline on xy(0.5 mm) { shape = offset(polygon([[3.811 mm, 0], [1.905 mm, 3.3 mm], [-1.905 mm, 3.3 mm], [-3.811 mm, 0], [-1.905 mm, -3.3 mm], [1.905 mm, -3.3 mm]]), fit / 2) }
+  param fit = 0 mm in -0.2..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = circle(d: 6.85 mm + fit) }
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
-  sketch wall_outline on xy(-3.2 mm) { shape = offset(polygon([[2.771 mm, 0], [1.386 mm, 2.4 mm], [-1.386 mm, 2.4 mm], [-2.771 mm, 0], [-1.386 mm, -2.4 mm], [1.386 mm, -2.4 mm]]), fit / 2) }
+  sketch wall_outline on xy(-3.2 mm) { shape = circle(d: 5.05 mm + fit) }
   walls = extrude(wall_outline, 2.8 mm)
+  sketch relief_outline on xy(-3.2 mm) { shape = rect(9.85 mm, 0.6 mm, turn: 45 deg) + rect(9.85 mm, 0.6 mm, turn: -45 deg) }
+  relief_cuts = extrude(relief_outline, 3.7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === ca006_cut_side.part.txt ===
@@ -57,11 +60,13 @@ partdown 3
 // Use it with cut(import: ...). Z = 0 is the surface that it goes into.
 part "CA006 friction, sideways cutter" {
   material "PLA"
-  param fit = 0 mm in 0..0.8 mm "Extra room, across"
-  sketch mouth_outline on xy(0.5 mm) { shape = offset(polygon([[1.905 mm, 3.3 mm], [0, 5.205 mm], [-1.905 mm, 3.3 mm], [-3.811 mm, 0], [-1.905 mm, -3.3 mm], [1.905 mm, -3.3 mm], [3.811 mm, 0]]), fit / 2) }
+  param fit = 0 mm in -0.2..0.8 mm "Extra room, across"
+  sketch mouth_outline on xy(0.5 mm) { shape = circle(d: 6.75 mm + fit) + polygon([[0, 0], [0.7071 * (6.75 mm + fit) / 2, 0.7071 * (6.75 mm + fit) / 2], [0, 1.4142 * (6.75 mm + fit) / 2], [-0.7071 * (6.75 mm + fit) / 2, 0.7071 * (6.75 mm + fit) / 2]]) }
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
-  sketch wall_outline on xy(-3.2 mm) { shape = offset(polygon([[1.386 mm, 2.4 mm], [0, 3.786 mm], [-1.386 mm, 2.4 mm], [-2.771 mm, 0], [-1.386 mm, -2.4 mm], [1.386 mm, -2.4 mm], [2.771 mm, 0]]), fit / 2) }
+  sketch wall_outline on xy(-3.2 mm) { shape = circle(d: 4.95 mm + fit) + polygon([[0, 0], [0.7071 * (4.95 mm + fit) / 2, 0.7071 * (4.95 mm + fit) / 2], [0, 1.4142 * (4.95 mm + fit) / 2], [-0.7071 * (4.95 mm + fit) / 2, 0.7071 * (4.95 mm + fit) / 2]]) }
   walls = extrude(wall_outline, 2.8 mm)
+  sketch relief_outline on xy(-3.2 mm) { shape = rect(9.75 mm, 0.6 mm, turn: 45 deg) + rect(9.75 mm, 0.6 mm, turn: -45 deg) }
+  relief_cuts = extrude(relief_outline, 3.7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === ca006.part.txt ===

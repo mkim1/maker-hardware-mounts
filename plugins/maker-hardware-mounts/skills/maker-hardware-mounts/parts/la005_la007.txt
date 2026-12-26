@@ -33,9 +33,9 @@ part "LA005-LA007 mount" {
   cut_12 = cut(outline_11, depth: 18 mm)
   sketch outline_14 on xy(14.6 mm) { shape = rect(12.3 mm + fit, 18 mm + fit) }
   cut_15 = cut(outline_14, depth: 8 mm)
-  sketch outline_16 on xy(7.5 mm) { shape = circle(d: 1.8 mm, center: [-11.15 mm, 0]) }
+  sketch outline_16 on xy(7.5 mm) { shape = circle(d: 1.95 mm, center: [-11.15 mm, 0]) }
   cut_17 = cut(outline_16, depth: 6.7 mm)
-  sketch outline_18 on xy(7.5 mm) { shape = circle(d: 1.8 mm, center: [11.15 mm, 0]) }
+  sketch outline_18 on xy(7.5 mm) { shape = circle(d: 1.95 mm, center: [11.15 mm, 0]) }
   cut_19 = cut(outline_18, depth: 6.7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

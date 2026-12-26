@@ -13,6 +13,7 @@
 | `_cut_onepart` | one part that holds both head and thread | head pocket on a thread hole |
 
 - A joint needs two of them: a clearance hole in front and a `_cut_thread` behind, on the same axis.
+- The thread holes for BT2, BT2.6 and BT3 are the best of three sizes in a test print. Those for BT1.6 and BT2.5 follow the same rule and are not tried yet.
 - BT screws (self-tapping) cut their own thread in plastic. M screws need a nut, a heat insert or a metal thread.
 - Set `reach` to how deep the hole should go. Leave at least 1 mm of hole beyond the screw's tip.
 - Choose the length so that a BT screw bites at least twice its diameter.
@@ -23,10 +24,14 @@
 | File | Holds with | For |
 |---|---|---|
 | `_cut` | glue. Narrow cuts take the extra glue | a face that prints flat, up or down |
-| `_cut_friction` | friction, no glue | the same |
+| `_cut_friction` | friction, no glue: pressed in with a thumb | the same |
 | `_cut_side` | glue | an upright wall: its roof prints without support |
 | `_cut_side_friction` | friction | an upright wall |
 
+- **Both ways work.** Glue sockets fit in every plain round and rectangular size that was tried, from 4 to 50 mm. The friction sockets for round magnets were chosen from printed tests with 4, 8 and 25 mm. Take glue when the magnet is pulled hard or often, or when a child could get at a loose one.
+- Rectangular magnets without glue: 3 mm thick and more hold. The size for 1 and 2 mm thick ones is new and not printed yet, so use glue or print a test first.
+- Take the friction file that matches how the face prints. Holes in an upright wall come out wider, so `_cut_side_friction` is drawn smaller. In the wrong place it is too tight or too loose.
+- A magnet that holds only by friction has to resist the pull of its partner. Without glue, a pocket that is open at the back or the side is safer: then the pull presses the magnet against plastic (`hardware.md`, "Hidden magnet").
 - In an upright wall, the file's Z points out of the wall and its Y points up as printed.
 - On a face that points down, sink the hole one layer deeper.
 - Two magnets that meet must attract. Tell the person to mark the poles before gluing.
@@ -36,12 +41,25 @@
 
 | File | Holds |
 |---|---|
-| `_cut_ribs` | for good: a hole 0.3 mm wider with three crush ribs. The safest choice across printers and filaments |
-| `_cut` | a push fit at 0.05 mm over size. Needs a printer that is set up well |
-| `_cut_loose` | turns freely, for a hinge |
+| `_cut` | the best of three in the test print: 0.3 mm over size, because a small hole prints narrower than drawn |
+| `_cut_tight` | 0.05 mm over size: the pin has to be pressed in |
+| `_cut_ribs` | for good, with three crush ribs. Tested for the D5 pins. For D2 and D3 the first version was too tight; the new one is not printed yet |
 
-- A hinge: `_cut_ribs` in one part, `_cut_loose` in the other.
+- Start with `_cut`. If a D2 or D3 pin must never come out, use `_cut_tight` in that part, or close the end of the hole.
+- A hinge: `_cut_tight` (or `_cut_ribs` for D5) in one part, `_cut` in the other.
 - The holes are 10 mm deep. Short pins need a shallower one, so cut it from a higher surface or let the pin stick out.
+
+## Springs
+
+- **Extension springs** hang on a printed post. The screw goes in last, on top of the loop, and closes the post: an open post lets the loop slip off. BA005 to BA008 also need an M2 washer AC002 under the head, because the head alone is narrower than the loop.
+- **Torsion springs** lie in a pocket. The lower leg sits in a groove along +X, level with the lowest turn; the upper leg swings just above the surface. A cover, or a BT2.5 screw through the middle (`_cut_thread`), keeps the coil down. Never hold the coil on a printed upright pin: it breaks between its layers.
+- Turn a torsion spring only in the direction that winds it tighter, and no farther than `info` says.
+- The upper leg needs something to push: a wall, a hook or a slot in the moving part.
+
+## Suction caps
+
+- Flat and mushroom heads go into a keyhole slot. Print that slot in an upright wall or facing the bed. Facing up it still works, but the lip strings.
+- Caps with a hole stand in a socket, with a pin or screw through the cross hole.
 
 ## Bearings and bushings
 

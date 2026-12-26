@@ -35,7 +35,7 @@ part "XA007 mount" {
   body_12 = extrude(outline_11, 3.14 mm)
   sketch outline_13 on xy(8.39 mm) { shape = rect(2.3 mm, 4 mm, center: [-18.05 mm, 11 mm]) }
   body_14 = extrude(outline_13, 1.25 mm)
-  sketch outline_15 on xy(7 mm) { shape = circle(d: 1.8 mm) }
+  sketch outline_15 on xy(7 mm) { shape = circle(d: 1.95 mm) }
   cut_16 = cut(outline_15, depth: 5.76 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -4,7 +4,7 @@
  "name": "1/4in quick release plate nut",
  "category": "Pins, studs and plungers",
  "about": "6.6 mm clearance hole for the 1/4in thread, 12.4 x 3.6 mm recess for the collar.",
- "files": {"cut": {"part": "fc010_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "fc010_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "FC010", "name": "1/4in quick release plate nut", "pack": 2, "page": "https://us.store.bambulab.com/products/1-4-camera-quick-release-plate-nut-2pcs"}]
 }
 === fc010_cut.part.txt ===

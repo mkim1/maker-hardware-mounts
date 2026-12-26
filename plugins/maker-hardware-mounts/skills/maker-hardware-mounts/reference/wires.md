@@ -28,18 +28,40 @@ Colors are what the photos show. They don't prove polarity. Say so where power i
 
 ## Power
 
-Without a CyberBrick board, power goes through the Power Distribution Board IA005. Its USB cable, a cable to a second board and five jumpers are in the box.
+Without a CyberBrick board, power goes through the Power Distribution Board IA005. A USB cable, a cable to a second board and five jumpers are in its box.
 
-| Sockets | Frames of the stand-in | What goes in |
+**The board has two sides, and they are not alike.** On its posts, the switch side is on top and the device side underneath.
+
+| Side | Sockets | Frames of the stand-in | What goes in |
+|---|---|---|---|
+| **Switch side**, five small sockets | SW0, the main switch | `socket_3` | a jumper IC006, a switch IA006 or a potentiometer IA007 |
+| | SW1, SW2, SW3, SW4 | `socket_11`, `_10`, `_9`, `_8` | the same, each for the CH with its number |
+| **Device side**, four small and two large sockets | CH1, CH2, CH3, CH4 | `socket_7`, `_4`, `_5`, `_6` | lights, motors, fans |
+| | IN | `socket_2` | USB cable IC001 (in the box) or a battery case, up to 7.4 V |
+| | OUT | `socket_1` | the next IA005, for more channels |
+
+- **Never mix the sides up.** A light in an SW socket, or a switch or jumper in a CH socket, can cause a short circuit. The small sockets all look the same and take the same plug, so say in the step which side it is and which name is printed beside the socket.
+- **IN and the CH sockets are underneath.** If a hand can't get there once the board is screwed down, plug those cables in first.
+
+### Jumpers: when and where
+
+An empty SW socket means "off". So **SW0 and the SW of every CH in use need something in them**: a switch where the person wants one, a jumper everywhere else. A jumper IC006 is one small plug with a loop of wire, and it means "always on".
+
+| What the person wants | SW0 | SW of each CH in use |
 |---|---|---|
-| IN | `socket_2` | USB cable IC001 (in the box) or a battery case, up to 7.4 V |
-| OUT | `socket_1` | the next IA005, for more channels |
-| SW0 | `socket_3` | the main switch, or a jumper IC006 |
-| SW1, SW2, SW3, SW4 | `socket_11`, `_10`, `_9`, `_8` | a switch, a dimmer (potentiometer board) or a jumper for the channel with the same number |
-| CH1, CH2, CH3, CH4 | `socket_7`, `_4`, `_5`, `_6` | lights, motors, fans |
+| On as soon as it is plugged in, or a battery case or cable with its own switch | jumper | jumper |
+| One switch for everything | switch IA006 | jumper |
+| A switch for each device | jumper | switch IA006 |
+| A dimmer or speed knob for one device | jumper or switch | potentiometer IA007 there, a jumper or switch at the others |
 
-- **Close the switches.** With SW0 open nothing works, and with SW1 open CH1 is dead. Give each socket in use a switch or a jumper, and write that in the steps.
-- **Never plug a light or motor into SW0 to SW4,** or a switch into CH1 to CH4. Bambu warns of short circuits. On its posts, the five SW sockets are on top, and IN, OUT and CH1 to CH4 are underneath: plug those in first if a hand can't get there later.
+- Leave the SW of an unused CH empty. Two lights in CH1 and CH2 that are always on take three jumpers: SW0, SW1, SW2.
+- `add IA005 project` also writes the jumper, `ic006.part`, and prints how it joins the board. Show one for each socket that needs it, and give the jumpers a step of their own (`build-it.md`).
+- A jumper goes nowhere else. On a magnetic connector, a splitter or a CH socket it is a short circuit.
+- Switches and potentiometers connect with the wire pair IC004 from their box.
+- **Potentiometer IA007:** at most 0.4 A and 6 V. In SW0 that is the sum of all channels. It gets warm: leave air around it, and keep plastic from touching its parts.
+
+### How much it can carry
+
 - **Protection is built in.** Above 1 A in total, or with a short circuit on a channel, the board switches off and its white light goes out. So no part behind it, such as a 1 A connector or splitter, needs a fuse. Say in the guide how to get going again: take away the cause, then turn SW0 off and on, or pull the USB plug if SW0 has a jumper.
 - **Stay below 1 A.** Add up what everything draws, and leave some room, about 0.8 A for a light that stays on. At 5 V: KA007 70 mA, KA008 110 mA, KA009 220 mA. Others are on their store pages. Four KA009 already draw 880 mA. If people can add modules, say how many fit. For more, use a second board with a USB cable of its own.
 

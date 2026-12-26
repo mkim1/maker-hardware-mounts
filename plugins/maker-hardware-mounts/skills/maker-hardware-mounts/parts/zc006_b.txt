@@ -21,9 +21,9 @@ part "ZC006-B mount" {
   body_4 = extrude(outline_3, 3 mm)
   sketch outline_5 on xy(-1 mm) { shape = circle(d: 5.4 mm, center: [4.75 mm, 0]) }
   body_6 = extrude(outline_5, 3 mm)
-  sketch outline_7 on xy(2.5 mm) { shape = circle(d: 1.8 mm, center: [-4.75 mm, 0]) }
+  sketch outline_7 on xy(2.5 mm) { shape = circle(d: 1.95 mm, center: [-4.75 mm, 0]) }
   cut_8 = cut(outline_7, depth: 7 mm)
-  sketch outline_9 on xy(2.5 mm) { shape = circle(d: 1.8 mm, center: [4.75 mm, 0]) }
+  sketch outline_9 on xy(2.5 mm) { shape = circle(d: 1.95 mm, center: [4.75 mm, 0]) }
   cut_10 = cut(outline_9, depth: 7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
@@ -33,9 +33,9 @@ partdown 3
 // Use it with cut(import: ...). Z = 0 is the surface that it goes into.
 part "ZC006-B openings" {
   material "PLA"
-  sketch outline_1 on xy(-4.5 mm) { shape = circle(d: 1.8 mm, center: [-4.75 mm, 0]) }
+  sketch outline_1 on xy(-4.5 mm) { shape = circle(d: 1.95 mm, center: [-4.75 mm, 0]) }
   body_2 = extrude(outline_1, 7 mm)
-  sketch outline_3 on xy(-4.5 mm) { shape = circle(d: 1.8 mm, center: [4.75 mm, 0]) }
+  sketch outline_3 on xy(-4.5 mm) { shape = circle(d: 1.95 mm, center: [4.75 mm, 0]) }
   body_4 = extrude(outline_3, 7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

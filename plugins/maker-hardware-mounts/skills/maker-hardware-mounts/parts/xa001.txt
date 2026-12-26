@@ -21,7 +21,7 @@ part "XA001 mount" {
   made by print(walls: 4, infill: 20)
   param seat = 6.5 mm in 6.5..36.5 mm "Board height above the surface"
   param post_d = 7 mm in 6..9 mm "Post width"
-  param thread_d = 2.57 mm in 2.27..3.17 mm "Thread hole"
+  param thread_d = 2.8 mm in 2.5..3.4 mm "Thread hole"
   let screws = [[0, 9 mm], [7.8 mm, -4.5 mm], [-7.8 mm, -4.5 mm]]
   sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
   posts = extrude(post_outline, seat + 1 mm)

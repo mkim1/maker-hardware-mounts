@@ -3,7 +3,7 @@
  "code": "CC006",
  "name": "15x3x5 countersunk magnet",
  "category": "Magnets",
- "about": "Pocket 15.2 mm x 5.2 mm deep with a 0.4 mm chamfer, and a 2.17 mm pilot under the 3 mm hole for a BT2.5 screw. `_cut_side` has a 45 degree roof for a socket in a vertical wall: turn its +Y up as printed.",
+ "about": "Pocket 15.2 mm x 5.2 mm deep with a 0.4 mm chamfer, and a 2.4 mm pilot under the 3 mm hole for a BT2.5 screw. `_cut_side` has a 45 degree roof for a socket in a vertical wall: turn its +Y up as printed.",
  "files": {"cut": {"part": "cc006_cut", "use": "glue socket", "tested": false}, "cut_side": {"part": "cc006_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": false}},
  "buy": [{"id": "CC006", "name": "15x3x5 countersunk magnet", "part": "cc006", "pack": 5, "page": "https://us.store.bambulab.com/products/disc-countersunk-hole-magnet"}],
  "outline_mm": {"x": [-7.5, 7.5], "y": [-7.5, 7.5], "z": [-5.2, -0.2]}
@@ -19,7 +19,7 @@ part "CC006 glue cutter" {
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
   sketch wall_outline on xy(-5.2 mm) { shape = circle(d: 15.2 mm + fit) }
   walls = extrude(wall_outline, 4.8 mm)
-  sketch outline_1 on xy(-13 mm) { shape = circle(d: 2.17 mm) }
+  sketch outline_1 on xy(-13 mm) { shape = circle(d: 2.4 mm + fit) }
   body_2 = extrude(outline_1, 8 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
@@ -34,7 +34,7 @@ part "CC006 glue, sideways cutter" {
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
   sketch wall_outline on xy(-5.2 mm) { shape = circle(d: 15.2 mm + fit) + polygon([[0, 0], [0.7071 * (15.2 mm + fit) / 2, 0.7071 * (15.2 mm + fit) / 2], [0, 1.4142 * (15.2 mm + fit) / 2], [-0.7071 * (15.2 mm + fit) / 2, 0.7071 * (15.2 mm + fit) / 2]]) }
   walls = extrude(wall_outline, 4.8 mm)
-  sketch outline_1 on xy(-13 mm) { shape = circle(d: 2.17 mm) }
+  sketch outline_1 on xy(-13 mm) { shape = circle(d: 2.4 mm + fit) }
   body_2 = extrude(outline_1, 8 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

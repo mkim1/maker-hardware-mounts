@@ -4,7 +4,7 @@
  "name": "1/4in x8x8 heat insert",
  "category": "Nuts, inserts and washers",
  "about": "Hole 7.5 mm x 9 mm deep. The insert is 8 mm, so 0.5 mm of plastic melts into the knurl. Bambu gives no hole size.",
- "files": {"cut": {"part": "ab029_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ab029_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "AB029", "name": "1/4in x8x8 heat insert", "part": "ab029", "pack": 10, "page": "https://us.store.bambulab.com/products/1-4-8x8-brass-knurled-heat-insert-nut-10pcs"}],
  "outline_mm": {"x": [-4.0, 4.0], "y": [-4.0, 4.0], "z": [-8.0, 0.0]}
 }

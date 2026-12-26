@@ -3,10 +3,12 @@
  "code": "BA001-BA004",
  "name": "0.4x3 extension spring",
  "category": "Springs",
- "about": "Anchor post for one end: hook the loop under the head of a BT2x6 screw. Use one post at each end.",
- "files": {"mount": {"part": "ba001_ba004_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Anchor post for one end. The loop (2.2 mm wide inside) lies on top of the thin neck. Put the BT2x6 button-head screw through it into the post, and stop while the loop can still turn. The head is wider than the loop and keeps it on. Use one post at each end.",
+ "files": {"mount": {"part": "ba001_ba004_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
  "buy": [{"id": "BA001", "name": "0.4x3x10 extension spring", "part": "ba001", "pack": 10, "page": "https://us.store.bambulab.com/products/extension-springs"}, {"id": "BA002", "name": "0.4x3x15 extension spring", "part": "ba002", "pack": 10, "page": "https://us.store.bambulab.com/products/extension-springs"}, {"id": "BA003", "name": "0.4x3x20 extension spring", "part": "ba003", "pack": 10, "page": "https://us.store.bambulab.com/products/extension-springs"}, {"id": "BA004", "name": "0.4x3x30 extension spring", "part": "ba004", "pack": 5, "page": "https://us.store.bambulab.com/products/extension-springs"}],
- "screws": {"size": "BT2x6", "count": 1, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false}
+ "needs_retest": ["main"],
+ "screws": {"size": "BT2x6", "count": 1, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
+ "know_first": "Never leave the top of the post open: the loop slips off easily. The screw goes in last, on top of the loop."
 }
 === ba001_ba004_mount.part.txt ===
 partdown 3
@@ -19,8 +21,8 @@ part "BA001-BA004 mount" {
   body_2 = extrude(outline_1, 6.2 mm)
   sketch outline_3 on xy(-1 mm) { shape = circle(d: 3.4 mm) }
   body_4 = extrude(outline_3, 8 mm)
-  sketch outline_5 on xy(7.5 mm) { shape = circle(d: 1.8 mm) }
-  cut_6 = cut(outline_5, depth: 5.7 mm)
+  sketch outline_5 on xy(7.5 mm) { shape = circle(d: 1.95 mm) }
+  cut_6 = cut(outline_5, depth: 6.7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === ba001.part.txt ===

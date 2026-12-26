@@ -4,7 +4,7 @@
  "name": "M2.5 hex nut",
  "category": "Nuts, inserts and washers",
  "about": "Pocket 5.2 mm across flats x 2.2 mm deep, 3 mm bolt hole.",
- "files": {"cut": {"part": "ab004_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ab004_cut", "use": "hole for the part", "tested": false, "expected": true}},
  "buy": [{"id": "AB004", "name": "M2.5 hex nut", "part": "ab004", "pack": 20, "page": "https://us.store.bambulab.com/products/hex-nut"}],
  "outline_mm": {"x": [-2.89, 2.89], "y": [-2.5, 2.5], "z": [-2.1, -0.1]}
 }

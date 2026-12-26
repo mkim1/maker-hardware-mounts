@@ -4,7 +4,7 @@
  "name": "M6 SHCS",
  "category": "Screws",
  "about": "`_cut` is a pass-through with the head flush: 10.4 mm pocket 6.2 mm deep, 6.5 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. Set `reach` for the depth. Lengths sold: 35 mm.",
- "files": {"cut": {"part": "aa225_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_inset": {"part": "aa225_cut_inset", "use": "the same, head 1 mm below the surface", "tested": false}, "cut_surface": {"part": "aa225_cut_surface", "use": "the same, head on top: clearance hole only", "tested": false}},
+ "files": {"cut": {"part": "aa225_cut", "use": "hole in the part that the screw passes through, head flush", "tested": true}, "cut_inset": {"part": "aa225_cut_inset", "use": "the same, head 1 mm below the surface", "tested": true}, "cut_surface": {"part": "aa225_cut_surface", "use": "the same, head on top: clearance hole only", "tested": true}},
  "buy": [{"id": "AA225", "name": "M6x35 Socket Head Cap Machine Screw-B", "size": "M6x35", "part": "aa225", "pack": 5, "page": "https://us.store.bambulab.com/products/m6-carbon-steel-socket-head-cap-machine-screws-shcs"}]
 }
 === aa225_cut.part.txt ===

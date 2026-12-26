@@ -1,25 +1,25 @@
 # Tested with real hardware
 
 
-✅ works as printed  ·  ⚠️ tried, needs a change  ·  🔁 worked, but the shape has changed since  ·  ⬜ not tried yet
+✅ printed, and it works  ·  👍 not printed, but expected to fit: the same design as parts that were tried, so no test is needed  ·  ⚠️ tried, needs a change  ·  🔁 tried before, but the shape has changed since: try it again  ·  ⬜ not tried yet
 
 Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may differ, so print a test piece before a big part.
 
-| Category | Main fit tested | Entries |
-|---|---|---|
-| Boards and modules | 0 | 25 |
-| Motors and motion | 0 | 48 |
-| Lights and displays | 2 | 35 |
-| Batteries and power | 0 | 19 |
-| Screws | 0 | 23 |
-| Nuts, inserts and washers | 0 | 24 |
-| Pins, studs and plungers | 0 | 19 |
-| Magnets | 0 | 55 |
-| Bearings, bushings and balls | 13 | 67 |
-| Springs | 0 | 18 |
-| Tubes, fittings and seals | 0 | 24 |
-| Suction caps | 0 | 17 |
-| **All** | **15** | **374** |
+| Category | Main fit tested | Expected to fit | Entries |
+|---|---|---|---|
+| Boards and modules | 0 | 0 | 25 |
+| Motors and motion | 0 | 0 | 48 |
+| Lights and displays | 2 | 0 | 35 |
+| Batteries and power | 0 | 0 | 19 |
+| Screws | 15 | 0 | 23 |
+| Nuts, inserts and washers | 17 | 2 | 24 |
+| Pins, studs and plungers | 10 | 0 | 19 |
+| Magnets | 15 | 16 | 55 |
+| Bearings, bushings and balls | 13 | 0 | 67 |
+| Springs | 4 | 0 | 18 |
+| Tubes, fittings and seals | 0 | 0 | 24 |
+| Suction caps | 1 | 5 | 17 |
+| **All** | **77** | **23** | **374** |
 
 ## Boards and modules
 
@@ -43,7 +43,7 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | XA016 | SH1.0 to Dual SH1.0 Adapter | ⬜ mount |  |
 | XA003 | Multi-Function Core Board | ⬜ mount |  |
 | MH002 | Wireless Mouse Board | ⬜ mount |  |
-| ZC007-A | Sound and Motion Board | ⬜ mount |  |
+| ZC007-A, ZC010 | Sound and Motion Board | ⬜ mount |  |
 | ZC007-B | Button and Charging Board | ⬜ mount |  |
 | ZC007-C | Speaker 24 mm | ⬜ mount |  |
 | ZC008-C | Touch Switch Board | ⬜ hole |  |
@@ -116,13 +116,13 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | KC004 | Ring LED Magnetic Switch Light | ⬜ mount |  |
 | KC012 | Y Shape LED Magnetic Switch Light | ⬜ mount |  |
 | KC007 | RGBW Puck Light | ⬜ mount |  |
-| KC008 | LED Flame Tea Light | ⬜ mount |  |
+| KC008, KC017, KC018 | LED Flame Tea Light | ⬜ mount |  |
 | KC020 | Mini Waterproof RGB Tea Light | ⬜ mount |  |
 | KC009-KC010 | Lithophane LED Backlight Board | ⬜ mount |  |
-| KA003 | White CCT COB LED Strip | ⬜ mount |  |
+| KA003, ZH059 | White CCT COB LED Strip | ⬜ mount |  |
 | KA010 | 256 RGB 5050 LED Strip | ⬜ mount |  |
-| LED strip 10mm | WS2812B RGB LED Strip | ⬜ mount |  |
-| LED strip 8mm | 6500K White LED Strip | ⬜ mount |  |
+| LED strip 10mm, KA001, ZH037 | WS2812B RGB LED Strip | ⬜ mount |  |
+| LED strip 8mm, KA004 | 6500K White LED Strip | ⬜ mount |  |
 | KA007 | COB LED Strip 1mm, 100 mm | ⬜ mount |  |
 | KA008 | COB LED Strip 1mm, 200 mm | ✅ hole · ⬜ printed rail | 2026-12-25 The channels press-fit these LEDs. Printed flat side down, along the path of the LED |
 | KA009 | COB LED Strip 1mm, 300 mm | ✅ hole · ⬜ printed rail | 2026-12-25 The channels press-fit these LEDs. Printed flat side down, along the path of the LED |
@@ -131,8 +131,8 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | KC023-B | Wireless Lighting Transmitter Coil, 77 mm | ⬜ mount |  |
 | KC024 | Wireless Lighting Receiver Coil, 50 mm | ⬜ mount |  |
 | KC025 | Wireless Lighting Receiver Coil, 15 mm | ⬜ mount |  |
-| KD001-KD005 | Wireless LED Bead CD54 | ⬜ hole |  |
-| KD006-KD010 | Wireless LED Bead CD43 | ⬜ hole |  |
+| KD001-KD005, KD011 | Wireless LED Bead CD54 | ⬜ hole |  |
+| KD006-KD010, KD012 | Wireless LED Bead CD43 | ⬜ hole |  |
 | K012-E | Wireless Charger LED Light | ⬜ mount |  |
 | K012-F | Wireless Charger Light Guide Rod | ⬜ hole |  |
 | XD001 | NFC Tag Sticker 25mm | ⬜ hole |  |
@@ -173,79 +173,79 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | Code | Part | Fits | Last test |
 |---|---|---|---|
 | AA092 | BT1.6 SHCS | ⬜ flush · ⬜ inset · ⬜ surface · ⬜ thread hole · ⬜ one part |  |
-| BT2-SHCS | BT2 SHCS | ⬜ flush · ⬜ inset · ⬜ surface · ⬜ thread hole · ⬜ one part |  |
-| BT2-BHCS | BT2 BHCS | ⬜ flush · ⬜ inset · ⬜ surface · ⬜ thread hole · ⬜ one part |  |
+| BT2-SHCS | BT2 SHCS | ✅ flush · ✅ inset · ✅ surface · ✅ thread hole · ✅ one part | 2026-12-26 Marked green on the photo of the screw block |
+| BT2-BHCS | BT2 BHCS | ✅ flush · ✅ inset · ✅ surface · ✅ thread hole · ✅ one part | 2026-12-26 Marked green on the photo of the screw block |
 | BT2.5-SHCS | BT2.5 SHCS | ⬜ flush · ⬜ inset · ⬜ surface · ⬜ thread hole · ⬜ one part |  |
 | BT2.5-BHCS | BT2.5 BHCS | ⬜ flush · ⬜ inset · ⬜ surface · ⬜ thread hole · ⬜ one part |  |
-| AA004 | BT2.6 SHCS | ⬜ flush · ⬜ inset · ⬜ surface · ⬜ thread hole · ⬜ one part |  |
-| BT3-SHCS | BT3 SHCS | ⬜ flush · ⬜ inset · ⬜ surface · ⬜ thread hole · ⬜ one part |  |
-| BT3-BHCS | BT3 BHCS | ⬜ flush · ⬜ inset · ⬜ surface · ⬜ thread hole · ⬜ one part |  |
+| AA004 | BT2.6 SHCS | ✅ flush · ✅ inset · ✅ surface · ✅ thread hole · ✅ one part | 2026-12-26 Marked green on the photo of the screw block |
+| BT3-SHCS | BT3 SHCS | ✅ flush · ✅ inset · ✅ surface · ✅ thread hole · ✅ one part | 2026-12-26 Marked green on the photo of the screw block |
+| BT3-BHCS | BT3 BHCS | ✅ flush · ✅ inset · ✅ surface · ✅ thread hole · ✅ one part | 2026-12-26 Marked green on the photo of the screw block |
 | AA021 | M1.6 SHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
-| M2-SHCS | M2 SHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
-| M2-BHCS | M2 BHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
-| M2-FHCS | M2 FHCS | ⬜ flush · ⬜ inset |  |
-| M2.5-SHCS | M2.5 SHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
+| M2-SHCS | M2 SHCS | ✅ flush · ✅ inset · ✅ surface | 2026-12-26 Marked green on the photo of the screw block |
+| M2-BHCS | M2 BHCS | ✅ flush · ✅ inset · ✅ surface | 2026-12-26 Marked green on the photo of the screw block |
+| M2-FHCS | M2 FHCS | ✅ flush · ✅ inset | 2026-12-26 Marked green on the photo of the screw block |
+| M2.5-SHCS, AA005 | M2.5 SHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
 | M2.5-BHCS | M2.5 BHCS | ⬜ flush · ⬜ inset · ⬜ surface · ✅ thread hole · ⬜ one part | 2026-10-03 2.4 mm hole with the M2.5x6 screw (AA050), from an earlier project |
 | M2.5-FHCS | M2.5 FHCS | ⬜ flush · ⬜ inset |  |
-| M3-SHCS | M3 SHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
-| M3-BHCS | M3 BHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
-| M3-FHCS | M3 FHCS | ⬜ flush · ⬜ inset |  |
-| M4-BHCS | M4 BHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
-| AA001 | M5 FHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
-| AA225 | M6 SHCS | ⬜ flush · ⬜ inset · ⬜ surface |  |
+| M3-SHCS | M3 SHCS | ✅ flush · ✅ inset · ✅ surface | 2026-12-26 Marked green on the photo of the screw block |
+| M3-BHCS | M3 BHCS | ✅ flush · ✅ inset · ✅ surface | 2026-12-26 Marked green on the photo of the screw block |
+| M3-FHCS | M3 FHCS | ✅ flush · ✅ inset | 2026-12-26 Marked green on the photo of the screw block |
+| M4-BHCS | M4 BHCS | ✅ flush · ✅ inset · ✅ surface | 2026-12-26 Marked green on the photo of the screw block |
+| AA001 | M5 FHCS | ✅ flush · ✅ inset · ✅ surface | 2026-12-26 Marked green on the photo of the screw block |
+| AA225 | M6 SHCS | ✅ flush · ✅ inset · ✅ surface | 2026-12-26 Marked green on the photo of the screw block |
 | M2-shoulder | M2 shoulder screw | ⬜ flush · ⬜ thread hole |  |
-| M3-shoulder | M3 shoulder screw | ⬜ flush · ⬜ thread hole |  |
+| M3-shoulder | M3 shoulder screw | ✅ flush · ✅ thread hole | 2026-12-26 Marked green on the photo of the screw block |
 
 ## Nuts, inserts and washers
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| AB003 | M2 hex nut | ⬜ hole |  |
-| AB004 | M2.5 hex nut | ⬜ hole |  |
-| AB001 | M2.5 stainless hex nut | ⬜ hole |  |
-| AB005 | M3 hex nut | ⬜ hole |  |
-| AB028 | M4 hex nut | ⬜ hole |  |
-| AB006 | M2 self-locking nut | ⬜ hole |  |
-| AB007 | M2.5 self-locking nut | ⬜ hole |  |
-| AB008 | M3 self-locking nut | ⬜ hole |  |
-| AB027 | M6 self-locking nut | ⬜ hole |  |
-| AB013 | M2 square nut | ⬜ hole |  |
-| AB014 | M2.5 square nut | ⬜ hole |  |
-| AB015 | M3 square nut | ⬜ hole |  |
-| AC002 | M2 washer | ⬜ hole |  |
-| AC003 | M2.5 washer | ⬜ hole |  |
-| AC001 | M2.5 stainless washer | ⬜ hole |  |
-| AC004 | M3 washer | ⬜ hole |  |
-| AC005 | M6 washer | ⬜ hole |  |
+| AB003 | M2 hex nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB004 | M2.5 hex nut | 👍 hole | 2026-12-26 Not printed. Every other nut and washer fits |
+| AB001 | M2.5 stainless hex nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB005 | M3 hex nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB028 | M4 hex nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB006 | M2 self-locking nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB007 | M2.5 self-locking nut | 👍 hole | 2026-12-26 Not printed. Every other nut and washer fits |
+| AB008 | M3 self-locking nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB027 | M6 self-locking nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB013 | M2 square nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB014 | M2.5 square nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB015 | M3 square nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| AC002 | M2 washer | ✅ hole | 2026-12-26 Confirmed by photo |
+| AC003 | M2.5 washer | ✅ hole | 2026-12-26 Confirmed by photo |
+| AC001 | M2.5 stainless washer | ✅ hole | 2026-12-26 Confirmed by photo |
+| AC004 | M3 washer | ✅ hole | 2026-12-26 Confirmed by photo |
+| AC005 | M6 washer | ✅ hole | 2026-12-26 Confirmed by photo |
 | AB009 | M2x3.5x4 heat insert | ⬜ hole |  |
 | AB010 | M2x3.5x6 heat insert | ⬜ hole |  |
 | AB011 | M2.5x4x4 heat insert | ⬜ hole |  |
 | AB012 | M3x5x4 heat insert | ⬜ hole |  |
 | AB016 | M4x6x6 heat insert | ⬜ hole |  |
-| AB029 | 1/4in x8x8 heat insert | ⬜ hole |  |
-| AB030 | 1/4in x8x8 round heat insert | ⬜ hole |  |
+| AB029 | 1/4in x8x8 heat insert | ✅ hole | 2026-12-26 Confirmed by photo |
+| AB030 | 1/4in x8x8 round heat insert | ✅ hole | 2026-12-26 Confirmed by photo |
 
 ## Pins, studs and plungers
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| DA001-DA015 | D2 dowel pin | ⬜ hole · ⬜ loose · ⬜ crush ribs |  |
-| DA016-DA025 | D3 dowel pin | ⬜ hole · ⬜ loose · ⬜ crush ribs |  |
-| DA026-DA035 | D5 dowel pin | ⬜ hole · ⬜ loose · ⬜ crush ribs |  |
-| DA004-DA006 | D2 brass dowel pin | ⬜ hole · ⬜ loose · ⬜ crush ribs |  |
-| AD001-AD007 | M2 knurled brass stud | ⬜ hole |  |
-| AD008-AD014 | M2.5 knurled brass stud | ⬜ hole |  |
-| AD015-AD021 | M3 knurled brass stud | ⬜ hole |  |
+| DA001-DA015, DA037 | D2 dowel pin | ✅ hole · ✅ tight · 🔁 crush ribs | 2026-12-26 Marked green on the photo: the best one. LOOSE on that plate |
+| DA016-DA025, DA038 | D3 dowel pin | ✅ hole · ✅ tight · 🔁 crush ribs | 2026-12-26 Marked green on the photo: the best one. LOOSE on that plate |
+| DA026-DA035, DA036 | D5 dowel pin | ✅ hole · ✅ tight · ✅ crush ribs | 2026-12-26 Marked green on the photo: the best one. LOOSE on that plate |
+| DA004-DA006 | D2 brass dowel pin | ✅ hole · ✅ tight · ⬜ crush ribs | 2026-12-26 same hole as DA001-DA015 |
+| AD001-AD007, AD022 | M2 knurled brass stud | 🔁 hole | 2026-12-26 the shape changed after this test |
+| AD008-AD014, AD023 | M2.5 knurled brass stud | 🔁 hole | 2026-12-26 the shape changed after this test |
+| AD015-AD021, AD024 | M3 knurled brass stud | 🔁 hole | 2026-12-26 the shape changed after this test |
 | FB001 | 2x3 spring plunger | ⬜ hole |  |
 | FB002 | 3x4 spring plunger | ⬜ hole |  |
 | FB003 | 4x5 spring plunger | ⬜ hole |  |
-| FB004 | 5x6 spring plunger | ⬜ hole |  |
-| FC006-FC008 | 1.0x4x10 eye bolt | ⬜ hole |  |
-| FC007-FC009 | 1.8x8.5x17 eye bolt | ⬜ hole |  |
-| FC011 | 1/4in thumb screw | ⬜ hole |  |
-| FC010 | 1/4in quick release plate nut | ⬜ hole |  |
-| FC012 | 1/4in camera screw, 12x16 | ⬜ hole |  |
-| FC014 | 1/4in camera screw, 12x15 | ⬜ hole |  |
+| FB004 | 5x6 spring plunger | 🔁 hole | 2026-12-26 the shape changed after this test |
+| FC006-FC008 | 1.0x4x10 eye bolt | ✅ hole | 2026-12-26 Confirmed by photo |
+| FC007-FC009 | 1.8x8.5x17 eye bolt | ✅ hole | 2026-12-26 Confirmed by photo |
+| FC011 | 1/4in thumb screw | ✅ hole | 2026-12-26 Confirmed by photo |
+| FC010 | 1/4in quick release plate nut | ✅ hole | 2026-12-26 Confirmed by photo |
+| FC012 | 1/4in camera screw, 12x16 | ✅ hole | 2026-12-26 Confirmed by photo |
+| FC014 | 1/4in camera screw, 12x15 | ✅ hole | 2026-12-26 Confirmed by photo |
 | AA226 | M3x16 full-thread rod | ⬜ hole · ⬜ thread hole |  |
 | AA227 | M3x30 full-thread rod | ⬜ hole · ⬜ thread hole |  |
 
@@ -255,42 +255,42 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 |---|---|---|---|
 | CA014 | D3x1 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
 | CA015 | D2x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA001 | D4x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA002 | D5x1 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA003 | D5x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA006 | D5x3 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA004 | D6x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA007 | D6x3 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA013 | D6x4 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA005 | D8x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA008 | D8x3 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA016 | D10x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA009 | D10x3 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA017 | D12x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA010 | D12x3 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA018 | D15x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA011 | D15x3 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA019 | D20x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA012 | D20x3 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA020 | D25x2 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CA021 | D25x3 round magnet | ⬜ glue · ⬜ friction · ⬜ glue, sideways · ⬜ friction, sideways |  |
-| CB001 | 10x5x1 rectangular magnet | ⬜ glue · ⬜ friction |  |
-| CB002 | 10x5x2 rectangular magnet | ⬜ glue · ⬜ friction |  |
-| CB003 | 20x10x2 rectangular magnet | ⬜ glue · ⬜ friction |  |
-| CB004 | 20x10x3 rectangular magnet | ⬜ glue · ⬜ friction |  |
-| CB005 | 25x15x5 rectangular magnet | ⬜ glue · ⬜ friction |  |
-| CB006 | 30x10x2 rectangular magnet | ⬜ glue · ⬜ friction |  |
-| CB007 | 30x10x3 rectangular magnet | ⬜ glue · ⬜ friction |  |
-| CB008 | 40x10x3 rectangular magnet | ⬜ glue · ⬜ friction |  |
-| CB009 | 50x10x3 rectangular magnet | ⬜ glue · ⬜ friction |  |
-| CC004 | 8x3x3 countersunk magnet | ⬜ glue · ⬜ glue, sideways |  |
+| CA001 | D4x2 round magnet | ✅ glue · ✅ friction · ✅ glue, sideways · ✅ friction, sideways | 2026-12-26 Confirmed by photo |
+| CA002 | D5x1 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA003 | D5x2 round magnet | ✅ glue · 👍 friction · ✅ glue, sideways · 👍 friction, sideways | 2026-12-26 Confirmed by photo |
+| CA006 | D5x3 round magnet | ✅ glue · 👍 friction · ✅ glue, sideways · 👍 friction, sideways | 2026-12-26 Confirmed by photo |
+| CA004 | D6x2 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA007 | D6x3 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA013 | D6x4 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA005 | D8x2 round magnet | ✅ glue · 👍 friction · ✅ glue, sideways · 👍 friction, sideways | 2026-12-26 Confirmed by photo |
+| CA008 | D8x3 round magnet | ✅ glue · ✅ friction · ✅ glue, sideways · ✅ friction, sideways | 2026-12-26 Confirmed by photo |
+| CA016 | D10x2 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA009 | D10x3 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA017 | D12x2 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA010 | D12x3 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA018 | D15x2 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA011 | D15x3 round magnet | ✅ glue · 👍 friction · ✅ glue, sideways · ✅ friction, sideways | 2026-12-26 Confirmed by photo |
+| CA019 | D20x2 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA012 | D20x3 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA020 | D25x2 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
+| CA021 | D25x3 round magnet | ✅ glue · ✅ friction · ✅ glue, sideways · ✅ friction, sideways | 2026-12-26 Confirmed by photo |
+| CB001 | 10x5x1 rectangular magnet | 👍 glue · ⬜ friction | 2026-12-26 Not printed. Same design as the bars that were tried |
+| CB002 | 10x5x2 rectangular magnet | ✅ glue · 🔁 friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
+| CB003 | 20x10x2 rectangular magnet | 👍 glue · ⬜ friction | 2026-12-26 Not printed. Same design as the bars that were tried |
+| CB004 | 20x10x3 rectangular magnet | ✅ glue · ✅ friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
+| CB005 | 25x15x5 rectangular magnet | ✅ glue · ✅ friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
+| CB006 | 30x10x2 rectangular magnet | ✅ glue · 🔁 friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
+| CB007 | 30x10x3 rectangular magnet | 👍 glue · 👍 friction | 2026-12-26 Not printed. Same design as the bars that were tried |
+| CB008 | 40x10x3 rectangular magnet | 👍 glue · 👍 friction | 2026-12-26 Not printed. Same design as the bars that were tried |
+| CB009 | 50x10x3 rectangular magnet | ✅ glue · ✅ friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
+| CC004 | 8x3x3 countersunk magnet | ✅ glue · ⬜ glue, sideways | 2026-12-26 Confirmed by photo. The thread hole below has since changed to the size marked best on the screw block |
 | CC005 | 10x3x3 countersunk magnet | ⬜ glue · ⬜ glue, sideways |  |
-| CC002 | 10x4x3 countersunk magnet | ⬜ glue · ⬜ glue, sideways |  |
+| CC002 | 10x4x3 countersunk magnet | ✅ glue · ⬜ glue, sideways | 2026-12-26 Confirmed by photo. The thread hole below has since changed to the size marked best on the screw block |
 | CC001 | 12x3x3 countersunk magnet | ⬜ glue · ⬜ glue, sideways |  |
 | CC006 | 15x3x5 countersunk magnet | ⬜ glue · ⬜ glue, sideways |  |
 | CC007 | 20x4x5 countersunk magnet | ⬜ glue · ⬜ glue, sideways |  |
-| CC008 | 25x5x5 countersunk magnet | ⬜ glue · ⬜ glue, sideways |  |
-| CC003 | 10x4x3 ring magnet | ⬜ glue · ⬜ glue, sideways |  |
+| CC008 | 25x5x5 countersunk magnet | ⚠️ glue · ⬜ glue, sideways | 2026-12-26 Marked red on the photo |
+| CC003 | 10x4x3 ring magnet | ✅ glue · ⬜ glue, sideways | 2026-12-26 Confirmed by photo. The thread hole below has since changed to the size marked best on the screw block |
 | CD008 | D15x1.5 magnetic sticker | ⬜ glue |  |
 | CD009 | D20x1.5 magnetic sticker | ⬜ glue |  |
 | CD010 | D30x1.5 magnetic sticker | ⬜ glue |  |
@@ -388,31 +388,31 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | BB020 | 0.3x3x5 compression spring | ⬜ hole |  |
 | BB003 | 0.3x3x10 compression spring | ⬜ hole |  |
 | BB008-BB009 | 0.3x4 compression spring | ⬜ hole |  |
-| BB004-BB015 | 0.4x5 and 0.5x5 compression spring | ⬜ hole |  |
-| BB002 | 0.3x6x80 compression spring | ⬜ hole |  |
-| BB005-BB018 | 0.5x7 compression spring | ⬜ hole |  |
+| BB004-BB015 | 0.4x5 and 0.5x5 compression spring | ✅ hole | 2026-12-26 Confirmed by photo |
+| BB002 | 0.3x6x80 compression spring | ✅ hole | 2026-12-26 Confirmed by photo |
+| BB005-BB018 | 0.5x7 compression spring | ✅ hole | 2026-12-26 Confirmed by photo |
 | BB016-BB017 | 0.6x8 compression spring | ⬜ hole |  |
 | BB019 | 0.6x8x80 compression spring | ⬜ hole |  |
-| BB001 | 0.6x12x70 compression spring | ⬜ hole |  |
+| BB001 | 0.6x12x70 compression spring | ✅ hole | 2026-12-26 Confirmed by photo |
 | BB021 | 1x18x15 compression spring | ⬜ hole |  |
-| BC002 | 0.4x4x6 torsion spring | ⬜ mount |  |
-| BC003 | 0.5x4.5x5 torsion spring | ⬜ mount |  |
-| BC004 | 0.5x5x5 torsion spring | ⬜ mount |  |
-| BC005 | 0.6x5x4 torsion spring | ⬜ mount |  |
-| BC006 | 0.8x5x3 torsion spring | ⬜ mount |  |
-| BC001 | 1x5x3 torsion spring | ⬜ mount |  |
-| BA001-BA004 | 0.4x3 extension spring | ⬜ mount |  |
-| BA005-BA008 | 0.5x5 extension spring | ⬜ mount |  |
+| BC002 | 0.4x4x6 torsion spring | ⬜ hole · ⬜ thread hole |  |
+| BC003 | 0.5x4.5x5 torsion spring | ⬜ hole · ⬜ thread hole |  |
+| BC004 | 0.5x5x5 torsion spring | ⬜ hole · ⬜ thread hole |  |
+| BC005 | 0.6x5x4 torsion spring | ⬜ hole · ⬜ thread hole |  |
+| BC006 | 0.8x5x3 torsion spring | ⬜ hole · ⬜ thread hole |  |
+| BC001 | 1x5x3 torsion spring | 🔁 hole · ⬜ thread hole | 2026-12-26 the shape changed after this test |
+| BA001-BA004 | 0.4x3 extension spring | 🔁 mount | 2026-12-26 the shape changed after this test |
+| BA005-BA008 | 0.5x5 extension spring | 🔁 mount | 2026-12-26 the shape changed after this test |
 
 ## Tubes, fittings and seals
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| RC011 | 2.5 mm tube (PU, PVC) | ⬜ mount |  |
-| RC012 | 3.5 mm PVC tube | ⬜ mount |  |
-| PTFE | 4 mm tube (PTFE, PU) | ⬜ mount |  |
+| RC011, RC001 | 2.5 mm tube (PU, PVC) | ⬜ mount |  |
+| RC012, RC014, RC016 | 3.5 mm PVC tube | ⬜ mount |  |
+| PTFE, RC002, RC005, RC007, RC009 | 4 mm tube (PTFE, PU) | ⬜ mount |  |
 | RC021 | 5 mm silicone tube | ⬜ mount |  |
-| RC006 | 6 mm tube (PU, PVC) | ⬜ mount |  |
+| RC006, RC008, RC010, RC013, RC015, RC017 | 6 mm tube (PU, PVC) | ⬜ mount |  |
 | RC003 | 8 mm silicone tube | ⬜ mount |  |
 | RC004 | 12 mm silicone tube | ⬜ mount |  |
 | HC001 | 12x10x40 acrylic tube | ⬜ mount |  |
@@ -437,12 +437,12 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| HA001 | 20 mm suction cap, flat head | ⬜ hole |  |
-| HA002 | 25 mm suction cap, flat head | ⬜ hole |  |
-| HA003 | 30 mm suction cap, flat head | ⬜ hole |  |
-| HA004 | 35 mm suction cap, flat head | ⬜ hole |  |
-| HA005 | 40 mm suction cap, flat head | ⬜ hole |  |
-| HA006 | 50 mm suction cap, flat head | ⬜ hole |  |
+| HA001 | 20 mm suction cap, flat head | 👍 hole | 2026-12-26 Not printed. Same keyhole as HA005 |
+| HA002 | 25 mm suction cap, flat head | 👍 hole | 2026-12-26 Not printed. Same keyhole as HA005 |
+| HA003 | 30 mm suction cap, flat head | 👍 hole | 2026-12-26 Not printed. Same keyhole as HA005 |
+| HA004 | 35 mm suction cap, flat head | 👍 hole | 2026-12-26 Not printed. Same keyhole as HA005 |
+| HA005 | 40 mm suction cap, flat head | ✅ hole | 2026-12-26 Works. Printed with the opening up the lip strings: print it upright or facing down |
+| HA006 | 50 mm suction cap, flat head | 👍 hole | 2026-12-26 Not printed. Same keyhole as HA005 |
 | HA007 | 18 mm suction cap, mushroom head | ⬜ hole |  |
 | HA008 | 25 mm suction cap, mushroom head | ⬜ hole |  |
 | HA009 | 30 mm suction cap, mushroom head | ⬜ hole |  |

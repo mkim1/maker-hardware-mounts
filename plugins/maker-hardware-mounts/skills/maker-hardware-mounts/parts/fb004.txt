@@ -3,9 +3,10 @@
  "code": "FB004",
  "name": "5x6 spring plunger",
  "category": "Pins, studs and plungers",
- "about": "Press-fit hole 5.05 mm x 6 mm deep, ball stands 1.35 mm proud.",
- "files": {"cut": {"part": "fb004_cut", "use": "hole for the part", "tested": false}},
+ "about": "Hole 5.3 mm x 6 mm deep with three crush ribs that grip the plunger. Press it in straight, ball outward; the ball stands 1.35 mm proud.",
+ "files": {"cut": {"part": "fb004_cut", "use": "hole for the part", "tested": false, "changed": true}},
  "buy": [{"id": "FB004", "name": "5x6 spring plunger", "part": "fb004", "pack": 10, "page": "https://us.store.bambulab.com/products/smooth-ball-spring-plunger"}],
+ "needs_retest": ["main"],
  "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [-6.0, 1.35]}
 }
 === fb004_cut.part.txt ===
@@ -15,8 +16,12 @@ partdown 3
 part "FB004 hole cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-6 mm) { shape = circle(d: 5.05 mm + fit) }
-  body_2 = extrude(outline_1, 6.5 mm)
+  sketch outline_1 on xy(-1 mm) { shape = circle(d: 5.3 mm + fit) }
+  body_2 = extrude(outline_1, 1.5 mm)
+  sketch outline_3 on xy(-2.51 mm) { shape = offset(polygon([[2.582 mm, -0.692 mm], [2.673 mm, 0], [2.582 mm, 0.692 mm], [2.315 mm, 1.336 mm], [1.89 mm, 1.89 mm], [1.336 mm, 2.315 mm], [0.692 mm, 2.582 mm], [0.238 mm, 2.642 mm], [0.2 mm, 2.604 mm], [0, 2.55 mm], [-0.2 mm, 2.604 mm], [-0.238 mm, 2.642 mm], [-0.692 mm, 2.582 mm], [-1.336 mm, 2.315 mm], [-1.89 mm, 1.89 mm], [-2.315 mm, 1.336 mm], [-2.582 mm, 0.692 mm], [-2.673 mm, 0], [-2.582 mm, -0.692 mm], [-2.407 mm, -1.115 mm], [-2.355 mm, -1.129 mm], [-2.208 mm, -1.275 mm], [-2.155 mm, -1.475 mm], [-2.169 mm, -1.527 mm], [-1.89 mm, -1.89 mm], [-1.336 mm, -2.315 mm], [-0.692 mm, -2.582 mm], [0, -2.673 mm], [0.692 mm, -2.582 mm], [1.336 mm, -2.315 mm], [1.89 mm, -1.89 mm], [2.169 mm, -1.527 mm], [2.155 mm, -1.475 mm], [2.208 mm, -1.275 mm], [2.355 mm, -1.129 mm], [2.407 mm, -1.115 mm]]), fit / 2) }
+  body_4 = extrude(outline_3, 1.52 mm)
+  sketch outline_5 on xy(-6 mm) { shape = offset(polygon([[2.582 mm, -0.692 mm], [2.673 mm, 0], [2.582 mm, 0.692 mm], [2.315 mm, 1.336 mm], [1.89 mm, 1.89 mm], [1.336 mm, 2.315 mm], [0.692 mm, 2.582 mm], [0.326 mm, 2.63 mm], [0.2 mm, 2.504 mm], [0, 2.45 mm], [-0.2 mm, 2.504 mm], [-0.326 mm, 2.63 mm], [-0.692 mm, 2.582 mm], [-1.336 mm, 2.315 mm], [-1.89 mm, 1.89 mm], [-2.315 mm, 1.336 mm], [-2.582 mm, 0.692 mm], [-2.673 mm, 0], [-2.582 mm, -0.692 mm], [-2.441 mm, -1.032 mm], [-2.268 mm, -1.079 mm], [-2.122 mm, -1.225 mm], [-2.068 mm, -1.425 mm], [-2.114 mm, -1.598 mm], [-1.89 mm, -1.89 mm], [-1.336 mm, -2.315 mm], [-0.692 mm, -2.582 mm], [0, -2.673 mm], [0.692 mm, -2.582 mm], [1.336 mm, -2.315 mm], [1.89 mm, -1.89 mm], [2.114 mm, -1.598 mm], [2.068 mm, -1.425 mm], [2.122 mm, -1.225 mm], [2.268 mm, -1.079 mm], [2.441 mm, -1.032 mm]]), fit / 2) }
+  body_6 = extrude(outline_5, 3.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === fb004.part.txt ===

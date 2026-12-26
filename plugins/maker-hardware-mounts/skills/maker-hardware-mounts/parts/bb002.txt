@@ -4,7 +4,7 @@
  "name": "0.3x6x80 compression spring",
  "category": "Springs",
  "about": "Seat 6.5 mm wide x 4 mm deep.",
- "files": {"cut": {"part": "bb002_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "bb002_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "BB002", "name": "0.3x6x80 compression spring", "part": "bb002", "pack": 5, "page": "https://us.store.bambulab.com/products/compression-spring"}],
  "outline_mm": {"x": [-3.0, 3.0], "y": [-3.0, 3.0], "z": [-4.0, 6.0]}
 }

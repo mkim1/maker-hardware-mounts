@@ -3,25 +3,34 @@
  "code": "BC005",
  "name": "0.6x5x4 torsion spring",
  "category": "Springs",
- "about": "3.4 mm post for the coil, 5 mm above its base. `_cut` is a slot for one 0.6 mm leg; rotate it to suit. The free angle is 120 degrees.",
- "files": {"mount": {"part": "bc005_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Pocket 5.6 mm wide and 2.2 mm deep for the coil, with a groove 1 mm wide along +X that holds the lower leg along its whole length (16 mm). The upper leg moves freely just above the surface: 120 degrees from the lower one at rest, at most 59 degrees of turn, in the direction that winds the coil tighter. The groove may run out of the side of your part. `_cut_thread` is a 2.4 mm thread hole in the middle for a BT2.5x8 button-head screw, which keeps the coil from climbing out: stop turning just before the head touches the coil. A cover does the same.",
+ "files": {"cut": {"part": "bc005_cut", "use": "hole for the part", "tested": false}, "cut_thread": {"part": "bc005_cut_thread", "use": "tighter hole that the thread cuts into", "tested": false}},
  "buy": [{"id": "BC005", "name": "0.6x5x4 torsion spring", "part": "bc005", "pack": 10, "page": "https://us.store.bambulab.com/products/torsion-spring"}],
- "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [1.1, 5.1]}
+ "outline_mm": {"x": [-10.17, 16.0], "y": [-12.91, 2.5], "z": [-2.2, 0.9]},
+ "know_first": "Keep the coil from climbing out: a cover above it, or the BT2.5 screw through its middle (`--fits=cut,cut_thread`). Never use a printed upright pin as the core: it breaks between its layers. Let the upper leg push against a wall, a hook or a slot in the moving part."
 }
-=== bc005_mount.part.txt ===
+=== bc005_cut.part.txt ===
 partdown 3
-// BC005 0.6x5x4 torsion spring. Z = 0 is the surface that carries it.
-// Use it with import(...), which joins it to your part.
-part "BC005 mount" {
+// BC005 0.6x5x4 torsion spring: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BC005 hole cutter" {
   material "PLA"
-  made by print(walls: 4, infill: 20)
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = circle(d: 3.4 mm) }
-  body_2 = extrude(outline_1, 6.9 mm)
-  sketch outline_3 on xy(-1 mm) { shape = circle(d: 8 mm) }
-  body_4 = extrude(outline_3, 1.9 mm)
-  sketch outline_5 on xy(1.4 mm) { shape = rect(4.1 mm + fit, 0.9 mm + fit, center: [2.05 mm, 2.15 mm]) }
-  cut_6 = cut(outline_5, depth: 1.3 mm)
+  sketch outline_1 on xy(-2.2 mm) { shape = circle(d: 5.6 mm + fit) }
+  body_2 = extrude(outline_1, 2.7 mm)
+  sketch outline_3 on xy(-2.2 mm) { shape = rect(17 mm + fit, 1 mm + fit, center: [8.5 mm, 2.2 mm]) }
+  body_4 = extrude(outline_3, 2.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== bc005_cut_thread.part.txt ===
+partdown 3
+// BC005 0.6x5x4 torsion spring: thread hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "BC005 thread hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-7.3 mm) { shape = circle(d: 2.4 mm + fit) }
+  body_2 = extrude(outline_1, 7.8 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === bc005.part.txt ===
@@ -32,9 +41,15 @@ part "BC005 0.6x5x4 torsion spring" {
   designation "Bambu Lab BC005 0.6x5x4 torsion spring"
   material "Spring steel" (density: 7850 kg/m3)
   color "#9ea3aa"
-  sketch outline_1 on xy(1.1 mm) { shape = circle(d: 5 mm) }
-  body_2 = extrude(outline_1, 4 mm)
-  sketch outline_3 on xy(6.1 mm) { shape = circle(d: 3.8 mm) }
-  cut_4 = cut(outline_3, depth: 6 mm)
+  sketch outline_1 on xy(-2.2 mm) { shape = circle(d: 5 mm) }
+  body_2 = extrude(outline_1, 3.1 mm)
+  sketch outline_3 on xy(1.9 mm) { shape = circle(d: 3.8 mm) }
+  cut_4 = cut(outline_3, depth: 5.1 mm)
+  frame place_7 = place(origin: [0, 2.2 mm, -1.9 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_5 on place_7 { shape = circle(d: 0.6 mm) }
+  body_6 = extrude(outline_5, 16 mm)
+  frame place_10 = place(origin: [-1.905 mm, 1.1 mm, 0.6 mm], z: [-0.5, -0.866, 0], x: [0, 0, -1])
+  sketch outline_8 on place_10 { shape = circle(d: 0.6 mm) }
+  body_9 = extrude(outline_8, 16 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

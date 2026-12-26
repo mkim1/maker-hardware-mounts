@@ -3,7 +3,7 @@
  "code": "FB003",
  "name": "4x5 spring plunger",
  "category": "Pins, studs and plungers",
- "about": "Press-fit hole 4.05 mm x 5 mm deep, ball stands 1.1 mm proud.",
+ "about": "Hole 4.3 mm x 5 mm deep with three crush ribs that grip the plunger. Press it in straight, ball outward; the ball stands 1.1 mm proud.",
  "files": {"cut": {"part": "fb003_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "FB003", "name": "4x5 spring plunger", "part": "fb003", "pack": 10, "page": "https://us.store.bambulab.com/products/smooth-ball-spring-plunger"}],
  "outline_mm": {"x": [-2.0, 2.0], "y": [-2.0, 2.0], "z": [-5.0, 1.1]}
@@ -15,8 +15,12 @@ partdown 3
 part "FB003 hole cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-5 mm) { shape = circle(d: 4.05 mm + fit) }
-  body_2 = extrude(outline_1, 5.5 mm)
+  sketch outline_1 on xy(-0.833 mm) { shape = circle(d: 4.3 mm + fit) }
+  body_2 = extrude(outline_1, 1.333 mm)
+  sketch outline_3 on xy(-2.093 mm) { shape = offset(polygon([[2.095 mm, -0.561 mm], [2.169 mm, 0], [2.095 mm, 0.561 mm], [1.878 mm, 1.084 mm], [1.533 mm, 1.533 mm], [1.084 mm, 1.878 mm], [0.561 mm, 2.095 mm], [0.234 mm, 2.138 mm], [0.2 mm, 2.104 mm], [0, 2.05 mm], [-0.2 mm, 2.104 mm], [-0.234 mm, 2.138 mm], [-0.561 mm, 2.095 mm], [-1.084 mm, 1.878 mm], [-1.533 mm, 1.533 mm], [-1.878 mm, 1.084 mm], [-2.095 mm, 0.561 mm], [-2.169 mm, 0], [-2.095 mm, -0.561 mm], [-1.968 mm, -0.866 mm], [-1.922 mm, -0.879 mm], [-1.775 mm, -1.025 mm], [-1.722 mm, -1.225 mm], [-1.734 mm, -1.272 mm], [-1.533 mm, -1.533 mm], [-1.084 mm, -1.878 mm], [-0.561 mm, -2.095 mm], [0, -2.169 mm], [0.561 mm, -2.095 mm], [1.084 mm, -1.878 mm], [1.533 mm, -1.533 mm], [1.734 mm, -1.272 mm], [1.722 mm, -1.225 mm], [1.775 mm, -1.025 mm], [1.922 mm, -0.879 mm], [1.968 mm, -0.866 mm]]), fit / 2) }
+  body_4 = extrude(outline_3, 1.27 mm)
+  sketch outline_5 on xy(-5 mm) { shape = offset(polygon([[2.095 mm, -0.561 mm], [2.169 mm, 0], [2.095 mm, 0.561 mm], [1.878 mm, 1.084 mm], [1.533 mm, 1.533 mm], [1.084 mm, 1.878 mm], [0.561 mm, 2.095 mm], [0.323 mm, 2.126 mm], [0.2 mm, 2.004 mm], [0, 1.95 mm], [-0.2 mm, 2.004 mm], [-0.323 mm, 2.126 mm], [-0.561 mm, 2.095 mm], [-1.084 mm, 1.878 mm], [-1.533 mm, 1.533 mm], [-1.878 mm, 1.084 mm], [-2.095 mm, 0.561 mm], [-2.169 mm, 0], [-2.095 mm, -0.561 mm], [-2.003 mm, -0.784 mm], [-1.835 mm, -0.829 mm], [-1.689 mm, -0.975 mm], [-1.635 mm, -1.175 mm], [-1.68 mm, -1.342 mm], [-1.533 mm, -1.533 mm], [-1.084 mm, -1.878 mm], [-0.561 mm, -2.095 mm], [0, -2.169 mm], [0.561 mm, -2.095 mm], [1.084 mm, -1.878 mm], [1.533 mm, -1.533 mm], [1.68 mm, -1.342 mm], [1.635 mm, -1.175 mm], [1.689 mm, -0.975 mm], [1.835 mm, -0.829 mm], [2.003 mm, -0.784 mm]]), fit / 2) }
+  body_6 = extrude(outline_5, 2.917 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === fb003.part.txt ===

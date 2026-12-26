@@ -3,9 +3,10 @@
  "code": "AD001-AD007",
  "name": "M2 knurled brass stud",
  "category": "Pins, studs and plungers",
- "about": "Hole 2.7 mm x 6 mm deep for the 3 mm stud. The 0.3 mm press fit is my choice. Lengths sold: 6 to 30 mm; scale Z.",
- "files": {"cut": {"part": "ad001_ad007_cut", "use": "hole for the part", "tested": false}},
+ "about": "Hole 3.1 mm x 6 mm deep for the 3 mm stud, with a wider mouth so it starts straight. Lengths sold: 6 to 30 mm; scale Z.",
+ "files": {"cut": {"part": "ad001_ad007_cut", "use": "hole for the part", "tested": false, "changed": true}},
  "buy": [{"id": "AD001", "name": "M2x6 Double-pass Knurled Brass Stud", "part": "ad001", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD002", "name": "M2x8 Double-pass Knurled Brass Stud", "part": "ad002", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD003", "name": "M2x12 Double-pass Knurled Brass Stud", "part": "ad003", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD004", "name": "M2x16 Double-pass Knurled Brass Stud", "part": "ad004", "pack": 20, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD005", "name": "M2x20 Double-pass Knurled Brass Stud", "part": "ad005", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD006", "name": "M2x25 Double-pass Knurled Brass Stud", "part": "ad006", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}, {"id": "AD007", "name": "M2x30 Double-pass Knurled Brass Stud", "part": "ad007", "pack": 10, "page": "https://us.store.bambulab.com/products/m2-double-pass-knurled-brass-stud"}],
+ "needs_retest": ["main"],
  "outline_mm": {"x": [-1.5, 1.5], "y": [-1.5, 1.5], "z": [-6.0, 4.0]}
 }
 === ad001_ad007_cut.part.txt ===
@@ -15,8 +16,10 @@ partdown 3
 part "AD001-AD007 hole cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-6 mm) { shape = circle(d: 2.7 mm + fit) }
+  sketch outline_1 on xy(-6 mm) { shape = circle(d: 3.1 mm + fit) }
   body_2 = extrude(outline_1, 6.5 mm)
+  sketch section_3 on xz { shape = polygon([[0, -0.4 mm], [1.55 mm, -0.4 mm], [2.45 mm, 0.5 mm], [0, 0.5 mm]]) }
+  body_4 = revolve(section_3, axis: y)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === ad001.part.txt ===

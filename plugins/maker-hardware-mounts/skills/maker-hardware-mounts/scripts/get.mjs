@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Finds parts in this skill and copies their files into a project folder.
-// It reads this skill's own folder and, for cables, the project folder and places file you name. It writes only .part.txt and .asm.txt files
+// It reads this skill's own folder and, for cables and `steps`, the project folder and places file you name. It writes only .part.txt and .asm.txt files
 // into the folder you name, and uses no network.
-import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { drawCable } from './cable.mjs';
@@ -24,6 +24,8 @@ const HELP = `usage: node get.mjs COMMAND
       --fits=cut_side,cut_thread  which hole files (default: the main one, or the tested one)
       --screw=AA128               which screw (default: the button head)
       --replace                   overwrite files that differ
+  steps FOLDER                    check the Build it tab in FOLDER: parts that stand on end, IDs without a name, pack
+                                  sizes, and things that are neither from the store nor printed
   packs AA128=10 AA222=4 ...      packs to buy, what is left over, and hints
   wires CODE                      cables on the part, in its box, and sold on their own that fit its sockets; or one cable, by its ID
   cable ID FOLDER A B             draw a cable or a fixed lead as one part, plugs included, the way it lies in your design.
@@ -55,20 +57,33 @@ function codeOf(word) {
   const kit = kitParts(w);
   if (kit.length > 1) stop(`${w} is a kit with several parts. Use one of these:\n${kit.map((c) => `  ${c}  ${index.codes[c].name}`).join('\n')}`);
   const code = index.ids[w] ?? Object.keys(index.codes).find((c) => c.toUpperCase() === w);
+  if (!code && index.extra[w]) stop(`${w} comes with ${index.extra[w]}. Its file alone: node get.mjs add ${w} FOLDER   About it: node get.mjs wires ${w}`);
   if (!code) stop(`No part "${word}". Try: node get.mjs find ${word}`);
   return code;
 }
+// What to call a part in the build steps: a name that a person understands, with the size where the store name has one.
+function nice(id) {
+  const s = store[id]?.[0].replace(/\s*-?\s*\(?\d+ ?pcs\)?\s*$/i, '') ?? '';
+  const m = /^((?:BT|M)[\d.x]+)(?: ?mm)? (BHCS|SHCS|FHCS|SHSS)\b/.exec(s);
+  if (m) return `${m[1]} ${{ BHCS: 'button-head screw', SHCS: 'socket-head screw', FHCS: 'flat-head screw', SHSS: 'shoulder screw' }[m[2]]}`;
+  const p = /^([\d.]+x[\d.]+ mm) .*Dowel Pin|^(M[\d.]+x[\d.]+) .*Stud/.exec(s);
+  if (p) return p[1] ? `${p[1]} steel pin` : `${p[2]} brass stud`;
+  const name = index.codes[index.ids[id]]?.name;
+  if (name && /extension spring/.test(name)) return `${s} extension spring`;
+  return name ?? s;
+}
+const tried = (e) => [e.tested.length ? `TESTED: ${e.tested.join(', ')}` : e.failed || e.expected ? '' : 'not tested yet', e.expected ? `EXPECTED TO FIT: ${e.expected.join(', ')}` : '', e.failed ? `FAILED: ${Object.entries(e.failed).map(([k, why]) => `${k} (${why})`).join(', ')}` : ''].filter(Boolean).join('  ');
 const pack = (id) => { const s = store[id]; return s ? `${s[0]}, ${s[2] ? `sold in packs of ${s[2]}` : 'pack size not listed'}` : id; };
 
 function find() {
   const words = args.map((a) => a.toLowerCase());
   if (!words.length) stop(HELP);
   const hit = Object.entries(index.codes).filter(([c, e]) => words.every((w) => `${c} ${e.name} ${e.category} ${e.words}`.toLowerCase().includes(w)));
-  for (const [c, e] of hit.slice(0, 40)) console.log(`${c}  ${e.name}  (${e.category})  ${e.tested.length ? 'TESTED: ' + e.tested.join(', ') : 'not tested yet'}`);
+  for (const [c, e] of hit.slice(0, 40)) console.log(`${c}  ${e.name}  (${e.category})  ${tried(e)}`);
   const other = Object.entries(index.ids).filter(([id, c]) => words.every((w) => id.toLowerCase().includes(w)) && !hit.some(([h]) => h === c));
-  for (const [id, c] of other.slice(0, 15)) console.log(`${id}  ${store[id]?.[0] ?? ''}  uses the files of ${c}  ${index.codes[c].name}  ${index.codes[c].tested.length ? 'TESTED: ' + index.codes[c].tested.join(', ') : 'not tested yet'}`);
+  for (const [id, c] of other.slice(0, 15)) console.log(`${id}  ${store[id]?.[0] ?? ''}  uses the files of ${c}  ${index.codes[c].name}  ${tried(index.codes[c])}`);
   const more = Object.entries(store).filter(([id, s]) => !index.ids[id] && words.every((w) => `${id} ${s[0]}`.toLowerCase().includes(w)));
-  for (const [id, s] of more.slice(0, 15)) console.log(`${id}  ${s[0]}  (store item without files here)`);
+  for (const [id, s] of more.slice(0, 15)) console.log(`${id}  ${s[0]}  ${index.extra[id] ? `comes with ${index.extra[id]}, has a part file: add ${id} FOLDER` : '(store item without files here)'}`);
   const out = json('data/not_covered.json');
   const left = Object.entries(out.items).filter(([id, s]) => !store[id] && words.every((w) => `${id} ${s[0]}`.toLowerCase().includes(w)));
   for (const [id, s] of left.slice(0, 15)) console.log(`${id}  ${s[0]}  NOT IN THIS LIBRARY: ${out.why[s[1]]}`);
@@ -92,7 +107,7 @@ function wires(code, facts) {
   if (facts.connectors) { console.log('Sockets on the part (x, y, z in the part\'s own axes, and the side they face):'); for (const c of facts.connectors) console.log(`  ${c.frame}${c.name ? ` (${c.name})` : ''}: ${c.kind} at [${c.at.join(', ')}] facing ${c.faces}`); }
   if (lead.length) { console.log('Fixed to the part:'); lead.forEach((l) => console.log('  ' + say(l))); }
   if (box.length) { console.log('In the box:'); for (const [id, n] of box) { const c = W.cables.find((x) => x.id === id); console.log(`  ${n} x ${c ? say(c) : id}`); } }
-  const fit = W.cables.filter((c) => c.pack && c.ends.some((e) => kinds.has(e.replace(' twice', ''))));
+  const fit = W.cables.filter((c) => c.pack && (!c.only || c.only === code) && c.ends.some((e) => kinds.has(e.replace(' twice', ''))));
   if (fit.length) { console.log('Sold on their own, with a plug that fits:'); fit.forEach((l) => console.log(`  ${say(l).replace(/\.$/, '')} (pack of ${l.pack})`)); }
   if (!lead.length && !box.length && !fit.length && !facts.connectors) console.log('No wires are listed for this part.');
 }
@@ -105,6 +120,7 @@ function cablePart() {
   const want = String(id ?? '').toUpperCase();
   const l = [...W.cables, ...W.leads_on_parts].find((x) => x.id.toUpperCase() === want);
   if (!l) stop(`No cable or lead "${id}". Cables: ${W.cables.map((c) => c.id).join(', ')}. Leads on parts: ${W.leads_on_parts.map((c) => c.id).join(', ')}`);
+  if (index.extra[want]) stop(`${want} is no cable between two sockets: it is ${l.what}. Use: node get.mjs add ${want} FOLDER`);
   const dir = folder && resolve(folder);
   if (!dir || !existsSync(dir) || !statSync(dir).isDirectory()) stop('Name a folder that exists, for example: cable XC006 project joystick.socket_1 radio.socket_2 --places=places.txt');
   const fixed = W.leads_on_parts.includes(l);
@@ -153,14 +169,30 @@ function info() {
   wires(code, facts);
 }
 
+// The jumper IC006: how it goes into the switch side of the board IA005.
+function jumperUse(board, facts) {
+  const sw = facts.connectors.filter((c) => /^SW\d/.test(c.name)).map((c) => [c.name.slice(0, 3), c.frame]).sort();
+  return [`ic006: the jumper IC006, one plug with a wire loop. Five come with the board, so it is not on the shopping list. One in SW0 and one in the SW of each CH in use, unless a switch goes there:`,
+    `  use jumper_sw0 = part("ic006.part")`, `  joint jumper_sw0_in = fixed(${board}.${sw[0][1]}, jumper_sw0.mate, same_way: true)`,
+    `  The same for ${sw.slice(1).map(([n, f]) => `${n}: ${f}`).join(', ')}. Leave the SW of an unused CH empty.`,
+    `  In Build it, a step of its own after the board is screwed down: {"add": "jumper_sw0", "on": "${board}", "by": "press"}, with "from" the side that the sockets face. Keep 12 mm free there.`];
+}
+
 function add() {
-  const code = codeOf(args[0]);
+  const extra = index.extra[String(args[0] ?? '').toUpperCase()];
+  const code = extra ?? codeOf(args[0]);
   const dir = args[1] && resolve(args[1]);
   if (!dir || !existsSync(dir) || !statSync(dir).isDirectory()) stop('Name a folder that exists, for example: add XA011 project');
   const { facts, parts } = bundle(code);
+  if (extra) {
+    const x = facts.extra.find((e) => e.id === args[0].toUpperCase());
+    writeFileSync(join(dir, `${x.part}.part.txt`), parts[`${x.part}.part.txt`]);
+    console.log([`wrote ${x.part}.part.txt`, ...(x.say ? [`${x.count} x ${x.name}:`, ...x.say] : jumperUse(code.toLowerCase(), facts))].join('\n'));
+    return;
+  }
   const F = facts.files;
   const holes = Object.keys(F).filter((k) => k.startsWith('cut') || k === 'rail');
-  let want = flags.fits ? String(flags.fits).split(',') : F.mount ? holes.filter((k) => k === 'cut') : [holes.find((k) => F[k].tested) ?? 'cut'];
+  let want = flags.fits ? String(flags.fits).split(',') : F.mount ? holes.filter((k) => k === 'cut') : [F.cut?.tested || F.cut?.expected ? 'cut' : holes.find((k) => F[k].tested) ?? 'cut'];
   for (const k of want) if (!F[k]) stop(`${code} has no "${k}". It has: ${Object.keys(F).join(', ')}`);
   want = [...(F.mount ? ['mount'] : []), ...(F.strap ? ['strap'] : []), ...want];
   const id = args[0].toUpperCase();
@@ -174,6 +206,7 @@ function add() {
   }
   const out = files.map((f) => [f, parts[`${f}.part.txt`]]);
   if (screw) { const b = bundle(codeOf(screw)); const s = b.facts.buy.find((x) => x.id === screw); out.push([s.part, b.parts[`${s.part}.part.txt`]]); }
+  for (const x of facts.extra ?? []) if (!x.say) out.push([x.part, parts[`${x.part}.part.txt`]]);
   for (const [f, t] of out) {
     if (!/^[a-z0-9_]+$/.test(f)) stop(`Odd file name: ${f}`);
     const to = join(dir, `${f}.part.txt`);
@@ -181,15 +214,18 @@ function add() {
   }
   for (const [f, t] of out) { writeFileSync(join(dir, `${f}.part.txt`), t); console.log(`wrote ${f}.part.txt`); }
   const say = [];
+  const tested = holes.filter((k) => F[k].tested);
   for (const k of want) {
     const u = F[k];
     say.push(k === 'strap' ? `${u.part}: ${u.use}. A separate print: put it in the assembly, joined at its frame "surface" like the stand-in.` : `${u.part}: ${u.use}. In your part: ${k === 'mount' || k === 'rail' ? 'import' : 'cut'}(${k === 'mount' || k === 'rail' ? '' : 'import: '}"${u.part}.part", origin: [-X, -Y, -Z])  // the spot is at X, Y on a surface at height Z`);
-    say.push(`   ${u.tested ? 'Tested with real hardware.' : 'Not tested with real hardware yet: tell the person, and suggest a small test print.'}`);
+    say.push(`   ${u.tested ? 'Tested with real hardware.' : u.expected ? 'Not printed itself, but expected to fit: the same design as parts that were tested. No test print needed.' : u.changed ? 'An earlier version of this fit failed or was changed after its test. The new one is not printed yet: tell the person, and suggest a small test print.' : u.failed ? `FAILED in a test print: ${u.failed}. ${tested.length ? `Use ${tested.join(' or ')} instead (--fits=${tested[0]}).` : 'Tell the person, and suggest a small test print first.'}` : 'Not tested with real hardware yet: tell the person, and suggest a small test print.'}`);
   }
   if (buy) say.push(`${buy.part}: the bought part ${[buy.id, buy.name].filter(Boolean).join(' ')}. Its frame "surface" goes on that same spot.`);
   if (facts.know_first) say.push(`   Know first: ${facts.know_first}`);
   if (facts.one_piece) say.push(`   ${facts.one_piece}`);
   if (screw) say.push(`${screw.toLowerCase()}: ${facts.screws.count} x ${pack(screw)}. ${facts.screws.set ? `One set: use s = part("${screw.toLowerCase()}.part", copies: ${facts.screws.count}), joint k = fixed(${buy.part}.screws, s.seat, same_way: true)` : `One by one, at the frames screw_1 to screw_${facts.screws.count} of ${F.strap ? 'the strap' : 'the part'}, each to the screw's "seat"`}. Then fit t = threaded(s, your_part).`);
+  if (facts.extra?.some((x) => !x.say)) say.push(...jumperUse(buy.part, facts));
+  if (buy?.id) say.push(`In the build steps, call ${screw ? 'them' : 'it'}: "${nice(buy.id)} (${buy.id})"${screw ? `, "${facts.screws.count} × ${nice(screw)} (${screw})"` : ''}`);
   console.log(say.join('\n'));
   wires(code, facts);
 }
@@ -206,6 +242,76 @@ function packs() {
   }
   const screws = rows.filter(([id]) => /^AA/.test(id));
   if (screws.length > 2) console.log(`HINT: ${screws.length} kinds of screws. See whether one of them can do the work of another without making a joint weaker.`);
+}
+
+// Things that are neither from the store nor printed: stock to cut, parts from another shop, workshop tools.
+function outside(dir, tab, list, known) {
+  const out = []; const fix = 'Use a store part or print it (reference/hardware.md, "Do it with store parts"), unless the person asked for this.';
+  const id = (t) => [...String(t).matchAll(/\b([A-Z]{2}\d{3})\b/g)].some((m) => known(m[1]));
+  const fine = /filament|\b(?:PLA|PETG|ABS|ASA|TPU|PA|PC)\b|glue|epoxy|adhesive|\btape\b|velcro|dual lock|\bcells?\b|batter(?:y|ies)|grease|lubricant|\boil\b|\bwax\b|sandpaper|paint|marker/i;
+  const stock = /\b(?:alumini?um|steel|brass|copper|metal|wood(?:en)?|plywood|mdf|acrylic|plexiglas|perspex)\b|\b(?:flat bar|sheet stock|dowel rod)\b/i;
+  for (const b of list(tab.buy)) {
+    const text = `${b.name ?? ''} ${b.note ?? ''}`;
+    if (id(text)) continue;
+    if (b.pieces || b.kerf || b.size) out.push(`"buy", "${b.name}": this is stock to cut. ${fix}`);
+    else if (stock.test(b.name ?? '') && !/filament/i.test(b.name) || !fine.test(b.name ?? '')) out.push(`"buy", "${b.name}": it has no store ID. ${fix}`);
+  }
+  for (const t of list(tab.tools)) { const name = typeof t === 'string' ? t : t?.name ?? ''; if (/\b(?:hack|jig|band|table|coping)?saws?\b|\bvi[sc]e\b|\bdrill\b|\blathe\b|\bmill(?:ing)?\b|\brouter\b|\btorch\b|\bwelder\b|laser cutter|tin snips/i.test(name)) out.push(`"tools", "${name}": a build here needs no workshop. Change the part that needs it.`); }
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.part.txt') && !n.startsWith('plug_'))) {
+    const t = readFileSync(join(dir, f), 'utf8'); const title = /^\s*part "([^"]*)"/m.exec(t)?.[1] ?? f; const label = `${title} ${/^\s*designation "([^"]*)"/m.exec(t)?.[1] ?? ''}`; const how = /^\s*made by (\w+)/m.exec(t)?.[1];
+    if (/^\s*bought\b/m.test(t)) { if (!id(label) && !/Bambu Lab|\bbox\b|comes with/i.test(label) && !fine.test(label) && !/Written by the script of the skill maker-hardware-mounts/.test(t)) out.push(`${f}, "${title}": a bought part without a store ID. ${fix}`); }
+    else if (how && how !== 'print') out.push(`${f}, "${title}": made by ${how}, not printed. ${fix}`);
+  }
+  return out;
+}
+
+// The Build it tab: what a person following it would stumble over.
+function steps() {
+  const dir = args[0] && resolve(args[0]);
+  const file = dir && join(dir, 'build_it.tab.txt');
+  if (!file || !existsSync(file)) stop('Name the project folder that holds build_it.tab.txt, for example: steps project');
+  let tab;
+  try { tab = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { stop(`build_it.tab.txt can't be read: ${e.message}`); }
+  const list = (x) => (x === undefined ? [] : Array.isArray(x) ? x : [x]);
+  const files = {};                                                          // body -> part file, to know cables and jumpers
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.asm.txt'))) for (const m of readFileSync(join(dir, f), 'utf8').matchAll(/^\s*use (\w+) = part\("([\w.-]+)"/gm)) files[m[1]] = m[2];
+  const small = (b) => { const f = files[b] ?? ''; const at = join(dir, `${f}.txt`); return /^ic006\./.test(f) || (existsSync(at) && /^\/\/ Written by the script of the skill maker-hardware-mounts/m.test(readFileSync(at, 'utf8'))); };
+  const way = (d) => { if (typeof d === 'string') return d.length === 1 ? `+${d}` : d; if (!Array.isArray(d)) return '+z'; const v = d.map((x) => parseFloat(x) || 0); const i = v.map(Math.abs).indexOf(Math.max(...v.map(Math.abs))); return `${v[i] < 0 ? '-' : '+'}${'xyz'[i]}`; };
+  const flip = (d) => (d[0] === '+' ? '-' : '+') + d[1];
+  const joined = new Map(); const set = (b) => { if (!joined.has(b)) joined.set(b, { up: undefined, told: false }); return joined.get(b); };
+  const out = []; const S = list(tab.steps);
+  S.forEach((s, i) => {
+    const where = `Step ${i + 1} of "steps", "${s.title}"`;
+    for (const m of list(s.moves)) {
+      if (!m?.on) continue;
+      const g = set(m.on);
+      if (m.up || m.wall) g.up = m.up ? way(m.up) : 'wall';
+      const add = list(m.add);
+      if (!add.length) continue;
+      const from = way(m.from);
+      if (!add.every(small) && g.up !== 'wall' && !g.told) {
+        if (!g.up && from !== '+z') { out.push(`${where}: "${m.on}" stands on the table the way it stands in the finished design, and "${add[0]}" comes in from ${from}. Lay it down first: put {"on": "${m.on}", "up": "${from}"} before this move.`); g.told = true; }
+        else if (from === flip(g.up ?? '+z')) { out.push(`${where}: "${add[0]}" comes in from below. Turn the work over first: {"on": "${m.on}", "up": "${from}"}, and say so in the note.`); g.told = true; }
+      }
+      for (const b of add) { const own = joined.get(b); joined.set(b, g); if (own) for (const [k, v] of joined) if (v === own) joined.set(k, g); }
+    }
+  });
+  const known = (id) => store[id] || index.ids[id];
+  for (const [kind, L] of [['steps', S], ['before', list(tab.before)], ['making', list(tab.making).flatMap((x) => list(x.steps))]]) {
+    L.forEach((s, i) => {
+      const where = `Step ${i + 1} of "${kind}", "${s.title}"`; const text = `${s.title ?? ''}\n${s.note ?? ''}`;
+      const pk = /[^.\n]*\b(?:(?:one|a|per|each|\d+) packs?\b|packs? (?:has|have|holds?|of)\b)[^.\n]*/i.exec(text);
+      if (pk) out.push(`${where}: "${pk[0].trim()}" is about buying. Leave pack sizes out of the steps and give them in your reply.`);
+      for (const m of text.matchAll(/\b([A-Z]{2}\d{3})\b(\s*\([^)]*\))?/g)) {
+        if (!known(m[1])) continue;
+        const before = text.slice(0, m.index).split(/[.;:\n]|, /).pop().split('×').pop();
+        const word = /[A-Za-z]{3,}/;
+        if (!word.test(before) && !word.test((m[2] ?? '').replace(/\b(?:BHCS|SHCS|FHCS|SHSS)\b/g, ''))) out.push(`${where}: ${m[1]} has no name that a person understands. Write "${nice(m[1])} (${m[1]})".`);
+      }
+    });
+  }
+  out.unshift(...outside(dir, tab, list, known));
+  console.log(out.length ? `${out.length} to fix in Build it:\n${out.map((l) => `- ${l}`).join('\n')}` : 'Build it: everything comes from the store or the printer, no part stands on end, every ID has a name, and no step talks about packs.');
 }
 
 const round = (v, k = 3) => Number(v.toFixed(k));
@@ -289,5 +395,5 @@ function pulley() {
   console.log(smooth ? 'It suits the back of the belt, or the toothed side where nothing has to be in step.' : 'The room around the teeth has not been tried with a real belt yet: tell the person, and suggest printing one pulley first.');
 }
 
-({ find, info, add, packs, belt, pulley, cable: cablePart, wires: () => { if (cable(args[0])) return; const w = String(args[0] ?? '').toUpperCase(); const kit = kitParts(w);
+({ find, info, add, steps, packs, belt, pulley, cable: cablePart, wires: () => { if (cable(args[0])) return; const w = String(args[0] ?? '').toUpperCase(); const kit = kitParts(w);
   if (kit.length > 1) wires(w, { buy: [...kit, w].map((id) => ({ id })) }); else { const c = codeOf(args[0]); wires(c, bundle(c).facts); } } }[cmd] ?? (() => { console.log(HELP); process.exit(cmd ? 1 : 0); }))();

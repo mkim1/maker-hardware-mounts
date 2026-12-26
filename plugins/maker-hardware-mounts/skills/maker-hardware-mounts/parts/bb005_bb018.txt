@@ -4,7 +4,7 @@
  "name": "0.5x7 compression spring",
  "category": "Springs",
  "about": "Seat 7.5 mm wide x 4 mm deep. Covers BB005 and BB018.",
- "files": {"cut": {"part": "bb005_bb018_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "bb005_bb018_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "BB005", "name": "0.5x7x12 compression spring", "part": "bb005", "pack": 10, "page": "https://us.store.bambulab.com/products/compression-spring"}, {"id": "BB018", "name": "0.5x7x150 compression spring", "part": "bb018", "pack": 5, "page": "https://us.store.bambulab.com/products/compression-spring"}],
  "outline_mm": {"x": [-3.5, 3.5], "y": [-3.5, 3.5], "z": [-4.0, 6.0]}
 }

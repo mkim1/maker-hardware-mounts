@@ -25,9 +25,9 @@ part "MH001-A hole cutter" {
   body_8 = extrude(outline_7, 12.7 mm)
   sketch outline_9 on xy(-20.6 mm) { shape = rect(18 mm + fit, 17.5 mm + fit, center: [0, -18.25 mm]) }
   body_10 = extrude(outline_9, 12.7 mm)
-  sketch outline_11 on xy(-18.5 mm) { shape = circle(d: 2.57 mm, center: [-14 mm, 0]) }
+  sketch outline_11 on xy(-18.5 mm) { shape = circle(d: 2.8 mm, center: [-14 mm, 0]) }
   body_12 = extrude(outline_11, 11 mm)
-  sketch outline_13 on xy(-18.5 mm) { shape = circle(d: 2.57 mm, center: [14 mm, 0]) }
+  sketch outline_13 on xy(-18.5 mm) { shape = circle(d: 2.8 mm, center: [14 mm, 0]) }
   body_14 = extrude(outline_13, 11 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -21,7 +21,7 @@ part "KC026-KC027 mount" {
   made by print(walls: 4, infill: 20)
   param seat = 7.5 mm in 7.5..37.5 mm "Board height above the surface"
   param post_d = 6 mm in 5..8 mm "Post width"
-  param thread_d = 2.17 mm in 1.87..2.77 mm "Thread hole"
+  param thread_d = 2.4 mm in 2.1..3 mm "Thread hole"
   let screws = [[-11.5 mm, 0], [11.5 mm, 0]]
   sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
   posts = extrude(post_outline, seat + 1 mm)

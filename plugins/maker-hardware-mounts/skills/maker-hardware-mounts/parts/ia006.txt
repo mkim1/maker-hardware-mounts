@@ -11,6 +11,7 @@
  "board_thickness_mm": 1.6,
  "outline_mm": {"x": [-10.49, 10.49], "y": [-3.98, 3.99], "z": [3.54, 18.55]},
  "what_is_where_mm": ["socket (ivory): x -2..2, y -2.8..2.4, z 3.5..6.3", "board (black): x -10.5..10.5, y -4..4, z 6.5..8.1", "nickel: x -2.9..2.9, y -2.9..2.9, z 8.6..12.6", "black: x -1.7..1.7, y -2.9..-2.6, z 8.8..12.6", "black: x -1.7..1.7, y 2.6..2.9, z 8.8..12.6", "white: x -1.5..1.5, y -1.8..1.8, z 12.6..18.6", "black: x -2.9..2.9, y -2.9..2.9, z 12.6..13.6"],
+ "know_first": "Goes into the switch side of the Power Distribution Board IA005: SW0 for everything, or SW1 to SW4 for the CH of the same number. Never into CH1 to CH4. Pressed in is on. The cable IC004 for it is in the box.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [0.0, -2.76, 4.92], "faces": "-y"}],
  "one_piece": "It arrives assembled: the plunger is part of it. Show it as one piece and add it in one step."
 }
@@ -23,7 +24,7 @@ part "IA006 mount" {
   made by print(walls: 4, infill: 20)
   param seat = 6.5 mm in 6.5..36.5 mm "Board height above the surface"
   param post_d = 5 mm in 4..7 mm "Post width"
-  param thread_d = 1.8 mm in 1.5..2.4 mm "Thread hole"
+  param thread_d = 1.95 mm in 1.65..2.55 mm "Thread hole"
   let screws = [[-8 mm, 0], [8 mm, 0]]
   sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
   posts = extrude(post_outline, seat + 1 mm)

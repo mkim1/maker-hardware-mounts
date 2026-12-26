@@ -11,6 +11,7 @@
  "board_thickness_mm": 1.6,
  "outline_mm": {"x": [-19.3, 19.49], "y": [-8.98, 6.49], "z": [3.54, 22.9]},
  "what_is_where_mm": ["socket (ivory): x -13..-9, y -5..0.2, z 3.5..6.3", "green: x -5..5, y -6.1..4.9, z 4.4..14.2", "tin: x -3.3..3.3, y -7.1..-6.9, z 4.7..9.6", "tin: x 9.9..11.2, y -0.9..1.9, z 5.5..6.5", "tin: x 9.9..11.2, y -7.9..-5.1, z 5.5..6.5", "tin: x 9.9..11.2, y 2.6..5.4, z 5.5..6.5", "tin: x 9.9..11.2, y -4.4..-1.6, z 5.5..6.5", "board (black): x -19.3..19.5, y -9..6.5, z 6.5..8.1", "green: x -4.8..4.8, y -6.6..4.9, z 9.6..14.6", "nickel: x -5..5, y -6.1..4.9, z 14.2..15.5", "nickel: x -3..3, y -3.6..2.4, z 14.6..16.9", "black: x -3..2.8, y -3.5..2, z 16.9..22.9"],
+ "know_first": "Goes into the switch side of the Power Distribution Board IA005: SW1 to SW4 for the CH of the same number, or SW0 for all. Never into CH1 to CH4. Dims a light or slows a motor: clockwise is more. At most 0.4 A (in SW0: all channels together) and 6 V. It gets warm: leave air around it and keep plastic from touching its parts. The cable IC004 for it is in the box.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [-11.0, -4.96, 4.92], "faces": "-y"}],
  "one_piece": "It arrives assembled: the knob's shaft is part of it. Show it as one piece and add it in one step."
 }
@@ -23,7 +24,7 @@ part "IA007 mount" {
   made by print(walls: 4, infill: 20)
   param seat = 6.5 mm in 6.5..36.5 mm "Board height above the surface"
   param post_d = 5 mm in 4..7 mm "Post width"
-  param thread_d = 1.8 mm in 1.5..2.4 mm "Thread hole"
+  param thread_d = 1.95 mm in 1.65..2.55 mm "Thread hole"
   let screws = [[-17 mm, 0], [17 mm, 0]]
   sketch post_outline on xy(-1 mm) { posts = repeat(circle(d: post_d), at: screws) }
   posts = extrude(post_outline, seat + 1 mm)

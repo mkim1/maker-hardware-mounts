@@ -33,9 +33,9 @@ part "LA008 mount" {
   cut_12 = cut(outline_11, depth: 20 mm)
   sketch outline_14 on xy(16.6 mm) { shape = rect(10.3 mm + fit, 20 mm + fit) }
   cut_15 = cut(outline_14, depth: 9 mm)
-  sketch outline_16 on xy(8.2 mm) { shape = circle(d: 1.8 mm, center: [-10.15 mm, 0]) }
+  sketch outline_16 on xy(8.2 mm) { shape = circle(d: 1.95 mm, center: [-10.15 mm, 0]) }
   cut_17 = cut(outline_16, depth: 6.7 mm)
-  sketch outline_18 on xy(8.2 mm) { shape = circle(d: 1.8 mm, center: [10.15 mm, 0]) }
+  sketch outline_18 on xy(8.2 mm) { shape = circle(d: 1.95 mm, center: [10.15 mm, 0]) }
   cut_19 = cut(outline_18, depth: 6.7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

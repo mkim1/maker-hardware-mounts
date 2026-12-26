@@ -3,9 +3,10 @@
  "code": "DA001-DA015",
  "name": "D2 dowel pin",
  "category": "Pins, studs and plungers",
- "about": "`_cut` is a push fit at 2.05 mm, 10 mm deep. `_cut_loose` is a turning fit at 2.3 mm. Lengths sold: 6 to 50 mm. `_cut_ribs` holds a pin for good: the hole is 0.3 mm wider than the pin and three crush ribs squeeze it, which works across printers and filaments; press the pin in straight, for example in a vice.",
- "files": {"cut": {"part": "da001_da015_cut", "use": "hole for the part", "tested": false}, "cut_loose": {"part": "da001_da015_cut_loose", "use": "loose hole that lets it turn", "tested": false}, "cut_ribs": {"part": "da001_da015_cut_ribs", "use": "hole with three crush ribs that hold it for good", "tested": false}},
+ "about": "`_cut` is 2.3 mm wide and 10 mm deep: the best fit in the test print. `_cut_tight` is 2.05 mm, for a pin that is pressed in. Lengths sold: 6 to 50 mm. `_cut_ribs` holds a pin for good: the hole is 0.5 mm wider than the pin and three crush ribs squeeze it, which works across printers and filaments; press the pin in straight, for example in a vice.",
+ "files": {"cut": {"part": "da001_da015_cut", "use": "hole for the part", "tested": true}, "cut_tight": {"part": "da001_da015_cut_tight", "use": "tighter hole, for a pin that is pressed in", "tested": true}, "cut_ribs": {"part": "da001_da015_cut_ribs", "use": "hole with three crush ribs that hold it for good", "tested": false, "changed": true}},
  "buy": [{"id": "DA001", "name": "2x18 mm Stainless Steel Dowel Pin", "part": "da001", "pack": 20, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA002", "name": "2x25 mm Stainless Steel Dowel Pin", "part": "da002", "pack": 20, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA003", "name": "2x14 mm Stainless Steel Dowel Pin", "part": "da003", "pack": 20, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA004", "name": "2x13 dowel pin", "part": "da004", "pack": 20, "page": "https://us.store.bambulab.com/products/brass-dowel-pin"}, {"id": "DA005", "name": "2x22 dowel pin", "part": "da005", "pack": 20, "page": "https://us.store.bambulab.com/products/brass-dowel-pin"}, {"id": "DA006", "name": "2x33 dowel pin", "part": "da006", "pack": 10, "page": "https://us.store.bambulab.com/products/brass-dowel-pin"}, {"id": "DA007", "name": "2x6 mm Stainless Steel Dowel Pin", "part": "da007", "pack": 20, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA008", "name": "2x8 mm Stainless Steel Dowel Pin", "part": "da008", "pack": 20, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA009", "name": "2x12 mm Stainless Steel Dowel Pin", "part": "da009", "pack": 20, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA010", "name": "2x16 mm Stainless Steel Dowel Pin", "part": "da010", "pack": 20, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA011", "name": "2x20 mm Stainless Steel Dowel Pin", "part": "da011", "pack": 20, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA013", "name": "2x30 mm Stainless Steel Dowel Pin", "part": "da013", "pack": 10, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA014", "name": "2x40 mm Stainless Steel Dowel Pin", "part": "da014", "pack": 10, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}, {"id": "DA015", "name": "2x50 mm Stainless Steel Dowel Pin", "part": "da015", "pack": 5, "page": "https://us.store.bambulab.com/products/d2-stainless-steel-dowel-pin"}],
+ "needs_retest": ["ribbed"],
  "outline_mm": {"x": [-1.0, 1.0], "y": [-1.0, 1.0], "z": [-10.0, 10.0]}
 }
 === da001_da015_cut.part.txt ===
@@ -15,18 +16,18 @@ partdown 3
 part "DA001-DA015 hole cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2.05 mm + fit) }
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2.3 mm + fit) }
   body_2 = extrude(outline_1, 10.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
-=== da001_da015_cut_loose.part.txt ===
+=== da001_da015_cut_tight.part.txt ===
 partdown 3
-// DA001-DA015 D2 dowel pin: loose.
+// DA001-DA015 D2 dowel pin: tight.
 // Use it with cut(import: ...). Z = 0 is the surface that it goes into.
-part "DA001-DA015 loose cutter" {
+part "DA001-DA015 tight cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2.3 mm + fit) }
+  sketch outline_1 on xy(-10 mm) { shape = circle(d: 2.05 mm + fit) }
   body_2 = extrude(outline_1, 10.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
@@ -37,11 +38,11 @@ partdown 3
 part "DA001-DA015 crush ribs cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = circle(d: 2.3 mm + fit) }
+  sketch outline_1 on xy(-1 mm) { shape = circle(d: 2.5 mm + fit) }
   body_2 = extrude(outline_1, 1.5 mm)
-  sketch outline_3 on xy(-2.51 mm) { shape = offset(polygon([[1.12 mm, -0.3 mm], [1.16 mm, 0], [1.12 mm, 0.3 mm], [1.005 mm, 0.58 mm], [0.82 mm, 0.82 mm], [0.58 mm, 1.005 mm], [0.3 mm, 1.12 mm], [0.238 mm, 1.129 mm], [0.15 mm, 1.04 mm], [0, 1 mm], [-0.15 mm, 1.04 mm], [-0.238 mm, 1.129 mm], [-0.3 mm, 1.12 mm], [-0.58 mm, 1.005 mm], [-0.82 mm, 0.82 mm], [-1.005 mm, 0.58 mm], [-1.12 mm, 0.3 mm], [-1.16 mm, 0], [-1.12 mm, -0.3 mm], [-1.097 mm, -0.358 mm], [-0.976 mm, -0.39 mm], [-0.866 mm, -0.5 mm], [-0.826 mm, -0.65 mm], [-0.858 mm, -0.771 mm], [-0.82 mm, -0.82 mm], [-0.58 mm, -1.005 mm], [-0.3 mm, -1.12 mm], [0, -1.16 mm], [0.3 mm, -1.12 mm], [0.58 mm, -1.005 mm], [0.82 mm, -0.82 mm], [0.858 mm, -0.771 mm], [0.826 mm, -0.65 mm], [0.866 mm, -0.5 mm], [0.976 mm, -0.39 mm], [1.097 mm, -0.358 mm]]), fit / 2) }
+  sketch outline_3 on xy(-2.51 mm) { shape = offset(polygon([[1.218 mm, -0.326 mm], [1.261 mm, 0], [1.218 mm, 0.326 mm], [1.092 mm, 0.63 mm], [0.892 mm, 0.892 mm], [0.63 mm, 1.092 mm], [0.326 mm, 1.218 mm], [0.239 mm, 1.229 mm], [0.15 mm, 1.14 mm], [0, 1.1 mm], [-0.15 mm, 1.14 mm], [-0.239 mm, 1.229 mm], [-0.326 mm, 1.218 mm], [-0.63 mm, 1.092 mm], [-0.892 mm, 0.892 mm], [-1.092 mm, 0.63 mm], [-1.218 mm, 0.326 mm], [-1.261 mm, 0], [-1.218 mm, -0.326 mm], [-1.184 mm, -0.408 mm], [-1.062 mm, -0.44 mm], [-0.953 mm, -0.55 mm], [-0.912 mm, -0.7 mm], [-0.945 mm, -0.822 mm], [-0.892 mm, -0.892 mm], [-0.63 mm, -1.092 mm], [-0.326 mm, -1.218 mm], [0, -1.261 mm], [0.326 mm, -1.218 mm], [0.63 mm, -1.092 mm], [0.892 mm, -0.892 mm], [0.945 mm, -0.822 mm], [0.912 mm, -0.7 mm], [0.953 mm, -0.55 mm], [1.062 mm, -0.44 mm], [1.184 mm, -0.408 mm]]), fit / 2) }
   body_4 = extrude(outline_3, 1.52 mm)
-  sketch outline_5 on xy(-10 mm) { shape = offset(polygon([[1.12 mm, -0.3 mm], [1.16 mm, 0], [1.12 mm, 0.3 mm], [1.005 mm, 0.58 mm], [0.82 mm, 0.82 mm], [0.58 mm, 1.005 mm], [0.3 mm, 1.12 mm], [0.279 mm, 1.123 mm], [0.26 mm, 1.05 mm], [0.15 mm, 0.94 mm], [0, 0.9 mm], [-0.15 mm, 0.94 mm], [-0.26 mm, 1.05 mm], [-0.279 mm, 1.123 mm], [-0.3 mm, 1.12 mm], [-0.58 mm, 1.005 mm], [-0.82 mm, 0.82 mm], [-1.005 mm, 0.58 mm], [-1.12 mm, 0.3 mm], [-1.16 mm, 0], [-1.12 mm, -0.3 mm], [-1.112 mm, -0.32 mm], [-1.039 mm, -0.3 mm], [-0.889 mm, -0.34 mm], [-0.779 mm, -0.45 mm], [-0.739 mm, -0.6 mm], [-0.779 mm, -0.75 mm], [-0.833 mm, -0.804 mm], [-0.82 mm, -0.82 mm], [-0.58 mm, -1.005 mm], [-0.3 mm, -1.12 mm], [0, -1.16 mm], [0.3 mm, -1.12 mm], [0.58 mm, -1.005 mm], [0.82 mm, -0.82 mm], [0.833 mm, -0.804 mm], [0.779 mm, -0.75 mm], [0.739 mm, -0.6 mm], [0.779 mm, -0.45 mm], [0.889 mm, -0.34 mm], [1.039 mm, -0.3 mm], [1.112 mm, -0.32 mm]]), fit / 2) }
+  sketch outline_5 on xy(-10 mm) { shape = offset(polygon([[1.218 mm, -0.326 mm], [1.261 mm, 0], [1.218 mm, 0.326 mm], [1.092 mm, 0.63 mm], [0.892 mm, 0.892 mm], [0.63 mm, 1.092 mm], [0.326 mm, 1.218 mm], [0.28 mm, 1.224 mm], [0.26 mm, 1.15 mm], [0.15 mm, 1.04 mm], [0, 1 mm], [-0.15 mm, 1.04 mm], [-0.26 mm, 1.15 mm], [-0.28 mm, 1.224 mm], [-0.326 mm, 1.218 mm], [-0.63 mm, 1.092 mm], [-0.892 mm, 0.892 mm], [-1.092 mm, 0.63 mm], [-1.218 mm, 0.326 mm], [-1.261 mm, 0], [-1.218 mm, -0.326 mm], [-1.2 mm, -0.37 mm], [-1.126 mm, -0.35 mm], [-0.976 mm, -0.39 mm], [-0.866 mm, -0.5 mm], [-0.826 mm, -0.65 mm], [-0.866 mm, -0.8 mm], [-0.92 mm, -0.854 mm], [-0.892 mm, -0.892 mm], [-0.63 mm, -1.092 mm], [-0.326 mm, -1.218 mm], [0, -1.261 mm], [0.326 mm, -1.218 mm], [0.63 mm, -1.092 mm], [0.892 mm, -0.892 mm], [0.92 mm, -0.854 mm], [0.866 mm, -0.8 mm], [0.826 mm, -0.65 mm], [0.866 mm, -0.5 mm], [0.976 mm, -0.39 mm], [1.126 mm, -0.35 mm], [1.2 mm, -0.37 mm]]), fit / 2) }
   body_6 = extrude(outline_5, 7.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

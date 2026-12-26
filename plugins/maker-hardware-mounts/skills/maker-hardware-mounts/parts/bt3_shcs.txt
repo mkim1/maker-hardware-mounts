@@ -3,8 +3,8 @@
  "code": "BT3-SHCS",
  "name": "BT3 SHCS",
  "category": "Screws",
- "about": "`_cut` is a pass-through with the head flush: 5.7 mm pocket 2.1 mm deep, 3.5 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. `_cut_thread` is the 2.57 mm hole the threads cut into, in the part behind. `_cut_onepart` is a flush head pocket on that thread hole, for a screw that stays in one part. Set `reach` for the depth. Lengths sold: 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30 mm.",
- "files": {"cut": {"part": "bt3_shcs_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_inset": {"part": "bt3_shcs_cut_inset", "use": "the same, head 1 mm below the surface", "tested": false}, "cut_surface": {"part": "bt3_shcs_cut_surface", "use": "the same, head on top: clearance hole only", "tested": false}, "cut_thread": {"part": "bt3_shcs_cut_thread", "use": "thread hole in the part behind", "tested": false}, "cut_onepart": {"part": "bt3_shcs_cut_onepart", "use": "one part that holds both: head pocket on a thread hole", "tested": false}},
+ "about": "`_cut` is a pass-through with the head flush: 5.7 mm pocket 2.1 mm deep, 3.5 mm clearance hole. `_cut_inset` sinks the head 1 mm further. `_cut_surface` is the clearance hole alone, for a head that sits on top. `_cut_thread` is the 2.8 mm hole the threads cut into, in the part behind. `_cut_onepart` is a flush head pocket on that thread hole, for a screw that stays in one part. Set `reach` for the depth. Lengths sold: 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30 mm.",
+ "files": {"cut": {"part": "bt3_shcs_cut", "use": "hole in the part that the screw passes through, head flush", "tested": true}, "cut_inset": {"part": "bt3_shcs_cut_inset", "use": "the same, head 1 mm below the surface", "tested": true}, "cut_surface": {"part": "bt3_shcs_cut_surface", "use": "the same, head on top: clearance hole only", "tested": true}, "cut_thread": {"part": "bt3_shcs_cut_thread", "use": "thread hole in the part behind", "tested": true}, "cut_onepart": {"part": "bt3_shcs_cut_onepart", "use": "one part that holds both: head pocket on a thread hole", "tested": true}},
  "buy": [{"id": "AA199", "name": "BT3x5 SHCS Self Tapping Screw", "size": "BT3x5", "part": "aa199", "pack": 20, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA107", "name": "BT3x6 SHCS Self Tapping Screw", "size": "BT3x6", "part": "aa107", "pack": 20, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA108", "name": "BT3x8 SHCS Self Tapping Screw", "size": "BT3x8", "part": "aa108", "pack": 20, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA200", "name": "BT3x10 SHCS Self Tapping Screw", "size": "BT3x10", "part": "aa200", "pack": 20, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA109", "name": "BT3x12 SHCS Self Tapping Screw", "size": "BT3x12", "part": "aa109", "pack": 20, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA201", "name": "BT3x14 SHCS Self Tapping Screw", "size": "BT3x14", "part": "aa201", "pack": 20, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA110", "name": "BT3x16 SHCS Self Tapping Screw", "size": "BT3x16", "part": "aa110", "pack": 10, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA202", "name": "BT3x18 SHCS Self Tapping Screw", "size": "BT3x18", "part": "aa202", "pack": 10, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA111", "name": "BT3x20 SHCS Self Tapping Screw", "size": "BT3x20", "part": "aa111", "pack": 10, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA112", "name": "BT3x25 SHCS Self Tapping Screw", "size": "BT3x25", "part": "aa112", "pack": 5, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}, {"id": "AA113", "name": "BT3x30 SHCS Self Tapping Screw", "size": "BT3x30", "part": "aa113", "pack": 5, "page": "https://us.store.bambulab.com/products/bt3-socket-head-cap-self-tapping-screws-shcs-new"}]
 }
 === bt3_shcs_cut.part.txt ===
@@ -55,7 +55,7 @@ part "BT3-SHCS thread hole cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
   param reach = 20 mm in 1..200 mm "How far the hole goes down"
-  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 2.57 mm + fit) }
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 2.8 mm + fit) }
   body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
@@ -69,7 +69,7 @@ part "BT3-SHCS one part cutter" {
   param reach = 20 mm in 1..200 mm "How far the hole goes down"
   sketch outline_1 on xy(-2.1 mm) { shape = circle(d: 5.7 mm + fit) }
   body_2 = extrude(outline_1, 2.6 mm)
-  sketch outline_3 on xy { shape = circle(d: 2.57 mm + fit) }
+  sketch outline_3 on xy { shape = circle(d: 2.8 mm + fit) }
   body_4 = extrude(outline_3, reach, down: true)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -4,7 +4,7 @@
  "name": "M3 washer",
  "category": "Nuts, inserts and washers",
  "about": "Recess 6.3 mm x 0.5 mm deep, 3.5 mm hole.",
- "files": {"cut": {"part": "ac004_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ac004_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "AC004", "name": "M3 washer", "part": "ac004", "pack": 100, "page": "https://us.store.bambulab.com/products/m2-m3-carbon-steel-flat-washer"}],
  "outline_mm": {"x": [-2.95, 2.95], "y": [-2.95, 2.95], "z": [-0.5, 0.0]}
 }
