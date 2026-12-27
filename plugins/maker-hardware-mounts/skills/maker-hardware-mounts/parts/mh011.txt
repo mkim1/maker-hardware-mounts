@@ -6,7 +6,8 @@
  "about": "The movement stands on the back of the dial; its shaft goes through an 8 mm hole, and a washer and a hex nut (10.2 mm across) from the front hold it. The threaded part is 4.7 mm long, so keep the dial 2 mm thick there; the hole widens to 16 mm behind that for the nut. Leave out the rubber washer (28 x 1.4 mm) or make the dial 1.2 mm. It needs 56 x 56.4 mm and 17.5 mm of depth behind the dial, and an open back: the knob that sets the time and the AA cell are there. From the middle of the shaft, the second hand reaches 47 mm, the minute hand 47 mm and the hour hand 36 mm, so nothing may stand higher than 3 mm on the dial inside that circle. Order on the shaft: hour, minute, second. The kit also has 20 M3x12 screws with nuts, for the case.",
  "files": {"cut": {"part": "mh011_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "MH011", "name": "Quartz Clock Movement", "part": "mh011", "pack": 1, "page": "https://us.store.bambulab.com/products/clock-components-kit-011"}],
- "outline_mm": {"x": [-28.0, 28.0], "y": [-28.0, 28.0], "z": [-11.8, 17.4]}
+ "outline_mm": {"x": [-28.0, 28.0], "y": [-28.0, 28.0], "z": [-11.8, 17.4]},
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
 }
 === mh011_cut.part.txt ===
 partdown 3

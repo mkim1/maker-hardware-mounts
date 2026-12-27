@@ -6,7 +6,8 @@
  "about": "Four posts, 8 mm high, with cups for the screw heads under its corners; a cover from above holds it down. The coil unit is 75 x 75 x 23 mm, and iron plates stick out 9 mm on each side: they get warm, so plastic may not touch them. Leave 95 x 95 mm inside the case, holes for air below and at the sides, and a flat cover on top, at most 2 mm thick. Runs on the 12 V 2 A adapter from the box; it has the touch board ZC008-C and the power socket ZC008-D on wires of about 100 and 110 mm. The floating part ZC008-B hangs best with its underside 14.6 mm above the unit. It carries about 80 g, at most 200 g. Keep magnets, iron screws and other metal 20 cm away while it floats; screws near it have to be stainless 316 or nylon.",
  "files": {"mount": {"part": "zc008_a_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
  "buy": [{"id": "ZC008", "name": "Magnetic Levitation DIY Kit", "part": "zc008_a", "page": "https://us.store.bambulab.com/products/magnetic-levitation-diy-kit"}],
- "outline_mm": {"x": [-46.4, 46.4], "y": [-46.4, 46.4], "z": [5.0, 25.0]}
+ "outline_mm": {"x": [-46.4, 46.4], "y": [-46.4, 46.4], "z": [5.0, 25.0]},
+ "power": "Needs 12 V, draws up to 2 A. TAKES A POWER CORD OF ITS OWN. Only with its own 12 V adapter. Give anything else in the design a cell of its own, such as KC007."
 }
 === zc008_a_mount.part.txt ===
 partdown 3

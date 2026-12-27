@@ -10,7 +10,8 @@
  "board_height_mm": 7.0,
  "board_thickness_mm": 18.8,
  "outline_mm": {"x": [-37.8, 31.6], "y": [-11.2, 11.2], "z": [7.0, 34.3]},
- "what_is_where_mm": ["yellow: x -32.8..15.6, y -11.2..11.2, z 7..25.8", "nickel: x 15.6..31.6, y -10.2..10.2, z 8..23.1", "nickel: x 23.1..27.6, y -6.6..-3.7, z 23.1..23.6", "nickel: x 23.1..27.6, y 3.7..6.6, z 23.6..24.1", "nickel: x 23.1..27.6, y -6.6..-3.7, z 23.6..24.1"]
+ "what_is_where_mm": ["yellow: x -32.8..15.6, y -11.2..11.2, z 7..25.8", "nickel: x 15.6..31.6, y -10.2..10.2, z 8..23.1", "nickel: x 23.1..27.6, y -6.6..-3.7, z 23.1..23.6", "nickel: x 23.1..27.6, y 3.7..6.6, z 23.6..24.1", "nickel: x 23.1..27.6, y -6.6..-3.7, z 23.6..24.1"],
+ "power": "Needs 4 to 5 V (rated 5 V), draws up to 55 mA without load, more under load (not listed). TAKES A POWER CORD OF ITS OWN. Its USB plug is soldered on. If anything else in the design needs power, take an N20 motor on the Power Distribution Board IA005 instead: LA002 with a 2:1 belt or gears turns about as fast and pulls harder, LA008 turns slowly by itself."
 }
 === la001_mount.part.txt ===
 partdown 3

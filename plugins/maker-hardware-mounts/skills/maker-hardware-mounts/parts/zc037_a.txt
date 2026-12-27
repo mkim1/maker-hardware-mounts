@@ -6,7 +6,8 @@
  "about": "Pocket in the back of the dial. Z = 0 is the back: the movement goes in with its hands side first, 3 mm deep, and 0.8 mm of dial stays in front of it, with a 2.2 mm hole for the hands. Make the plate 3.8 mm thick in all. The movement is 13.7 x 18.2 x 3.2 mm. The slot is for the stem, 1 mm thick, which leaves toward +X; cut it to length for your case and put a crown on it. Two small dots of glue or a back plate hold the movement. The hands are pressed on from the front, hour hand first: 8.5 mm (1.30 mm hole) and 11.5 mm (1.00 mm hole). Leave 3 mm between the dial and the crystal. Print the dial with its front face down, with 0.08 mm layers.",
  "files": {"cut": {"part": "zc037_a_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "ZC037", "name": "40.5mm Diameter Watch Movement Kit", "part": "zc037_a", "page": "https://us.store.bambulab.com/products/watch-movement-kit"}],
- "outline_mm": {"x": [-6.26, 24.8], "y": [-9.11, 9.12], "z": [-5.35, 0.15]}
+ "outline_mm": {"x": [-6.26, 24.8], "y": [-9.11, 9.12], "z": [-5.35, 0.15]},
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
 }
 === zc037_a_cut.part.txt ===
 partdown 3

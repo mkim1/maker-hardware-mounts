@@ -4,9 +4,8 @@
  "name": "0.5x5 extension spring",
  "category": "Springs",
  "about": "Anchor post for one end. The loop goes around the thin neck. Then a BT2x6 button-head screw with an M2 washer (AC002) closes the top: without them the loop slips off, and the head alone is narrower than the loop (4 mm inside). Use one post at each end.",
- "files": {"mount": {"part": "ba005_ba008_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
+ "files": {"mount": {"part": "ba005_ba008_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "BA005", "name": "0.5x5x10 extension spring", "part": "ba005", "pack": 10, "page": "https://us.store.bambulab.com/products/extension-springs"}, {"id": "BA006", "name": "0.5x5x20 extension spring", "part": "ba006", "pack": 5, "page": "https://us.store.bambulab.com/products/extension-springs"}, {"id": "BA007", "name": "0.5x5x30 extension spring", "part": "ba007", "pack": 5, "page": "https://us.store.bambulab.com/products/extension-springs"}, {"id": "BA008", "name": "0.5x5x40 extension spring", "part": "ba008", "pack": 5, "page": "https://us.store.bambulab.com/products/extension-springs"}],
- "needs_retest": ["main"],
  "screws": {"size": "BT2x6", "count": 1, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "know_first": "Never leave the top of the post open: the loop slips off easily. The screw goes in last, on top of the loop, with an M2 washer AC002 under its head (put it on the list)."
 }

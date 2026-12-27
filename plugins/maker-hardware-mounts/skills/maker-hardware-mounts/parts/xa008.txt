@@ -11,6 +11,7 @@
  "board_thickness_mm": 1.7,
  "outline_mm": {"x": [-14.47, 14.5], "y": [-6.5, 6.5], "z": [2.95, 17.65]},
  "what_is_where_mm": ["socket (ivory): x -2.2..2.1, y -4.4..0, z 3..5.9", "tin: x -7..7, y -3..3, z 4.3..7.8", "gold: x -14.5..14.5, y -2.9..3, z 6..7.7", "board (black): x -11.1..10.8, y -6.5..6.5, z 6..7.7", "black: x -6..6, y -6..6, z 7.8..17.6", "nickel: x -4.7..4.7, y -4.7..4.7, z 8.7..10.6"],
+ "power": "Bambu also shows it in an SW socket of the Power Distribution Board IA005, for something that runs only while the button is held. Its current limit is not listed: small loads only.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [-0.0, -4.4, 4.43], "faces": "-y"}],
  "one_piece": "It arrives assembled: the button is part of it. Show it as one piece and add it in one step."
 }

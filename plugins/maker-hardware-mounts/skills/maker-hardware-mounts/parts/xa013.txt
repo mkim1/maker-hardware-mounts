@@ -3,11 +3,13 @@
  "code": "XA013",
  "name": "SH1.0 to SH1.0 Adapter Board",
  "category": "Boards and modules",
- "about": "Drop-in pocket, 0.15 mm clearance each side. Glue or tape it in.",
- "files": {"mount": {"part": "xa013_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Slide-in holder: lips hold the board down, no glue or screws. It goes in from the +X end, over a small step, and drops down behind it. Both ends are low, so the plugs go in freely. Leave 13 mm free in front of the open end, so the board can slide in.",
+ "files": {"mount": {"part": "xa013_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
  "buy": [{"id": "XA013", "name": "SH1.0 to SH1.0 Adapter Board", "part": "xa013", "pack": 2, "page": "https://us.store.bambulab.com/products/sh1-0-to-sh1-0-connector-adapter-board"}],
+ "needs_retest": ["main"],
  "outline_mm": {"x": [-6.34, 6.34], "y": [-2.61, 2.61], "z": [1.6, 5.65]},
  "what_is_where_mm": ["board (black): x -6.3..6.3, y -2.6..2.6, z 1.6..3.2", "socket (ivory): x -5.7..-1.4, y -1.8..1.7, z 3.2..5.6", "socket (ivory): x 1.4..5.7, y -1.8..1.7, z 3.2..5.6"],
+ "power": "For 3 to 6 V, carries up to 1 A.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [-5.7, -0.01, 4.43], "faces": "-x"}, {"frame": "socket_2", "kind": "SH1.0, 2 pins", "at": [5.69, -0.01, 4.43], "faces": "+x"}]
 }
 === xa013_mount.part.txt ===
@@ -18,10 +20,20 @@ part "XA013 mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = polygon([[-8.009 mm, -3.831 mm], [-7.564 mm, -4.276 mm], [-6.147 mm, -4.86 mm], [6.301 mm, -4.837 mm], [7.959 mm, -3.949 mm], [8.259 mm, -3.501 mm], [8.597 mm, -2.379 mm], [8.573 mm, 2.57 mm], [7.686 mm, 4.223 mm], [7.238 mm, 4.523 mm], [6.121 mm, 4.86 mm], [-6.301 mm, 4.837 mm], [-7.959 mm, 3.949 mm], [-8.259 mm, 3.501 mm], [-8.597 mm, 2.389 mm], [-8.597 mm, -2.416 mm]]) }
-  body_2 = extrude(outline_1, 4.2 mm)
-  sketch outline_3 on xy(3.7 mm) { shape = offset(polygon([[-6.597 mm, -2.416 mm], [-6.151 mm, -2.86 mm], [6.297 mm, -2.837 mm], [6.597 mm, -2.388 mm], [6.573 mm, 2.561 mm], [6.125 mm, 2.86 mm], [-6.297 mm, 2.837 mm], [-6.597 mm, 2.389 mm]]), fit / 2) }
-  cut_4 = cut(outline_3, depth: 2.1 mm)
+  sketch outline_1 on xy(-1 mm) { shape = rect(16.286 mm, 9.213 mm, center: [0.05 mm, 0]) }
+  body_2 = extrude(outline_1, 4.1 mm)
+  sketch outline_3 on xy { shape = rect(8 mm, 9.213 mm) }
+  body_4 = extrude(outline_3, 4.9 mm)
+  frame place_7 = place(origin: [8.993 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_5 on place_7 { shape = offset(polygon([[-2.806 mm, 1.6 mm], [2.806 mm, 1.6 mm], [2.806 mm, 3.4 mm], [2.05 mm, 4.156 mm], [2.05 mm, 5.4 mm], [-2.05 mm, 5.4 mm], [-2.05 mm, 4.156 mm], [-2.806 mm, 3.4 mm]]), fit / 2) }
+  cut_6 = cut(outline_5, depth: 15.486 mm)
+  sketch outline_8 on xy(5.4 mm) { shape = rect(2.493 mm + fit, 5.613 mm + fit, center: [-5.246 mm, 0]) }
+  cut_9 = cut(outline_8, depth: 3.4 mm)
+  sketch outline_10 on xy(5.4 mm) { shape = rect(4.993 mm + fit, 5.613 mm + fit, center: [6.496 mm, 0]) }
+  cut_11 = cut(outline_10, depth: 3.4 mm)
+  frame place_14 = place(origin: [6.493 mm, 3.806 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_12 on place_14 { shape = polygon([[0, 1.1 mm], [1.7 mm, 1.1 mm], [1.7 mm, 1.6 mm], [0.5 mm, 1.95 mm], [0, 1.95 mm]]) }
+  body_13 = extrude(outline_12, 7.613 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === xa013.part.txt ===

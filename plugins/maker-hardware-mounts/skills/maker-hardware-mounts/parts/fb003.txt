@@ -4,7 +4,7 @@
  "name": "4x5 spring plunger",
  "category": "Pins, studs and plungers",
  "about": "Hole 4.3 mm x 5 mm deep with three crush ribs that grip the plunger. Press it in straight, ball outward; the ball stands 1.1 mm proud.",
- "files": {"cut": {"part": "fb003_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "fb003_cut", "use": "hole for the part", "tested": false, "expected": true}},
  "buy": [{"id": "FB003", "name": "4x5 spring plunger", "part": "fb003", "pack": 10, "page": "https://us.store.bambulab.com/products/smooth-ball-spring-plunger"}],
  "outline_mm": {"x": [-2.0, 2.0], "y": [-2.0, 2.0], "z": [-5.0, 1.1]}
 }

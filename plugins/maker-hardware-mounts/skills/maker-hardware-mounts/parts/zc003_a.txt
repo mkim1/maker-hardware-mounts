@@ -3,11 +3,12 @@
  "code": "ZC003-A",
  "name": "Charger and Motor Board",
  "category": "Batteries and power",
- "about": "Drop-in pocket, 0.2 mm clearance each side. Charges the cell ZC003-B over USB-C and drives a small motor. The USB port and the slide switch both stand on one side, which is open: put that side against an opening in your case. The two white PH2.0 sockets are for the battery and the motor. The board rests on a step, clear of its solder points. Glue, tape or a lid holds it. The same board is in the kits K013 and ZH043. The motor of the set has the body of LA002 to LA004: use their mount.",
+ "about": "Drop-in pocket, 0.2 mm clearance each side. Charges the cell ZC003-B over USB-C and drives a small motor. The USB port and the slide switch both stand on one side, which is open: put that side against an opening in your case. The two white ZH1.5 sockets are for the battery and the motor. The board rests on a step, clear of its solder points. Glue, tape or a lid holds it. The same board is in the kits K013 and ZH043. The motor of the set has the body of LA002 to LA004: use their mount.",
  "files": {"mount": {"part": "zc003_a_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
  "buy": [{"id": "ZC003", "name": "Rechargeable Power Kit", "part": "zc003_a", "page": "https://us.store.bambulab.com/products/150mm-zh1-5-to-sh1-0-conversion-wire"}],
  "outline_mm": {"x": [-14.8, 14.8], "y": [-12.5, 12.5], "z": [2.9, 9.8]},
- "what_is_where_mm": ["board_green: x -11.4..14.8, y -12.5..12.5, z 2.9..4.2", "nickel: x -11.4..-4.5, y 2.7..11.6, z 4.2..7.3", "socket (ivory): x 5.6..14, y -10.3..10.5, z 4.2..7.9", "dark: x -14.8..4.6, y -12.3..11.3, z 4.2..9.8"]
+ "what_is_where_mm": ["board_green: x -11.4..14.8, y -12.5..12.5, z 2.9..4.2", "nickel: x -11.4..-4.5, y 2.7..11.6, z 4.2..7.3", "socket (ivory): x 5.6..14, y -10.3..10.5, z 4.2..7.9", "dark: x -14.8..4.6, y -12.3..11.3, z 4.2..9.8"],
+ "power": "Gives 3.7 V (4.2 V when fully charged), up to 500 mA, 500 mAh. Cell, charger board and switch in one small set, charged over USB-C. Bambu names 0.5 A as its limit. A cable XC007 leads from its MOTO socket to SH1.0 parts."
 }
 === zc003_a_mount.part.txt ===
 partdown 3

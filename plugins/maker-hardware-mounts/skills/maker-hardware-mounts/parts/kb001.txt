@@ -3,11 +3,13 @@
  "code": "KB001",
  "name": "3030 5V LED Board, 4 LEDs",
  "category": "Lights and displays",
- "about": "Drop-in pocket, 0.15 mm clearance each side. The wire leaves at one end.",
- "files": {"mount": {"part": "kb001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Slide-in holder: lips hold the board down, no glue or screws. It goes in from the +Y end with the socket first, until the socket drops behind a small step. The opening for the plug is 6.2 mm wide: the plug is wider than its socket. The plug also passes through the holder, so you can plug it in before the board goes in. Leave 22 mm free in front of the open end, so the board can slide in.",
+ "files": {"mount": {"part": "kb001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
  "buy": [{"id": "KB001", "name": "3030 5V LED Board, 4 LEDs", "part": "kb001", "pack": 2, "page": "https://us.store.bambulab.com/products/3030-5v-led-board-with-sh1-0-connector"}],
+ "needs_retest": ["main"],
  "outline_mm": {"x": [-2.38, 2.38], "y": [-10.37, 10.38], "z": [1.6, 6.61]},
  "what_is_where_mm": ["socket (ivory): x -1.9..1.9, y -10.2..-6, z 1.6..4.4", "board (black): x -2.4..2.4, y -10.4..10.4, z 4.5..5.5", "led: x -1.6..1.6, y 7.4..10.4, z 5.5..6.6", "led: x -1.6..1.6, y -9.6..-6.7, z 5.5..6.6", "led: x -1.6..1.6, y -3.9..-1, z 5.5..6.6", "led: x -1.6..1.6, y 1.7..4.7, z 5.5..6.6"],
+ "power": "Needs 3.7 to 6 V (rated 5 V), draws about 60 mA.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [0.0, -10.18, 2.98], "faces": "-y"}]
 }
 === kb001_mount.part.txt ===
@@ -18,14 +20,16 @@ part "KB001 mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = polygon([[-4.734 mm, 9.761 mm], [-4.754 mm, -9.547 mm], [-4.6 mm, -10.318 mm], [-4.245 mm, -11.17 mm], [-3.162 mm, -12.25 mm], [-2.308 mm, -12.603 mm], [-1.53 mm, -12.754 mm], [1.813 mm, -12.73 mm], [2.788 mm, -12.469 mm], [3.386 mm, -12.128 mm], [4.161 mm, -11.333 mm], [4.498 mm, -10.702 mm], [4.734 mm, -9.761 mm], [4.754 mm, 9.532 mm], [4.439 mm, 10.845 mm], [3.645 mm, 11.906 mm], [2.921 mm, 12.392 mm], [1.807 mm, 12.731 mm], [-1.798 mm, 12.731 mm], [-2.787 mm, 12.469 mm], [-3.386 mm, 12.128 mm], [-4.161 mm, 11.333 mm], [-4.498 mm, 10.702 mm]]) }
-  body_2 = extrude(outline_1, 6.51 mm)
-  sketch outline_3 on xy(4.51 mm) { shape = offset(polygon([[-2.276 mm, -10.528 mm], [2.274 mm, -10.555 mm], [2.274 mm, -6.468 mm], [1.962 mm, -6.437 mm], [1.961 mm, -5.607 mm], [0.883 mm, -5.782 mm], [0.871 mm, -4.846 mm], [0.133 mm, -4.846 mm], [0.102 mm, -5.829 mm], [-0.119 mm, -5.823 mm], [-0.128 mm, -4.846 mm], [-0.868 mm, -4.846 mm], [-0.89 mm, -5.788 mm], [-1.979 mm, -5.623 mm], [-1.962 mm, -6.437 mm], [-2.274 mm, -6.468 mm]]), fit / 2) }
-  cut_4 = cut(outline_3, depth: 2.91 mm)
-  sketch outline_5 on xy(6.01 mm) { shape = offset(polygon([[-2.734 mm, 9.759 mm], [-2.754 mm, -9.549 mm], [-2.399 mm, -10.402 mm], [-1.544 mm, -10.754 mm], [1.799 mm, -10.73 mm], [2.397 mm, -10.39 mm], [2.734 mm, -9.759 mm], [2.754 mm, 9.535 mm], [2.531 mm, 10.245 mm], [1.807 mm, 10.731 mm], [-1.798 mm, 10.731 mm], [-2.397 mm, 10.39 mm]]), fit / 2) }
-  cut_6 = cut(outline_5, depth: 1.51 mm)
-  sketch outline_7 on xy(6.01 mm) { shape = rect(4.4 mm + fit, 5 mm + fit, center: [0, -11 mm]) }
-  cut_8 = cut(outline_7, depth: 4.41 mm)
+  sketch outline_1 on xy(-1 mm) { shape = rect(9 mm, 23.75 mm, center: [0, -0.375 mm]) }
+  body_2 = extrude(outline_1, 8 mm)
+  frame place_5 = place(origin: [0, -10.65 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_3 on place_5 { shape = offset(polygon([[-2.7 mm, 1.6 mm], [2.7 mm, 1.6 mm], [2.7 mm, 5.71 mm], [2 mm, 6.41 mm], [2 mm, 7.5 mm], [-2 mm, 7.5 mm], [-2 mm, 6.41 mm], [-2.7 mm, 5.71 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 23.15 mm)
+  sketch outline_6 on xy(4.5 mm) { shape = rect(6.2 mm + fit, 4 mm + fit, center: [0, -11.65 mm]) }
+  cut_7 = cut(outline_6, depth: 2.9 mm)
+  frame place_10 = place(origin: [-3.7 mm, -5.7 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_8 on place_10 { shape = polygon([[0, 1.1 mm], [1.7 mm, 1.1 mm], [1.7 mm, 1.6 mm], [0.5 mm, 1.95 mm], [0, 1.95 mm]]) }
+  body_9 = extrude(outline_8, 7.4 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === kb001.part.txt ===

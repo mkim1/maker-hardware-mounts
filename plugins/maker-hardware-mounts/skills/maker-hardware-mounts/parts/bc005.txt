@@ -4,7 +4,7 @@
  "name": "0.6x5x4 torsion spring",
  "category": "Springs",
  "about": "Pocket 5.6 mm wide and 2.2 mm deep for the coil, with a groove 1 mm wide along +X that holds the lower leg along its whole length (16 mm). The upper leg moves freely just above the surface: 120 degrees from the lower one at rest, at most 59 degrees of turn, in the direction that winds the coil tighter. The groove may run out of the side of your part. `_cut_thread` is a 2.4 mm thread hole in the middle for a BT2.5x8 button-head screw, which keeps the coil from climbing out: stop turning just before the head touches the coil. A cover does the same.",
- "files": {"cut": {"part": "bc005_cut", "use": "hole for the part", "tested": false}, "cut_thread": {"part": "bc005_cut_thread", "use": "tighter hole that the thread cuts into", "tested": false}},
+ "files": {"cut": {"part": "bc005_cut", "use": "hole for the part", "tested": false, "expected": true}, "cut_thread": {"part": "bc005_cut_thread", "use": "tighter hole that the thread cuts into", "tested": false}},
  "buy": [{"id": "BC005", "name": "0.6x5x4 torsion spring", "part": "bc005", "pack": 10, "page": "https://us.store.bambulab.com/products/torsion-spring"}],
  "outline_mm": {"x": [-10.17, 16.0], "y": [-12.91, 2.5], "z": [-2.2, 0.9]},
  "know_first": "Keep the coil from climbing out: a cover above it, or the BT2.5 screw through its middle (`--fits=cut,cut_thread`). Never use a printed upright pin as the core: it breaks between its layers. Let the upper leg push against a wall, a hook or a slot in the moving part."

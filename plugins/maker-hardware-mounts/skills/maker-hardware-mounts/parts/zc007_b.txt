@@ -10,7 +10,8 @@
  "board_height_mm": 6.5,
  "board_thickness_mm": 1.6,
  "outline_mm": {"x": [-20.5, 20.5], "y": [-6.71, 6.7], "z": [4.1, 25.1]},
- "what_is_where_mm": ["board_green: x -20.5..20.5, y -6.5..6.5, z 4.1..8.2", "nickel: x -9.5..12.5, y -6.7..6.7, z 8.2..25.1", "plastic: x -9..-6.5, y -4.4..4.5, z 8.2..23.1"]
+ "what_is_where_mm": ["board_green: x -20.5..20.5, y -6.5..6.5, z 4.1..8.2", "nickel: x -9.5..12.5, y -6.7..6.7, z 8.2..25.1", "plastic: x -9..-6.5, y -4.4..4.5, z 8.2..23.1"],
+ "power": "A kit with its own battery and board: it stays a power system of its own, and nothing else hangs on it. Keep its charging port reachable."
 }
 === zc007_b_mount.part.txt ===
 partdown 3

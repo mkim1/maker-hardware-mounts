@@ -4,9 +4,10 @@
  "name": "LED Lamp Kit Light Puck, on a base",
  "category": "Lights and displays",
  "about": "The white USB cable is fixed to it: 705 mm to the switch, 1490 mm to the plug. A ring on a flat base plate: 60.0 mm inside for the puck, 64 mm outside, 10 mm high, with a 2.7 mm gap that grips the cable. A lampshade with a 64.4 mm opening slips over the ring; let three or four small ribs inside the shade reach 0.1 mm past the ring, so it sits tight. Openings under the puck let its heat out: raise the base plate so air gets in from below. Hold the puck with the round tape from the box, or make the plate 12 mm thick and use the two BT3x12 screws from the box, 28 mm apart.",
- "files": {"mount": {"part": "mh001_c_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "mh001_c_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "files": {"mount": {"part": "mh001_c_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "cut": {"part": "mh001_c_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": true}},
  "buy": [{"id": "MH001", "name": "LED Lamp Kit (1PCS)", "part": "mh001_c", "pack": 1, "page": "https://us.store.bambulab.com/products/led-lamp-kit-001"}],
- "outline_mm": {"x": [-29.8, 29.8], "y": [-44.0, 29.8], "z": [0.0, 8.0]}
+ "outline_mm": {"x": [-29.8, 29.8], "y": [-44.0, 29.8], "z": [0.0, 8.0]},
+ "power": "Needs 5 V, draws about 600 mA. TAKES A POWER CORD OF ITS OWN. Its USB cable is fixed. If the lamp also moves or has other lights, light it with KB001 or KA009 on the Power Distribution Board IA005 instead, so that one cord does for all."
 }
 === mh001_c_mount.part.txt ===
 partdown 3

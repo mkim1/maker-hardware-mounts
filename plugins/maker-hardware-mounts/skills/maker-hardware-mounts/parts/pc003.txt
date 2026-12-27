@@ -4,11 +4,12 @@
  "name": "14500 7.4V 800mAh Battery",
  "category": "Batteries and power",
  "about": "Cradle plus separate strap, 2 x BT2x6 screws.",
- "files": {"mount": {"part": "pc003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "strap": {"part": "pc003_strap", "use": "strap over the part", "tested": false}},
+ "files": {"mount": {"part": "pc003_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "strap": {"part": "pc003_strap", "use": "strap over the part", "tested": true}},
  "buy": [{"id": "PC003", "name": "14500 7.4V 800mAh Battery", "part": "pc003", "pack": 1, "page": "https://us.store.bambulab.com/products/14500-7-4v-800mah-li-ion-battery-1pcs"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "outline_mm": {"x": [-14.2, 14.04], "y": [-25.0, 26.2], "z": [1.6, 17.9]},
- "what_is_where_mm": ["blue: x -14.2..14, y -25..26.2, z 1.6..17.9"]
+ "what_is_where_mm": ["blue: x -14.2..14, y -25..26.2, z 1.6..17.9"],
+ "power": "Gives 7.4 V (8.4 V when fully charged), up to 3 A, 800 mAh, charger XB003. The pack for the CyberBrick receiver shield XA004."
 }
 === pc003_mount.part.txt ===
 partdown 3

@@ -5,7 +5,7 @@
  "category": "Magnets",
  "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: the same shape, +0.05 mm on the diameter, so its wall gives a little and grips. `_cut_side` and `_cut_side_friction` are for a socket in a vertical wall and have a 45 degree roof: turn the cutter so its +Y points up as printed. `_cut_side_friction` is 0.05 mm under size, because upright holes print wider. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
  "files": {"cut": {"part": "ca003_cut", "use": "glue socket", "tested": true}, "cut_friction": {"part": "ca003_cut_friction", "use": "friction socket, no glue", "tested": false, "expected": true}, "cut_side": {"part": "ca003_cut_side", "use": "glue socket for an upright wall, Y up as printed", "tested": true}, "cut_side_friction": {"part": "ca003_cut_side_friction", "use": "friction socket for an upright wall, Y up as printed", "tested": false, "expected": true}},
- "buy": [{"id": "CA003", "name": "D5x2 round magnet", "part": "ca003", "pack": 20, "page": "https://us.store.bambulab.com/products/round-magnet"}],
+ "buy": [{"id": "CA003", "name": "D5x2 round magnet", "part": "ca003", "pack": 20, "page": "https://us.store.bambulab.com/products/round-magnet", "preferred": true}],
  "outline_mm": {"x": [-2.5, 2.5], "y": [-2.5, 2.5], "z": [-2.2, -0.2]},
  "know_first": "Two ways to hold it. Glue: `_cut` or `_cut_side`. No glue, pressed in with a thumb: `_cut_friction` or `_cut_side_friction`. Take the glue files when the magnet gets pulled hard or often, or when a loose magnet could be swallowed."
 }

@@ -6,7 +6,8 @@
  "about": "Upright sleeve for the pack of three cells, 40 x 42 x 67.5 mm; it holds the lower 15 mm. The pack is wrapped and its outline is not exact, so the sleeve has 0.5 mm of room: line it with foam tape. The lead is 180 mm long with a yellow plug. Never clamp the pack hard and never let a screw point at it.",
  "files": {"mount": {"part": "zc011_d_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
  "buy": [{"id": "ZC011", "name": "Handheld Vacuum Cleaner Kit", "part": "zc011_d", "page": "https://us.store.bambulab.com/products/handheld-vacuum-cleaner-kit"}],
- "outline_mm": {"x": [-20.0, 20.0], "y": [-21.5, 20.4], "z": [1.6, 69.1]}
+ "outline_mm": {"x": [-20.0, 20.0], "y": [-21.5, 20.4], "z": [1.6, 69.1]},
+ "power": "A kit with its own battery and board: it stays a power system of its own, and nothing else hangs on it. Keep its charging port reachable."
 }
 === zc011_d_mount.part.txt ===
 partdown 3

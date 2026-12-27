@@ -4,10 +4,11 @@
  "name": "AA Battery Case",
  "category": "Batteries and power",
  "about": "Drop-in pocket, 0.3 mm clearance each side.",
- "files": {"mount": {"part": "ia003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "ia003_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "IA003", "name": "AA Battery Case", "part": "ia003", "pack": 1, "page": "https://us.store.bambulab.com/products/battery-case"}],
  "outline_mm": {"x": [-35.1, 35.1], "y": [-32.1, 32.1], "z": [1.6, 20.57]},
- "what_is_where_mm": ["black: x -35.1..35.1, y -32.1..32.1, z 1.6..20.6"]
+ "what_is_where_mm": ["black: x -35.1..35.1, y -32.1..32.1, z 1.6..20.6"],
+ "power": "Gives 6 V. Has a switch. 6 V with alkaline cells, 4.8 V with NiMH cells."
 }
 === ia003_mount.part.txt ===
 partdown 3

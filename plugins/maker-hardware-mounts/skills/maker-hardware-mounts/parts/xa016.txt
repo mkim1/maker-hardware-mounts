@@ -3,12 +3,13 @@
  "code": "XA016",
  "name": "SH1.0 to Dual SH1.0 Adapter",
  "category": "Boards and modules",
- "about": "Drop-in pocket, 0.15 mm clearance each side. Glue or tape it in.",
- "files": {"mount": {"part": "xa016_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Slide-in holder: lips hold the board down, no glue or screws. It goes in from the -Y side, where the two sockets are, with the single socket first, under two hooks, and drops down behind a small step. All three plugs stay free. Leave 7 mm free in front of the open end, so the board can slide in.",
+ "files": {"mount": {"part": "xa016_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
  "buy": [{"id": "XA016", "name": "SH1.0 to Dual SH1.0 Adapter", "part": "xa016", "pack": 2, "page": "https://us.store.bambulab.com/products/sh1-0-to-dual-sh1-0-adapter-2pcs"}],
+ "needs_retest": ["main"],
  "outline_mm": {"x": [-8.15, 8.15], "y": [-3.25, 3.25], "z": [1.73, 6.39]},
  "what_is_where_mm": ["board (black): x -8.1..8.2, y -3.2..3.2, z 1.7..3.1", "socket (ivory): x 3.3..7.7, y -2.8..1.6, z 3.4..6.4", "socket (ivory): x -7.7..-3.3, y -2.8..1.6, z 3.4..6.4", "socket (ivory): x -2.2..2.2, y -1.6..2.8, z 3.4..6.4"],
- "know_first": "At most 1 A.",
+ "power": "Carries up to 1 A.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [5.5, -2.77, 4.87], "faces": "-y"}, {"frame": "socket_2", "kind": "SH1.0, 2 pins", "at": [-5.5, -2.77, 4.87], "faces": "-y"}, {"frame": "socket_3", "kind": "SH1.0, 2 pins", "at": [0.0, 2.77, 4.87], "faces": "+y"}]
 }
 === xa016_mount.part.txt ===
@@ -19,10 +20,24 @@ part "XA016 mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = polygon([[-10.427 mm, 2.815 mm], [-10.422 mm, -2.848 mm], [-10.074 mm, -3.973 mm], [-9.66 mm, -4.58 mm], [-8.017 mm, -5.453 mm], [7.712 mm, -5.529 mm], [8.885 mm, -5.155 mm], [9.528 mm, -4.695 mm], [10.363 mm, -3.091 mm], [10.428 mm, 2.815 mm], [10.042 mm, 4.019 mm], [9.565 mm, 4.67 mm], [7.956 mm, 5.488 mm], [-7.699 mm, 5.528 mm], [-8.962 mm, 5.164 mm], [-9.955 mm, 4.229 mm]]) }
-  body_2 = extrude(outline_1, 4.2 mm)
-  sketch outline_3 on xy(3.7 mm) { shape = offset(polygon([[-8.427 mm, 2.817 mm], [-8.422 mm, -2.846 mm], [-8.007 mm, -3.453 mm], [7.721 mm, -3.529 mm], [8.364 mm, -3.069 mm], [8.428 mm, 2.837 mm], [7.951 mm, 3.488 mm], [-7.704 mm, 3.528 mm], [-8.17 mm, 3.328 mm]]), fit / 2) }
-  cut_4 = cut(outline_3, depth: 2.1 mm)
+  sketch outline_1 on xy(-1 mm) { shape = rect(20.2 mm, 10.1 mm, center: [0, -0.05 mm]) }
+  body_2 = extrude(outline_1, 4.1 mm)
+  sketch outline_3 on xy { shape = rect(20.2 mm, 8.4 mm, center: [0, 0.8 mm]) }
+  body_4 = extrude(outline_3, 4.9 mm)
+  frame place_7 = place(origin: [0, -5.9 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_5 on place_7 { shape = offset(polygon([[-8.3 mm, 1.6 mm], [8.3 mm, 1.6 mm], [8.3 mm, 3.33 mm], [7.85 mm, 3.78 mm], [7.85 mm, 5.4 mm], [-7.85 mm, 5.4 mm], [-7.85 mm, 3.78 mm], [-8.3 mm, 3.33 mm]]), fit / 2) }
+  cut_6 = cut(outline_5, depth: 8.4 mm)
+  frame place_10 = place(origin: [0, 2.4 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_8 on place_10 { shape = offset(polygon([[-8.3 mm, 1.6 mm], [8.3 mm, 1.6 mm], [8.3 mm, 3.33 mm], [-8.3 mm, 3.33 mm]]), fit / 2) }
+  cut_9 = cut(outline_8, depth: 1 mm)
+  frame place_13 = place(origin: [8.3 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_11 on place_13 { shape = offset(polygon([[3.4 mm, 3.33 mm], [2.5 mm, 4.23 mm], [2.5 mm, 5.4 mm], [2 mm, 5.4 mm], [2 mm, 3.3 mm], [3.4 mm, 3.3 mm]]), fit / 2) }
+  cut_12 = cut(outline_11, depth: 16.6 mm)
+  sketch outline_14 on xy(5.4 mm) { shape = rect(6.4 mm + fit, 3.9 mm + fit, center: [0, 3.95 mm]) }
+  cut_15 = cut(outline_14, depth: 2.3 mm)
+  frame place_18 = place(origin: [9.3 mm, -3.4 mm, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  sketch outline_16 on place_18 { shape = polygon([[0, 1.1 mm], [1.7 mm, 1.1 mm], [1.7 mm, 1.6 mm], [0.5 mm, 1.95 mm], [0, 1.95 mm]]) }
+  body_17 = extrude(outline_16, 18.6 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === xa016.part.txt ===

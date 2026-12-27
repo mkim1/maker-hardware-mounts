@@ -4,9 +4,10 @@
  "name": "LED Lamp Kit Cable Switch",
  "category": "Lights and displays",
  "about": "Drop-in pocket, 0.2 mm clearance each side. The switch in the cable of the lamp puck, button up. The cable runs through at both ends. It is 45 mm long and stays at its place: 705 mm from the puck. A drop of glue or a lid holds it. Skip this pocket if the switch may hang free.",
- "files": {"mount": {"part": "mh001_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "mh001_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "MH001", "name": "LED Lamp Kit (1PCS)", "part": "mh001_b", "pack": 1, "page": "https://us.store.bambulab.com/products/led-lamp-kit-001"}],
- "outline_mm": {"x": [-7.9, 7.9], "y": [-22.5, 22.5], "z": [1.6, 16.1]}
+ "outline_mm": {"x": [-7.9, 7.9], "y": [-22.5, 22.5], "z": [1.6, 16.1]},
+ "power": "Needs 5 V, draws about 600 mA. TAKES A POWER CORD OF ITS OWN. Its USB cable is fixed. If the lamp also moves or has other lights, light it with KB001 or KA009 on the Power Distribution Board IA005 instead, so that one cord does for all."
 }
 === mh001_b_mount.part.txt ===
 partdown 3

@@ -6,7 +6,8 @@
  "about": "Snap-in panel hole, 45 x 25.8 mm. Use a panel about 1.5 to 2 mm thick.",
  "files": {"cut": {"part": "xf002_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "XF002", "name": "Rectangular Thermometer Hygrometer", "part": "xf002", "pack": 1, "page": "https://us.store.bambulab.com/products/rectangular-embedded-electronic-digital-thermometer-hygrometer"}],
- "outline_mm": {"x": [-23.9, 23.9], "y": [-14.25, 14.25], "z": [-13.3, 2.2]}
+ "outline_mm": {"x": [-23.9, 23.9], "y": [-14.25, 14.25], "z": [-13.3, 2.2]},
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
 }
 === xf002_cut.part.txt ===
 partdown 3

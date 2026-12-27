@@ -3,7 +3,7 @@
  "code": "LED strip 10mm",
  "name": "WS2812B RGB LED Strip",
  "category": "Lights and displays",
- "about": "Channel for a 10 mm wide strip, 50 mm long. Stretch along Y. 5 m long, 5 V, 60 LEDs per meter, each 5 x 5 mm and 16.7 mm from the next. Every LED can have its own color, so it needs a controller. The width is from Bambu's matching 10 mm connectors; the height, about 2.1 mm with the LEDs, is the usual one for this kind. Cut it between any two LEDs. There is a solder joint every 50 cm: keep joints out of bends. The bundle ZH037 holds this strip, the cable XC001 and the corner clip XE001. For even light keep a white 0.8 mm cover 10 mm or more above the LEDs.",
+ "about": "Channel for a 10 mm wide strip, 50 mm long. Small clips, left and right in turn, every 12.5 mm, reach 1 mm over its edges: bend the strip a little and tuck it under one after the other, or slide it in from the end. For a longer channel repeat the piece every 50 mm, do not stretch it. 5 m long, 5 V, 60 LEDs per meter, each 5 x 5 mm and 16.7 mm from the next. Every LED can have its own color, so it needs a controller. The width is from Bambu's matching 10 mm connectors; the height, about 2.1 mm with the LEDs, is the usual one for this kind. Cut it between any two LEDs. There is a solder joint every 50 cm: keep joints out of bends. The bundle ZH037 holds this strip, the cable XC001 and the corner clip XE001. For even light keep a white 0.8 mm cover 10 mm or more above the LEDs.",
  "files": {"mount": {"part": "led_strip_10mm_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
  "buy": [{"name": "WS2812B RGB LED Strip", "part": "ws2812b_rgb_led_strip", "page": "https://us.store.bambulab.com/products/ws2812b-rgb-led-strip-light"}],
  "outline_mm": {"x": [-5.0, 5.0], "y": [-25.0, 25.0], "z": [1.21, 3.3]}
@@ -20,6 +20,18 @@ part "LED strip 10mm mount" {
   body_2 = extrude(outline_1, 4.7 mm)
   sketch outline_3 on xy(4.2 mm) { shape = rect(10.4 mm + fit, 52 mm + fit) }
   cut_4 = cut(outline_3, depth: 3 mm)
+  frame place_7 = place(origin: [0, -16.25 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_5 on place_7 { shape = polygon([[-5.7 mm, 3.7 mm], [-5.7 mm, 1.8 mm], [-5.2 mm, 1.8 mm], [-4.2 mm, 2.8 mm], [-4.2 mm, 3.7 mm]]) }
+  body_6 = extrude(outline_5, 5 mm)
+  frame place_10 = place(origin: [0, -3.75 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_8 on place_10 { shape = polygon([[5.7 mm, 1.8 mm], [5.7 mm, 3.7 mm], [4.2 mm, 3.7 mm], [4.2 mm, 2.8 mm], [5.2 mm, 1.8 mm]]) }
+  body_9 = extrude(outline_8, 5 mm)
+  frame place_13 = place(origin: [0, 8.75 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_11 on place_13 { shape = polygon([[-5.7 mm, 3.7 mm], [-5.7 mm, 1.8 mm], [-5.2 mm, 1.8 mm], [-4.2 mm, 2.8 mm], [-4.2 mm, 3.7 mm]]) }
+  body_12 = extrude(outline_11, 5 mm)
+  frame place_16 = place(origin: [0, 21.25 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_14 on place_16 { shape = polygon([[5.7 mm, 1.8 mm], [5.7 mm, 3.7 mm], [4.2 mm, 3.7 mm], [4.2 mm, 2.8 mm], [5.2 mm, 1.8 mm]]) }
+  body_15 = extrude(outline_14, 5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === ws2812b_rgb_led_strip.part.txt ===

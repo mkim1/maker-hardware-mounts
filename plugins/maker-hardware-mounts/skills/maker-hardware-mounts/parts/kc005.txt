@@ -4,7 +4,7 @@
  "name": "Single LED Magnetic Switch Light",
  "category": "Lights and displays",
  "about": "Drop-in pocket, 0.2 mm clearance each side.",
- "files": {"mount": {"part": "kc005_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "kc005_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "KC005", "name": "Single LED Magnetic Switch Light", "part": "kc005", "page": "https://us.store.bambulab.com/products/single-led-magnetic-control-switch-light"}],
  "outline_mm": {"x": [-3.89, 3.89], "y": [-3.89, 3.89], "z": [1.6, 8.25]},
  "what_is_where_mm": ["nickel: x -3.8..3.8, y -3.7..3.7, z 1.6..6.2", "nickel: x -3.4..3.4, y -3.4..3.4, z 1.9..4", "board_green: x -3.9..3.9, y -3.9..3.9, z 6.2..7.2", "black: x -0.8..0.9, y -3.5..3.7, z 7.2..8.2"]

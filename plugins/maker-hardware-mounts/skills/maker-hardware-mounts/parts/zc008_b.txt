@@ -6,7 +6,8 @@
  "about": "Seat in the bottom of the thing that floats: 47.9 mm wide, with a 49.4 mm step for the top ring, 14 mm deep in all. Z = 0 is the inside of the floating object, so the magnet goes in from above. Close the bottom fully under it, 1 to 1.5 mm thick, and mark the bottom: the magnet works only this way up. Its light faces up; the coil inside takes its power from the base. Leave 4 mm free above it. Balance decides if it floats: keep the middle of the weight on the axis and low. Keep magnets, iron screws and other metal 20 cm away while it floats; screws near it have to be stainless 316 or nylon.",
  "files": {"cut": {"part": "zc008_b_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "ZC008", "name": "Magnetic Levitation DIY Kit", "part": "zc008_b", "page": "https://us.store.bambulab.com/products/magnetic-levitation-diy-kit"}],
- "outline_mm": {"x": [-24.3, 24.3], "y": [-24.3, 24.3], "z": [-14.0, 0.1]}
+ "outline_mm": {"x": [-24.3, 24.3], "y": [-24.3, 24.3], "z": [-14.0, 0.1]},
+ "power": "Needs 12 V, draws up to 2 A. TAKES A POWER CORD OF ITS OWN. Only with its own 12 V adapter. Give anything else in the design a cell of its own, such as KC007."
 }
 === zc008_b_cut.part.txt ===
 partdown 3

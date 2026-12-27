@@ -7,7 +7,7 @@
  "files": {"mount": {"part": "ka007_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
  "buy": [{"id": "KA007", "name": "COB LED Strip 1mm, 100 mm", "part": "ka007", "pack": 1, "page": "https://us.store.bambulab.com/products/cob-led-strip-light"}],
  "outline_mm": {"x": [-111.85, 6.85], "y": [-4.95, 4.95], "z": [1.6, 8.0]},
- "know_first": "Draws 70 mA at 5 V."
+ "power": "Needs 3.7 to 6 V (rated 5 V), draws about 70 mA."
 }
 === ka007_mount.part.txt ===
 partdown 3

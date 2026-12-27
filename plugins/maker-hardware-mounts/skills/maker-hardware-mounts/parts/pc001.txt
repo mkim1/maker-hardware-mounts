@@ -4,9 +4,10 @@
  "name": "18650 Cell 3.7V 2600mAh",
  "category": "Batteries and power",
  "about": "Cradle for the blue cell with its protection board, 18.5 x 68.5 mm. The size is from the listing of a kit that has the same cell (ZC007). Two tunnels for a strap or cable tie, 4.4 mm wide, run under the cradle: they need 5 mm of plastic below the surface. The lead leaves through a notch at one end. Leave the cell away from motors that get hot, and reachable for charging. The kits ZC005, ZC006, ZC007 and ZC010 have the same cell.",
- "files": {"mount": {"part": "pc001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "pc001_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "files": {"mount": {"part": "pc001_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "cut": {"part": "pc001_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": true}},
  "buy": [{"id": "PC001", "name": "18650 Cell 3.7V 2600mAh", "part": "pc001", "pack": 1, "page": "https://us.store.bambulab.com/products/li-ion-rechargeable-battery-lithium-battery-charger-with-ph2-0-connector"}],
- "outline_mm": {"x": [-9.29, 9.29], "y": [-34.25, 34.25], "z": [1.86, 20.44]}
+ "outline_mm": {"x": [-9.29, 9.29], "y": [-34.25, 34.25], "z": [1.86, 20.44]},
+ "power": "Gives 3.7 V (4.2 V when fully charged), up to 3 A, 2600 mAh, charger XB001."
 }
 === pc001_mount.part.txt ===
 partdown 3

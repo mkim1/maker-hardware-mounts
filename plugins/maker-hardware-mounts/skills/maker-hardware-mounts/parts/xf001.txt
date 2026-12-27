@@ -4,9 +4,10 @@
  "name": "Round Thermometer Hygrometer",
  "category": "Lights and displays",
  "about": "Round snap-in panel hole, 42.4 mm. Use a panel about 2 to 3 mm thick.",
- "files": {"cut": {"part": "xf001_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "xf001_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "XF001", "name": "Round Thermometer Hygrometer", "part": "xf001", "pack": 1, "page": "https://us.store.bambulab.com/products/circular-embedded-electronic-digital-thermometer-hygrometer-1pcs-xf001"}],
- "outline_mm": {"x": [-22.6, 22.6], "y": [-22.6, 22.6], "z": [-13.2, 2.2]}
+ "outline_mm": {"x": [-22.6, 22.6], "y": [-22.6, 22.6], "z": [-13.2, 2.2]},
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
 }
 === xf001_cut.part.txt ===
 partdown 3

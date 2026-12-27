@@ -10,7 +10,8 @@
  "board_height_mm": 7.0,
  "board_thickness_mm": 1,
  "outline_mm": {"x": [-4.98, 5.0], "y": [-15.62, 10.38], "z": [7.0, 9.6]},
- "what_is_where_mm": ["board (black): x -5..5, y -15.6..10.4, z 7..8", "dark: x -2.6..2.6, y 0.9..6.1, z 8..9.3"]
+ "what_is_where_mm": ["board (black): x -5..5, y -15.6..10.4, z 7..8", "dark: x -2.6..2.6, y 0.9..6.1, z 8..9.3"],
+ "power": "A kit with its own battery and board: it stays a power system of its own, and nothing else hangs on it. Keep its charging port reachable."
 }
 === zc011_c_mount.part.txt ===
 partdown 3

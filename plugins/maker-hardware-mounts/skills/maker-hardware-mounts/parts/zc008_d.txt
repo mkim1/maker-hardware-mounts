@@ -6,7 +6,8 @@
  "about": "Round hole, 7.3 mm wide, for the 12 V socket of the levitation base. The collar in front is 9.8 mm wide and 3.8 mm high; the body is 7 mm wide and 8.5 mm long behind it. Glue it in. The panel may be up to 6 mm thick.",
  "files": {"cut": {"part": "zc008_d_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "ZC008", "name": "Magnetic Levitation DIY Kit", "part": "zc008_d", "page": "https://us.store.bambulab.com/products/magnetic-levitation-diy-kit"}],
- "outline_mm": {"x": [-4.88, 4.88], "y": [-4.88, 4.88], "z": [-8.5, 3.8]}
+ "outline_mm": {"x": [-4.88, 4.88], "y": [-4.88, 4.88], "z": [-8.5, 3.8]},
+ "power": "Needs 12 V, draws up to 2 A. TAKES A POWER CORD OF ITS OWN. Only with its own 12 V adapter. Give anything else in the design a cell of its own, such as KC007."
 }
 === zc008_d_cut.part.txt ===
 partdown 3

@@ -4,10 +4,11 @@
  "name": "Wireless Lighting Receiver Coil, 15 mm",
  "category": "Lights and displays",
  "about": "Drop-in pocket, 0.3 mm clearance each side. The winding faces down, the socket up. Drives one LED strip. Keep the winding 10 mm or more above the transmitter coil, parallel to it, and do not let two receivers touch.",
- "files": {"mount": {"part": "kc025_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "kc025_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "KC025", "name": "Wireless Lighting Receiver Coil, 15 mm", "part": "kc025", "pack": 2, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}],
  "outline_mm": {"x": [-7.49, 7.49], "y": [-7.49, 7.49], "z": [1.6, 8.15]},
  "what_is_where_mm": ["copper: x -7.3..7.3, y -7.3..7.3, z 1.6..2.8", "board (black): x -7.5..7.5, y -7.5..7.5, z 2.8..3.8", "socket (ivory): x -2.2..2.2, y -2.1..0.9, z 3.8..8.2", "nickel: x -1..1, y 3.2..4.5, z 3.8..5"],
+ "power": "Gets its power through the air from the transmitter of the Wireless Lighting Kit KC023: no wire and no cord of its own. That kit gives 1 W for everything together.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [0.0, -0.58, 8.15], "faces": "+z"}]
 }
 === kc025_mount.part.txt ===

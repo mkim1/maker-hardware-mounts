@@ -8,7 +8,8 @@
  "buy": [{"id": "LA005", "name": "N20 M3 Threaded Shaft Motor", "part": "la005", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-m3-threaded-shaft-reduction-gear-motor"}, {"id": "LA006", "name": "N20 M3 Threaded Shaft Motor", "part": "la006", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-m3-threaded-shaft-reduction-gear-motor"}, {"id": "LA007", "name": "N20 M3 Threaded Shaft Motor", "part": "la007", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-m3-threaded-shaft-reduction-gear-motor"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "outline_mm": {"x": [-6.0, 6.0], "y": [-19.28, 35.0], "z": [1.6, 11.6]},
- "what_is_where_mm": ["brass: x -6..6, y 1..10.8, z 1.6..11.6", "black: x -5.9..5.9, y -16.6..-14, z 1.6..11.6", "nickel: x -5.9..5.9, y -14..1, z 1.6..11.6", "socket (ivory): x -2..2, y -19.3..-16.6, z 4.4..8.8", "steel: x -1.5..1.5, y 10.8..35, z 5.1..8.1"]
+ "what_is_where_mm": ["brass: x -6..6, y 1..10.8, z 1.6..11.6", "black: x -5.9..5.9, y -16.6..-14, z 1.6..11.6", "nickel: x -5.9..5.9, y -14..1, z 1.6..11.6", "socket (ivory): x -2..2, y -19.3..-16.6, z 4.4..8.8", "steel: x -1.5..1.5, y 10.8..35, z 5.1..8.1"],
+ "power": {"LA005": "Needs 3 to 7 V (rated 6 V), draws 160 mA to 310 mA.", "LA006": "Needs 3 to 7 V (rated 6 V), draws 80 mA to 140 mA.", "LA007": "Needs 3 to 7 V (rated 6 V), draws 80 mA to 140 mA."}
 }
 === la005_la007_mount.part.txt ===
 partdown 3

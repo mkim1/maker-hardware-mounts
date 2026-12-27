@@ -66,3 +66,18 @@ node SKILL/scripts/get.mjs pulley RD006 project --smooth=20
 ## Motors
 
 Pages in the store sell several sizes under one name. All are here: N20 gear motors LA002 to LA004 (150, 400 and 1000 rpm, one body), N20 with an M3 threaded shaft LA005 to LA007 (three shaft lengths, one body), and the worm gear ones LA008 and LA009.
+
+**Choose the motor together with the power** (`power.md`). A build with one cord is the goal.
+
+| Motor | Turns per minute | Power | Take it for |
+|---|---|---|---|
+| N20 LA002, LA003, LA004 | 150, 400, 1000 | 5 V or 6 V from the Power Distribution Board IA005 | the first choice next to lights: same board, same cord |
+| N20 worm gear LA008 | 25 | the same, only 0.05 to 0.1 A | slow turning, marble lifts, displays. It holds still when it is off |
+| N20 threaded LA005 to LA007 | 400, 1000, 1000 | the same | moving something along a screw |
+| N20 worm gear, two shafts LA009 | 130 | 2 to 4 V: one lithium cell, never USB | wheels on both sides, strong and slow |
+| 030 motor LA024 | fast, for the gear kits | 1 to 8 V, 0.25 A | cars, with the receiver shield XA004 |
+| TT motor LA001 | 59 | a USB plug of its own, soldered on | only when the motor is the one electric part in the design |
+
+- Listed speeds are at 6 V. From USB (5 V) an N20 turns about a sixth slower. Work out pulleys and gears with that.
+- A TT motor next to a light on the board IA005 means two cords. In its place: LA002 with a 2:1 belt or gears turns about 60 times a minute, close to the TT motor's 59, with twice the motor's pull. LA008 does slow turning by itself.
+- A jammed motor draws the most. Leave play in the gears, so it never stalls.

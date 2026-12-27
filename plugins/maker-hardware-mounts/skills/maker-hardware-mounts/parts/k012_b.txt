@@ -6,7 +6,8 @@
  "about": "Drop-in pocket, 0.3 mm clearance each side. The winding faces up, toward the phone; the dark ferrite side goes down. One side is open for the wires. Cover it with a flat plate and keep that plate thin: the charger loses power with distance. Keep metal and magnets away from it.",
  "files": {"mount": {"part": "k012_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
  "buy": [{"id": "K012", "name": "Wireless Charger Kit", "part": "k012_b", "page": "https://us.store.bambulab.com/products/wireless-charger-kit-k012"}],
- "outline_mm": {"x": [-24.75, 24.75], "y": [-24.75, 24.75], "z": [1.6, 3.8]}
+ "outline_mm": {"x": [-24.75, 24.75], "y": [-24.75, 24.75], "z": [1.6, 3.8]},
+ "power": "Needs 5 V. TAKES A POWER CORD OF ITS OWN. A USB-C cable of its own."
 }
 === k012_b_mount.part.txt ===
 partdown 3

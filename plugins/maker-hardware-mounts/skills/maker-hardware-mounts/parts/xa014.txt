@@ -3,12 +3,14 @@
  "code": "XA014",
  "name": "SH1.0 to PH2.0 Adapter Board",
  "category": "Boards and modules",
- "about": "Drop-in pocket, 0.15 mm clearance each side. Glue or tape it in.",
- "files": {"mount": {"part": "xa014_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Slide-in holder: lips hold the board down, no glue or screws. It goes in from the +X end, with the small SH1.0 socket first, over a small step, and drops down behind it. Both ends are low, so the plugs go in freely. Leave 17 mm free in front of the open end, so the board can slide in.",
+ "files": {"mount": {"part": "xa014_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
  "buy": [{"id": "XA014", "name": "SH1.0 to PH2.0 Adapter Board", "part": "xa014", "pack": 2, "page": "https://us.store.bambulab.com/products/sh1-0-to-ph2-0-power-adapter-board"}],
+ "needs_retest": ["main"],
  "outline_mm": {"x": [-8.43, 8.43], "y": [-4.98, 4.98], "z": [1.6, 8.8]},
- "what_is_where_mm": ["board (black): x -8.4..8.4, y -5..5, z 1.6..3.2", "socket (ivory): x -0.5..8, y -4..4, z 3.2..8.8", "socket (ivory): x -8..-2.9, y -2.2..2.2, z 3.3..6.3"],
- "connectors": [{"frame": "socket_1", "kind": "PH2.0, 2 pins", "at": [8.01, -0.01, 6.0], "faces": "+x"}, {"frame": "socket_2", "kind": "SH1.0, 2 pins", "at": [-7.97, -0.01, 4.84], "faces": "-x"}]
+ "what_is_where_mm": ["board (black): x -8.4..8.4, y -5..5, z 1.6..3.2", "socket (ivory): x -0.5..8, y -4..4, z 3.2..8.8", "socket (ivory): x -8..-3.7, y -2.2..2.2, z 3.3..6.3"],
+ "power": "For 3 to 6 V, carries up to 1 A.",
+ "connectors": [{"frame": "socket_1", "kind": "PH2.0, 2 pins", "at": [8.01, -0.01, 6.0], "faces": "+x"}, {"frame": "socket_2", "kind": "SH1.0, 2 pins", "at": [-7.97, -0.01, 4.82], "faces": "-x"}]
 }
 === xa014_mount.part.txt ===
 partdown 3
@@ -18,10 +20,20 @@ part "XA014 mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = polygon([[-10.182 mm, -5.647 mm], [-9.103 mm, -6.729 mm], [-7.48 mm, -7.235 mm], [7.924 mm, -7.156 mm], [9.186 mm, -6.699 mm], [9.755 mm, -6.231 mm], [10.396 mm, -5.269 mm], [10.683 mm, -4.012 mm], [10.604 mm, 4.485 mm], [10.147 mm, 5.739 mm], [9.678 mm, 6.307 mm], [8.713 mm, 6.95 mm], [7.464 mm, 7.235 mm], [-7.924 mm, 7.156 mm], [-9.186 mm, 6.699 mm], [-9.755 mm, 6.231 mm], [-10.396 mm, 5.269 mm], [-10.682 mm, 4.031 mm], [-10.682 mm, -4.039 mm]]) }
-  body_2 = extrude(outline_1, 4.2 mm)
-  sketch outline_3 on xy(3.7 mm) { shape = offset(polygon([[-8.682 mm, -4.039 mm], [-8.334 mm, -4.883 mm], [-7.491 mm, -5.235 mm], [7.914 mm, -5.156 mm], [8.483 mm, -4.687 mm], [8.683 mm, -4.03 mm], [8.604 mm, 4.467 mm], [8.135 mm, 5.035 mm], [7.474 mm, 5.235 mm], [-7.914 mm, 5.156 mm], [-8.483 mm, 4.687 mm], [-8.682 mm, 4.031 mm]]), fit / 2) }
-  cut_4 = cut(outline_3, depth: 2.1 mm)
+  sketch outline_1 on xy(-1 mm) { shape = rect(20.457 mm, 13.961 mm, center: [0.05 mm, 0]) }
+  body_2 = extrude(outline_1, 4.1 mm)
+  sketch outline_3 on xy { shape = rect(13.6 mm, 13.961 mm) }
+  body_4 = extrude(outline_3, 4.9 mm)
+  frame place_7 = place(origin: [11.078 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_5 on place_7 { shape = offset(polygon([[-5.181 mm, 1.6 mm], [5.181 mm, 1.6 mm], [5.181 mm, 3.4 mm], [4.3 mm, 4.281 mm], [4.3 mm, 5.4 mm], [-4.3 mm, 5.4 mm], [-4.3 mm, 4.281 mm], [-5.181 mm, 3.4 mm]]), fit / 2) }
+  cut_6 = cut(outline_5, depth: 19.657 mm)
+  sketch outline_8 on xy(5.4 mm) { shape = rect(1.778 mm + fit, 10.361 mm + fit, center: [-7.689 mm, 0]) }
+  cut_9 = cut(outline_8, depth: 3.4 mm)
+  sketch outline_10 on xy(5.4 mm) { shape = rect(4.278 mm + fit, 10.361 mm + fit, center: [8.939 mm, 0]) }
+  cut_11 = cut(outline_10, depth: 3.4 mm)
+  frame place_14 = place(origin: [8.578 mm, 6.181 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_12 on place_14 { shape = polygon([[0, 1.1 mm], [1.7 mm, 1.1 mm], [1.7 mm, 1.6 mm], [0.5 mm, 1.95 mm], [0, 1.95 mm]]) }
+  body_13 = extrude(outline_12, 12.361 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === xa014.part.txt ===
@@ -67,30 +79,26 @@ part "XA014 SH1.0 to PH2.0 Adapter Board" {
   frame place_35 = place(origin: [7.01 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   sketch outline_33 on place_35 { shape = polygon([[-3.412 mm, 8.803 mm], [-3.412 mm, 7.404 mm], [-1.012 mm, 7.504 mm], [-0.976 mm, 8.004 mm], [0.948 mm, 8.004 mm], [0.988 mm, 7.504 mm], [3.388 mm, 7.404 mm], [3.388 mm, 8.804 mm]]) }
   body_34 = extrude(outline_33, 1 mm)
-  sketch outline_36 on xy(1.6 mm) { shape = polygon([[-8.43 mm, -3.994 mm], [-8.13 mm, -4.703 mm], [-7.442 mm, -4.982 mm], [7.831 mm, -4.901 mm], [8.268 mm, -4.533 mm], [8.43 mm, -3.994 mm], [8.35 mm, 4.378 mm], [7.978 mm, 4.821 mm], [7.441 mm, 4.982 mm], [-7.831 mm, 4.901 mm], [-8.268 mm, 4.533 mm], [-8.43 mm, 3.994 mm]]) }
+  sketch outline_36 on xy(1.602 mm) { shape = rect(16.86 mm, 9.964 mm) }
   body_37 = extrude(outline_36, 1.6 mm)
-  sketch outline_38 on xy(3.34 mm) { shape = polygon([[-7.922 mm, -1.734 mm], [-3.722 mm, -1.734 mm], [-3.773 mm, -0.631 mm], [-2.942 mm, -0.61 mm], [-2.942 mm, -0.411 mm], [-3.77 mm, -0.399 mm], [-3.776 mm, 0.362 mm], [-2.942 mm, 0.39 mm], [-2.942 mm, 0.59 mm], [-3.768 mm, 0.607 mm], [-3.722 mm, 1.714 mm], [-7.922 mm, 1.714 mm]]) }
-  body_39 = extrude(outline_38, 0.48 mm)
-  sketch outline_40 on xy(3.82 mm) { shape = polygon([[-7.97 mm, -2.186 mm], [-4.222 mm, -2.186 mm], [-4.207 mm, -1.743 mm], [-3.722 mm, -1.734 mm], [-3.722 mm, 1.714 mm], [-4.207 mm, 1.723 mm], [-4.222 mm, 2.166 mm], [-7.97 mm, 2.166 mm], [-7.824 mm, 1.29 mm], [-5.079 mm, 1.275 mm], [-5.07 mm, -1.27 mm], [-7.822 mm, -1.308 mm]]) }
-  body_41 = extrude(outline_40, 0.8 mm)
-  sketch outline_42 on xy(4.62 mm) { shape = polygon([[-7.97 mm, -2.186 mm], [-4.222 mm, -2.186 mm], [-4.222 mm, -1.734 mm], [-3.57 mm, -1.734 mm], [-3.802 mm, 0.632 mm], [-3.57 mm, 1.714 mm], [-4.222 mm, 1.714 mm], [-4.222 mm, 2.166 mm], [-7.97 mm, 2.166 mm], [-7.922 mm, 1.692 mm], [-5.07 mm, 1.714 mm], [-5.07 mm, 1.466 mm], [-7.918 mm, 1.386 mm], [-5.07 mm, 1.29 mm], [-5.07 mm, -1.31 mm], [-7.822 mm, -1.308 mm], [-7.918 mm, -1.486 mm], [-5.07 mm, -1.486 mm], [-5.07 mm, -1.734 mm], [-7.924 mm, -1.71 mm]]) }
-  body_43 = extrude(outline_42, 0.41 mm)
-  sketch outline_44 on xy(5.03 mm) { shape = polygon([[-7.97 mm, -2.186 mm], [-4.222 mm, -2.186 mm], [-4.222 mm, -1.734 mm], [-3.57 mm, -1.734 mm], [-3.802 mm, 0.632 mm], [-3.57 mm, 1.714 mm], [-4.222 mm, 1.714 mm], [-4.222 mm, 2.166 mm], [-7.97 mm, 2.166 mm], [-7.922 mm, 1.692 mm], [-5.07 mm, 1.714 mm], [-5.07 mm, 0.59 mm], [-6.902 mm, 0.462 mm], [-5.07 mm, 0.39 mm], [-5.07 mm, -0.41 mm], [-6.902 mm, -0.538 mm], [-5.07 mm, -0.61 mm], [-5.07 mm, -1.734 mm], [-7.925 mm, -1.71 mm]]) }
-  body_45 = extrude(outline_44, 0.95 mm)
-  sketch outline_46 on xy(5.98 mm) { shape = rect(3.8 mm, 4.352 mm, center: [-6.07 mm, -0.01 mm]) }
-  body_47 = extrude(outline_46, 0.36 mm)
-  sketch outline_48 on xy(3.2 mm) { shape = rect(3.05 mm, 0.3 mm, center: [6.333 mm, -3.564 mm]) }
-  body_49 = extrude(outline_48, 2.22 mm)
-  sketch outline_50 on xy(3.2 mm) { shape = rect(3.05 mm, 0.3 mm, center: [6.333 mm, 3.536 mm]) }
-  body_51 = extrude(outline_50, 2.22 mm)
-  sketch outline_52 on xy(3.144 mm) { shape = rect(1.696 mm, 0.4 mm, center: [0.57 mm, 0.986 mm]) }
-  body_53 = extrude(outline_52, 0.36 mm)
-  sketch outline_54 on xy(3.144 mm) { shape = rect(1.696 mm, 0.4 mm, center: [0.57 mm, -1.014 mm]) }
-  body_55 = extrude(outline_54, 0.36 mm)
-  sketch outline_56 on xy(3.14 mm) { shape = rect(0.968 mm, 0.8 mm, center: [1.025 mm, -3.512 mm]) }
-  body_57 = extrude(outline_56, 0.48 mm)
-  sketch outline_58 on xy(3.16 mm) { shape = rect(3.287 mm, 2.276 mm, center: [-5.432 mm, -0.01 mm]) }
-  body_59 = extrude(outline_58, 0.48 mm)
+  frame place_40 = place(origin: [-7.97 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_38 on place_40 { shape = polygon([[-2.188 mm, 3.624 mm], [-1.75 mm, 3.617 mm], [-1.732 mm, 3.3 mm], [1.716 mm, 3.3 mm], [1.734 mm, 3.617 mm], [2.168 mm, 3.624 mm], [2.168 mm, 6.344 mm], [-2.188 mm, 6.344 mm]]) }
+  body_39 = extrude(outline_38, 3.75 mm)
+  frame place_43 = place(origin: [-4.22 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_41 on place_43 { shape = polygon([[-1.734 mm, 5.99 mm], [-1.734 mm, 3.342 mm], [1.714 mm, 3.342 mm], [1.714 mm, 5.99 mm]]) }
+  body_42 = extrude(outline_41, 0.55 mm)
+  sketch outline_44 on xy(3.2 mm) { shape = rect(3.05 mm, 0.3 mm, center: [6.333 mm, -3.564 mm]) }
+  body_45 = extrude(outline_44, 2.22 mm)
+  sketch outline_46 on xy(3.2 mm) { shape = rect(3.05 mm, 0.3 mm, center: [6.333 mm, 3.536 mm]) }
+  body_47 = extrude(outline_46, 2.22 mm)
+  sketch outline_48 on xy(3.144 mm) { shape = rect(1.696 mm, 0.4 mm, center: [0.57 mm, 0.986 mm]) }
+  body_49 = extrude(outline_48, 0.36 mm)
+  sketch outline_50 on xy(3.144 mm) { shape = rect(1.696 mm, 0.4 mm, center: [0.57 mm, -1.014 mm]) }
+  body_51 = extrude(outline_50, 0.36 mm)
+  sketch outline_52 on xy(3.2 mm) { shape = rect(0.968 mm, 0.8 mm, center: [1.025 mm, -3.512 mm]) }
+  body_53 = extrude(outline_52, 0.42 mm)
+  sketch outline_54 on xy(3.18 mm) { shape = rect(3 mm, 2.76 mm, center: [-6.095 mm, -0.008 mm]) }
+  body_55 = extrude(outline_54, 0.42 mm)
   color body_2 "#efe6cf"
   color body_4 "#efe6cf"
   color body_6 "#efe6cf"
@@ -106,17 +114,14 @@ part "XA014 SH1.0 to PH2.0 Adapter Board" {
   color body_31 "#efe6cf"
   color body_34 "#efe6cf"
   color body_39 "#efe6cf"
-  color body_41 "#efe6cf"
-  color body_43 "#efe6cf"
+  color body_42 "#efe6cf"
   color body_45 "#efe6cf"
   color body_47 "#efe6cf"
   color body_49 "#efe6cf"
   color body_51 "#efe6cf"
   color body_53 "#efe6cf"
   color body_55 "#efe6cf"
-  color body_57 "#efe6cf"
-  color body_59 "#efe6cf"
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame socket_1 = place(origin: [8.01 mm, -0.01 mm, 6 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame socket_2 = place(origin: [-7.97 mm, -0.01 mm, 4.84 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame socket_2 = place(origin: [-7.97 mm, -0.01 mm, 4.82 mm], z: [-1, 0, 0], x: [0, 1, 0])
 }

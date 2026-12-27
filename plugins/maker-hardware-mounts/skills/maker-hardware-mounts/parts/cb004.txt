@@ -5,7 +5,7 @@
  "category": "Magnets",
  "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: the sides lean in 0.2 mm under size at their middles and the corners stay clear. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
  "files": {"cut": {"part": "cb004_cut", "use": "glue socket", "tested": true}, "cut_friction": {"part": "cb004_cut_friction", "use": "friction socket, no glue", "tested": true}},
- "buy": [{"id": "CB004", "name": "20x10x3 rectangular magnet", "part": "cb004", "pack": 10, "page": "https://us.store.bambulab.com/products/rectangular-magnet"}],
+ "buy": [{"id": "CB004", "name": "20x10x3 rectangular magnet", "part": "cb004", "pack": 10, "page": "https://us.store.bambulab.com/products/rectangular-magnet", "preferred": true}],
  "outline_mm": {"x": [-10.0, 10.0], "y": [-5.0, 5.0], "z": [-3.2, -0.2]},
  "know_first": "Two ways to hold it. Glue: `_cut` or `_cut_side`. No glue, pressed in with a thumb: `_cut_friction` or `_cut_side_friction`. Take the glue files when the magnet gets pulled hard or often, or when a loose magnet could be swallowed."
 }

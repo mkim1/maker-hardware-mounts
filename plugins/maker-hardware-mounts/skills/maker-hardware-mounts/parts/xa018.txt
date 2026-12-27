@@ -6,7 +6,8 @@
  "about": "Pocket 14.4 x 6.9 x 1.7 mm deep. No model is published; 14 x 6.5 x 4.8 mm comes from the listing. Glue or tape it in.",
  "files": {"cut": {"part": "xa018_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "XA018", "name": "SH1.0 to SH1.0 Adapter (3 pin)", "part": "xa018", "pack": 2, "page": "https://us.store.bambulab.com/products/sh1-0-to-sh1-0-connector-adapter-board"}],
- "outline_mm": {"x": [-7.0, 7.0], "y": [-3.25, 3.25], "z": [-1.7, -0.1]}
+ "outline_mm": {"x": [-7.0, 7.0], "y": [-3.25, 3.25], "z": [-1.7, -0.1]},
+ "power": "For 3 to 3.3 V, carries up to 1 A. For signals of 3.3 V."
 }
 === xa018_cut.part.txt ===
 partdown 3

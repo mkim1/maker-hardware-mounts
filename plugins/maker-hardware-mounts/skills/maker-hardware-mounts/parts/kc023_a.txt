@@ -4,13 +4,14 @@
  "name": "Wireless Lighting Control Board",
  "category": "Lights and displays",
  "about": "4 x BT1.6x6 screws. Board sits 7 mm up. The holes are only 2 mm, so it takes BT1.6x6 screws (AA092). USB-C goes in at one end, the coil cable leaves at the other. Keep air above the silver heatsink, and keep the button in reach: it switches between on, slow, fast and off.",
- "files": {"mount": {"part": "kc023_a_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "kc023_a_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "KC023", "name": "Wireless Inductive Coil Kit with 20 LED Lights", "part": "kc023_a", "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}],
  "screws": {"size": "BT1.6x6", "count": 4, "ids": {"SHCS": "AA092"}, "set": true},
  "board_height_mm": 7.0,
  "board_thickness_mm": 1,
  "outline_mm": {"x": [-30.99, 29.56], "y": [-16.98, 16.98], "z": [6.88, 19.0]},
  "what_is_where_mm": ["black: x 1.9..8.3, y 10.8..11.7, z 6.9..11.2", "black: x 1.9..8.3, y 8.2..9.1, z 6.9..11.2", "black: x 1.9..8.3, y 13.3..14.2, z 6.9..11.2", "board (black): x -29.7..29.6, y -17..17, z 7..8", "nickel: x -31..-23.7, y -4.5..4.5, z 7.1..11.3", "nickel: x -30.2..-23.6, y -4.5..4.5, z 7.3..11", "nickel: x 11.9..20.2, y -15.9..-5.9, z 8..18.1", "dark: x -2.3..4.3, y -4.9..5, z 8..19", "black: x 6.4..21.3, y 6.2..16.2, z 8..12.5", "plastic: x -11.1..-4.3, y -15.2..-8.4, z 8..11.1", "black: x -17.8..-13, y -2.9..2.1, z 8..9.5", "black: x -2..3.2, y -15.9..-13.4, z 8..10.2", "black: x 6.8..10, y -12.1..-7.6, z 8..9", "black: x -6..-3.1, y -1.7..1.2, z 8..9.2", "black: x -5.6..-2.7, y 7.7..10.5, z 8..9.2", "black: x -11..-9.4, y 8.4..11, z 8..9.2", "black: x 11.1..12.7, y -2.5..0.7, z 8..9.3", "black: x -13.4..-12.1, y 8.8..10.8, z 8..9.3", "black: x -16.1..-14.8, y 12.3..15.2, z 8.1..9.1", "socket (ivory): x 18.5..28.8, y -5..5, z 8.2..14.2", "black: x -3.4..-0.5, y -9.6..-8, z 8.2..9.7", "black: x -2.3..4.3, y -3.3..3.3, z 11.5..11.8", "nickel: x 1.4..21.4, y 5.7..16.7, z 12.4..17.4"],
+ "power": "Needs 5 V, draws up to 2 A. TAKES A POWER CORD OF ITS OWN. 5 V, 2 A over USB-C. Everything that its coil lights needs no cord, at most 1 W in all.",
  "connectors": [{"frame": "socket_1", "kind": "XH2.54, 2 pins", "at": [28.81, 0.0, 11.2], "faces": "+x"}]
 }
 === kc023_a_mount.part.txt ===

@@ -6,7 +6,8 @@
  "about": "Hole for the short end of the clear rod, 3.1 mm wide and 2.4 mm deep; its collar rests on the surface and 40 mm of rod stands up. Make the hole deeper to bring light in from an LED (K012-E) below.",
  "files": {"cut": {"part": "k012_f_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "K012", "name": "Wireless Charger Kit", "part": "k012_f", "page": "https://us.store.bambulab.com/products/wireless-charger-kit-k012"}],
- "outline_mm": {"x": [-1.9, 1.9], "y": [-1.9, 1.9], "z": [-2.2, 41.5]}
+ "outline_mm": {"x": [-1.9, 1.9], "y": [-1.9, 1.9], "z": [-2.2, 41.5]},
+ "power": "Needs 5 V. TAKES A POWER CORD OF ITS OWN. A USB-C cable of its own."
 }
 === k012_f_cut.part.txt ===
 partdown 3

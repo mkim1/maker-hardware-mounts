@@ -28,6 +28,8 @@ Colors are what the photos show. They don't prove polarity. Say so where power i
 
 ## Power
 
+How to plan the power of a whole design, with one cord if possible, is in `power.md`. This part is about the board.
+
 Without a CyberBrick board, power goes through the Power Distribution Board IA005. A USB cable, a cable to a second board and five jumpers are in its box.
 
 **The board has two sides, and they are not alike.** On its posts, the switch side is on top and the device side underneath.
@@ -63,7 +65,9 @@ An empty SW socket means "off". So **SW0 and the SW of every CH in use need some
 ### How much it can carry
 
 - **Protection is built in.** Above 1 A in total, or with a short circuit on a channel, the board switches off and its white light goes out. So no part behind it, such as a 1 A connector or splitter, needs a fuse. Say in the guide how to get going again: take away the cause, then turn SW0 off and on, or pull the USB plug if SW0 has a jumper.
-- **Stay below 1 A.** Add up what everything draws, and leave some room, about 0.8 A for a light that stays on. At 5 V: KA007 70 mA, KA008 110 mA, KA009 220 mA. Others are on their store pages. Four KA009 already draw 880 mA. If people can add modules, say how many fit. For more, use a second board with a USB cable of its own.
+- **Stay below 1 A.** `power IC001 IA005 LA008 KA009=2` adds up what everything draws. Leave some room, about 0.8 A for something that stays on. Four KA009 already draw 880 mA. If people can add modules, say how many fit.
+- **Over the limit?** Shorter strips, fewer lights or a smaller motor first. Or a second board: its IN on the OUT of the first, with the PH2.0 cable from the box. IN and OUT are joined straight through, so each board guards its own 1 A, and one USB cable still does for both. The port or charger must then give the sum, and the USB cable IC001 carries 2 A.
+- Which source, which motor, which cable from what to what: `power.md`.
 
 ## Plugs
 

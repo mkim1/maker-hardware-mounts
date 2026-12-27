@@ -6,7 +6,8 @@
  "about": "Cradle for two cells side by side, 37 x 18.5 x 68.5 mm. No official size: this is twice the size of PC001, and it matches the photo within 1 mm. Measure yours before you print. Two tunnels for a strap or cable tie, 4.4 mm wide, run under the cradle: they need 5 mm of plastic below the surface. The lead leaves through a notch at one end. Leave the cell away from motors that get hot, and reachable for charging. The kit ZC004 has the same pack.",
  "files": {"mount": {"part": "pc002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "pc002_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
  "buy": [{"id": "PC002", "name": "18650 Pack 7.4V 2200mAh", "part": "pc002", "pack": 1, "page": "https://us.store.bambulab.com/products/li-ion-rechargeable-battery-lithium-battery-charger-with-ph2-0-connector"}],
- "outline_mm": {"x": [-18.54, 18.54], "y": [-34.25, 34.25], "z": [1.86, 20.44]}
+ "outline_mm": {"x": [-18.54, 18.54], "y": [-34.25, 34.25], "z": [1.86, 20.44]},
+ "power": "Gives 7.4 V (8.4 V when fully charged), up to 3 A, 2200 mAh, charger XB002. Not for the Power Distribution Board IA005, although the plug fits: full, it has 8.4 V, more than the board, the N20 motors and the lights take."
 }
 === pc002_mount.part.txt ===
 partdown 3

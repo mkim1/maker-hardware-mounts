@@ -6,7 +6,8 @@
  "about": "Lies flat on a 2 mm pad, held by two BT2x12 screws through its holes, 9.5 mm apart. No official model: 19.8 x 10.2 x 6.4 mm is the usual size of this switch, and it matches the photo within 1 mm. Check it before you print. The lever moves about 3 mm toward the body. It comes with leads in the kits ZC004, ZC005 and ZC006.",
  "files": {"mount": {"part": "zc006_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "zc006_b_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
  "buy": [{"id": "ZC006", "name": "Electric Bubble Maker Kit 01", "part": "zc006_b", "page": "https://us.store.bambulab.com/products/electric-bubble-maker-kit-01"}],
- "outline_mm": {"x": [-9.9, 9.9], "y": [-6.6, 8.7], "z": [2.0, 8.4]}
+ "outline_mm": {"x": [-9.9, 9.9], "y": [-6.6, 8.7], "z": [2.0, 8.4]},
+ "power": "A kit with its own battery and board: it stays a power system of its own, and nothing else hangs on it. Keep its charging port reachable."
 }
 === zc006_b_mount.part.txt ===
 partdown 3

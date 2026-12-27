@@ -8,7 +8,8 @@
  "buy": [{"id": "LA009", "name": "N20 Dual Shaft Worm Gear Motor", "part": "la009", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-dual-shaft-worm-gear-motor"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "outline_mm": {"x": [-12.5, 12.5], "y": [-17.28, 21.0], "z": [1.6, 13.6]},
- "what_is_where_mm": ["brass: x -5.6..5.6, y 3..21, z 1.6..13.6", "black: x -5..5, y -14.6..-12, z 1.6..13.6", "nickel: x -5..5, y -12..3, z 1.6..13.6", "socket (ivory): x -2.2..2.2, y -17.3..-14.6, z 5.6..9.6", "steel: x -12.5..12.5, y 15.6..18.5, z 6.2..8.6"]
+ "what_is_where_mm": ["brass: x -5.6..5.6, y 3..21, z 1.6..13.6", "black: x -5..5, y -14.6..-12, z 1.6..13.6", "nickel: x -5..5, y -12..3, z 1.6..13.6", "socket (ivory): x -2.2..2.2, y -17.3..-14.6, z 5.6..9.6", "steel: x -12.5..12.5, y 15.6..18.5, z 6.2..8.6"],
+ "power": "Needs 2 to 4 V (rated 3 V), draws 420 mA to 800 mA. A 3 V motor: never on 5 V from USB or on a case with four cells. One 3.7 V cell PC001 on the Power Distribution Board IA005 suits it, and the lights run from that too, a little dimmer. A cell fresh from the charger has 4.2 V, slightly more than the 4 V listed."
 }
 === la009_mount.part.txt ===
 partdown 3

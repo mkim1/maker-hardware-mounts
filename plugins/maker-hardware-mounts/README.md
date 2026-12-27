@@ -2,7 +2,7 @@
 
 Mounts, holes and look-alike models for the parts in Bambu Lab's Maker's Supply store, for people who design 3D prints with Claude. Ask for a remote control, a lamp or a small robot, and Claude uses real sizes instead of guessing: where the screws go, how wide a bearing pocket is, how long the cable is.
 
-This is an unofficial project. It isn't made or supported by Bambu Lab. Bambu Lab said that it's OK to share these shapes.
+This is an unofficial project. It isn't made or supported by Bambu Lab. 
 
 ## What you get
 
@@ -10,8 +10,9 @@ This is an unofficial project. It isn't made or supported by Bambu Lab. Bambu La
 - Ready-made files for Claude's 3D Builds, plus plain numbers that Claude can use in other CAD programs.
 - Models of the real parts in their real colors, so the assembly steps look like what is on your desk.
 - Store IDs, pack sizes and wire lengths.
-- Short guides: magnets, crush ribs, bridges, lamps, belts and pulleys.
-- An honest mark on each fit: tried with real hardware, expected to fit because the same design was tried in another size, or not tried yet. So far 79 of 374 entries have a fit that was tried and works. See [the tested list](https://github.com/mkim1/maker-hardware-mounts/blob/main/TESTED.md).
+- Preferred parts: common ones that many makers have at hand, such as the 608 bearing EA027 or the magnet CB004, come first when they suit the design. Every other part stays available.
+- Short guides: magnets, crush ribs, bridges, lamps, belts and pulleys, and power: one cord for the whole design where possible.
+- An honest mark on each fit: tried with real hardware, expected to fit because the same design was tried in another size, or not tried yet. So far 119 of 374 entries have a fit that was tried and works. See [the tested list](https://github.com/mkim1/maker-hardware-mounts/blob/main/TESTED.md).
 
 ## Try it
 

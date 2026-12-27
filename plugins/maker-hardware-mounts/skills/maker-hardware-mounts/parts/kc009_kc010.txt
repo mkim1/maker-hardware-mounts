@@ -4,10 +4,11 @@
  "name": "Lithophane LED Backlight Board",
  "category": "Lights and displays",
  "about": "Drop-in pocket, 0.2 mm clearance each side. Open back for the connectors. One 48 x 144 mm board; place side by side for larger kits.",
- "files": {"mount": {"part": "kc009_kc010_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "kc009_kc010_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "files": {"mount": {"part": "kc009_kc010_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "cut": {"part": "kc009_kc010_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": true}},
  "buy": [{"id": "KC009", "name": "Lithophane LED Backlight Board", "part": "kc009", "pack": 2, "page": "https://us.store.bambulab.com/products/lithophane-led-backlight-board-kit"}, {"id": "KC010", "name": "Lithophane LED Backlight Board", "part": "kc010", "pack": 4, "page": "https://us.store.bambulab.com/products/lithophane-led-backlight-board-kit"}],
  "outline_mm": {"x": [-24.0, 24.0], "y": [-72.0, 72.0], "z": [-3.9, 3.24]},
- "what_is_where_mm": ["white: x -4..4, y -55.5..-47, z -3.9..1.4", "white: x 5..13.5, y -4..4, z -3.9..1.4", "milk: x -24..24, y -72..72, z 1.6..3.2"]
+ "what_is_where_mm": ["white: x -4..4, y -55.5..-47, z -3.9..1.4", "white: x 5..13.5, y -4..4, z -3.9..1.4", "milk: x -24..24, y -72..72, z 1.6..3.2"],
+ "power": "Needs 5 V, draws about 2 A. TAKES A POWER CORD OF ITS OWN. 2 A: too much for the Power Distribution Board IA005. Use the USB cable from its box."
 }
 === kc009_kc010_mount.part.txt ===
 partdown 3

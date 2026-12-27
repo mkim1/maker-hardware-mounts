@@ -4,7 +4,7 @@
  "name": "2x3 spring plunger",
  "category": "Pins, studs and plungers",
  "about": "Hole 2.5 mm x 3 mm deep with three crush ribs that grip the plunger. Press it in straight, ball outward; the ball stands 0.5 mm proud. The official model is 0.5 mm shorter than the listing; sized for the listing.",
- "files": {"cut": {"part": "fb001_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "fb001_cut", "use": "hole for the part", "tested": false, "expected": true}},
  "buy": [{"id": "FB001", "name": "2x3 spring plunger", "part": "fb001", "pack": 10, "page": "https://us.store.bambulab.com/products/smooth-ball-spring-plunger"}],
  "outline_mm": {"x": [-1.0, 1.0], "y": [-1.0, 1.0], "z": [-3.0, 0.5]}
 }

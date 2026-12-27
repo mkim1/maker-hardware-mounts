@@ -8,6 +8,7 @@
  "buy": [{"id": "KC023", "name": "Wireless Inductive Coil Kit with 20 LED Lights", "part": "kc023_b", "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}],
  "outline_mm": {"x": [-44.98, 44.42], "y": [-37.93, 38.1], "z": [1.6, 8.82]},
  "what_is_where_mm": ["board (black): x -45..44.4, y -37.9..38.1, z 1.6..2.6", "copper: x -30.7..43.7, y -37.2..37.2, z 2.6..3.8", "socket (ivory): x -44.4..-34.1, y -5..5, z 2.8..8.8"],
+ "power": "Needs 5 V, draws up to 2 A. TAKES A POWER CORD OF ITS OWN. 5 V, 2 A over USB-C. Everything that its coil lights needs no cord, at most 1 W in all.",
  "connectors": [{"frame": "socket_1", "kind": "XH2.54, 2 pins", "at": [-44.35, 0.0, 5.82], "faces": "-x"}]
 }
 === kc023_b_mount.part.txt ===

@@ -7,7 +7,8 @@
  "files": {"mount": {"part": "kc020_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
  "buy": [{"id": "KC020", "name": "Mini Waterproof RGB Tea Light", "part": "kc020", "pack": 6, "page": "https://us.store.bambulab.com/products/mini-waterproof-rgb-led-tea-lights-with-remote-control"}],
  "outline_mm": {"x": [-15.29, 15.29], "y": [-15.29, 15.29], "z": [1.6, 23.6]},
- "what_is_where_mm": ["milk: x -15.3..15.3, y -15.3..15.3, z 1.6..8.6", "milk: x -15.3..15.3, y -15.3..15.3, z 8.7..23.6"]
+ "what_is_where_mm": ["milk: x -15.3..15.3, y -15.3..15.3, z 1.6..8.6", "milk: x -15.3..15.3, y -15.3..15.3, z 8.7..23.6"],
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
 }
 === kc020_mount.part.txt ===
 partdown 3

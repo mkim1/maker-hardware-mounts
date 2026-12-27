@@ -18,15 +18,16 @@ const store = json('data/store.json');
 const stop = (m) => { console.error(m); process.exit(1); };
 
 const HELP = `usage: node get.mjs COMMAND
-  find WORDS                      search by code, store ID or name, for example: find joystick
+  find WORDS                      search by code, store ID or name, for example: find joystick. "find preferred" lists the
+                                  parts that makers often have at hand
   info CODE                       everything about one part: sizes, screws, fits, tested or not, sockets, wires
   add CODE FOLDER                 copy its part files into FOLDER (a 3D Builds "project" folder)
       --fits=cut_side,cut_thread  which hole files (default: the main one, or the tested one)
-      --screw=AA128               which screw (default: the button head)
+      --screw=AA128               which screw (default: the socket head)
       --replace                   overwrite files that differ
   steps FOLDER                    check the Build it tab in FOLDER: parts that stand on end, IDs without a name, pack
                                   sizes, and things that are neither from the store nor printed
-  packs AA128=10 AA222=4 ...      packs to buy, what is left over, and hints
+  packs AA093=10 AA222=4 ...      packs to buy, what is left over, and hints
   wires CODE                      cables on the part, in its box, and sold on their own that fit its sockets; or one cable, by its ID
   cable ID FOLDER A B             draw a cable or a fixed lead as one part, plugs included, the way it lies in your design.
                                   A and B are its two ends in your assembly: a socket such as radio.socket_2. For a lead, A is
@@ -37,6 +38,9 @@ const HELP = `usage: node get.mjs COMMAND
       --axes=tray                 the part whose axes --via uses; without it, those of the assembly
       --name=joy_cable            what to call the cable
       --in=XA011                  the cable comes in the box of that part, so it isn't bought
+  power IC001 IA005 LA002+IA007 KA009=2
+                                  adds up a design: power cords, volts, amps, what is over a limit, how long a battery lasts.
+                                  +IA007 after a part: it hangs on a potentiometer. With one ID: what that part needs or gives
   belt RD006 20 40                distance between two pulleys with 20 and 40 teeth on that belt, and how many teeth grip.
                                   A smooth roller inside the loop is d and its diameter, for example: belt RD006 20 d30
   pulley RD006 FOLDER             write a pulley for that belt into FOLDER
@@ -75,13 +79,26 @@ function nice(id) {
 const tried = (e) => [e.tested.length ? `TESTED: ${e.tested.join(', ')}` : e.failed || e.expected ? '' : 'not tested yet', e.expected ? `EXPECTED TO FIT: ${e.expected.join(', ')}` : '', e.failed ? `FAILED: ${Object.entries(e.failed).map(([k, why]) => `${k} (${why})`).join(', ')}` : ''].filter(Boolean).join('  ');
 const pack = (id) => { const s = store[id]; return s ? `${s[0]}, ${s[2] ? `sold in packs of ${s[2]}` : 'pack size not listed'}` : id; };
 
+// Parts that makers often have at hand. A design takes them when they do the job as well.
+const liked = (code) => Object.keys(index.preferred).filter((id) => index.ids[id] === code);
+const like = (code) => { const l = liked(code); return l.length ? `  PREFERRED: ${l.map((id) => `${id === code && !/^(?:BT|M)\d/.test(nice(id)) ? id : `${id} (${nice(id)})`} for ${index.preferred[id]}`).join(', ')}` : ''; };
+
+const ownCord = (code) => (Object.keys(index.ids).some((id) => index.ids[id] === code && POWER[id]?.cord && POWER[id].role === 'device') ? '  TAKES A POWER CORD OF ITS OWN' : '');
+
 function find() {
   const words = args.map((a) => a.toLowerCase());
   if (!words.length) stop(HELP);
-  const hit = Object.entries(index.codes).filter(([c, e]) => words.every((w) => `${c} ${e.name} ${e.category} ${e.words}`.toLowerCase().includes(w)));
-  for (const [c, e] of hit.slice(0, 40)) console.log(`${c}  ${e.name}  (${e.category})  ${tried(e)}`);
+  const shop = {};      // the store's own names, such as 608ZZ, without the pack size
+  for (const [id, c] of Object.entries(index.ids)) shop[c] = `${shop[c] ?? ''} ${(store[id]?.[0] ?? '').replace(/\(?\d+ ?pcs\)?/i, '')}`;
+  const hit = Object.entries(index.codes).filter(([c, e]) => words.every((w) => `${c} ${e.name} ${e.category} ${e.words} ${shop[c] ?? ''}${liked(c).length ? ' preferred' : ''}`.toLowerCase().includes(w)))
+    .sort(([a], [b]) => (liked(b).length > 0) - (liked(a).length > 0));
+  for (const [c, e] of hit.slice(0, 40)) console.log(`${c}  ${e.name}  (${e.category})  ${tried(e)}${like(c)}${ownCord(c)}`);
   const other = Object.entries(index.ids).filter(([id, c]) => words.every((w) => id.toLowerCase().includes(w)) && !hit.some(([h]) => h === c));
-  for (const [id, c] of other.slice(0, 15)) console.log(`${id}  ${store[id]?.[0] ?? ''}  uses the files of ${c}  ${index.codes[c].name}  ${tried(index.codes[c])}`);
+  for (const [id, c] of other.slice(0, 15)) console.log(`${id}  ${store[id]?.[0] ?? ''}  uses the files of ${c}  ${index.codes[c].name}  ${tried(index.codes[c])}${like(c)}`);
+  const kinds = new Set([...hit.map(([c]) => c), ...other.map(([, c]) => c)].map((c) => index.codes[c].category));
+  const also = Object.keys(index.preferred).filter((id) => kinds.has(index.codes[index.ids[id]].category) && !hit.some(([c]) => c === index.ids[id]) && !other.some(([, c]) => c === index.ids[id]));
+  if (also.length) console.log(`Preferred parts of the same kind, if one does the job as well: ${also.map((id) => `${id} (${nice(id)}) for ${index.preferred[id]}`).join(', ')}`);
+  if (hit.some(([c]) => /BHCS/.test(c)) && !hit.some(([c]) => /SHCS/.test(c))) console.log('Socket-head screws (SHCS) are the usual choice. Take a button head where it suits the design better.');
   const more = Object.entries(store).filter(([id, s]) => !index.ids[id] && words.every((w) => `${id} ${s[0]}`.toLowerCase().includes(w)));
   for (const [id, s] of more.slice(0, 15)) console.log(`${id}  ${s[0]}  ${index.extra[id] ? `comes with ${index.extra[id]}, has a part file: add ${id} FOLDER` : '(store item without files here)'}`);
   const out = json('data/not_covered.json');
@@ -110,6 +127,70 @@ function wires(code, facts) {
   const fit = W.cables.filter((c) => c.pack && (!c.only || c.only === code) && c.ends.some((e) => kinds.has(e.replace(' twice', ''))));
   if (fit.length) { console.log('Sold on their own, with a plug that fits:'); fit.forEach((l) => console.log(`  ${say(l).replace(/\.$/, '')} (pack of ${l.pack})`)); }
   if (!lead.length && !box.length && !fit.length && !facts.connectors) console.log('No wires are listed for this part.');
+}
+
+const POWER = json('data/power.json');
+// What the part needs or gives. An entry can stand for several store items.
+function powerLines(ids) {
+  const out = new Map();
+  for (const id of ids) if (POWER[id]) out.set(POWER[id].text, [...(out.get(POWER[id].text) ?? []), id]);
+  return [...out].map(([t, l]) => (ids.length > 1 ? `${l.join(', ')}: ${t}` : t));
+}
+
+const idsOf = (code, facts, typed) => (POWER[typed] ? [typed] : [...new Set([...facts.buy.map((b) => b.id), ...Object.keys(index.ids).filter((id) => index.ids[id] === code)])]);
+const amps = (a) => (a >= 1 ? `${round(a, 2)} A` : `${Math.round(a * 1000)} mA`);
+// Cords that end in a wall charger or a USB port. The adapter of a strip and the strip are one cord.
+const cordsOf = (rows) => rows.filter(([id]) => POWER[id]?.cord && !rows.some(([o]) => POWER[o]?.by === id)).map(([id, n]) => [id, n]);
+function cordTalk(rows) {
+  const cords = cordsOf(rows); const n = cords.reduce((s, [, k]) => s + k, 0);
+  if (n < 2) return [];
+  const swap = cords.filter(([id]) => POWER[id].instead).map(([id]) => `${(store[id]?.[0] ?? id).replace(/ ?\([^()]*\)[^()]*$/, '')} (${id}): use ${POWER[id].instead} instead`);
+  return [`${n} power cords: ${cords.map(([id, k]) => `${k > 1 ? `${k} × ` : ''}${id}`).join(', ')}. Bring it down to one if you can. ${swap.length ? `${swap.join('. ')}. They run from the Power Distribution Board IA005, so one USB cable does for everything. ` : ''}If more than one has to stay, tell the person how many and why (reference/power.md).`];
+}
+
+function power() {
+  const rows = args.map((a) => { const [l, n] = a.toUpperCase().split('='); const [id, ...on] = l.split('+'); return [id, n === undefined ? 1 : Number(n), on.includes('IA007')]; });
+  if (!rows.length || rows.some(([, n]) => !(n > 0))) stop('usage: node get.mjs power IC001 IA005 LA002+IA007 KA009=2');
+  for (const [id] of rows) console.log(`${id} ${nice(id)}: ${POWER[id]?.text ?? 'no power data here. Look on its store page if it is electric.'}`);
+  if (rows.length < 2) return;
+  const has = (id) => rows.some(([r]) => r === id); const kind = (r) => rows.filter(([id]) => POWER[id]?.role === r);
+  const out = cordTalk(rows); const src = kind('source'); const board = has('IA005'); const shield = has('XA004');
+  // What hangs on the source: not what has a cord or a cell of its own.
+  const load = [...kind('device').filter(([id]) => !POWER[id].cord), ...rows.filter(([id]) => ['XA004', 'XA005'].includes(id))];
+  const unknown = load.filter(([id]) => POWER[id].a === undefined).map(([id]) => id);
+  let total = 0;
+  for (const [id, n, knob] of load) {
+    const p = POWER[id]; const each = (p.a ?? 0) * (knob ? POWER.IA007.factor : 1); total += each * n;
+    if (knob && each > POWER.IA007.limit) out.push(`${id} on a potentiometer: count ${amps(each)}, and IA007 carries ${amps(POWER.IA007.limit)}. Take a smaller part, or a fixed speed or brightness without it.`);
+    if (p.needs && !has(p.needs)) out.push(`${id} needs a program and the receiver shield ${p.needs}: the Power Distribution Board can't drive it.`);
+  }
+  if (has('IA007') && !rows.some(([, , k]) => k)) { const all = total * POWER.IA007.factor; out.push(`Which part is on the potentiometer IA007? Write it as LA008+IA007. If it sits in SW0, it carries everything: count ${amps(all)}${all > POWER.IA007.limit ? `, more than its ${amps(POWER.IA007.limit)}` : ''}.`); }
+  if (load.length && !src.length) out.push('Nothing gives power yet. For a fixed place IC001 comes with the board IA005; for one to carry around, a battery case or a pack.');
+  for (const [s] of src) {
+    const S = POWER[s]; if (S.v > 8.4 || !load.length) continue;            // the 12 V and 24 V adapters have their own strip or kit
+    const top = S.vfull ?? S.v;
+    for (const [id] of load) {
+      const [lo, hi] = POWER[id].v; const direct = !shield || /^XA00[45]$/.test(id);
+      if (direct && (S.v < lo || S.v > hi)) out.push(`${id} needs ${lo === hi ? lo : `${lo} to ${hi}`} V, and ${s} gives ${S.v} V. Take another source, or a part for the same voltage.`);
+      else if (direct && top > hi * 1.1) out.push(`${id} takes ${hi} V at most, and ${s} has ${top} V when full.`);
+      if (direct && S.nimh && S.nimh < lo) out.push(`With NiMH cells ${s} gives only ${S.nimh} V, too little for ${id}. Say in the guide: alkaline or 1.5 V lithium cells.`);
+    }
+    if (board && top > 7.4) out.push(`${s} has ${top} V when full. The Power Distribution Board IA005 takes 7.4 V.`);
+    if (S.limit && total > S.limit) out.push(`${amps(total)} in all is more than ${s} gives (${amps(S.limit)}).`);
+    if (S.port && total > 0.5) out.push(`${amps(total)} in all is more than ${total > 0.9 ? 'a computer\'s USB port gives (0.5 or 0.9 A). Tell the person to use a charger' : 'a USB 2.0 port gives (0.5 A). Tell the person to use a USB 3 port or a charger'}.`);
+    if (S.mah && total) out.push(`Runs about ${round(S.mah / (total * 1000), 1)} hours on a full ${s} with everything at full load.`);
+  }
+  if (kind('source').length > 1 && load.length) out.push('More than one source. Each part hangs on one of them, so add up each group by itself: run this once for each.');
+  const boards = rows.filter(([id]) => id === 'IA005').reduce((s, [, k]) => s + k, 0); const most = boards * POWER.IA005.limit;
+  if (board && total > most) out.push(`${amps(total)} in all is over the ${amps(most)} of ${boards > 1 ? `${boards} Power Distribution Boards` : 'the Power Distribution Board'} IA005: it switches off. Use shorter strips, fewer lights or a smaller motor, or one more board behind OUT (IA005=${boards + 1}), which keeps one cord.`);
+  else if (board && total > 0.8 * most) out.push(`${amps(total)} in all is close to the ${amps(most)} that ${boards > 1 ? 'the boards IA005 carry' : 'the Power Distribution Board IA005 carries'}. Aim for ${amps(0.8 * most)}.`);
+  if (boards > 1) out.push('Two boards: share the load, so that each stays below 1 A.');
+  const n = load.filter(([id]) => POWER[id].role === 'device').reduce((s, [, k]) => s + k, 0);
+  if (board && n > 4 * boards) out.push(`${n} devices and ${4 * boards} channels. The splitter XA016 puts two on one channel, 1 A at most.`);
+  if (unknown.length) out.push(`Not in the sum, because the store lists no current: ${unknown.join(', ')}.`);
+  const cords = cordsOf(rows).reduce((s, [, k]) => s + k, 0);
+  console.log(`\nTogether: ${load.length ? `${amps(total)}, ` : ''}${cords} power cord${cords === 1 ? '' : 's'}.`);
+  console.log(out.length ? out.map((l) => `- ${l}`).join('\n') : load.length ? 'Volts and amps fit.' : 'Nothing here shares a supply, so there is nothing to add up.');
 }
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
@@ -166,6 +247,7 @@ function info() {
   console.log(JSON.stringify(facts, null, 1));
   const p = Object.entries(parts).filter(([k]) => /_(mount|cut\w*|rail|strap)\.part\.txt$/.test(k));
   for (const [k, t] of p) { const q = [...t.matchAll(/^ {2}param (.*)$/gm)].map((m) => m[1]); if (q.length) console.log(`${k.slice(0, -9)} can be changed: ${q.join(' | ')}`); }
+  for (const l of powerLines(idsOf(code, facts, args[0].toUpperCase()))) console.log(`Power: ${l}`);
   wires(code, facts);
 }
 
@@ -196,12 +278,12 @@ function add() {
   for (const k of want) if (!F[k]) stop(`${code} has no "${k}". It has: ${Object.keys(F).join(', ')}`);
   want = [...(F.mount ? ['mount'] : []), ...(F.strap ? ['strap'] : []), ...want];
   const id = args[0].toUpperCase();
-  const buy = facts.buy.find((b) => b.id === id && b.part) ?? facts.buy.find((b) => b.part);
+  const buy = facts.buy.find((b) => b.id === id && b.part) ?? facts.buy.find((b) => b.preferred && b.part) ?? facts.buy.find((b) => b.part);
   const files = want.map((k) => F[k].part);
   if (buy) files.push(buy.part);
   let screw;
   if (facts.screws) {
-    screw = String(flags.screw ?? facts.screws.ids.BHCS ?? Object.values(facts.screws.ids)[0]).toUpperCase();
+    screw = String(flags.screw ?? facts.screws.ids.SHCS ?? Object.values(facts.screws.ids)[0]).toUpperCase();
     if (!Object.values(facts.screws.ids).includes(screw)) stop(`${code} takes ${facts.screws.size}: ${Object.entries(facts.screws.ids).map(([h, i]) => `${i} (${h})`).join(', ')}`);
   }
   const out = files.map((f) => [f, parts[`${f}.part.txt`]]);
@@ -222,6 +304,7 @@ function add() {
   }
   if (buy) say.push(`${buy.part}: the bought part ${[buy.id, buy.name].filter(Boolean).join(' ')}. Its frame "surface" goes on that same spot.`);
   if (facts.know_first) say.push(`   Know first: ${facts.know_first}`);
+  for (const l of powerLines(idsOf(code, facts, id))) say.push(`   Power: ${l}`);
   if (facts.one_piece) say.push(`   ${facts.one_piece}`);
   if (screw) say.push(`${screw.toLowerCase()}: ${facts.screws.count} x ${pack(screw)}. ${facts.screws.set ? `One set: use s = part("${screw.toLowerCase()}.part", copies: ${facts.screws.count}), joint k = fixed(${buy.part}.screws, s.seat, same_way: true)` : `One by one, at the frames screw_1 to screw_${facts.screws.count} of ${F.strap ? 'the strap' : 'the part'}, each to the screw's "seat"`}. Then fit t = threaded(s, your_part).`);
   if (facts.extra?.some((x) => !x.say)) say.push(...jumperUse(buy.part, facts));
@@ -232,13 +315,19 @@ function add() {
 
 function packs() {
   const rows = args.map((a) => { const [id, n] = a.toUpperCase().split('='); return [id, Number(n)]; });
-  if (!rows.length || rows.some(([, n]) => !(n > 0))) stop('usage: node get.mjs packs AA128=10 AA222=4');
+  if (!rows.length || rows.some(([, n]) => !(n > 0))) stop('usage: node get.mjs packs AA093=10 AA222=4');
   for (const [id, n] of rows) {
     const s = store[id];
     if (!s) { console.log(`${id}: not in the store list`); continue; }
     if (!s[2]) { console.log(`${id} ${s[0]}: ${n} needed, pack size not listed`); continue; }
     const p = Math.ceil(n / s[2]); const over = n - (p - 1) * s[2];
     console.log(`${id} ${s[0]}: ${n} needed = ${p} pack${p > 1 ? 's' : ''} of ${s[2]}, ${p * s[2] - n} left over${p > 1 && over <= Math.max(1, s[2] * 0.2) ? `. HINT: ${over} fewer would save a whole pack` : ''}  https://us.store.bambulab.com/products/${s[1]}`);
+  }
+  // A button head where the same screw is sold with a socket head: a preference, not a mistake.
+  for (const [id] of rows) {
+    if (!/button-head/.test(nice(id))) continue;
+    const same = Object.keys(store).find((i) => nice(i) === nice(id).replace('button-head', 'socket-head'));
+    if (same) console.log(`HINT: ${same} (${nice(same)}) is the usual choice in place of ${id}. Keep the button head if the design needs it, for example for a flatter look or because the person has them.`);
   }
   const screws = rows.filter(([id]) => /^AA/.test(id));
   if (screws.length > 2) console.log(`HINT: ${screws.length} kinds of screws. See whether one of them can do the work of another without making a joint weaker.`);
@@ -312,6 +401,16 @@ function steps() {
   }
   out.unshift(...outside(dir, tab, list, known));
   console.log(out.length ? `${out.length} to fix in Build it:\n${out.map((l) => `- ${l}`).join('\n')}` : 'Build it: everything comes from the store or the printer, no part stands on end, every ID has a name, and no step talks about packs.');
+  // Power cords: not a fault by itself, so it comes after the list.
+  const count = {};
+  const used = {}; for (const f of Object.values(files)) used[f] = (used[f] ?? 0) + 1;
+  for (const [f, n] of Object.entries(used)) {
+    const at = join(dir, `${f}.txt`); const t = existsSync(at) ? readFileSync(at, 'utf8') : '';
+    const label = `${/^\s*part "([^"]*)"/m.exec(t)?.[1] ?? ''} ${/^\s*designation "([^"]*)"/m.exec(t)?.[1] ?? ''}`;
+    for (const id of new Set(label.match(/\b[A-Z]{2,3}\d{3}\b/g))) if (POWER[id]?.cord) count[id] = Math.max(count[id] ?? 0, n);   // a lamp and its lead are two files, but one cord
+  }
+  for (const b of list(tab.buy)) for (const m of `${b.name ?? ''}`.matchAll(/\b([A-Z]{2,3}\d{3})\b/g)) if (POWER[m[1]]?.cord) count[m[1]] ??= 1;
+  for (const l of cordTalk(Object.entries(count))) console.log(l);
 }
 
 const round = (v, k = 3) => Number(v.toFixed(k));
@@ -395,5 +494,5 @@ function pulley() {
   console.log(smooth ? 'It suits the back of the belt, or the toothed side where nothing has to be in step.' : 'The room around the teeth has not been tried with a real belt yet: tell the person, and suggest printing one pulley first.');
 }
 
-({ find, info, add, steps, packs, belt, pulley, cable: cablePart, wires: () => { if (cable(args[0])) return; const w = String(args[0] ?? '').toUpperCase(); const kit = kitParts(w);
+({ find, info, add, steps, packs, power, belt, pulley, cable: cablePart, wires: () => { if (cable(args[0])) return; const w = String(args[0] ?? '').toUpperCase(); const kit = kitParts(w);
   if (kit.length > 1) wires(w, { buy: [...kit, w].map((id) => ({ id })) }); else { const c = codeOf(args[0]); wires(c, bundle(c).facts); } } }[cmd] ?? (() => { console.log(HELP); process.exit(cmd ? 1 : 0); }))();

@@ -10,7 +10,8 @@
  "board_height_mm": 6.5,
  "board_thickness_mm": 1.2,
  "outline_mm": {"x": [-11.96, 11.96], "y": [-11.96, 11.96], "z": [4.5, 19.0]},
- "what_is_where_mm": ["black: x -12..12, y -12..12, z 4.5..7.7", "nickel: x -6.2..6.2, y -6.2..6.2, z 7.7..19"]
+ "what_is_where_mm": ["black: x -12..12, y -12..12, z 4.5..7.7", "nickel: x -6.2..6.2, y -6.2..6.2, z 7.7..19"],
+ "power": "Carries up to 2 A. 2 A for each wire, up to 250 rpm."
 }
 === xa001_mount.part.txt ===
 partdown 3

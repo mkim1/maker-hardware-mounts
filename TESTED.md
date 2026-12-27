@@ -7,19 +7,19 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 
 | Category | Main fit tested | Expected to fit | Entries |
 |---|---|---|---|
-| Boards and modules | 0 | 0 | 25 |
+| Boards and modules | 8 | 0 | 25 |
 | Motors and motion | 0 | 0 | 48 |
-| Lights and displays | 2 | 0 | 35 |
-| Batteries and power | 0 | 0 | 19 |
+| Lights and displays | 14 | 0 | 35 |
+| Batteries and power | 6 | 0 | 19 |
 | Screws | 15 | 0 | 23 |
-| Nuts, inserts and washers | 17 | 2 | 24 |
-| Pins, studs and plungers | 10 | 0 | 19 |
+| Nuts, inserts and washers | 22 | 2 | 24 |
+| Pins, studs and plungers | 14 | 3 | 19 |
 | Magnets | 15 | 16 | 55 |
 | Bearings, bushings and balls | 13 | 0 | 67 |
-| Springs | 4 | 0 | 18 |
+| Springs | 8 | 4 | 18 |
 | Tubes, fittings and seals | 0 | 0 | 24 |
-| Suction caps | 1 | 5 | 17 |
-| **All** | **77** | **23** | **374** |
+| Suction caps | 2 | 15 | 17 |
+| **All** | **117** | **40** | **374** |
 
 ## Boards and modules
 
@@ -29,19 +29,19 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | XA007 | Power Switch | ⬜ mount |  |
 | XA011 | Dual-Axis Joystick | ⬜ mount |  |
 | XA009 | Single-Axis Joystick | ⬜ mount |  |
-| XA006 | WS2812 LED Hub | ⬜ mount |  |
-| XA010 | Three-Position Rocker Switch | ⬜ mount |  |
-| XA004 | Remote Control Receiver Shield | ⬜ mount |  |
-| XA005 | Remote Control Transmitter Shield | ⬜ mount |  |
-| IA007 | Potentiometer Board | ⬜ mount |  |
-| IA006 | Self-Locking Button Switch | ⬜ mount |  |
-| IA005 | Power Distribution Board | ⬜ mount |  |
+| XA006 | WS2812 LED Hub | ✅ mount | 2026-12-27 Photo, not marked |
+| XA010 | Three-Position Rocker Switch | ✅ mount | 2026-12-27 Photo, not marked |
+| XA004 | Remote Control Receiver Shield | ✅ mount | 2026-12-27 Photo, not marked |
+| XA005 | Remote Control Transmitter Shield | ✅ mount | 2026-12-27 Photo, not marked |
+| IA007 | Potentiometer Board | ✅ mount | 2026-12-27 Photo, not marked |
+| IA006 | Self-Locking Button Switch | ✅ mount | 2026-12-27 Photo, not marked |
+| IA005 | Power Distribution Board | ✅ mount | 2026-12-27 Photo, not marked |
 | XE003 | 7mm Round Magnetic Connector | ⬜ mount |  |
 | XA015 | Time-lapse Expansion Board | ⬜ mount |  |
-| XA013 | SH1.0 to SH1.0 Adapter Board | ⬜ mount |  |
-| XA014 | SH1.0 to PH2.0 Adapter Board | ⬜ mount |  |
-| XA016 | SH1.0 to Dual SH1.0 Adapter | ⬜ mount |  |
-| XA003 | Multi-Function Core Board | ⬜ mount |  |
+| XA013 | SH1.0 to SH1.0 Adapter Board | 🔁 mount | 2026-12-27 the shape changed after this test |
+| XA014 | SH1.0 to PH2.0 Adapter Board | 🔁 mount | 2026-12-27 the shape changed after this test |
+| XA016 | SH1.0 to Dual SH1.0 Adapter | 🔁 mount | 2026-12-27 the shape changed after this test |
+| XA003 | Multi-Function Core Board | ✅ mount | 2026-12-27 Photo, not marked |
 | MH002 | Wireless Mouse Board | ⬜ mount |  |
 | ZC007-A, ZC010 | Sound and Motion Board | ⬜ mount |  |
 | ZC007-B | Button and Charging Board | ⬜ mount |  |
@@ -108,62 +108,62 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| KC026-KC027 | LED Mini Spotlight | ⬜ mount |  |
-| KB001 | 3030 5V LED Board, 4 LEDs | ⬜ mount |  |
-| KB002 | 3030 5V LED Board, 1 LED | ⬜ mount |  |
-| KB003 | WS2812 RGB LED | ⬜ mount |  |
-| KC005 | Single LED Magnetic Switch Light | ⬜ mount |  |
+| KC026-KC027 | LED Mini Spotlight | ✅ mount | 2026-12-27 Photo, not marked |
+| KB001 | 3030 5V LED Board, 4 LEDs | 🔁 mount | 2026-12-27 the shape changed after this test |
+| KB002 | 3030 5V LED Board, 1 LED | 🔁 mount | 2026-12-27 the shape changed after this test |
+| KB003 | WS2812 RGB LED | 🔁 mount | 2026-12-27 the shape changed after this test |
+| KC005 | Single LED Magnetic Switch Light | ✅ mount | 2026-12-27 Photo, not marked |
 | KC004 | Ring LED Magnetic Switch Light | ⬜ mount |  |
 | KC012 | Y Shape LED Magnetic Switch Light | ⬜ mount |  |
-| KC007 | RGBW Puck Light | ⬜ mount |  |
+| KC007 | RGBW Puck Light | ✅ mount | 2026-12-27 Photo, not marked |
 | KC008, KC017, KC018 | LED Flame Tea Light | ⬜ mount |  |
 | KC020 | Mini Waterproof RGB Tea Light | ⬜ mount |  |
-| KC009-KC010 | Lithophane LED Backlight Board | ⬜ mount |  |
+| KC009-KC010 | Lithophane LED Backlight Board | ✅ mount | 2026-12-27 Photo, not marked |
 | KA003, ZH059 | White CCT COB LED Strip | ⬜ mount |  |
-| KA010 | 256 RGB 5050 LED Strip | ⬜ mount |  |
+| KA010 | 256 RGB 5050 LED Strip | 🔁 mount | 2026-12-27 the shape changed after this test |
 | LED strip 10mm, KA001, ZH037 | WS2812B RGB LED Strip | ⬜ mount |  |
 | LED strip 8mm, KA004 | 6500K White LED Strip | ⬜ mount |  |
 | KA007 | COB LED Strip 1mm, 100 mm | ⬜ mount |  |
 | KA008 | COB LED Strip 1mm, 200 mm | ✅ hole · ⬜ printed rail | 2026-12-25 The channels press-fit these LEDs. Printed flat side down, along the path of the LED |
 | KA009 | COB LED Strip 1mm, 300 mm | ✅ hole · ⬜ printed rail | 2026-12-25 The channels press-fit these LEDs. Printed flat side down, along the path of the LED |
 | KA011-KA017 | COB LED Strip 300 mm, Wireless Lighting Kit | ⬜ hole · ✅ printed rail | 2026-12-25 The rail in Building 3 press-fits the COB LEDs of the Wireless kit. Printed flat side down, along the path of the LED |
-| KC023-A | Wireless Lighting Control Board | ⬜ mount |  |
+| KC023-A | Wireless Lighting Control Board | ✅ mount | 2026-12-27 Photo, not marked |
 | KC023-B | Wireless Lighting Transmitter Coil, 77 mm | ⬜ mount |  |
 | KC024 | Wireless Lighting Receiver Coil, 50 mm | ⬜ mount |  |
-| KC025 | Wireless Lighting Receiver Coil, 15 mm | ⬜ mount |  |
-| KD001-KD005, KD011 | Wireless LED Bead CD54 | ⬜ hole |  |
-| KD006-KD010, KD012 | Wireless LED Bead CD43 | ⬜ hole |  |
+| KC025 | Wireless Lighting Receiver Coil, 15 mm | ✅ mount | 2026-12-27 Photo, not marked |
+| KD001-KD005, KD011 | Wireless LED Bead CD54 | ✅ hole | 2026-12-27 Photo, not marked |
+| KD006-KD010, KD012 | Wireless LED Bead CD43 | ✅ hole | 2026-12-27 Photo, not marked |
 | K012-E | Wireless Charger LED Light | ⬜ mount |  |
 | K012-F | Wireless Charger Light Guide Rod | ⬜ hole |  |
 | XD001 | NFC Tag Sticker 25mm | ⬜ hole |  |
 | XD002 | NFC Tag with Adhesive 25mm | ⬜ hole |  |
-| FAZ007 | CMYK LED Backlight Board | ⬜ mount |  |
-| XF001 | Round Thermometer Hygrometer | ⬜ hole |  |
+| FAZ007 | CMYK LED Backlight Board | ✅ mount | 2026-12-27 Photo, not marked |
+| XF001 | Round Thermometer Hygrometer | ✅ hole | 2026-12-27 Photo, not marked |
 | XF002 | Rectangular Thermometer Hygrometer | ⬜ hole |  |
-| MH001-A | LED Lamp Kit Light Puck, set in | ⬜ hole |  |
-| MH001-C | LED Lamp Kit Light Puck, on a base | ⬜ mount |  |
-| MH001-B | LED Lamp Kit Cable Switch | ⬜ mount |  |
+| MH001-A | LED Lamp Kit Light Puck, set in | 🔁 hole | 2026-12-27 the shape changed after this test |
+| MH001-C | LED Lamp Kit Light Puck, on a base | ✅ mount | 2026-12-27 Cord fits, perhaps only because the thin walls give way |
+| MH001-B | LED Lamp Kit Cable Switch | ✅ mount | 2026-12-27 Photo, not marked |
 
 ## Batteries and power
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| PC003 | 14500 7.4V 800mAh Battery | ⬜ mount |  |
-| IA002 | USB Speed Controller | ⬜ mount |  |
-| IA003 | AA Battery Case | ⬜ mount |  |
-| IA004 | AAA Battery Case | ⬜ mount |  |
-| XA012 | CyberBrick Battery Case | ⬜ mount |  |
+| PC003 | 14500 7.4V 800mAh Battery | ✅ mount | 2026-12-27 Photo, not marked |
+| IA002 | USB Speed Controller | 🔁 mount | 2026-12-27 the shape changed after this test |
+| IA003 | AA Battery Case | ✅ mount | 2026-12-27 Photo, not marked |
+| IA004 | AAA Battery Case | ✅ mount | 2026-12-27 Photo, not marked |
+| XA012 | CyberBrick Battery Case | 🔁 mount | 2026-12-27 the shape changed after this test |
 | K012-A | Wireless Charger Board | ⬜ mount |  |
 | K012-B | Wireless Charger Coil, 50 mm | ⬜ mount |  |
 | K012-C | Wireless Charger Switch Board | ⬜ mount |  |
 | K012-D | Wireless Charger Power Splitter Board | ⬜ mount |  |
 | K012-G | Wireless Charger Foam Foot Pad | ⬜ hole |  |
-| IA008-A | AAA Battery Contact Plate A | ⬜ hole |  |
-| IA008-B | AAA Battery Contact Plate B | ⬜ hole |  |
+| IA008-A | AAA Battery Contact Plate A | ✅ hole | 2026-12-27 Photo, not marked |
+| IA008-B | AAA Battery Contact Plate B | ✅ hole | 2026-12-27 Photo, not marked |
 | ZC003-A | Charger and Motor Board | ⬜ mount |  |
 | ZC003-B | LiPo Cell 500 mAh, 902525 | ⬜ mount |  |
 | ZC006-B | Microswitch with Lever | ⬜ mount |  |
-| PC001 | 18650 Cell 3.7V 2600mAh | ⬜ mount |  |
+| PC001 | 18650 Cell 3.7V 2600mAh | ✅ mount | 2026-12-27 Photo, not marked |
 | PC002 | 18650 Pack 7.4V 2200mAh | ⬜ mount |  |
 | ZC008-D | DC Power Socket, Panel Mount | ⬜ hole |  |
 | ZC011-D | Li-ion Pack 3S for the Vacuum | ⬜ mount |  |
@@ -217,11 +217,11 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | AC001 | M2.5 stainless washer | ✅ hole | 2026-12-26 Confirmed by photo |
 | AC004 | M3 washer | ✅ hole | 2026-12-26 Confirmed by photo |
 | AC005 | M6 washer | ✅ hole | 2026-12-26 Confirmed by photo |
-| AB009 | M2x3.5x4 heat insert | ⬜ hole |  |
-| AB010 | M2x3.5x6 heat insert | ⬜ hole |  |
-| AB011 | M2.5x4x4 heat insert | ⬜ hole |  |
-| AB012 | M3x5x4 heat insert | ⬜ hole |  |
-| AB016 | M4x6x6 heat insert | ⬜ hole |  |
+| AB009 | M2x3.5x4 heat insert | ✅ hole | 2026-12-26 Retest plate, photo: marked green |
+| AB010 | M2x3.5x6 heat insert | ✅ hole | 2026-12-26 Retest plate, photo: marked green |
+| AB011 | M2.5x4x4 heat insert | ✅ hole | 2026-12-26 Retest plate, photo: marked green |
+| AB012 | M3x5x4 heat insert | ✅ hole | 2026-12-26 Retest plate, photo: marked green |
+| AB016 | M4x6x6 heat insert | ✅ hole | 2026-12-26 Retest plate, photo: marked green |
 | AB029 | 1/4in x8x8 heat insert | ✅ hole | 2026-12-26 Confirmed by photo |
 | AB030 | 1/4in x8x8 round heat insert | ✅ hole | 2026-12-26 Confirmed by photo |
 
@@ -229,17 +229,17 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| DA001-DA015, DA037 | D2 dowel pin | ✅ hole · ✅ tight · 🔁 crush ribs | 2026-12-26 Marked green on the photo: the best one. LOOSE on that plate |
-| DA016-DA025, DA038 | D3 dowel pin | ✅ hole · ✅ tight · 🔁 crush ribs | 2026-12-26 Marked green on the photo: the best one. LOOSE on that plate |
+| DA001-DA015, DA037 | D2 dowel pin | ✅ hole · ✅ tight · ✅ crush ribs | 2026-12-26 Marked green on the photo: the best one. LOOSE on that plate |
+| DA016-DA025, DA038 | D3 dowel pin | ✅ hole · ✅ tight · ✅ crush ribs | 2026-12-26 Marked green on the photo: the best one. LOOSE on that plate |
 | DA026-DA035, DA036 | D5 dowel pin | ✅ hole · ✅ tight · ✅ crush ribs | 2026-12-26 Marked green on the photo: the best one. LOOSE on that plate |
-| DA004-DA006 | D2 brass dowel pin | ✅ hole · ✅ tight · ⬜ crush ribs | 2026-12-26 same hole as DA001-DA015 |
-| AD001-AD007, AD022 | M2 knurled brass stud | 🔁 hole | 2026-12-26 the shape changed after this test |
-| AD008-AD014, AD023 | M2.5 knurled brass stud | 🔁 hole | 2026-12-26 the shape changed after this test |
-| AD015-AD021, AD024 | M3 knurled brass stud | 🔁 hole | 2026-12-26 the shape changed after this test |
-| FB001 | 2x3 spring plunger | ⬜ hole |  |
-| FB002 | 3x4 spring plunger | ⬜ hole |  |
-| FB003 | 4x5 spring plunger | ⬜ hole |  |
-| FB004 | 5x6 spring plunger | 🔁 hole | 2026-12-26 the shape changed after this test |
+| DA004-DA006 | D2 brass dowel pin | ✅ hole · ✅ tight · ✅ crush ribs | 2026-12-26 same hole as DA001-DA015 |
+| AD001-AD007, AD022 | M2 knurled brass stud | ✅ hole | 2026-12-26 An M2 stud, 3 mm wide, fits snugly in number 1 of 4 (3.3 mm) |
+| AD008-AD014, AD023 | M2.5 knurled brass stud | ✅ hole | 2026-12-26 same hole as AD015-AD021 |
+| AD015-AD021, AD024 | M3 knurled brass stud | ✅ hole | 2026-12-26 AD021, 4 mm wide, fits perfectly in number 2 of the 4 mm row (4.2 mm) |
+| FB001 | 2x3 spring plunger | 👍 hole | 2026-12-26 Not tried. Same rule as FB004 and the pins, where number 3 of 4 is best |
+| FB002 | 3x4 spring plunger | 👍 hole | 2026-12-26 Not tried. Same rule as FB004 and the pins, where number 3 of 4 is best |
+| FB003 | 4x5 spring plunger | 👍 hole | 2026-12-26 Not tried. Same rule as FB004 and the pins, where number 3 of 4 is best |
+| FB004 | 5x6 spring plunger | ✅ hole | 2026-12-26 Retest plate, photo: number 3 of 4 is the best fit |
 | FC006-FC008 | 1.0x4x10 eye bolt | ✅ hole | 2026-12-26 Confirmed by photo |
 | FC007-FC009 | 1.8x8.5x17 eye bolt | ✅ hole | 2026-12-26 Confirmed by photo |
 | FC011 | 1/4in thumb screw | ✅ hole | 2026-12-26 Confirmed by photo |
@@ -274,12 +274,12 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | CA012 | D20x3 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
 | CA020 | D25x2 round magnet | 👍 glue · 👍 friction · 👍 glue, sideways · 👍 friction, sideways | 2026-12-26 Not printed. Same design as the round magnets that were tried |
 | CA021 | D25x3 round magnet | ✅ glue · ✅ friction · ✅ glue, sideways · ✅ friction, sideways | 2026-12-26 Confirmed by photo |
-| CB001 | 10x5x1 rectangular magnet | 👍 glue · ⬜ friction | 2026-12-26 Not printed. Same design as the bars that were tried |
-| CB002 | 10x5x2 rectangular magnet | ✅ glue · 🔁 friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
-| CB003 | 20x10x2 rectangular magnet | 👍 glue · ⬜ friction | 2026-12-26 Not printed. Same design as the bars that were tried |
+| CB001 | 10x5x1 rectangular magnet | 👍 glue · 👍 friction | 2026-12-26 Not printed. Same design as the bars that were tried |
+| CB002 | 10x5x2 rectangular magnet | ✅ glue · 👍 friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
+| CB003 | 20x10x2 rectangular magnet | 👍 glue · 👍 friction | 2026-12-26 Not printed. Same design as the bars that were tried |
 | CB004 | 20x10x3 rectangular magnet | ✅ glue · ✅ friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
 | CB005 | 25x15x5 rectangular magnet | ✅ glue · ✅ friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
-| CB006 | 30x10x2 rectangular magnet | ✅ glue · 🔁 friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
+| CB006 | 30x10x2 rectangular magnet | ✅ glue · 👍 friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
 | CB007 | 30x10x3 rectangular magnet | 👍 glue · 👍 friction | 2026-12-26 Not printed. Same design as the bars that were tried |
 | CB008 | 40x10x3 rectangular magnet | 👍 glue · 👍 friction | 2026-12-26 Not printed. Same design as the bars that were tried |
 | CB009 | 50x10x3 rectangular magnet | ✅ glue · ✅ friction | 2026-12-26 Confirmed by photo. CB002, CB004 and CB005 also in an upright wall |
@@ -395,14 +395,14 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | BB019 | 0.6x8x80 compression spring | ⬜ hole |  |
 | BB001 | 0.6x12x70 compression spring | ✅ hole | 2026-12-26 Confirmed by photo |
 | BB021 | 1x18x15 compression spring | ⬜ hole |  |
-| BC002 | 0.4x4x6 torsion spring | ⬜ hole · ⬜ thread hole |  |
-| BC003 | 0.5x4.5x5 torsion spring | ⬜ hole · ⬜ thread hole |  |
-| BC004 | 0.5x5x5 torsion spring | ⬜ hole · ⬜ thread hole |  |
-| BC005 | 0.6x5x4 torsion spring | ⬜ hole · ⬜ thread hole |  |
-| BC006 | 0.8x5x3 torsion spring | ⬜ hole · ⬜ thread hole |  |
-| BC001 | 1x5x3 torsion spring | 🔁 hole · ⬜ thread hole | 2026-12-26 the shape changed after this test |
-| BA001-BA004 | 0.4x3 extension spring | 🔁 mount | 2026-12-26 the shape changed after this test |
-| BA005-BA008 | 0.5x5 extension spring | 🔁 mount | 2026-12-26 the shape changed after this test |
+| BC002 | 0.4x4x6 torsion spring | ✅ hole · ⬜ thread hole | 2026-12-26 Retest plate, photo: fits well |
+| BC003 | 0.5x4.5x5 torsion spring | 👍 hole · ⬜ thread hole | 2026-12-26 Not tried. Same design as BC001 and BC002, which fit well |
+| BC004 | 0.5x5x5 torsion spring | 👍 hole · ⬜ thread hole | 2026-12-26 Not tried. Same design as BC001 and BC002, which fit well |
+| BC005 | 0.6x5x4 torsion spring | 👍 hole · ⬜ thread hole | 2026-12-26 Not tried. Same design as BC001 and BC002, which fit well |
+| BC006 | 0.8x5x3 torsion spring | 👍 hole · ⬜ thread hole | 2026-12-26 Not tried. Same design as BC001 and BC002, which fit well |
+| BC001 | 1x5x3 torsion spring | ✅ hole · ⬜ thread hole | 2026-12-26 Retest plate, photo: fits well |
+| BA001-BA004 | 0.4x3 extension spring | ✅ mount | 2026-12-26 Retest plate, photo: fits well |
+| BA005-BA008 | 0.5x5 extension spring | ✅ mount | 2026-12-26 Retest plate, photo: fits well |
 
 ## Tubes, fittings and seals
 
@@ -441,16 +441,16 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | HA002 | 25 mm suction cap, flat head | 👍 hole | 2026-12-26 Not printed. Same keyhole as HA005 |
 | HA003 | 30 mm suction cap, flat head | 👍 hole | 2026-12-26 Not printed. Same keyhole as HA005 |
 | HA004 | 35 mm suction cap, flat head | 👍 hole | 2026-12-26 Not printed. Same keyhole as HA005 |
-| HA005 | 40 mm suction cap, flat head | ✅ hole | 2026-12-26 Works. Printed with the opening up the lip strings: print it upright or facing down |
+| HA005 | 40 mm suction cap, flat head | ✅ hole | 2026-12-26 Retest plate, photo: fits well |
 | HA006 | 50 mm suction cap, flat head | 👍 hole | 2026-12-26 Not printed. Same keyhole as HA005 |
-| HA007 | 18 mm suction cap, mushroom head | ⬜ hole |  |
-| HA008 | 25 mm suction cap, mushroom head | ⬜ hole |  |
-| HA009 | 30 mm suction cap, mushroom head | ⬜ hole |  |
-| HA010 | 35 mm suction cap, mushroom head | ⬜ hole |  |
-| HA011 | 40 mm suction cap, mushroom head | ⬜ hole |  |
-| HA012 | 50 mm suction cap, mushroom head | ⬜ hole |  |
-| HA013 | 25 mm suction cap with hole | ⬜ hole |  |
-| HA014 | 30 mm suction cap with hole | ⬜ hole |  |
-| HA015 | 35 mm suction cap with hole | ⬜ hole |  |
-| HA016 | 40 mm suction cap with hole | ⬜ hole |  |
-| HA017 | 50 mm suction cap with hole | ⬜ hole |  |
+| HA007 | 18 mm suction cap, mushroom head | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |
+| HA008 | 25 mm suction cap, mushroom head | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |
+| HA009 | 30 mm suction cap, mushroom head | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |
+| HA010 | 35 mm suction cap, mushroom head | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |
+| HA011 | 40 mm suction cap, mushroom head | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |
+| HA012 | 50 mm suction cap, mushroom head | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |
+| HA013 | 25 mm suction cap with hole | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |
+| HA014 | 30 mm suction cap with hole | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |
+| HA015 | 35 mm suction cap with hole | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |
+| HA016 | 40 mm suction cap with hole | ✅ hole | 2026-12-26 Retest plate, photo: fits well |
+| HA017 | 50 mm suction cap with hole | 👍 hole | 2026-12-26 Not tried. Same design as HA005 or HA016, which fit well |

@@ -10,8 +10,9 @@ This is an unofficial project. It isn't made or supported by Bambu Lab.
 - Ready-made files for Claude's 3D Builds, plus plain numbers that Claude can use in other CAD programs.
 - Models of the real parts in their real colors, so the assembly steps look like what is on your desk.
 - Store IDs, pack sizes and wire lengths.
-- Short guides: magnets, crush ribs, bridges, lamps, belts and pulleys.
-- An honest mark on each fit: tried with real hardware, expected to fit because the same design was tried in another size, or not tried yet. So far 79 of 374 entries have a fit that was tried and works. See [the tested list](TESTED.md).
+- Preferred parts: common ones that many makers have at hand, such as the 608 bearing EA027 or the magnet CB004, come first when they suit the design. Every other part stays available.
+- Short guides: magnets, crush ribs, bridges, lamps, belts and pulleys, and power: one cord for the whole design where possible.
+- An honest mark on each fit: tried with real hardware, expected to fit because the same design was tried in another size, or not tried yet. So far 119 of 374 entries have a fit that was tried and works. See [the tested list](TESTED.md).
 
 ## Try it
 

@@ -3,11 +3,13 @@
  "code": "XA012",
  "name": "CyberBrick Battery Case",
  "category": "Batteries and power",
- "about": "Drop-in pocket, 0.3 mm clearance each side.",
- "files": {"mount": {"part": "xa012_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Drop-in pocket, 0.02 mm clearance each side.",
+ "files": {"mount": {"part": "xa012_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
  "buy": [{"id": "XA012", "name": "CyberBrick Battery Case", "part": "xa012", "pack": 1, "page": "https://us.store.bambulab.com/products/battery-case"}],
+ "needs_retest": ["main"],
  "outline_mm": {"x": [-18.5, 18.5], "y": [-31.5, 31.5], "z": [1.6, 17.9]},
- "what_is_where_mm": ["black: x -8.5..-5.5, y 23..26, z 1.6..2.4", "black: x -18.5..18.5, y -31.5..31.5, z 2.4..17.9"]
+ "what_is_where_mm": ["black: x -8.5..-5.5, y 23..26, z 1.6..2.4", "black: x -18.5..18.5, y -31.5..31.5, z 2.4..17.9"],
+ "power": "Gives 4.5 V, up to 450 mA. Has a switch. For the transmitter shield XA005, with alkaline or 1.5 V lithium cells. Not with NiMH: 3.6 V is too little for the remote."
 }
 === xa012_mount.part.txt ===
 partdown 3
@@ -17,9 +19,9 @@ part "XA012 mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = polygon([[-20.867 mm, -29.912 mm], [-20.36 mm, -31.602 mm], [-19.288 mm, -32.899 mm], [-17.822 mm, -33.688 mm], [-16.484 mm, -33.911 mm], [16.484 mm, -33.911 mm], [17.871 mm, -33.674 mm], [18.774 mm, -33.238 mm], [19.824 mm, -32.348 mm], [20.451 mm, -31.382 mm], [20.906 mm, -29.535 mm], [20.906 mm, 29.518 mm], [20.674 mm, 30.871 mm], [20.258 mm, 31.747 mm], [19.42 mm, 32.767 mm], [18.452 mm, 33.412 mm], [16.503 mm, 33.911 mm], [-16.484 mm, 33.911 mm], [-17.871 mm, 33.674 mm], [-18.774 mm, 33.238 mm], [-19.824 mm, 32.348 mm], [-20.451 mm, 31.382 mm], [-20.906 mm, 29.535 mm]]) }
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-20.587 mm, -29.884 mm], [-20.097 mm, -31.49 mm], [-19.089 mm, -32.695 mm], [-17.714 mm, -33.424 mm], [-16.457 mm, -33.631 mm], [16.457 mm, -33.631 mm], [17.745 mm, -33.414 mm], [18.649 mm, -32.978 mm], [19.579 mm, -32.189 mm], [20.206 mm, -31.223 mm], [20.626 mm, -29.495 mm], [20.626 mm, 29.49 mm], [20.413 mm, 30.748 mm], [19.998 mm, 31.624 mm], [19.258 mm, 32.524 mm], [18.29 mm, 33.169 mm], [16.462 mm, 33.631 mm], [-16.457 mm, 33.631 mm], [-17.745 mm, 33.414 mm], [-18.649 mm, 32.978 mm], [-19.579 mm, 32.189 mm], [-20.206 mm, 31.223 mm], [-20.626 mm, 29.495 mm]]) }
   body_2 = extrude(outline_1, 11.4 mm)
-  sketch outline_3 on xy(10.9 mm) { shape = offset(polygon([[-18.906 mm, -29.518 mm], [-18.717 mm, -30.461 mm], [-18.181 mm, -31.233 mm], [-17.441 mm, -31.725 mm], [-16.484 mm, -31.911 mm], [16.484 mm, -31.911 mm], [17.481 mm, -31.713 mm], [18.531 mm, -30.823 mm], [18.906 mm, -29.535 mm], [18.906 mm, 29.518 mm], [18.713 mm, 30.478 mm], [17.875 mm, 31.497 mm], [16.503 mm, 31.911 mm], [-16.484 mm, 31.911 mm], [-17.481 mm, 31.713 mm], [-18.531 mm, 30.823 mm], [-18.906 mm, 29.535 mm]]), fit / 2) }
+  sketch outline_3 on xy(10.9 mm) { shape = offset(polygon([[-18.626 mm, -29.49 mm], [-18.453 mm, -30.35 mm], [-17.981 mm, -31.03 mm], [-17.333 mm, -31.461 mm], [-16.457 mm, -31.631 mm], [16.457 mm, -31.631 mm], [17.355 mm, -31.452 mm], [18.285 mm, -30.663 mm], [18.626 mm, -29.495 mm], [18.626 mm, 29.49 mm], [18.453 mm, 30.354 mm], [17.713 mm, 31.254 mm], [16.462 mm, 31.631 mm], [-16.457 mm, 31.631 mm], [-17.355 mm, 31.452 mm], [-18.285 mm, 30.663 mm], [-18.626 mm, 29.495 mm]]), fit / 2) }
   cut_4 = cut(outline_3, depth: 9.3 mm)
   sketch outline_5 on xy(10.9 mm) { shape = rect(5 mm + fit, 5 mm + fit, center: [11.5 mm, 33 mm]) }
   cut_6 = cut(outline_5, depth: 5.3 mm)

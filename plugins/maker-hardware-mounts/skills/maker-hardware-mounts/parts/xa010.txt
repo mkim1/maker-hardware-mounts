@@ -4,7 +4,7 @@
  "name": "Three-Position Rocker Switch",
  "category": "Boards and modules",
  "about": "2 x BT2x6 screws. Board sits 6 mm up.",
- "files": {"mount": {"part": "xa010_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "xa010_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "XA010", "name": "Three-Position Rocker Switch", "part": "xa010", "pack": 1, "page": "https://us.store.bambulab.com/products/three-position-rocker-switch-module-with-3pin-sh1-0-connector-1pcs"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": true},
  "board_height_mm": 6.0,

@@ -7,7 +7,7 @@
  "files": {"cut": {"part": "ka009_cut", "use": "hole for the part", "tested": true}, "rail": {"part": "ka009_rail", "use": "the groove as a thin rail to add to your part, or a print of its own", "tested": false}},
  "buy": [{"id": "KA009", "name": "COB LED Strip 1mm, 300 mm", "part": "ka009", "pack": 1, "page": "https://us.store.bambulab.com/products/cob-led-strip-light"}],
  "outline_mm": {"x": [-1.18, 1.18], "y": [-25.0, 25.0], "z": [-2.08, -0.01]},
- "know_first": "Draws 220 mA at 5 V."
+ "power": "Needs 3.7 to 6 V (rated 5 V), draws about 220 mA."
 }
 === ka009_cut.part.txt ===
 partdown 3

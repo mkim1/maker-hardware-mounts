@@ -4,9 +4,10 @@
  "name": "CMYK LED Backlight Board",
  "category": "Lights and displays",
  "about": "Frame for a 156 x 120 mm board, open back. Board thickness is not listed, so check the 3 mm depth.",
- "files": {"mount": {"part": "faz007_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "faz007_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "files": {"mount": {"part": "faz007_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "cut": {"part": "faz007_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": true}},
  "buy": [{"id": "FAZ007", "name": "CMYK LED Backlight Board", "part": "faz007", "pack": 1, "page": "https://us.store.bambulab.com/products/bambu-cmyk-backlight-board"}],
- "outline_mm": {"x": [-78.0, 78.0], "y": [-60.0, 60.0], "z": [1.6, 3.2]}
+ "outline_mm": {"x": [-78.0, 78.0], "y": [-60.0, 60.0], "z": [1.6, 3.2]},
+ "power": "Needs 5 V, draws about 1 A. TAKES A POWER CORD OF ITS OWN. 5 W, from a USB-C cable of its own."
 }
 === faz007_mount.part.txt ===
 partdown 3

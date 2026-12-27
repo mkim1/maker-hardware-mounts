@@ -4,13 +4,14 @@
  "name": "WS2812 LED Hub",
  "category": "Boards and modules",
  "about": "1 x BT2x6 screw. Board sits 6 mm up. A cradle holds the far end.",
- "files": {"mount": {"part": "xa006_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "xa006_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "XA006", "name": "WS2812 LED Hub", "part": "xa006", "pack": 1, "page": "https://us.store.bambulab.com/products/ws2812-led-hub-with-3pin-sh1-0-connector-1pcs"}],
  "screws": {"size": "BT2x6", "count": 1, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "board_height_mm": 6.0,
  "board_thickness_mm": 1.7,
  "outline_mm": {"x": [-2.99, 3.0], "y": [-25.0, 2.94], "z": [6.0, 10.79]},
  "what_is_where_mm": ["gold: x -2.9..3, y -3..2.9, z 6..7.7", "board (black): x -3..3, y -25..-0.3, z 6..7.7", "socket (ivory): x -2.7..2.7, y -18.2..-16.5, z 7.7..10.4", "socket (ivory): x -2.7..2.7, y -14.2..-12.5, z 7.7..10.4", "socket (ivory): x -2.7..2.7, y -10.2..-8.5, z 7.7..10.4", "socket (ivory): x -2.7..2.7, y -6.2..-4.5, z 7.7..10.4", "socket (ivory): x -2.7..2.7, y -25..-20, z 7.8..10.8"],
+ "power": "For 5 V. Splits the LED socket of the receiver shield XA004.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 3 pins", "at": [0.0, -25.0, 9.29], "faces": "-y"}, {"frame": "socket_2", "kind": "WS2812 lead, IDC 0.8", "at": [0.0, -17.35, 10.35], "faces": "+z"}, {"frame": "socket_3", "kind": "WS2812 lead, IDC 0.8", "at": [0.0, -13.35, 10.35], "faces": "+z"}, {"frame": "socket_4", "kind": "WS2812 lead, IDC 0.8", "at": [0.0, -9.35, 10.35], "faces": "+z"}, {"frame": "socket_5", "kind": "WS2812 lead, IDC 0.8", "at": [0.0, -5.35, 10.35], "faces": "+z"}]
 }
 === xa006_mount.part.txt ===

@@ -8,7 +8,8 @@
  "buy": [{"id": "LA024", "name": "030 Micro DC Motor", "part": "la024", "pack": 2, "page": "https://us.store.bambulab.com/products/030-micro-dc-motor-with-sh1-0"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "outline_mm": {"x": [-7.73, 7.73], "y": [-18.4, 9.3], "z": [1.6, 13.6]},
- "what_is_where_mm": ["nickel: x -7.7..7.7, y -10..7.6, z 1.6..13.6", "black: x -7.7..7.7, y 7.6..9.3, z 1.6..13.6", "steel: x -2.3..2.3, y -18.4..-10, z 5.3..9.9"]
+ "what_is_where_mm": ["nickel: x -7.7..7.7, y -10..7.6, z 1.6..13.6", "black: x -7.7..7.7, y 7.6..9.3, z 1.6..13.6", "steel: x -2.3..2.3, y -18.4..-10, z 5.3..9.9"],
+ "power": "Needs 1 to 8 V (rated 8 V), draws about 250 mA."
 }
 === la024_mount.part.txt ===
 partdown 3

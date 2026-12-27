@@ -6,7 +6,8 @@
  "about": "Seat in the front of the case: 40.7 mm wide and 1.5 mm deep, with a 37.5 mm opening behind it. The crystal is 40.5 mm wide with a 1.5 mm edge; its dome stands 3.5 mm above the case. Glue it with a thin line of clear glue that does not fog, for example UV glue or silicone; superglue leaves white haze.",
  "files": {"cut": {"part": "zc037_b_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "ZC037", "name": "40.5mm Diameter Watch Movement Kit", "part": "zc037_b", "page": "https://us.store.bambulab.com/products/watch-movement-kit"}],
- "outline_mm": {"x": [-20.25, 20.25], "y": [-20.25, 20.25], "z": [-1.5, 3.5]}
+ "outline_mm": {"x": [-20.25, 20.25], "y": [-20.25, 20.25], "z": [-1.5, 3.5]},
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
 }
 === zc037_b_cut.part.txt ===
 partdown 3

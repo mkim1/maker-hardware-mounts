@@ -21,7 +21,7 @@ The person builds from this tab, and looks up each part in the store. So every b
  "note": "Joystick (XA011). It comes assembled.\nIts sockets face the back.",
  "moves": [{"on": "tray"}, {"add": "joystick", "on": "tray", "from": "+z"}]},
 {"title": "Screw the joystick down",
- "note": "2 × BT2x6 button-head screw (AA128).\nThey cut their own thread. Stop when the head touches the board.",
+ "note": "2 × BT2x6 socket-head screw (AA093).\nThey cut their own thread. Stop when the head touches the board.",
  "moves": [{"add": "joy_screws", "on": "joystick", "from": "+z", "by": "screw", "with": "hex_key"}]}
 ```
 
@@ -29,7 +29,7 @@ The person builds from this tab, and looks up each part in the store. So every b
 
 Someone who reads a step has a handful of parts in front of them. So write what it looks like first, then the ID in brackets: "1 × 3x20 mm steel pin (DA020)", "2 × ball bearing, 3x6x2.5 mm (EA006)", "servo (PG001)". Do so in every step, also when the part was named before. `add` prints a name for each part.
 
-Leave out pack sizes and totals ("one pack has 20", "13 in all"). Pack sizes do their work earlier: they decide how many screws the design gets (rule 3 of the skill). After that they belong in the shopping list of your reply: `packs AA128=13` works it out.
+Leave out pack sizes and totals ("one pack has 20", "13 in all"). Pack sizes do their work earlier: they decide how many screws the design gets (rule 3 of the skill). After that they belong in the shopping list of your reply: `packs AA093=13` works it out.
 
 ## Lay every part down
 
@@ -76,7 +76,7 @@ The core board XA003 often comes already pressed onto its shield, the transmitte
 
 ## Screws out of the box
 
-The 9g servos PG001 and PG002 come with three small Phillips screws: two for the body, one short one for the horn or the printed arm on the shaft. Use them, or the design's own BT2x6 screws (AA128) for the body if the design has them anyway and a pack leaves two over. Those are easier to drive with a hex key. Never open a pack just for the servo. Say in the step where they come from: "2 × small Phillips screw, from the servo's box". `add PG001-SCREW` and `add PG001-HORN-SCREW` write their models, and print the hole that they need.
+The 9g servos PG001 and PG002 come with three small Phillips screws: two for the body, one short one for the horn or the printed arm on the shaft. Use them, or the design's own BT2x6 screws (AA093) for the body if the design has them anyway and a pack leaves two over. Those are easier to drive with a hex key. Never open a pack just for the servo. Say in the step where they come from: "2 × small Phillips screw, from the servo's box". `add PG001-SCREW` and `add PG001-HORN-SCREW` write their models, and print the hole that they need.
 
 ## Tools
 
@@ -104,4 +104,4 @@ Its two sides are easy to mix up, so its steps name the side and the socket. Aft
 
 Only what isn't modeled: filament for each color, cells, glue and tape. The store has tape too, so give its ID (`find tape`). Never stock to cut, and nothing from another shop. A cable from `cable` is a part with its ID in the title, so the page lists and counts it by itself. For one that comes in the box with a module, use `--in=XA011`: it is then named so and isn't counted.
 
-Order counts come from the copies, not packs. So give the number of packs in the shopping list of your reply: `packs AA128=10` works it out. Not in the steps.
+Order counts come from the copies, not packs. So give the number of packs in the shopping list of your reply: `packs AA093=10` works it out. Not in the steps.

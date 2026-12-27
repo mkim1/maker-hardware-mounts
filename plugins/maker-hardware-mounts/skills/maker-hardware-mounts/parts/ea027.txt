@@ -5,7 +5,7 @@
  "category": "Bearings, bushings and balls",
  "about": "Press-fit pocket 7 mm deep with 6 crush ribs. The ribs start loose at the mouth and tighten to 0.3 mm under size at the floor. The param `squeeze` sets how hard the ribs press. The 16.7 mm hole behind clears the inner ring. Dimensions from the listing.",
  "files": {"cut": {"part": "ea027_cut", "use": "press-fit pocket", "tested": true}},
- "buy": [{"id": "EA027", "name": "8x22x7 bearing", "part": "ea027", "pack": 2, "page": "https://us.store.bambulab.com/products/steel-deep-groove-ball-bearings-1"}],
+ "buy": [{"id": "EA027", "name": "8x22x7 bearing", "part": "ea027", "pack": 2, "page": "https://us.store.bambulab.com/products/steel-deep-groove-ball-bearings-1", "preferred": true}],
  "outline_mm": {"x": [-11.0, 11.0], "y": [-11.0, 11.0], "z": [-7.0, 0.0]}
 }
 === ea027_cut.part.txt ===

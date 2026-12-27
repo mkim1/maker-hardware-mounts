@@ -3,8 +3,8 @@
  "code": "CB001",
  "name": "10x5x1 rectangular magnet",
  "category": "Magnets",
- "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: the sides lean in 0.05 mm under size at their middles and the corners stay clear. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
- "files": {"cut": {"part": "cb001_cut", "use": "glue socket", "tested": false, "expected": true}, "cut_friction": {"part": "cb001_cut_friction", "use": "friction socket, no glue", "tested": false}},
+ "about": "`_cut` is a glue fit: 0.2 mm wider than the magnet, with relief cuts for the extra glue. `_cut_friction` needs no glue: the sides lean in 0.15 mm under size at their middles and the corners stay clear. All are 0.2 mm deeper than the magnet, with a 0.4 mm chamfer. On a face that points down, sink the cutter one layer deeper.",
+ "files": {"cut": {"part": "cb001_cut", "use": "glue socket", "tested": false, "expected": true}, "cut_friction": {"part": "cb001_cut_friction", "use": "friction socket, no glue", "tested": false, "expected": true}},
  "buy": [{"id": "CB001", "name": "10x5x1 rectangular magnet", "part": "cb001", "pack": 20, "page": "https://us.store.bambulab.com/products/rectangular-magnet"}],
  "outline_mm": {"x": [-5.0, 5.0], "y": [-2.5, 2.5], "z": [-1.2, -0.2]},
  "know_first": "Two ways to hold it. Glue: `_cut` or `_cut_side`. No glue, pressed in with a thumb: `_cut_friction` or `_cut_side_friction`. Take the glue files when the magnet gets pulled hard or often, or when a loose magnet could be swallowed."
@@ -31,9 +31,9 @@ partdown 3
 part "CB001 friction cutter" {
   material "PLA"
   param fit = 0 mm in -0.2..0.8 mm "Extra room, across"
-  sketch mouth_outline on xy(0.5 mm) { shape = polygon([[6 mm + fit / 2, 3.5 mm + fit / 2], [0, 3.375 mm + fit / 2], [-6 mm - fit / 2, 3.5 mm + fit / 2], [-5.875 mm - fit / 2, 0], [-6 mm - fit / 2, -3.5 mm - fit / 2], [0, -3.375 mm - fit / 2], [6 mm + fit / 2, -3.5 mm - fit / 2], [5.875 mm + fit / 2, 0]]) }
+  sketch mouth_outline on xy(0.5 mm) { shape = polygon([[6 mm + fit / 2, 3.5 mm + fit / 2], [0, 3.325 mm + fit / 2], [-6 mm - fit / 2, 3.5 mm + fit / 2], [-5.825 mm - fit / 2, 0], [-6 mm - fit / 2, -3.5 mm - fit / 2], [0, -3.325 mm - fit / 2], [6 mm + fit / 2, -3.5 mm - fit / 2], [5.825 mm + fit / 2, 0]]) }
   mouth = extrude(mouth_outline, 0.9 mm, down: true, draft: 45 deg)
-  sketch wall_outline on xy(-1.2 mm) { shape = polygon([[5.1 mm + fit / 2, 2.6 mm + fit / 2], [0, 2.475 mm + fit / 2], [-5.1 mm - fit / 2, 2.6 mm + fit / 2], [-4.975 mm - fit / 2, 0], [-5.1 mm - fit / 2, -2.6 mm - fit / 2], [0, -2.475 mm - fit / 2], [5.1 mm + fit / 2, -2.6 mm - fit / 2], [4.975 mm + fit / 2, 0]]) }
+  sketch wall_outline on xy(-1.2 mm) { shape = polygon([[5.1 mm + fit / 2, 2.6 mm + fit / 2], [0, 2.425 mm + fit / 2], [-5.1 mm - fit / 2, 2.6 mm + fit / 2], [-4.925 mm - fit / 2, 0], [-5.1 mm - fit / 2, -2.6 mm - fit / 2], [0, -2.425 mm - fit / 2], [5.1 mm + fit / 2, -2.6 mm - fit / 2], [4.925 mm + fit / 2, 0]]) }
   walls = extrude(wall_outline, 0.8 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

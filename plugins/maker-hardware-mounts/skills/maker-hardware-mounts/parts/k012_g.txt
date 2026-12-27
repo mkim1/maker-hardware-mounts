@@ -6,7 +6,8 @@
  "about": "Round recess, 20 mm wide and 0.8 mm deep, for a stick-on foam foot of 19.6 x 2 mm. The foot sticks out 1.2 mm.",
  "files": {"cut": {"part": "k012_g_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "K012", "name": "Wireless Charger Kit", "part": "k012_g", "page": "https://us.store.bambulab.com/products/wireless-charger-kit-k012"}],
- "outline_mm": {"x": [-9.8, 9.8], "y": [-9.8, 9.8], "z": [-0.8, 1.2]}
+ "outline_mm": {"x": [-9.8, 9.8], "y": [-9.8, 9.8], "z": [-0.8, 1.2]},
+ "power": "Needs 5 V. TAKES A POWER CORD OF ITS OWN. A USB-C cable of its own."
 }
 === k012_g_cut.part.txt ===
 partdown 3

@@ -4,7 +4,7 @@
  "name": "D2 brass dowel pin",
  "category": "Pins, studs and plungers",
  "about": "`_cut` is 2.3 mm wide and 10 mm deep: the best fit in the test print. `_cut_tight` is 2.05 mm, for a pin that is pressed in. Lengths sold: 13, 22, 32 mm. `_cut_ribs` holds a pin for good: the hole is 0.5 mm wider than the pin and three crush ribs squeeze it, which works across printers and filaments; press the pin in straight, for example in a vice.",
- "files": {"cut": {"part": "da004_da006_cut", "use": "hole for the part", "tested": true}, "cut_tight": {"part": "da004_da006_cut_tight", "use": "tighter hole, for a pin that is pressed in", "tested": true}, "cut_ribs": {"part": "da004_da006_cut_ribs", "use": "hole with three crush ribs that hold it for good", "tested": false}},
+ "files": {"cut": {"part": "da004_da006_cut", "use": "hole for the part", "tested": true}, "cut_tight": {"part": "da004_da006_cut_tight", "use": "tighter hole, for a pin that is pressed in", "tested": true}, "cut_ribs": {"part": "da004_da006_cut_ribs", "use": "hole with three crush ribs that hold it for good", "tested": true}},
  "buy": [{"id": "DA004", "name": "2x13 brass dowel pin", "part": "da004", "pack": 20, "page": "https://us.store.bambulab.com/products/brass-dowel-pin"}, {"id": "DA005", "name": "2x22 brass dowel pin", "part": "da005", "pack": 20, "page": "https://us.store.bambulab.com/products/brass-dowel-pin"}, {"id": "DA006", "name": "2x33 brass dowel pin", "part": "da006", "pack": 10, "page": "https://us.store.bambulab.com/products/brass-dowel-pin"}],
  "outline_mm": {"x": [-1.0, 1.0], "y": [-1.0, 1.0], "z": [-10.0, 10.0]}
 }

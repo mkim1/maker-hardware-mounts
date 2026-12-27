@@ -11,6 +11,7 @@
  "board_thickness_mm": 1.64,
  "outline_mm": {"x": [-17.48, 3.0], "y": [-16.0, 16.0], "z": [1.92, 21.68]},
  "what_is_where_mm": ["tin: x -16.2..-5.8, y -1.1..1, z 1.9..9", "gold: x -3..3, y -3..3, z 6.5..8.1", "board (black): x -17.5..-0.5, y -16..16, z 6.5..8.1", "socket (ivory): x -16..-6, y 5.2..15.5, z 7.9..14.1", "socket (ivory): x -16..-6, y -15.5..-5.2, z 7.9..14.1", "red: x -17.4..-4.7, y -3.4..3.3, z 9..12.4", "nickel: x -17.4..-4.7, y -3.4..3.3, z 12.4..15.4", "dark: x -14..-10.1, y -2..1.9, z 15.4..21.7"],
+ "power": "At most 12.6 V, carries up to 3 A. Goes between a battery with an XH2.54 plug and a shield, with the cable XC005.",
  "connectors": [{"frame": "socket_1", "kind": "XH2.54, 2 pins", "at": [-11.0, 15.5, 11.02], "faces": "+y"}, {"frame": "socket_2", "kind": "XH2.54, 2 pins", "at": [-11.0, -15.5, 11.02], "faces": "-y"}],
  "one_piece": "It arrives assembled: the slide knob is part of it. Show it as one piece and add it in one step."
 }

@@ -4,7 +4,7 @@
  "name": "AAA Battery Contact Plate B",
  "category": "Batteries and power",
  "about": "Vertical slot for the contact plate with a window for the spring. Cut into a wall at least 4 mm thick.",
- "files": {"cut": {"part": "ia008_b_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ia008_b_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "IA008", "name": "AAA Battery Spring Contact Plate with PH2.0 (1PCS)", "part": "ia008_b", "pack": 1, "page": "https://us.store.bambulab.com/products/aaa-battery-spring-contact-plate-with-ph2-0-connector"}],
  "outline_mm": {"x": [-5.0, 5.0], "y": [-0.12, 0.12], "z": [-16.6, 0.0]}
 }

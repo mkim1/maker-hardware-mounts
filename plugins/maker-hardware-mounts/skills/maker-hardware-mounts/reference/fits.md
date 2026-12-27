@@ -29,7 +29,7 @@
 | `_cut_side_friction` | friction | an upright wall |
 
 - **Both ways work.** Glue sockets fit in every plain round and rectangular size that was tried, from 4 to 50 mm. The friction sockets for round magnets were chosen from printed tests with 4, 8 and 25 mm. Take glue when the magnet is pulled hard or often, or when a child could get at a loose one.
-- Rectangular magnets without glue: 3 mm thick and more hold. The size for 1 and 2 mm thick ones is new and not printed yet, so use glue or print a test first.
+- Rectangular magnets without glue: 3 mm thick and more were tried and hold. The 1 and 2 mm thick ones have a slightly looser socket that is expected to fit but was not printed.
 - Take the friction file that matches how the face prints. Holes in an upright wall come out wider, so `_cut_side_friction` is drawn smaller. In the wrong place it is too tight or too loose.
 - A magnet that holds only by friction has to resist the pull of its partner. Without glue, a pocket that is open at the back or the side is safer: then the pull presses the magnet against plastic (`hardware.md`, "Hidden magnet").
 - In an upright wall, the file's Z points out of the wall and its Y points up as printed.
@@ -43,10 +43,10 @@
 |---|---|
 | `_cut` | the best of three in the test print: 0.3 mm over size, because a small hole prints narrower than drawn |
 | `_cut_tight` | 0.05 mm over size: the pin has to be pressed in |
-| `_cut_ribs` | for good, with three crush ribs. Tested for the D5 pins. For D2 and D3 the first version was too tight; the new one is not printed yet |
+| `_cut_ribs` | for good, with three crush ribs. Tested for D2, D3 and D5 |
 
-- Start with `_cut`. If a D2 or D3 pin must never come out, use `_cut_tight` in that part, or close the end of the hole.
-- A hinge: `_cut_tight` (or `_cut_ribs` for D5) in one part, `_cut` in the other.
+- Start with `_cut`. If a pin must never come out, use `_cut_ribs` in that part.
+- A hinge: `_cut_tight` or `_cut_ribs` in one part, `_cut` in the other.
 - The holes are 10 mm deep. Short pins need a shallower one, so cut it from a higher surface or let the pin stick out.
 
 ## Springs

@@ -8,7 +8,8 @@
  "buy": [{"id": "LA008", "name": "N20 Single Shaft Worm Gear Motor", "part": "la008", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-single-shaft-worm-gear-motor"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "outline_mm": {"x": [-13.0, 5.0], "y": [-17.28, 21.0], "z": [1.6, 13.6]},
- "what_is_where_mm": ["brass: x -5.6..5, y 3..21, z 1.6..13.6", "black: x -5..5, y -14.6..-12, z 1.6..13.6", "nickel: x -5..5, y -12..3, z 1.6..13.6", "socket (ivory): x -2.2..2.2, y -17.3..-14.6, z 5.6..9.6", "steel: x -13..-5.6, y 15.6..18.5, z 6.2..8.6"]
+ "what_is_where_mm": ["brass: x -5.6..5, y 3..21, z 1.6..13.6", "black: x -5..5, y -14.6..-12, z 1.6..13.6", "nickel: x -5..5, y -12..3, z 1.6..13.6", "socket (ivory): x -2.2..2.2, y -17.3..-14.6, z 5.6..9.6", "steel: x -13..-5.6, y 15.6..18.5, z 6.2..8.6"],
+ "power": "Needs 3 to 7 V (rated 6 V), draws 50 mA to 100 mA, 160 mA when blocked."
 }
 === la008_mount.part.txt ===
 partdown 3

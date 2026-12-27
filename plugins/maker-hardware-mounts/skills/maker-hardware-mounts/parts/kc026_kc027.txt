@@ -4,13 +4,14 @@
  "name": "LED Mini Spotlight",
  "category": "Lights and displays",
  "about": "2 x BT2.5x8 screws. Board sits 7.5 mm up. The heads rest in the countersinks, 4.15 mm above the underside. The wire passes down between the posts. Bambu publishes one model for KC026 and KC027 (RGB).",
- "files": {"mount": {"part": "kc026_kc027_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "kc026_kc027_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "KC026", "name": "LED Mini Spotlight", "part": "kc026", "page": "https://us.store.bambulab.com/products/led-mini-spotlight"}, {"id": "KC027", "name": "LED Mini Spotlight", "part": "kc027", "page": "https://us.store.bambulab.com/products/led-mini-spotlight"}],
  "screws": {"size": "BT2.5x8", "count": 2, "ids": {"BHCS": "AA136", "SHCS": "AA101"}, "set": false},
  "board_height_mm": 7.5,
  "board_thickness_mm": 4.15,
  "outline_mm": {"x": [-14.9, 14.9], "y": [-14.78, 14.9], "z": [7.5, 46.7]},
- "what_is_where_mm": ["black: x -14.9..14.9, y -14.8..14.9, z 7.5..46", "warm: x -9.8..9.8, y -9.8..9.8, z 46..46.7"]
+ "what_is_where_mm": ["black: x -14.9..14.9, y -14.8..14.9, z 7.5..46", "warm: x -9.8..9.8, y -9.8..9.8, z 46..46.7"],
+ "power": {"KC026": "Needs 5 V, draws about 100 mA. TAKES A POWER CORD OF ITS OWN.", "KC027": "Needs 5 V, draws about 200 mA. TAKES A POWER CORD OF ITS OWN."}
 }
 === kc026_kc027_mount.part.txt ===
 partdown 3

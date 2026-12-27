@@ -3,11 +3,13 @@
  "code": "IA002",
  "name": "USB Speed Controller",
  "category": "Batteries and power",
- "about": "Drop-in pocket, 0.2 mm clearance each side.",
- "files": {"mount": {"part": "ia002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Drop-in pocket, 0.2 mm clearance each side. Both USB ends are open, 19 mm wide, and the plug stands free outside the holder: let it reach past the edge of your part when the other plug is a thick one. The long side with the +/- wheel is open from end to end of the wheel.",
+ "files": {"mount": {"part": "ia002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
  "buy": [{"id": "IA002", "name": "USB Speed Controller", "part": "ia002", "pack": 1, "page": "https://us.store.bambulab.com/products/usb-speed-controller-compatible-with-tt-motor"}],
+ "needs_retest": ["main"],
  "outline_mm": {"x": [-35.55, 35.55], "y": [-13.23, 13.24], "z": [1.6, 15.11]},
- "what_is_where_mm": ["navy: x -20.7..35.6, y -11.8..13.2, z 1.6..2.4", "navy: x -20.7..35.6, y -11.8..13.2, z 2.4..15.1", "dark: x -20.7..35.6, y -13.2..12, z 5.4..13.2", "nickel: x -35.5..-20.7, y -5.3..6.7, z 5.4..9"]
+ "what_is_where_mm": ["navy: x -20.7..35.6, y -11.8..13.2, z 1.6..2.4", "navy: x -20.7..35.6, y -11.8..13.2, z 2.4..15.1", "dark: x -20.7..35.6, y -13.2..12, z 5.4..13.2", "nickel: x -35.5..-20.7, y -5.3..6.7, z 5.4..9"],
+ "power": "Input 4 to 12 V. Goes between a USB port and a part with a USB plug, such as the TT motor. 5 W at most, gives 2.5 to 8 V, and has a timer."
 }
 === ia002_mount.part.txt ===
 partdown 3
@@ -17,14 +19,16 @@ part "IA002 mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = polygon([[-37.875 mm, 7.019 mm], [-37.869 mm, -5.571 mm], [-37.283 mm, -6.984 mm], [-35.87 mm, -7.57 mm], [-22.978 mm, -7.573 mm], [-22.974 mm, -8.908 mm], [-22.388 mm, -10.316 mm], [-19.197 mm, -13.506 mm], [-17.782 mm, -14.092 mm], [12.006 mm, -14.07 mm], [12.843 mm, -14.576 mm], [14.537 mm, -15.223 mm], [16.319 mm, -15.556 mm], [17.794 mm, -15.556 mm], [21.089 mm, -14.639 mm], [22.091 mm, -14.071 mm], [34.096 mm, -14.094 mm], [34.738 mm, -13.989 mm], [35.718 mm, -13.659 mm], [36.611 mm, -13.049 mm], [37.294 mm, -12.236 mm], [37.763 mm, -10.96 mm], [37.878 mm, 11.773 mm], [37.443 mm, 13.402 mm], [36.834 mm, 14.295 mm], [36.02 mm, 14.979 mm], [34.738 mm, 15.447 mm], [-17.768 mm, 15.562 mm], [-19.185 mm, 14.978 mm], [-22.386 mm, 11.787 mm], [-22.974 mm, 10.376 mm], [-22.978 mm, 9.039 mm], [-35.878 mm, 9.02 mm], [-37.291 mm, 8.433 mm]]) }
+  sketch outline_1 on xy(-1 mm) { shape = polygon([[-22.974 mm, 10.37 mm], [-22.974 mm, -8.902 mm], [-22.388 mm, -10.316 mm], [-19.197 mm, -13.506 mm], [-17.783 mm, -14.092 mm], [34.1 mm, -14.094 mm], [35.718 mm, -13.659 mm], [36.611 mm, -13.049 mm], [37.294 mm, -12.236 mm], [37.763 mm, -10.96 mm], [37.878 mm, 11.773 mm], [37.443 mm, 13.402 mm], [36.834 mm, 14.295 mm], [36.02 mm, 14.979 mm], [34.738 mm, 15.447 mm], [-17.768 mm, 15.562 mm], [-19.185 mm, 14.978 mm], [-22.386 mm, 11.787 mm]]) }
   body_2 = extrude(outline_1, 10.6 mm)
-  sketch outline_3 on xy(10.1 mm) { shape = offset(polygon([[-35.875 mm, 7.02 mm], [-35.869 mm, -5.57 mm], [-20.984 mm, -5.574 mm], [-20.974 mm, -8.902 mm], [-17.783 mm, -12.092 mm], [12.609 mm, -12.07 mm], [13.587 mm, -12.72 mm], [14.95 mm, -13.267 mm], [16.319 mm, -13.556 mm], [17.793 mm, -13.556 mm], [20.504 mm, -12.726 mm], [21.486 mm, -12.07 mm], [34.1 mm, -12.094 mm], [35.08 mm, -11.763 mm], [35.763 mm, -10.95 mm], [35.878 mm, 11.783 mm], [35.547 mm, 12.764 mm], [34.734 mm, 13.447 mm], [-17.773 mm, 13.562 mm], [-20.974 mm, 10.37 mm], [-20.984 mm, 7.042 mm]]), fit / 2) }
+  sketch outline_3 on xy(10.1 mm) { shape = offset(polygon([[-20.974 mm, 10.37 mm], [-20.974 mm, -8.902 mm], [-17.783 mm, -12.092 mm], [34.1 mm, -12.094 mm], [35.08 mm, -11.763 mm], [35.763 mm, -10.95 mm], [35.878 mm, 11.783 mm], [35.547 mm, 12.764 mm], [34.734 mm, 13.447 mm], [-17.773 mm, 13.562 mm]]), fit / 2) }
   cut_4 = cut(outline_3, depth: 8.5 mm)
-  sketch outline_5 on xy(10.1 mm) { shape = rect(19 mm + fit, 15 mm + fit, center: [-29.05 mm, 0]) }
+  sketch outline_5 on xy(10.1 mm) { shape = rect(9 mm + fit, 19 mm + fit, center: [-22.15 mm, 0.7 mm]) }
   cut_6 = cut(outline_5, depth: 8.5 mm)
-  sketch outline_7 on xy(10.1 mm) { shape = rect(5 mm + fit, 18 mm + fit, center: [37.05 mm, 0]) }
+  sketch outline_7 on xy(10.1 mm) { shape = rect(5 mm + fit, 19 mm + fit, center: [37.05 mm, 0.7 mm]) }
   cut_8 = cut(outline_7, depth: 8.5 mm)
+  sketch outline_9 on xy(10.1 mm) { shape = rect(24 mm + fit, 10 mm + fit, center: [20 mm, -14.234 mm]) }
+  cut_10 = cut(outline_9, depth: 8.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === ia002.part.txt ===

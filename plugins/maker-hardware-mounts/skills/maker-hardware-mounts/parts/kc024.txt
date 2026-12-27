@@ -8,6 +8,7 @@
  "buy": [{"id": "KC024", "name": "Wireless Lighting Receiver Coil, 50 mm", "part": "kc024", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}],
  "outline_mm": {"x": [-24.98, 24.98], "y": [-24.98, 24.98], "z": [1.6, 7.78]},
  "what_is_where_mm": ["copper: x -25..25, y -25..25, z 1.6..2.4", "board (black): x -25..25, y -25..25, z 2.4..3.4", "socket (ivory): x -2.2..2.2, y -22.5..-19.4, z 3.5..7.8", "socket (ivory): x -2.2..2.2, y 19.1..22.1, z 3.5..7.8"],
+ "power": "Gets its power through the air from the transmitter of the Wireless Lighting Kit KC023: no wire and no cord of its own. That kit gives 1 W for everything together.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [0.0, -20.95, 7.78], "faces": "+z"}, {"frame": "socket_2", "kind": "SH1.0, 2 pins", "at": [0.0, 20.59, 7.78], "faces": "+z"}]
 }
 === kc024_mount.part.txt ===

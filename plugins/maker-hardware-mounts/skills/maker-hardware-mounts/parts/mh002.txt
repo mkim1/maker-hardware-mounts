@@ -7,7 +7,8 @@
  "files": {"mount": {"part": "mh002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "mh002_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
  "buy": [{"id": "MH002", "name": "Wireless Mouse Board", "part": "mh002", "pack": 1, "page": "https://us.store.bambulab.com/products/wireless-mouse-components-kit-002"}],
  "outline_mm": {"x": [-23.05, 23.06], "y": [-36.32, 36.32], "z": [-2.52, 24.12]},
- "what_is_where_mm": ["dark: x -13.5..-1.9, y -22.5..-17.5, z -2.5..2.6", "milk: x -14.9..-2.9, y -12.6..2.4, z -0.7..4.3", "dark: x 4.8..13.8, y 0.4..3.9, z 1.1..9.6", "tan: x -23.1..23.1, y -36.3..36.3, z 1.2..4.6", "black: x -8.9..12, y 11.5..33.2, z 2.4..24.1", "dark: x -13.6..-9, y -33..-29.2, z 4.3..11", "dark: x -19.2..21.6, y -7.8..33.2, z 4.6..17.1", "white: x -14.3..-8.3, y -34..-29.2, z 4.6..6.6"]
+ "what_is_where_mm": ["dark: x -13.5..-1.9, y -22.5..-17.5, z -2.5..2.6", "milk: x -14.9..-2.9, y -12.6..2.4, z -0.7..4.3", "dark: x 4.8..13.8, y 0.4..3.9, z 1.1..9.6", "tan: x -23.1..23.1, y -36.3..36.3, z 1.2..4.6", "black: x -8.9..12, y 11.5..33.2, z 2.4..24.1", "dark: x -13.6..-9, y -33..-29.2, z 4.3..11", "dark: x -19.2..21.6, y -7.8..33.2, z 4.6..17.1", "white: x -14.3..-8.3, y -34..-29.2, z 4.6..6.6"],
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
 }
 === mh002_mount.part.txt ===
 partdown 3

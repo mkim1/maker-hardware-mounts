@@ -7,7 +7,8 @@
  "files": {"mount": {"part": "k012_e_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
  "buy": [{"id": "K012", "name": "Wireless Charger Kit", "part": "k012_e", "page": "https://us.store.bambulab.com/products/wireless-charger-kit-k012"}],
  "outline_mm": {"x": [-1.6, 1.6], "y": [-3.15, 3.07], "z": [1.6, 3.1]},
- "what_is_where_mm": ["board_green: x -1.6..1.6, y -3.2..3.1, z 1.8..2.6"]
+ "what_is_where_mm": ["board_green: x -1.6..1.6, y -3.2..3.1, z 1.8..2.6"],
+ "power": "Needs 5 V. TAKES A POWER CORD OF ITS OWN. A USB-C cable of its own."
 }
 === k012_e_mount.part.txt ===
 partdown 3

@@ -4,7 +4,7 @@
  "name": "M2x3.5x6 heat insert",
  "category": "Nuts, inserts and washers",
  "about": "Hole 3.1 mm x 7 mm deep. The insert is 3.5 mm, so 0.4 mm of plastic melts into the knurl. Bambu gives no hole size.",
- "files": {"cut": {"part": "ab010_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ab010_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "AB010", "name": "M2x3.5x6 heat insert", "part": "ab010", "pack": 20, "page": "https://us.store.bambulab.com/products/round-threaded-brass-heat-insert-nut"}],
  "outline_mm": {"x": [-1.75, 1.75], "y": [-1.75, 1.75], "z": [-6.0, 0.0]}
 }

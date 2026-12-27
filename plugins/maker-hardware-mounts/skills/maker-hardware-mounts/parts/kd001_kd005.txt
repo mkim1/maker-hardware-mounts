@@ -4,10 +4,11 @@
  "name": "Wireless LED Bead CD54",
  "category": "Lights and displays",
  "about": "Hole for one bead, light side up and flush, 6.2 mm deep. Bambu lists 5.8 x 5.2 x 6 mm. A drop of glue holds it. It needs no wires: it lights up 10 mm or more above the transmitter coil, standing upright.",
- "files": {"cut": {"part": "kd001_kd005_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "kd001_kd005_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "KD001", "name": "Wireless LED Bead CD54", "part": "kd001", "pack": 10, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KD002", "name": "Wireless LED Bead CD54", "part": "kd002", "pack": 10, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KD003", "name": "Wireless LED Bead CD54", "part": "kd003", "pack": 10, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KD004", "name": "Wireless LED Bead CD54", "part": "kd004", "pack": 10, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}, {"id": "KD005", "name": "Wireless LED Bead CD54", "part": "kd005", "pack": 10, "page": "https://us.store.bambulab.com/products/wireless-inductive-coil-kit"}],
  "outline_mm": {"x": [-2.84, 2.84], "y": [-2.6, 2.6], "z": [-6.02, -0.1]},
- "what_is_where_mm": ["black: x -2.8..2.8, y -2.6..2.6, z -6..-1.5", "copper: x -2.3..2.3, y -2.2..2.2, z -5.1..-2.6", "white: x -1.6..1.6, y -0.8..0.8, z -1.7..-0.6", "black: x -2.4..2.4, y -2.4..2.4, z -1.5..-0.9"]
+ "what_is_where_mm": ["black: x -2.8..2.8, y -2.6..2.6, z -6..-1.5", "copper: x -2.3..2.3, y -2.2..2.2, z -5.1..-2.6", "white: x -1.6..1.6, y -0.8..0.8, z -1.7..-0.6", "black: x -2.4..2.4, y -2.4..2.4, z -1.5..-0.9"],
+ "power": "Gets its power through the air from the transmitter of the Wireless Lighting Kit KC023: no wire and no cord of its own. That kit gives 1 W for everything together."
 }
 === kd001_kd005_cut.part.txt ===
 partdown 3

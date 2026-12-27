@@ -6,7 +6,8 @@
  "about": "The brushless fan stands on three legs, 14.1 mm from the middle. Each leg has a 3.3 mm pin that goes into its hole; a BT2x5 screw from the other side goes through 1.2 mm of wall into the pin. In a wall thicker than 3.6 mm the holes widen for the screw heads. The rubber collar, 48.8 mm wide, seals against the tube around it: make that tube 48.4 mm wide where it touches the collar. The fan stands 48.3 mm high and sucks air in at the top. It takes three wires from the board ZC011-B. Leave air a wide way out behind it.",
  "files": {"cut": {"part": "zc011_a_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "ZC011", "name": "Handheld Vacuum Cleaner Kit", "part": "zc011_a", "page": "https://us.store.bambulab.com/products/handheld-vacuum-cleaner-kit"}],
- "outline_mm": {"x": [-24.4, 24.4], "y": [-24.4, 24.4], "z": [-2.2, 48.3]}
+ "outline_mm": {"x": [-24.4, 24.4], "y": [-24.4, 24.4], "z": [-2.2, 48.3]},
+ "power": "A kit with its own battery and board: it stays a power system of its own, and nothing else hangs on it. Keep its charging port reachable."
 }
 === zc011_a_cut.part.txt ===
 partdown 3

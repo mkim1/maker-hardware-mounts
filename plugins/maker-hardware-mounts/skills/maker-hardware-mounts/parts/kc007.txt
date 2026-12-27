@@ -4,10 +4,11 @@
  "name": "RGBW Puck Light",
  "category": "Lights and displays",
  "about": "Drop-in pocket, 0.2 mm clearance each side.",
- "files": {"mount": {"part": "kc007_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "kc007_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "KC007", "name": "RGBW Puck Light", "part": "kc007", "pack": 2, "page": "https://us.store.bambulab.com/products/remote-controlled-16-color-rgbw-puck-lights"}],
  "outline_mm": {"x": [-30.9, 30.9], "y": [-30.9, 30.9], "z": [1.6, 27.0]},
- "what_is_where_mm": ["white: x -30.9..30.9, y -30.9..30.9, z 1.6..22.2", "milk: x -22.5..22.5, y -21.5..21.5, z 22.2..27"]
+ "what_is_where_mm": ["white: x -30.9..30.9, y -30.9..30.9, z 1.6..22.2", "milk: x -22.5..22.5, y -21.5..21.5, z 22.2..27"],
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
 }
 === kc007_mount.part.txt ===
 partdown 3

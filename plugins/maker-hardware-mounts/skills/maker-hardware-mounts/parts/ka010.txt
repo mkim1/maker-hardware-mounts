@@ -3,10 +3,12 @@
  "code": "KA010",
  "name": "256 RGB 5050 LED Strip",
  "category": "Lights and displays",
- "about": "Channel for a 10 mm wide strip, 50 mm long. Stretch along Y. 815 mm long, 256 LEDs, thin and with rounded LEDs close together. Width is from the store page; the height, about 2 mm, is an estimate. Its board with the controls hangs on a 150 mm lead.",
- "files": {"mount": {"part": "ka010_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Channel for a 10 mm wide strip, 50 mm long. Small clips, left and right in turn, every 12.5 mm, reach 1 mm over its edges: bend the strip a little and tuck it under one after the other, or slide it in from the end. For a longer channel repeat the piece every 50 mm, do not stretch it. 815 mm long, 256 LEDs, thin and with rounded LEDs close together. Width is from the store page; the height, about 2 mm, is an estimate. Its board with the controls hangs on a 150 mm lead.",
+ "files": {"mount": {"part": "ka010_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
  "buy": [{"id": "KA010", "name": "256 RGB 5050 LED Strip", "part": "ka010", "pack": 1, "page": "https://us.store.bambulab.com/products/led-light-strip-256rgb-5050led-815mm"}],
- "outline_mm": {"x": [-5.0, 5.0], "y": [-25.0, 25.0], "z": [1.21, 3.3]}
+ "needs_retest": ["main"],
+ "outline_mm": {"x": [-5.0, 5.0], "y": [-25.0, 25.0], "z": [1.21, 3.3]},
+ "power": "Needs 3.7 to 4.2 V, draws up to 2.5 A. Not a 5 V strip: more than 4.2 V breaks it, so no USB. It draws up to 2.5 A, too much for the Power Distribution Board IA005. It takes one 3.7 V cell that gives 3 A, such as PC001, and the controller that belongs to it."
 }
 === ka010_mount.part.txt ===
 partdown 3
@@ -20,6 +22,18 @@ part "KA010 mount" {
   body_2 = extrude(outline_1, 4.7 mm)
   sketch outline_3 on xy(4.2 mm) { shape = rect(10.4 mm + fit, 52 mm + fit) }
   cut_4 = cut(outline_3, depth: 3 mm)
+  frame place_7 = place(origin: [0, -16.25 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_5 on place_7 { shape = polygon([[-5.7 mm, 3.7 mm], [-5.7 mm, 1.8 mm], [-5.2 mm, 1.8 mm], [-4.2 mm, 2.8 mm], [-4.2 mm, 3.7 mm]]) }
+  body_6 = extrude(outline_5, 5 mm)
+  frame place_10 = place(origin: [0, -3.75 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_8 on place_10 { shape = polygon([[5.7 mm, 1.8 mm], [5.7 mm, 3.7 mm], [4.2 mm, 3.7 mm], [4.2 mm, 2.8 mm], [5.2 mm, 1.8 mm]]) }
+  body_9 = extrude(outline_8, 5 mm)
+  frame place_13 = place(origin: [0, 8.75 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_11 on place_13 { shape = polygon([[-5.7 mm, 3.7 mm], [-5.7 mm, 1.8 mm], [-5.2 mm, 1.8 mm], [-4.2 mm, 2.8 mm], [-4.2 mm, 3.7 mm]]) }
+  body_12 = extrude(outline_11, 5 mm)
+  frame place_16 = place(origin: [0, 21.25 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_14 on place_16 { shape = polygon([[5.7 mm, 1.8 mm], [5.7 mm, 3.7 mm], [4.2 mm, 3.7 mm], [4.2 mm, 2.8 mm], [5.2 mm, 1.8 mm]]) }
+  body_15 = extrude(outline_14, 5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === ka010.part.txt ===

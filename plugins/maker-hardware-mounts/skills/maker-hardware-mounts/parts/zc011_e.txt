@@ -6,7 +6,8 @@
  "about": "Round socket, 45.0 mm wide and 5.3 mm deep, for the base of the washable filter. The cone stands 42.5 mm above it, in the dust chamber: leave 5 mm of air around it. The base is 12.3 mm high, so its grip stays outside. Make a small rib or a ring of foam under it, so no dust passes beside the filter.",
  "files": {"cut": {"part": "zc011_e_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "ZC011", "name": "Handheld Vacuum Cleaner Kit", "part": "zc011_e", "page": "https://us.store.bambulab.com/products/handheld-vacuum-cleaner-kit"}],
- "outline_mm": {"x": [-22.2, 22.2], "y": [-22.2, 22.2], "z": [-5.2, 42.5]}
+ "outline_mm": {"x": [-22.2, 22.2], "y": [-22.2, 22.2], "z": [-5.2, 42.5]},
+ "power": "A kit with its own battery and board: it stays a power system of its own, and nothing else hangs on it. Keep its charging port reachable."
 }
 === zc011_e_cut.part.txt ===
 partdown 3

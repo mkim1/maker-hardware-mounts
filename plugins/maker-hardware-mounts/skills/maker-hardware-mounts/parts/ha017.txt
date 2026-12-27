@@ -4,7 +4,7 @@
  "name": "50 mm suction cap with hole",
  "category": "Suction caps",
  "about": "Socket 11.2 mm wide and 9 mm deep for the stem, and a 5 mm cross hole for a pin or screw that holds it. The cross hole runs 15 mm to each side along X; make it longer if the outside of your model is farther away.",
- "files": {"cut": {"part": "ha017_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "ha017_cut", "use": "hole for the part", "tested": false, "expected": true}},
  "buy": [{"id": "HA017", "name": "50 mm suction cap with hole", "part": "ha017", "pack": 10, "page": "https://us.store.bambulab.com/products/suction-caps-with-hole"}],
  "outline_mm": {"x": [-25.0, 25.0], "y": [-25.0, 25.0], "z": [-9.0, 6.5]}
 }

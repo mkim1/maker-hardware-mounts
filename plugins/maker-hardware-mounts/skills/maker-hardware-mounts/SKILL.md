@@ -18,9 +18,10 @@ Don't guess a size for one of these parts and don't redraw one. Look it up here.
 node SKILL/scripts/get.mjs find joystick
 node SKILL/scripts/get.mjs info XA011
 node SKILL/scripts/get.mjs add XA011 project
-node SKILL/scripts/get.mjs packs AA128=10 AA222=4
+node SKILL/scripts/get.mjs packs AA093=10 AA222=4
 node SKILL/scripts/get.mjs steps project
 node SKILL/scripts/get.mjs wires XA011
+node SKILL/scripts/get.mjs power IC001 IA005 LA008+IA007 KA009=2
 node SKILL/scripts/get.mjs cable XC006 project joystick.socket_1 radio.socket_2 --places=places.txt --name=joy_a
 node SKILL/scripts/get.mjs belt RD006 20 40
 node SKILL/scripts/get.mjs pulley RD006 project --teeth=20 --bore=5
@@ -33,16 +34,18 @@ node SKILL/scripts/get.mjs pulley RD006 project --teeth=20 --bore=5
 These hold for any design that uses bought parts. The list will grow.
 
 1. **Only store parts and prints.** Everything in the design is either a Maker's Supply part or printed. The person needs no other shop and no workshop: no metal, wood or acrylic to cut, no bar, sheet, weight, spring or damper from elsewhere, no saw, drill or vise. Fine to ask for: filament, glue, tape, grease, batteries, and common tools such as a hex key, screwdriver, tweezers, pliers, knife, sandpaper, or an iron for heat inserts. Check this when you choose how the thing works, before you model it. If an idea needs another material, take another idea: `reference/hardware.md`, "Do it with store parts", has weights, slow motion and more. If nothing else works, say so and ask before you design. The person may always choose to bring in something of their own.
-2. **Few kinds of screws.** Use as few types and lengths as you can, as long as no joint gets weaker or works worse. Many boards already share the BT2x6 screw (AA128), and a lid can often use it too: with a 1.7 mm deep head pocket and 1.5 mm of plastic under the head, 4.3 mm of thread holds in the post.
+2. **Few kinds of screws.** Use as few types and lengths as you can, as long as no joint gets weaker or works worse. Many boards already share the BT2x6 screw (AA093), and a lid can often use it too: with a 1.7 mm deep head pocket and 1.5 mm of plastic under the head, 4.3 mm of thread holds in the post.
 3. **Design to the pack.** Pack sizes shape the design, not only the shopping list. Most small screws come 20 to a pack: if 20 would do, don't design with 21. Count while you still choose the joints, before you model them, and run `packs` on the list. When a few parts would open a new pack, change the design: fewer fasteners in a lid that has a lip, a snap fit where it is strong enough, or a type that is in the design already and has some left over. The same goes for magnets, bearings, pins, springs and cables. Never drop a screw that a joint needs. Run `packs` again when the design is done, and give the result as the shopping list in your reply. Only the build steps leave pack sizes out.
-4. **Modules arrive assembled.** A joystick's metal stick, a button's cap, a rocker's lever and a knob's shaft are part of their module. Show each module as one piece, and never write a step that installs those bits. A printed cap that goes on top is a separate part and does get a step.
-5. **Show the real thing.** Put the stand-in from this skill in the design for every bought part, with its own colors. Keep its ID and name in the title and designation.
-6. **Prefer tested fits.** `find` and `info` say what was tried with real hardware, and what failed. "Expected to fit" means that the same design was tested in another size: treat it like a tested one. Never use a fit that failed when another one is there. Use an untested one when it's the right part, tell the person, and suggest printing a small test piece of that fit first.
-7. **Plan the wires.** Every cable gets its real plugs, its real length, its colors, a way to go, and a place for the length that is left over. See below.
-8. **Leave room to work.** A screwdriver has to reach each screw straight on, a plug has to reach its socket with the part in place or in an earlier step, and a USB port or battery has to stay reachable.
-9. **Say what isn't known.** Which socket a cable goes to, how a board is programmed, and polarity are in Bambu's manuals. Name the manual. Don't draw a guessed circuit.
-10. **Plug and play.** Maker's Supply projects need no soldering. Connect everything with the store's cables, splitters and boards. Never ask for solder, a cut or stripped wire, heat-shrink, a fuse, a resistor, a multimeter or loose electronic parts. The Power Distribution Board IA005 already cuts the power on overload or a short circuit, so add no protection of your own. Plan the current instead: `reference/wires.md`, "Power". If an idea can't work without soldering, say so and offer one that can.
-11. **Read "Know first".** `add` and `info` print it for parts that have a catch, such as the Power Distribution Board IA005 (one side for switches and jumpers, the other for devices), the magnetic power connectors XE003, and the servos PG001 and PG002 (their screws are in the box).
+4. **Lean towards common parts.** Every part in this library is fine to use. Some are marked `PREFERRED`, because makers often have them at hand: `find preferred` lists them and what each is for, such as CB004 for a very strong magnet and CA003 for a less strong one. When the design needs something in that range, take the preferred part if it does the job as well. Take another one when the preferred part is too large, too heavy, too weak, too long for the wall, or would add one more kind of screw. Never bend a design around it, and never change a size that a module sets, such as the screw of a board. In the same way, socket-head screws (SHCS) are the usual choice over button-head ones (BHCS). That is a preference, not a rule: a button head is right where the design or the person wants it.
+5. **Modules arrive assembled.** A joystick's metal stick, a button's cap, a rocker's lever and a knob's shaft are part of their module. Show each module as one piece, and never write a step that installs those bits. A printed cap that goes on top is a separate part and does get a step.
+6. **Show the real thing.** Put the stand-in from this skill in the design for every bought part, with its own colors. Keep its ID and name in the title and designation.
+7. **Prefer tested fits.** `find` and `info` say what was tried with real hardware, and what failed. "Expected to fit" means that the same design was tested in another size: treat it like a tested one. Never use a fit that failed when another one is there. Use an untested one when it's the right part, tell the person, and suggest printing a small test piece of that fit first.
+8. **Plan the wires.** Every cable gets its real plugs, its real length, its colors, a way to go, and a place for the length that is left over. See below.
+9. **Leave room to work.** A screwdriver has to reach each screw straight on, a plug has to reach its socket with the part in place or in an earlier step, and a USB port or battery has to stay reachable.
+10. **Say what isn't known.** Which socket a cable goes to, how a board is programmed, and polarity are in Bambu's manuals. Name the manual. Don't draw a guessed circuit.
+11. **Plug and play.** Maker's Supply projects need no soldering. Connect everything with the store's cables, splitters and boards. Never ask for solder, a cut or stripped wire, heat-shrink, a fuse, a resistor, a multimeter or loose electronic parts. The Power Distribution Board IA005 already cuts the power on overload or a short circuit, so add no protection of your own. Plan the current instead: `reference/power.md`. If an idea can't work without soldering, say so and offer one that can.
+12. **One power cord.** Plan the power of the whole design before you choose a light or a motor, and aim for one cord. Parts with a USB plug soldered on (the TT motor LA001, the light puck MH001, the strip KA004) take a cord each. So when a design has a light on the Power Distribution Board IA005 and something that turns, use an N20 motor (LA002 to LA008) on the same board, not a TT motor. The same goes the other way round: no light puck next to a motor that runs from the board. Run `power` on the parts, sources included: it counts the cords and adds up volts and amps. Sometimes two cords are right, for example for a 24 V strip or a kit with an adapter of its own. Then tell the person how many and why. `reference/power.md` has the rest.
+13. **Read "Know first".** `add` and `info` print it for parts that have a catch, such as the Power Distribution Board IA005 (one side for switches and jumpers, the other for devices), the magnetic power connectors XE003, and the servos PG001 and PG002 (their screws are in the box).
 
 ## Place a mount or a hole in 3D Builds
 
@@ -71,6 +74,7 @@ pocket = cut(import: "ea001_cut.part", origin: [30 mm, 0, 0])
 Read the one that fits before you design:
 
 - `reference/hardware.md`: weights, slow motion and other jobs done with store parts; how to hold bought parts in a print. Crush ribs, magnets and their poles, flat roofs, holes that print face down, heat.
+- `reference/power.md`: anything electric. One cord for the whole design, which source and which motor, volts and amps, batteries, which cable goes from what to what.
 - `reference/lamps.md`: any lamp or light. The light puck MH001 with its USB cable, shades, LED strips.
 - `reference/belts.md`: anything that turns. Timing belts, pulleys with matching teeth or smooth ones, gear kits, motors.
 - `reference/fits.md`: which hole to choose, and rules for single parts and kits.
@@ -111,4 +115,4 @@ The rules above hold everywhere. For sizes, read the part's section in `parts/`:
 
 ## When you hand over
 
-Tell the person which fits were tested and which weren't, the store list with packs (from `packs`), and anything that they have to look up in Bambu's manuals.
+Tell the person which fits were tested and which weren't, how the design is powered and with how many cords, the store list with packs (from `packs`), and anything that they have to look up in Bambu's manuals.

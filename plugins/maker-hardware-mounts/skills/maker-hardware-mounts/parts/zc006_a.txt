@@ -6,7 +6,8 @@
  "about": "Motor, fan and soap pump in one block, 53 mm long. The round head goes through a 38.3 mm hole with a small bay for a rib, from behind; its rim, 39.3 mm, stops at the wall. The head is 15 mm deep, so a wall up to 12 mm keeps it free in front. Behind the wall it needs 38 mm of depth and a rest that keeps it from turning. Print the hole in a wall that stands upright, or face up. Keep the battery and the switch above the soap water, and leave the air openings behind the head free. The soap comes up through the 60 mm tube from a bottle: the kit has caps for bottles with a 24-tooth ring (30 mm) and a 30-tooth ring (36 mm).",
  "files": {"cut": {"part": "zc006_a_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "ZC006", "name": "Electric Bubble Maker Kit 01", "part": "zc006_a", "page": "https://us.store.bambulab.com/products/electric-bubble-maker-kit-01"}],
- "outline_mm": {"x": [-19.6, 19.6], "y": [-19.6, 19.6], "z": [-14.9, 37.9]}
+ "outline_mm": {"x": [-19.6, 19.6], "y": [-19.6, 19.6], "z": [-14.9, 37.9]},
+ "power": "A kit with its own battery and board: it stays a power system of its own, and nothing else hangs on it. Keep its charging port reachable."
 }
 === zc006_a_cut.part.txt ===
 partdown 3
