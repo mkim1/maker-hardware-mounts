@@ -4,9 +4,8 @@
  "name": "USB Speed Controller",
  "category": "Batteries and power",
  "about": "Drop-in pocket, 0.2 mm clearance each side. Both USB ends are open, 19 mm wide, and the plug stands free outside the holder: let it reach past the edge of your part when the other plug is a thick one. The long side with the +/- wheel is open from end to end of the wheel.",
- "files": {"mount": {"part": "ia002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
+ "files": {"mount": {"part": "ia002_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "IA002", "name": "USB Speed Controller", "part": "ia002", "pack": 1, "page": "https://us.store.bambulab.com/products/usb-speed-controller-compatible-with-tt-motor"}],
- "needs_retest": ["main"],
  "outline_mm": {"x": [-35.55, 35.55], "y": [-13.23, 13.24], "z": [1.6, 15.11]},
  "what_is_where_mm": ["navy: x -20.7..35.6, y -11.8..13.2, z 1.6..2.4", "navy: x -20.7..35.6, y -11.8..13.2, z 2.4..15.1", "dark: x -20.7..35.6, y -13.2..12, z 5.4..13.2", "nickel: x -35.5..-20.7, y -5.3..6.7, z 5.4..9"],
  "power": "Input 4 to 12 V. Goes between a USB port and a part with a USB plug, such as the TT motor. 5 W at most, gives 2.5 to 8 V, and has a timer."

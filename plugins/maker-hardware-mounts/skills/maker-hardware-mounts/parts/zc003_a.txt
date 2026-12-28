@@ -3,8 +3,8 @@
  "code": "ZC003-A",
  "name": "Charger and Motor Board",
  "category": "Batteries and power",
- "about": "Drop-in pocket, 0.2 mm clearance each side. Charges the cell ZC003-B over USB-C and drives a small motor. The USB port and the slide switch both stand on one side, which is open: put that side against an opening in your case. The two white ZH1.5 sockets are for the battery and the motor. The board rests on a step, clear of its solder points. Glue, tape or a lid holds it. The same board is in the kits K013 and ZH043. The motor of the set has the body of LA002 to LA004: use their mount.",
- "files": {"mount": {"part": "zc003_a_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "Slide-in holder: lips hold the board down, no glue or screws. It goes in from the +X end, USB port and switch first, until it drops behind a small step. Charges the cell ZC003-B over USB-C and drives the small motor ZC003-C. The USB port and the slide switch both stand on the -X side: put that side against an opening in your case. The two white ZH1.5 sockets at the +X end are for the battery and the motor. The board rests clear of its solder points. The same board is in the kits K013 and ZH043. Leave 27 mm free in front of the open end, so the board can slide in.",
+ "files": {"mount": {"part": "zc003_a_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "ZC003", "name": "Rechargeable Power Kit", "part": "zc003_a", "page": "https://us.store.bambulab.com/products/150mm-zh1-5-to-sh1-0-conversion-wire"}],
  "outline_mm": {"x": [-14.8, 14.8], "y": [-12.5, 12.5], "z": [2.9, 9.8]},
  "what_is_where_mm": ["board_green: x -11.4..14.8, y -12.5..12.5, z 2.9..4.2", "nickel: x -11.4..-4.5, y 2.7..11.6, z 4.2..7.3", "socket (ivory): x 5.6..14, y -10.3..10.5, z 4.2..7.9", "dark: x -14.8..4.6, y -12.3..11.3, z 4.2..9.8"],
@@ -18,14 +18,30 @@ part "ZC003-A mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = polygon([[-12.76 mm, 0.795 mm], [-12.76 mm, -12.879 mm], [-12.174 mm, -14.294 mm], [-10.758 mm, -14.879 mm], [15.182 mm, -14.86 mm], [16.595 mm, -14.273 mm], [17.18 mm, -12.858 mm], [17.16 mm, 12.881 mm], [16.573 mm, 14.294 mm], [15.159 mm, 14.879 mm], [-10.755 mm, 14.87 mm], [-12.158 mm, 14.295 mm], [-12.466 mm, 13.574 mm], [-13.256 mm, 13.185 mm], [-13.781 mm, 11.83 mm], [-13.759 mm, 2.375 mm], [-13.203 mm, 0.996 mm]]) }
-  body_2 = extrude(outline_1, 6.3 mm)
-  sketch outline_3 on xy(2.91 mm) { shape = offset(polygon([[-5.418 mm, -7.308 mm], [-4.977 mm, -8.207 mm], [-4.447 mm, -8.4 mm], [-4.979 mm, -8.594 mm], [-5.418 mm, -9.508 mm], [-4.977 mm, -10.407 mm], [-4.2 mm, -10.69 mm], [-3.421 mm, -10.406 mm], [-2.982 mm, -9.492 mm], [-3.423 mm, -8.593 mm], [-3.953 mm, -8.4 mm], [-3.421 mm, -8.206 mm], [-2.982 mm, -7.292 mm], [-3.423 mm, -6.393 mm], [-4.2 mm, -6.11 mm], [-4.979 mm, -6.394 mm]]) + polygon([[-9.018 mm, -11.708 mm], [-8.577 mm, -12.607 mm], [-7.8 mm, -12.89 mm], [-7.021 mm, -12.606 mm], [-6.604 mm, -11.737 mm], [-6.177 mm, -12.607 mm], [-5.4 mm, -12.89 mm], [-4.621 mm, -12.606 mm], [-4.182 mm, -11.692 mm], [-4.623 mm, -10.793 mm], [-5.4 mm, -10.51 mm], [-6.179 mm, -10.794 mm], [-6.596 mm, -11.663 mm], [-7.023 mm, -10.793 mm], [-7.8 mm, -10.51 mm], [-8.579 mm, -10.794 mm]]) + polygon([[-9.018 mm, -5.108 mm], [-8.577 mm, -6.007 mm], [-7.8 mm, -6.29 mm], [-7.021 mm, -6.006 mm], [-6.604 mm, -5.137 mm], [-6.177 mm, -6.007 mm], [-5.4 mm, -6.29 mm], [-4.621 mm, -6.006 mm], [-4.182 mm, -5.092 mm], [-4.623 mm, -4.193 mm], [-5.4 mm, -3.91 mm], [-6.179 mm, -4.194 mm], [-6.596 mm, -5.063 mm], [-7.023 mm, -4.193 mm], [-7.8 mm, -3.91 mm], [-8.579 mm, -4.194 mm]]), fit / 2) }
-  cut_4 = cut(outline_3, depth: 1.31 mm)
-  sketch outline_5 on xy(5.8 mm) { shape = offset(polygon([[-10.755 mm, 12.87 mm], [-10.77 mm, 11.923 mm], [-11.781 mm, 11.835 mm], [-11.759 mm, 2.379 mm], [-10.76 mm, 2.334 mm], [-10.76 mm, -12.879 mm], [15.18 mm, -12.86 mm], [15.16 mm, 12.879 mm]]), fit / 2) }
-  cut_6 = cut(outline_5, depth: 2.9 mm)
-  sketch outline_7 on xy(5.8 mm) { shape = rect(10 mm + fit, 24.1 mm + fit, center: [-13.8 mm, 0.25 mm]) }
-  cut_8 = cut(outline_7, depth: 1.9 mm)
+  sketch outline_1 on xy(-1 mm) { shape = rect(29 mm, 29 mm, center: [2.2 mm, 0]) }
+  body_2 = extrude(outline_1, 3.9 mm)
+  sketch outline_3 on xy { shape = rect(25.3 mm, 2.4 mm, center: [2.15 mm, -13.3 mm]) }
+  body_4 = extrude(outline_3, 6 mm)
+  sketch outline_5 on xy { shape = rect(25.3 mm, 2.4 mm, center: [2.15 mm, 13.3 mm]) }
+  body_6 = extrude(outline_5, 6 mm)
+  sketch outline_7 on xy { shape = rect(1.8 mm, 4.6 mm, center: [-11.4 mm, -0.1 mm]) }
+  body_8 = extrude(outline_7, 4.9 mm)
+  sketch outline_9 on xy { shape = rect(1.9 mm, 16.8 mm, center: [15.75 mm, 4.3 mm]) }
+  body_10 = extrude(outline_9, 3.3 mm)
+  frame place_13 = place(origin: [18.8 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_11 on place_13 { shape = offset(polygon([[-12.7 mm, 2.9 mm], [12.7 mm, 2.9 mm], [12.7 mm, 4.4 mm], [11.9 mm, 5.2 mm], [11.9 mm, 6.5 mm], [-11.9 mm, 6.5 mm], [-11.9 mm, 5.2 mm], [-12.7 mm, 4.4 mm]]), fit / 2) }
+  cut_12 = cut(outline_11, depth: 29.45 mm)
+  sketch outline_14 on xy(2.95 mm) { shape = rect(29.45 mm + fit, 23.9 mm + fit, center: [4.075 mm, -0.75 mm]) }
+  cut_15 = cut(outline_14, depth: 1.35 mm)
+  sketch outline_16 on xy(6.5 mm) { shape = rect(20.67 mm + fit, 1.72 mm + fit, center: [8.465 mm, -11.86 mm]) }
+  cut_17 = cut(outline_16, depth: 3.55 mm)
+  sketch outline_18 on xy(1 mm) { shape = rect(28 mm, 1.4 mm, center: [2.5 mm, -3.5 mm]) }
+  body_19 = extrude(outline_18, 1.9 mm)
+  frame place_22 = place(origin: [14.95 mm, 13.7 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_20 on place_22 { shape = polygon([[0, 2.4 mm], [1.7 mm, 2.4 mm], [1.7 mm, 2.9 mm], [0.5 mm, 3.25 mm], [0, 3.25 mm]]) }
+  body_21 = extrude(outline_20, 17.8 mm)
+  sketch outline_23 on xy(1 mm) { shape = rect(1.7 mm, 15.4 mm, center: [15.8 mm, 3.6 mm]) }
+  body_24 = extrude(outline_23, 1.6 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === zc003_a.part.txt ===

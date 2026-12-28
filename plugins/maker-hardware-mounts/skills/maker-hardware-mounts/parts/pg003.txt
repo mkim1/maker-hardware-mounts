@@ -4,7 +4,7 @@
  "name": "25mm Push Rod for CyberBrick",
  "category": "Motors and motion",
  "about": "Hinge bracket for either end. BT2.5x16 screw as the pin. Eyes are 65 mm apart closed and 90 mm open.",
- "files": {"mount": {"part": "pg003_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "pg003_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "PG003", "name": "25mm Push Rod for CyberBrick", "part": "pg003", "pack": 1, "page": "https://us.store.bambulab.com/products/electric-push-rod"}],
  "screws": {"size": "BT2.5x16", "count": 1, "ids": {"BHCS": "AA138", "SHCS": "AA103"}, "set": false},
  "outline_mm": {"x": [-4.0, 92.6], "y": [-4.0, 4.0], "z": [5.5, 13.5]},

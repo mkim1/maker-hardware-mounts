@@ -1,0 +1,35 @@
+=== facts.json ===
+{
+ "code": "ZC037-D",
+ "name": "Watch Crown",
+ "category": "Motors and motion",
+ "about": "From the watch kit ZC037. Sizes from Bambu's drawings and its own watch case, the MakerWatch. A printed crown, 7 mm wide and 4.5 mm long, for the end of the stem, and the 1.3 mm hole in the side of the case that the stem goes through. Z = 0 is the outside of the case; keep 0.3 mm of air under the crown. The stem has a 0.9 mm thread and reaches only 24.8 mm from the middle of the dial. So the outside of the case has to be 18 to 21.5 mm from the middle there: give a round case a flat or a notch for the crown, 9 mm wide. Hold the crown beside the stem, cut the stem with pliers, so that it ends 3 mm inside the crown, and glue the crown on with one small drop. Keep glue away from the case. Pulled out, the crown sets the time.",
+ "files": {"cut": {"part": "zc037_d_cut", "use": "hole for the part", "tested": false}, "strap": {"part": "zc037_d_crown", "use": "printed crown for the end of the stem", "tested": false}},
+ "buy": [{"id": "ZC037", "name": "40.5mm Diameter Watch Movement Kit", "page": "https://us.store.bambulab.com/products/watch-movement-kit"}]
+}
+=== zc037_d_cut.part.txt ===
+partdown 3
+// ZC037-D Watch Crown: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC037-D hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 1.3 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc037_d_crown.part.txt ===
+partdown 3
+// ZC037-D Watch Crown: crown for the end of the stem. A separate print, in place as it is fitted: print it with the hole up.
+part "ZC037-D crown" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  sketch outline_1 on xy(0.3 mm) { shape = polygon([[3.449 mm, -0.686 mm], [3.47 mm, -0.479 mm], [3.329 mm, -0.421 mm], [3.155 mm, 0], [3.329 mm, 0.421 mm], [3.47 mm, 0.479 mm], [3.449 mm, 0.686 mm], [3.267 mm, 1.288 mm], [3.248 mm, 1.28 mm], [2.827 mm, 1.454 mm], [2.652 mm, 1.875 mm], [2.765 mm, 2.148 mm], [2.487 mm, 2.487 mm], [2.148 mm, 2.765 mm], [1.875 mm, 2.652 mm], [1.454 mm, 2.827 mm], [1.28 mm, 3.248 mm], [1.288 mm, 3.267 mm], [0.686 mm, 3.449 mm], [0.479 mm, 3.47 mm], [0.421 mm, 3.329 mm], [0, 3.155 mm], [-0.421 mm, 3.329 mm], [-0.479 mm, 3.47 mm], [-0.686 mm, 3.449 mm], [-1.288 mm, 3.267 mm], [-1.28 mm, 3.248 mm], [-1.454 mm, 2.827 mm], [-1.875 mm, 2.652 mm], [-2.148 mm, 2.765 mm], [-2.487 mm, 2.487 mm], [-2.765 mm, 2.148 mm], [-2.652 mm, 1.875 mm], [-2.827 mm, 1.454 mm], [-3.248 mm, 1.28 mm], [-3.267 mm, 1.288 mm], [-3.449 mm, 0.686 mm], [-3.47 mm, 0.479 mm], [-3.329 mm, 0.421 mm], [-3.155 mm, 0], [-3.329 mm, -0.421 mm], [-3.47 mm, -0.479 mm], [-3.449 mm, -0.686 mm], [-3.267 mm, -1.288 mm], [-3.248 mm, -1.28 mm], [-2.827 mm, -1.454 mm], [-2.652 mm, -1.875 mm], [-2.765 mm, -2.148 mm], [-2.487 mm, -2.487 mm], [-2.148 mm, -2.765 mm], [-1.875 mm, -2.652 mm], [-1.454 mm, -2.827 mm], [-1.28 mm, -3.248 mm], [-1.288 mm, -3.267 mm], [-0.686 mm, -3.449 mm], [-0.479 mm, -3.47 mm], [-0.421 mm, -3.329 mm], [0, -3.155 mm], [0.421 mm, -3.329 mm], [0.479 mm, -3.47 mm], [0.686 mm, -3.449 mm], [1.288 mm, -3.267 mm], [1.28 mm, -3.248 mm], [1.454 mm, -2.827 mm], [1.875 mm, -2.652 mm], [2.148 mm, -2.765 mm], [2.487 mm, -2.487 mm], [2.765 mm, -2.148 mm], [2.652 mm, -1.875 mm], [2.827 mm, -1.454 mm], [3.248 mm, -1.28 mm], [3.267 mm, -1.288 mm]]) }
+  body_2 = extrude(outline_1, 4.5 mm)
+  sketch outline_3 on xy(3.7 mm) { shape = circle(d: 1.1 mm) }
+  cut_4 = cut(outline_3, depth: 3.5 mm)
+  sketch section_5 on xz { shape = polygon([[0, 0.2 mm], [1.05 mm, 0.2 mm], [0.55 mm, 0.7 mm], [0, 0.7 mm]]) }
+  cut_6 = cut(section_5, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

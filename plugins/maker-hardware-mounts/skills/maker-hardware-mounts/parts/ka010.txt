@@ -4,9 +4,8 @@
  "name": "256 RGB 5050 LED Strip",
  "category": "Lights and displays",
  "about": "Channel for a 10 mm wide strip, 50 mm long. Small clips, left and right in turn, every 12.5 mm, reach 1 mm over its edges: bend the strip a little and tuck it under one after the other, or slide it in from the end. For a longer channel repeat the piece every 50 mm, do not stretch it. 815 mm long, 256 LEDs, thin and with rounded LEDs close together. Width is from the store page; the height, about 2 mm, is an estimate. Its board with the controls hangs on a 150 mm lead.",
- "files": {"mount": {"part": "ka010_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
+ "files": {"mount": {"part": "ka010_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "KA010", "name": "256 RGB 5050 LED Strip", "part": "ka010", "pack": 1, "page": "https://us.store.bambulab.com/products/led-light-strip-256rgb-5050led-815mm"}],
- "needs_retest": ["main"],
  "outline_mm": {"x": [-5.0, 5.0], "y": [-25.0, 25.0], "z": [1.21, 3.3]},
  "power": "Needs 3.7 to 4.2 V, draws up to 2.5 A. Not a 5 V strip: more than 4.2 V breaks it, so no USB. It draws up to 2.5 A, too much for the Power Distribution Board IA005. It takes one 3.7 V cell that gives 3 A, such as PC001, and the controller that belongs to it."
 }

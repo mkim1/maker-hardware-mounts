@@ -4,7 +4,7 @@
  "name": "3004 5V Slim Micro Fan",
  "category": "Motors and motion",
  "about": "Drop-in pocket, 0.25 mm clearance each side. Open underneath for airflow.",
- "files": {"mount": {"part": "jb001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "jb001_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "files": {"mount": {"part": "jb001_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "cut": {"part": "jb001_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": true}},
  "buy": [{"id": "JB001", "name": "3004 5V Slim Micro Fan", "part": "jb001", "pack": 1, "page": "https://us.store.bambulab.com/products/3004-slim-micro-fan-5v-with-2pin-sh1-0"}],
  "outline_mm": {"x": [-15.02, 15.08], "y": [-15.0, 15.0], "z": [1.6, 6.15]},
  "what_is_where_mm": ["nickel: x -14.9..15.1, y -15..15, z 1.6..5.9", "nickel: x -15..15.1, y -15..15, z 1.8..6.2", "black: x -2.5..4.1, y -5.8..4.4, z 2..2.4", "black: x 0.3..1.3, y -1.2..-0.2, z 2.3..6.1", "black: x -10.5..12.2, y -12..10.7, z 2.9..6.1", "black: x -8.8..10.4, y -10.3..8.9, z 5.9..6.2"],

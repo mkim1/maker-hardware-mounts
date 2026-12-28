@@ -4,7 +4,7 @@
  "name": "Button and Charging Board",
  "category": "Boards and modules",
  "about": "2 x BT2.5x6 screws. Board sits 6.5 mm up. A lit metal push button and a tall slot with the charging contact, both facing up. The button is soldered to the board, so its panel needs a 14.1 mm hole; the button top is 17 mm above the board. The other post is 16 mm high and needs a slot of 3.4 x 9.4 mm. The set comes with M3x12 screws and inserts for it; BT2.5x6 also hold it.",
- "files": {"mount": {"part": "zc007_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "zc007_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "ZC007", "name": "Motion-Activated Sound and Light Props Kit - 01", "part": "zc007_b", "page": "https://us.store.bambulab.com/products/motion-activated-sound-and-light-props-kit"}],
  "screws": {"size": "BT2.5x6", "count": 2, "ids": {"BHCS": "AA135", "SHCS": "AA100"}, "set": true},
  "board_height_mm": 6.5,

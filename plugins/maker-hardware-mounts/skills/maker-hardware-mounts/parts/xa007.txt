@@ -4,7 +4,7 @@
  "name": "Power Switch",
  "category": "Boards and modules",
  "about": "1 x BT2x6 screw. Board sits 6.5 mm up. Two clips hold the far edge. The board is 32 mm long.",
- "files": {"mount": {"part": "xa007_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "xa007_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "XA007", "name": "Power Switch", "part": "xa007", "pack": 1, "page": "https://us.store.bambulab.com/products/power-switch-module-with-2pin-xh2-54-connector-1pcs"}],
  "screws": {"size": "BT2x6", "count": 1, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "board_height_mm": 6.5,

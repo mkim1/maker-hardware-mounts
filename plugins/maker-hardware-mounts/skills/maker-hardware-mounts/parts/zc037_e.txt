@@ -1,0 +1,54 @@
+=== facts.json ===
+{
+ "code": "ZC037-E",
+ "name": "Watch case screw",
+ "category": "Screws",
+ "about": "The small steel screw from the watch kit ZC037. Four hold the back of the case, the fifth is a spare. H1.5 hex key. Sizes from Bambu's own watch case, the MakerWatch, not from the screw: `_cut` has a 4 mm pocket for the head, 1.2 mm deep, and a 2.4 mm hole. Leave 1.5 mm of plastic under the head. `_cut_thread` is the 1.8 mm hole that the thread cuts into, 4 mm deep or more. Measure one screw before you print the case.",
+ "files": {"cut": {"part": "zc037_e_cut", "use": "hole in the part that the screw passes through, head flush", "tested": false}, "cut_thread": {"part": "zc037_e_cut_thread", "use": "thread hole in the part behind", "tested": false}},
+ "buy": [{"id": "ZC037", "name": "40.5mm Diameter Watch Movement Kit", "page": "https://us.store.bambulab.com/products/watch-movement-kit"}],
+ "know_first": "`add ZC037-SCREW FOLDER` writes the screw itself. Four are used, five are in the kit.",
+ "extra": [{"part": "zc037_screw", "count": 4, "name": "small steel screws from the watch kit", "say": ["  use back_screws = part(\"zc037_screw.part\", copies: 4)", "  Join its `seat` to the frame or axis of the four head pockets, then fit back_threads = threaded(back_screws, watch_case)", "  In Build it: \"4 × small steel screw, from the watch kit\", with \"by\": \"screw\", \"with\": \"hex_key\" (H1.5). They are not on the shopping list: five are in the kit ZC037.", "  Its size is worked out from the holes in Bambu's own watch case, not measured on the screw. Tell the person to compare one before printing the case."], "id": "ZC037-SCREW"}]
+}
+=== zc037_e_cut.part.txt ===
+partdown 3
+// ZC037-E Watch case screw: flush.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC037-E flush cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(-1.2 mm) { shape = circle(d: 4 mm + fit) }
+  body_2 = extrude(outline_1, 1.7 mm)
+  sketch outline_3 on xy { shape = circle(d: 2.4 mm + fit) }
+  body_4 = extrude(outline_3, reach, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc037_e_cut_thread.part.txt ===
+partdown 3
+// ZC037-E Watch case screw: thread hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC037-E thread hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  param reach = 20 mm in 1..200 mm "How far the hole goes down"
+  sketch outline_1 on xy(0.5 mm) { shape = circle(d: 1.8 mm + fit) }
+  body_2 = extrude(outline_1, reach + 0.5 mm, down: true)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc037_screw.part.txt ===
+partdown 3
+// Small screw out of the box of the watch kit ZC037. Sizes from the holes of Bambu's own watch case, not from the screw. Simple stand-in without thread. Z = 0 is where the head rests.
+part "Small steel screw, from the watch kit (ZC037)" {
+  bought
+  designation ""
+  material "Steel" (density: 7850 kg/m3)
+  color "#c6c9cd"
+  sketch thread on xy(-5 mm) { shape = circle(d: 2 mm) }
+  body_2 = extrude(thread, 5 mm)
+  sketch head on xy { shape = circle(d: 3.8 mm) }
+  body_4 = extrude(head, 1.1 mm)
+  sketch hex on xy(1.1 mm) { shape = circle(d: 1.7 mm) }
+  cut_6 = cut(hex, depth: 0.7 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

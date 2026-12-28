@@ -4,7 +4,7 @@
  "name": "030 Micro DC Motor",
  "category": "Motors and motion",
  "about": "Cradle plus separate strap, 2 x BT2x6 screws.",
- "files": {"mount": {"part": "la024_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "strap": {"part": "la024_strap", "use": "strap over the part", "tested": false}},
+ "files": {"mount": {"part": "la024_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "strap": {"part": "la024_strap", "use": "strap over the part", "tested": true}},
  "buy": [{"id": "LA024", "name": "030 Micro DC Motor", "part": "la024", "pack": 2, "page": "https://us.store.bambulab.com/products/030-micro-dc-motor-with-sh1-0"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "outline_mm": {"x": [-7.73, 7.73], "y": [-18.4, 9.3], "z": [1.6, 13.6]},

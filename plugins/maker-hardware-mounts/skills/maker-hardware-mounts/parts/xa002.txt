@@ -4,7 +4,7 @@
  "name": "2 Wire Slip Ring",
  "category": "Motors and motion",
  "about": "3 x BT3x6 screws. Board sits 6.5 mm up. Wires pass down between the posts.",
- "files": {"mount": {"part": "xa002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "xa002_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "XA002", "name": "2 Wire Slip Ring", "part": "xa002", "pack": 1, "page": "https://us.store.bambulab.com/products/2-wires-slip-ring-12-5mm-with-sh1-0-connector"}],
  "screws": {"size": "BT3x6", "count": 3, "ids": {"BHCS": "AA142", "SHCS": "AA107"}, "set": true},
  "board_height_mm": 6.5,

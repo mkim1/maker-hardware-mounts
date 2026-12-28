@@ -3,11 +3,12 @@
  "code": "KA008",
  "name": "COB LED Strip 1mm, 200 mm",
  "category": "Lights and displays",
- "about": "Press-fit groove for this strip, 1.56 mm wide and 1.37 mm deep, 50 mm long. The strip's end board needs the pocket of KA007. For another length or a curve, sweep the outline along the path (reference/fits.md). One side has a leaning lip that holds the LED. `_rail` is the same groove as a thin rail. Print it lying along the path of the LED, flat side (the open side) down. The LED itself was not measured: it is drawn the size of the groove.",
+ "about": "Press-fit groove for this strip, 1.56 mm wide and 1.37 mm deep, 50 mm long. The small board at its end goes into the holder of the entry COB end board. For another length or a curve, sweep the outline along the path (reference/fits.md). One side has a leaning lip that holds the LED. `_rail` is the same groove as a thin rail. Print it lying along the path of the LED, flat side (the open side) down. The LED itself was not measured: it is drawn the size of the groove.",
  "files": {"cut": {"part": "ka008_cut", "use": "hole for the part", "tested": true}, "rail": {"part": "ka008_rail", "use": "the groove as a thin rail to add to your part, or a print of its own", "tested": false}},
  "buy": [{"id": "KA008", "name": "COB LED Strip 1mm, 200 mm", "part": "ka008", "pack": 1, "page": "https://us.store.bambulab.com/products/cob-led-strip-light"}],
  "outline_mm": {"x": [-0.77, 0.77], "y": [-25.0, 25.0], "z": [-1.36, -0.01]},
- "power": "Needs 3.7 to 6 V (rated 5 V), draws about 110 mA."
+ "power": "Needs 3.7 to 6 V (rated 5 V), draws about 110 mA.",
+ "know_first": "The small board at the end has to be held too: KA007 has groove and holder in one, for KA008 and KA009 there is `add \"COB end board\" FOLDER`. Print groove and holder with the open side, where the light comes out, flat on the bed. Printed and tried that way with a real KA007; the holder in COB end board has the same shape."
 }
 === ka008_cut.part.txt ===
 partdown 3

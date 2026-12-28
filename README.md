@@ -6,13 +6,13 @@ This is an unofficial project. It isn't made or supported by Bambu Lab.
 
 ## What you get
 
-- 374 entries: screws, nuts, heat inserts, magnets, bearings, springs, CyberBrick boards, motors, servos, gears, timing belts, fans, batteries, lamp kits, LEDs.
+- 379 entries: screws, nuts, heat inserts, magnets, bearings, springs, CyberBrick boards, motors, servos, gears, timing belts, fans, batteries, lamp kits, LEDs.
 - Ready-made files for Claude's 3D Builds, plus plain numbers that Claude can use in other CAD programs.
 - Models of the real parts in their real colors, so the assembly steps look like what is on your desk.
 - Store IDs, pack sizes and wire lengths.
 - Preferred parts: common ones that many makers have at hand, such as the 608 bearing EA027 or the magnet CB004, come first when they suit the design. Every other part stays available.
 - Short guides: magnets, crush ribs, bridges, lamps, belts and pulleys, and power: one cord for the whole design where possible.
-- An honest mark on each fit: tried with real hardware, expected to fit because the same design was tried in another size, or not tried yet. So far 119 of 374 entries have a fit that was tried and works. See [the tested list](TESTED.md).
+- An honest mark on each fit: tried with real hardware, expected to fit because the same design was tried in another size, or not tried yet. So far 165 of 379 entries have a fit that was tried and works. See [the tested list](TESTED.md).
 
 ## Try it
 
@@ -46,7 +46,7 @@ The plugin holds one skill: instructions, a list of parts, and text files with t
 
 ## Test pieces
 
-`test-plates/` holds three Bambu Studio projects with small labeled pieces, so you can check the fits on your own printer: one plate for bearings, one that compares magnet sockets without glue, and six plates for everything else. They are set up for an H2C with a 0.4 mm nozzle and PLA.
+`test-plates/` holds six Bambu Studio projects with small labeled pieces, so you can check the fits on your own printer: `fit-tests-6-plates` covers most of the library, `press-fit-tests` the bearings, `magnet-grip-test` compares magnet sockets without glue, and `retest-plate`, `retest-plate-2`, `retest-plate-3`, `bar-magnet-test` and `strap-test` hold pieces that were changed after a test. They are set up for an H2C with a 0.4 mm nozzle and PLA.
 
 ## Good to know
 

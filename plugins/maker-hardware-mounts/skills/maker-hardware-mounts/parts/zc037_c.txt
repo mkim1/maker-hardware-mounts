@@ -1,0 +1,76 @@
+=== facts.json ===
+{
+ "code": "ZC037-C",
+ "name": "Watch Movement in a Soft Ring",
+ "category": "Motors and motion",
+ "about": "From the watch kit ZC037. Sizes from Bambu's drawings and its own watch case, the MakerWatch. A ring of TPU 90A or 95A, 25 mm wide and 3.2 mm high, wraps the movement and holds it without glue. It goes into a seat in the back of the dial that has the same size; the case back presses on it. Z = 0 is the back of that plate, and the dial in front of the seat is 0.8 mm thick, so the plate is 4 mm in all. The stem leaves toward +X through a 1.3 mm hole in the side of the case, 1.1 mm behind the dial side. Put the movement in the ring, the ring in the seat, then push the stem in from outside until it clicks. Print the dial with its front face down.",
+ "files": {"cut": {"part": "zc037_c_cut", "use": "hole for the part", "tested": false}, "strap": {"part": "zc037_c_soft_ring", "use": "soft TPU ring around the movement", "tested": false}},
+ "buy": [{"id": "ZC037", "name": "40.5mm Diameter Watch Movement Kit", "part": "zc037_c", "page": "https://us.store.bambulab.com/products/watch-movement-kit"}],
+ "outline_mm": {"x": [-6.26, 24.8], "y": [-9.11, 9.12], "z": [-5.95, -0.05]},
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell.",
+ "know_first": "In the kit's box: movement, stem, hour wheel, 2 dial washers, 2 hour hands, 2 minute hands, crystal, 5 screws and a sticky pen for picking up the small parts. Crown, ring, case and strap are printed. The hands: `add ZC037-HOUR-HAND FOLDER` and `add ZC037-MINUTE-HAND FOLDER`. The whole watch, layer by layer, and the order of the steps: reference/fits.md, Watch. Print the ring in TPU."
+}
+=== zc037_c_cut.part.txt ===
+partdown 3
+// ZC037-C Watch Movement in a Soft Ring: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC037-C hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-3.2 mm) { shape = offset(polygon([[12.299 mm, -2.446 mm], [12.365 mm, -2 mm], [14.5 mm, -2 mm], [14.5 mm, 2 mm], [12.365 mm, 2 mm], [12.299 mm, 2.446 mm], [12 mm, 3.64 mm], [11.586 mm, 4.799 mm], [11.059 mm, 5.911 mm], [10.427 mm, 6.967 mm], [9.694 mm, 7.955 mm], [8.867 mm, 8.867 mm], [7.955 mm, 9.694 mm], [6.967 mm, 10.427 mm], [5.911 mm, 11.059 mm], [4.799 mm, 11.586 mm], [3.64 mm, 12 mm], [2.446 mm, 12.299 mm], [1.229 mm, 12.48 mm], [1 mm, 12.491 mm], [1 mm, 14.2 mm], [-1 mm, 14.2 mm], [-1 mm, 12.491 mm], [-1.229 mm, 12.48 mm], [-2.446 mm, 12.299 mm], [-3.64 mm, 12 mm], [-4.799 mm, 11.586 mm], [-5.911 mm, 11.059 mm], [-6.967 mm, 10.427 mm], [-7.955 mm, 9.694 mm], [-8.867 mm, 8.867 mm], [-9.694 mm, 7.955 mm], [-10.427 mm, 6.967 mm], [-11.059 mm, 5.911 mm], [-11.586 mm, 4.799 mm], [-12 mm, 3.64 mm], [-12.299 mm, 2.446 mm], [-12.48 mm, 1.229 mm], [-12.54 mm, 0], [-12.48 mm, -1.229 mm], [-12.299 mm, -2.446 mm], [-12 mm, -3.64 mm], [-11.586 mm, -4.799 mm], [-11.059 mm, -5.911 mm], [-10.427 mm, -6.967 mm], [-9.694 mm, -7.955 mm], [-8.867 mm, -8.867 mm], [-7.955 mm, -9.694 mm], [-6.967 mm, -10.427 mm], [-5.911 mm, -11.059 mm], [-4.799 mm, -11.586 mm], [-3.64 mm, -12 mm], [-2.446 mm, -12.299 mm], [-1.229 mm, -12.48 mm], [-1 mm, -12.491 mm], [-1 mm, -14.2 mm], [1 mm, -14.2 mm], [1 mm, -12.491 mm], [1.229 mm, -12.48 mm], [2.446 mm, -12.299 mm], [3.64 mm, -12 mm], [4.799 mm, -11.586 mm], [5.911 mm, -11.059 mm], [6.967 mm, -10.427 mm], [7.955 mm, -9.694 mm], [8.867 mm, -8.867 mm], [9.694 mm, -7.955 mm], [10.427 mm, -6.967 mm], [11.059 mm, -5.911 mm], [11.586 mm, -4.799 mm], [12 mm, -3.64 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 3.7 mm)
+  sketch outline_3 on xy(-5.7 mm) { shape = circle(d: 2.2 mm + fit) }
+  body_4 = extrude(outline_3, 3 mm)
+  frame place_7 = place(origin: [14 mm, 0, -2.1 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_5 on place_7 { shape = circle(d: 1.3 mm + fit) }
+  body_6 = extrude(outline_5, 26 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc037_c_soft_ring.part.txt ===
+partdown 3
+// ZC037-C Watch Movement in a Soft Ring: ring that wraps the movement. A separate print in TPU 90A or 95A, in place as it is fitted.
+part "ZC037-C soft ring" {
+  material "TPU"
+  made by print(walls: 4, infill: 20)
+  sketch outline_1 on xy(-3.2 mm) { shape = polygon([[12.284 mm, -2.444 mm], [12.365 mm, -1.9 mm], [14.4 mm, -1.9 mm], [14.4 mm, 1.9 mm], [12.365 mm, 1.9 mm], [12.284 mm, 2.444 mm], [11.986 mm, 3.636 mm], [11.572 mm, 4.793 mm], [11.046 mm, 5.904 mm], [10.414 mm, 6.959 mm], [9.682 mm, 7.946 mm], [8.857 mm, 8.857 mm], [7.946 mm, 9.682 mm], [6.959 mm, 10.414 mm], [5.904 mm, 11.046 mm], [4.793 mm, 11.572 mm], [3.636 mm, 11.986 mm], [2.444 mm, 12.284 mm], [1.228 mm, 12.465 mm], [0.9 mm, 12.481 mm], [0.9 mm, 14.1 mm], [-0.9 mm, 14.1 mm], [-0.9 mm, 12.481 mm], [-1.228 mm, 12.465 mm], [-2.444 mm, 12.284 mm], [-3.636 mm, 11.986 mm], [-4.793 mm, 11.572 mm], [-5.904 mm, 11.046 mm], [-6.959 mm, 10.414 mm], [-7.946 mm, 9.682 mm], [-8.857 mm, 8.857 mm], [-9.682 mm, 7.946 mm], [-10.414 mm, 6.959 mm], [-11.046 mm, 5.904 mm], [-11.572 mm, 4.793 mm], [-11.986 mm, 3.636 mm], [-12.284 mm, 2.444 mm], [-12.465 mm, 1.228 mm], [-12.525 mm, 0], [-12.465 mm, -1.228 mm], [-12.284 mm, -2.444 mm], [-11.986 mm, -3.636 mm], [-11.572 mm, -4.793 mm], [-11.046 mm, -5.904 mm], [-10.414 mm, -6.959 mm], [-9.682 mm, -7.946 mm], [-8.857 mm, -8.857 mm], [-7.946 mm, -9.682 mm], [-6.959 mm, -10.414 mm], [-5.904 mm, -11.046 mm], [-4.793 mm, -11.572 mm], [-3.636 mm, -11.986 mm], [-2.444 mm, -12.284 mm], [-1.228 mm, -12.465 mm], [-0.9 mm, -12.481 mm], [-0.9 mm, -14.1 mm], [0.9 mm, -14.1 mm], [0.9 mm, -12.481 mm], [1.228 mm, -12.465 mm], [2.444 mm, -12.284 mm], [3.636 mm, -11.986 mm], [4.793 mm, -11.572 mm], [5.904 mm, -11.046 mm], [6.959 mm, -10.414 mm], [7.946 mm, -9.682 mm], [8.857 mm, -8.857 mm], [9.682 mm, -7.946 mm], [10.414 mm, -6.959 mm], [11.046 mm, -5.904 mm], [11.572 mm, -4.793 mm], [11.986 mm, -3.636 mm]]) }
+  body_2 = extrude(outline_1, 3.2 mm)
+  sketch outline_3 on xy(0.5 mm) { shape = polygon([[-6.221 mm, -3.654 mm], [-6.343 mm, -3.743 mm], [-6.319 mm, -4.211 mm], [-6.121 mm, -4.251 mm], [-6.12 mm, -4.763 mm], [-3.612 mm, -8.617 mm], [-1.666 mm, -9.194 mm], [1.678 mm, -9.192 mm], [3.616 mm, -8.614 mm], [6.935 mm, -3.447 mm], [7.519 mm, -1.855 mm], [7.764 mm, -0.517 mm], [7.95 mm, -0.486 mm], [7.95 mm, 0.507 mm], [7.767 mm, 0.519 mm], [7.52 mm, 1.852 mm], [7.119 mm, 3.045 mm], [6.536 mm, 4.148 mm], [3.603 mm, 8.624 mm], [1.657 mm, 9.195 mm], [-1.661 mm, 9.196 mm], [-3.612 mm, 8.618 mm], [-6.142 mm, 4.723 mm], [-6.123 mm, 4.042 mm], [-6.361 mm, 3.964 mm], [-6.221 mm, 3.671 mm]]) }
+  cut_4 = cut(outline_3, depth: 4.2 mm)
+  sketch outline_5 on xy(0.5 mm) { shape = rect(3.5 mm, 4.4 mm, center: [7.75 mm, -1.4 mm]) }
+  cut_6 = cut(outline_5, depth: 4.2 mm)
+  sketch outline_7 on xy(-1.5 mm) { shape = rect(10 mm, 1.7 mm, center: [11 mm, 0]) }
+  cut_8 = cut(outline_7, depth: 2.2 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc037_c.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "ZC037-C Watch Movement in a Soft Ring" {
+  bought
+  designation "Bambu Lab ZC037-C Watch Movement in a Soft Ring"
+  material "Bought part" (density: 2000 kg/m3)
+  color "#c9ccd0"
+  sketch outline_1 on xy(-3.2 mm) { shape = polygon([[-6.153 mm, -3.704 mm], [-6.261 mm, -3.782 mm], [-6.242 mm, -4.145 mm], [-6.042 mm, -4.202 mm], [-6.04 mm, -4.739 mm], [-3.561 mm, -8.549 mm], [-1.655 mm, -9.114 mm], [1.667 mm, -9.112 mm], [3.564 mm, -8.546 mm], [6.863 mm, -3.411 mm], [7.442 mm, -1.833 mm], [7.692 mm, -0.465 mm], [7.87 mm, -0.419 mm], [7.87 mm, 0.432 mm], [7.697 mm, 0.461 mm], [7.442 mm, 1.832 mm], [7.045 mm, 3.013 mm], [6.467 mm, 4.107 mm], [3.552 mm, 8.555 mm], [1.646 mm, 9.115 mm], [-1.649 mm, 9.116 mm], [-3.561 mm, 8.549 mm], [-6.062 mm, 4.7 mm], [-6.043 mm, 3.999 mm], [-6.25 mm, 3.917 mm], [-6.141 mm, 3.682 mm]]) }
+  body_2 = extrude(outline_1, 2.7 mm)
+  sketch outline_3 on xy(-0.6 mm) { shape = rect(2.3 mm, 7.4 mm, center: [-4.75 mm, 0]) }
+  body_4 = extrude(outline_3, 0.2 mm)
+  sketch outline_5 on xy(-0.65 mm) { shape = circle(d: 6.6 mm, center: [1.2 mm, -5.5 mm]) }
+  body_6 = extrude(outline_5, 0.6 mm)
+  frame place_9 = place(origin: [6.5 mm, 0, -2.1 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_7 on place_9 { shape = circle(d: 1 mm) }
+  body_8 = extrude(outline_7, 2.2 mm)
+  frame place_12 = place(origin: [8.7 mm, 0, -2.1 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_10 on place_12 { shape = circle(d: 0.9 mm) }
+  body_11 = extrude(outline_10, 16.1 mm)
+  sketch outline_13 on xy(-5.6 mm) { shape = circle(d: 1.2 mm) }
+  body_14 = extrude(outline_13, 2.4 mm)
+  sketch outline_15 on xy(-5.95 mm) { shape = circle(d: 0.7 mm) }
+  body_16 = extrude(outline_15, 0.4 mm)
+  color body_4 "#b8734a"
+  color body_6 "#9ea3aa"
+  color body_8 "#9ea3aa"
+  color body_11 "#9ea3aa"
+  color body_14 "#9ea3aa"
+  color body_16 "#9ea3aa"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

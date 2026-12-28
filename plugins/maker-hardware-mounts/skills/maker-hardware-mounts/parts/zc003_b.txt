@@ -4,7 +4,7 @@
  "name": "LiPo Cell 500 mAh, 902525",
  "category": "Batteries and power",
  "about": "Tray for the flat cell of the power set, 24.5 x 25.6 x 8.8 mm. The tray is 0.5 mm larger all around, because these cells swell a little with age: never clamp one, never let a screw point at it, and hold it with thin foam tape. The lead leaves at the open corner.",
- "files": {"mount": {"part": "zc003_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "zc003_b_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "ZC003", "name": "Rechargeable Power Kit", "part": "zc003_b", "page": "https://us.store.bambulab.com/products/150mm-zh1-5-to-sh1-0-conversion-wire"}],
  "outline_mm": {"x": [-12.25, 12.25], "y": [-12.8, 12.8], "z": [1.6, 10.4]},
  "power": "Gives 3.7 V (4.2 V when fully charged), up to 500 mA, 500 mAh. Cell, charger board and switch in one small set, charged over USB-C. Bambu names 0.5 A as its limit. A cable XC007 leads from its MOTO socket to SH1.0 parts."

@@ -4,7 +4,7 @@
  "name": "TT Motor 59rpm",
  "category": "Motors and motion",
  "about": "2 x BT3x25 screws. Board sits 7 mm up.",
- "files": {"mount": {"part": "la001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "la001_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "LA001", "name": "TT Motor 59rpm", "part": "la001", "pack": 1, "page": "https://us.store.bambulab.com/products/tt-motor-dc5v-59rpm-ccw-single-axis"}],
  "screws": {"size": "BT3x25", "count": 2, "ids": {"BHCS": "AA147", "SHCS": "AA112"}, "set": true},
  "board_height_mm": 7.0,

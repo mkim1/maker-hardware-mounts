@@ -4,7 +4,7 @@
  "name": "Piano Music Box Hand Winding Movement",
  "category": "Motors and motion",
  "about": "Stands on a flat wall. Three M3x8 screws from the box go through the wall from behind into its frame. The wall is 4 mm thick at the screws; in a thicker wall the holes widen behind that for the screw heads. The crank leaves on one side and turns in a circle of about 24 mm, 14 mm above the wall: leave that side open. A thin, wide wall makes it louder.",
- "files": {"cut": {"part": "k015_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "k015_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "K015", "name": "Piano Music Box Hand Winding Movement", "part": "k015", "page": "https://us.store.bambulab.com/products/piano-music-box-winding-kit"}],
  "outline_mm": {"x": [-18.77, 63.23], "y": [-17.6, 18.89], "z": [0.0, 19.13]},
  "what_is_where_mm": ["steel: x -18.8..27.2, y -17.2..18.9, z 0..15.9", "black: x 4.8..21.1, y -12.4..12.4, z 2.9..19.1", "nickel: x 4.8..21.1, y -17.6..15.1, z 2.9..19.1", "nickel: x -6.8..63.2, y 6.7..15, z 10.1..18.4"]

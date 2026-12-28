@@ -81,6 +81,8 @@ An empty SW socket means "off". So **SW0 and the SW of every CH in use need some
 | `plug_servo` | servo plug, black, 3 pins | servos and push rods only |
 | `plug_usb_a` | USB-A | TT motor, spotlights, power cables |
 
+**Very delicate:** the four wires of the RGB LED KB003 break off easily where they are soldered on. Leave the first 10 mm behind the LED straight and loose, wind only the part near the plug, and warn the person in the step (`build-it.md`, "LEDs with delicate wires").
+
 A servo's cable is flat: orange, red and brown side by side. The push rods LA010, LA011 and PG003 start with a twisted pair, then have a small board in shrink tube, then a servo cable. That board needs room of its own (the size is in the note).
 
 ## Draw the cable

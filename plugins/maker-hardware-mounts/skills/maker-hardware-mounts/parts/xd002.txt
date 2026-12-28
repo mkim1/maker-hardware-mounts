@@ -4,7 +4,7 @@
  "name": "NFC Tag with Adhesive 25mm",
  "category": "Lights and displays",
  "about": "Round recess, 25.4 mm wide and 1 mm deep.",
- "files": {"cut": {"part": "xd002_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "xd002_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "XD002", "name": "NFC Tag with Adhesive 25mm", "part": "xd002", "pack": 20, "page": "https://us.store.bambulab.com/products/nfc-tag-with-adhesive"}],
  "outline_mm": {"x": [-12.5, 12.5], "y": [-12.5, 12.5], "z": [-1.0, -0.15]}
 }

@@ -3,10 +3,9 @@
  "code": "KB002",
  "name": "3030 5V LED Board, 1 LED",
  "category": "Lights and displays",
- "about": "Slide-in holder: lips hold the board down, no glue or screws. It goes in from the -Y end with the mouth of the socket first, until the socket drops behind a small step. The opening for the plug is 6.2 mm wide: the plug is wider than its socket. The plug also passes through the holder, so you can plug it in before the board goes in. Leave 7 mm free in front of the open end, so the board can slide in.",
- "files": {"mount": {"part": "kb002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
+ "about": "Slide-in holder: lips hold the board down, no glue or screws. It goes in from the -Y end with the mouth of the socket first, past two thin posts that snap in behind it. The space below the board is 6.4 mm wide from end to end, so the wire can be plugged in before or after. To take the board out, bend the posts outward. Leave 7 mm free in front of the open end, so the board can slide in.",
+ "files": {"mount": {"part": "kb002_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "KB002", "name": "3030 5V LED Board, 1 LED", "part": "kb002", "pack": 2, "page": "https://us.store.bambulab.com/products/3030-5v-led-board-with-sh1-0-connector"}],
- "needs_retest": ["main"],
  "outline_mm": {"x": [-2.5, 2.5], "y": [-3.0, 3.0], "z": [1.6, 6.61]},
  "what_is_where_mm": ["socket (ivory): x -2..2, y -2.7..2.5, z 1.6..4.4", "board (black): x -2.5..2.5, y -3..3, z 4.5..5.5", "led: x -1.6..1.6, y -1.5..1.5, z 5.5..6.6"],
  "power": "Needs 3.7 to 6 V (rated 5 V), draws about 12 mA.",
@@ -20,16 +19,23 @@ part "KB002 mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1 mm) { shape = rect(9 mm, 8.75 mm, center: [0, 0.375 mm]) }
-  body_2 = extrude(outline_1, 8 mm)
-  frame place_5 = place(origin: [0, -5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
-  sketch outline_3 on place_5 { shape = offset(polygon([[-2.7 mm, 1.6 mm], [2.7 mm, 1.6 mm], [2.7 mm, 5.71 mm], [2 mm, 6.41 mm], [2 mm, 7.5 mm], [-2 mm, 7.5 mm], [-2 mm, 6.41 mm], [-2.7 mm, 5.71 mm]]), fit / 2) }
-  cut_4 = cut(outline_3, depth: 8.15 mm)
-  sketch outline_6 on xy(4.5 mm) { shape = rect(6.2 mm + fit, 4 mm + fit, center: [0, 4.15 mm]) }
-  cut_7 = cut(outline_6, depth: 2.9 mm)
-  frame place_10 = place(origin: [3.7 mm, -2.1 mm, 0], z: [-1, 0, 0], x: [0, -1, 0])
-  sketch outline_8 on place_10 { shape = polygon([[0, 1.1 mm], [1.7 mm, 1.1 mm], [1.7 mm, 1.6 mm], [0.5 mm, 1.95 mm], [0, 1.95 mm]]) }
-  body_9 = extrude(outline_8, 7.4 mm)
+  sketch outline_1 on xy(-1 mm) { shape = rect(10 mm, 10.65 mm, center: [0, -0.575 mm]) }
+  body_2 = extrude(outline_1, 8.3 mm)
+  frame place_5 = place(origin: [0, -2.6 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_3 on place_5 { shape = offset(polygon([[-2.8 mm, 4.45 mm], [2.8 mm, 4.45 mm], [2.8 mm, 5.71 mm], [1.95 mm, 6.56 mm], [1.95 mm, 7.8 mm], [-1.95 mm, 7.8 mm], [-1.95 mm, 6.56 mm], [-2.8 mm, 5.71 mm]]), fit / 2) }
+  cut_4 = cut(outline_3, depth: 5.75 mm)
+  sketch outline_6 on xy(4.47 mm) { shape = rect(6.4 mm + fit, 8.5 mm + fit, center: [0, 1.55 mm]) }
+  cut_7 = cut(outline_6, depth: 2.87 mm)
+  sketch outline_8 on xy(7.8 mm) { shape = rect(18 mm + fit, 4.4 mm + fit, center: [0, -4.8 mm]) }
+  cut_9 = cut(outline_8, depth: 7.4 mm)
+  sketch outline_10 on xy(0.3 mm) { shape = rect(0.9 mm, 2 mm, center: [-3.5 mm, -4.2 mm]) }
+  body_11 = extrude(outline_10, 5.7 mm)
+  sketch outline_12 on xy(4.5 mm) { shape = circle(d: 1.6 mm, center: [-2.87 mm, -3.5 mm]) }
+  body_13 = extrude(outline_12, 1.5 mm)
+  sketch outline_14 on xy(0.3 mm) { shape = rect(0.9 mm, 2 mm, center: [3.5 mm, -4.2 mm]) }
+  body_15 = extrude(outline_14, 5.7 mm)
+  sketch outline_16 on xy(4.5 mm) { shape = circle(d: 1.6 mm, center: [2.87 mm, -3.5 mm]) }
+  body_17 = extrude(outline_16, 1.5 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === kb002.part.txt ===

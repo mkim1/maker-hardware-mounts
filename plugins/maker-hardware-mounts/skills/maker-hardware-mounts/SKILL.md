@@ -6,7 +6,7 @@ license: MIT
 
 # Maker hardware mounts
 
-374 entries for parts from Bambu Lab's Maker's Supply store. Each has hole or mount files with measured sizes, a model of the real part in its real colors, the store ID, and a note on whether the fit was tried with real hardware. Sizes come from Bambu's own models and listings. This is an unofficial project.
+379 entries for parts from Bambu Lab's Maker's Supply store. Each has hole or mount files with measured sizes, a model of the real part in its real colors, the store ID, and a note on whether the fit was tried with real hardware. Sizes come from Bambu's own models and listings. This is an unofficial project.
 
 Don't guess a size for one of these parts and don't redraw one. Look it up here. If something isn't here, say so and ask for a measurement. `find` also names store items that this library leaves out, and why. `data/not_covered.json` has the date when the store was last compared: tell the person if they mention a newer part.
 
@@ -41,7 +41,7 @@ These hold for any design that uses bought parts. The list will grow.
 6. **Show the real thing.** Put the stand-in from this skill in the design for every bought part, with its own colors. Keep its ID and name in the title and designation.
 7. **Prefer tested fits.** `find` and `info` say what was tried with real hardware, and what failed. "Expected to fit" means that the same design was tested in another size: treat it like a tested one. Never use a fit that failed when another one is there. Use an untested one when it's the right part, tell the person, and suggest printing a small test piece of that fit first.
 8. **Plan the wires.** Every cable gets its real plugs, its real length, its colors, a way to go, and a place for the length that is left over. See below.
-9. **Leave room to work.** A screwdriver has to reach each screw straight on, a plug has to reach its socket with the part in place or in an earlier step, and a USB port or battery has to stay reachable.
+9. **Leave room to work.** A screwdriver has to reach each screw straight on, a plug has to reach its socket with the part in place or in an earlier step, and a battery, its switch and a charging port have to stay reachable. The USB-C port on the CyberBrick core board XA003 is no charging port: it only loads a program, which is rare. On the transmitter XA005 and the receiver XA004, give it no opening, and never choose the place of the board because of it.
 10. **Say what isn't known.** Which socket a cable goes to, how a board is programmed, and polarity are in Bambu's manuals. Name the manual. Don't draw a guessed circuit.
 11. **Plug and play.** Maker's Supply projects need no soldering. Connect everything with the store's cables, splitters and boards. Never ask for solder, a cut or stripped wire, heat-shrink, a fuse, a resistor, a multimeter or loose electronic parts. The Power Distribution Board IA005 already cuts the power on overload or a short circuit, so add no protection of your own. Plan the current instead: `reference/power.md`. If an idea can't work without soldering, say so and offer one that can.
 12. **One power cord.** Plan the power of the whole design before you choose a light or a motor, and aim for one cord. Parts with a USB plug soldered on (the TT motor LA001, the light puck MH001, the strip KA004) take a cord each. So when a design has a light on the Power Distribution Board IA005 and something that turns, use an N20 motor (LA002 to LA008) on the same board, not a TT motor. The same goes the other way round: no light puck next to a motor that runs from the board. Run `power` on the parts, sources included: it counts the cords and adds up volts and amps. Sometimes two cords are right, for example for a 24 V strip or a kit with an adapter of its own. Then tell the person how many and why. `reference/power.md` has the rest.
@@ -92,6 +92,8 @@ The person should see every bought part on the table with its ID and name, then 
 - Give each group of screws its own body, so that each step adds only the ones it uses.
 - A cable is one part, plugs and wires together, drawn by `cable`. It lies on the table whole, and goes in with one move. Don't use the `wires` of a Build it step for cables with plugs: the plugs then lie on the table bare, and the wires jump while they move.
 - Wherever the core board XA003 goes onto a shield (XA004 or XA005), write: "The core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on."
+
+- The RGB LED KB003 has very delicate wires. Every step that handles it warns: "Careful: the thin wires break off easily. Hold the LED by the edges of its small board, never by the wires." `steps` checks this.
 
 ## Wires
 

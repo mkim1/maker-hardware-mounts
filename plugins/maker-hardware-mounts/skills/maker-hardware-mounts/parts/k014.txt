@@ -4,7 +4,7 @@
  "name": "Piano Music Box Bottom Winding Movement",
  "category": "Motors and motion",
  "about": "Stands on a flat wall. Three M3x8 screws from the box go through the wall from behind into its frame. The wall is 4 mm thick at the screws; in a thicker wall the holes widen behind that for the screw heads. The 8 mm hole is for the winding key, which screws in from behind; in a thicker wall it widens to 27 mm so that the 23 mm key can turn. Hole pattern checked against the drawings of the piano. A thin, wide wall makes it louder.",
- "files": {"cut": {"part": "k014_cut", "use": "hole for the part", "tested": false}},
+ "files": {"cut": {"part": "k014_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "K014", "name": "Piano Music Box Bottom Winding Movement", "part": "k014", "page": "https://us.store.bambulab.com/products/piano-music-box-winding-kit"}],
  "outline_mm": {"x": [-12.83, 37.8], "y": [-31.3, 12.82], "z": [0.0, 21.3]}
 }

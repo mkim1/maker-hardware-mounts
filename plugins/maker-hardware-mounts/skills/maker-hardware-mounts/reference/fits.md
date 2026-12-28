@@ -70,9 +70,13 @@
 ## Boards, motors, batteries
 
 - `_mount` gives posts, a cradle or a pocket that becomes part of your print. The screws bite straight into the posts.
-- A motor also has a `_strap`, a separate print held by two screws.
+- A motor also has a `_strap`, a separate print held by two screws. Print it lying on its side, so that the layers run along the bend, and tighten the screws only until the motor sits still.
 - XA004 and XA005 are shields. The core board XA003 is bought separately and plugs in at the shield's frame `core`: `joint core_on = fixed(shield.core, core.surface, same_way: true)`. In the assembly steps it goes on after the shield is screwed down.
 - Shield and core board often come already pressed together, for example out of a kit. Say so in the step that adds the core board: "The core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on."
+- The USB-C port on the core board loads a program and nothing else. People need it rarely, and it can't charge the battery. So don't give it an opening or a free side, and don't turn or move the board for it: place the board for its sockets, its switch and short wires. Opening the case to load a new program is fine.
+- Boards without screw holes slide into their holders (XA013, XA014, XA016, XA018, KB001 to KB003, ZC003-A): `info` says from which side, and how much room to leave in front of it. Build that step before anything blocks the way.
+- The wire of a servo PG001 or PG002 leaves low on the short side next to the shaft. Both posts of the mount have an opening for it. Leave that side free outside the mount, and push the plug through before the servo goes in.
+- The RGB LED KB003 slides into its holder wires first. Its wires are very delicate: leave the first 10 mm behind the LED straight and loose, let no lid or edge press on them, and mount the LED late, so that nobody works around it.
 - On the XA004 the core board hangs below the shield, so plug it in before you screw the shield down.
 
 ## LED channels
@@ -87,7 +91,8 @@ Three grooves, one for each kind of 1 mm COB strip. All were tested with real pa
 
 - `_cut` is the groove, to cut into your part. `_rail` is the same groove in a thin rail of its own, 50 mm long, to import. For the 200 and 300 mm strips the wall of that rail is a guess. `info` says what was tested.
 - **Print it with the flat side down, lying along the path of the LED.** The flat side is the open one. The groove's length then runs in the plane of the layers. Printed standing up, the thin lip can split between layers.
-- KA008 and KA009 have a small board at one end. It needs the pocket of KA007 (`add KA007`), or 14 x 10 mm of free room, and an opening for its wires. Leave an opening at both ends of the groove.
+- KA007, KA008 and KA009 have a small board at one end, and **the board has to be held**, or it hangs on its solder joints. KA007 has the groove for its 100 mm of strip and the holder for the board in one file. For KA008 and KA009 add `"COB end board"` where the groove ends: the strip leaves it at Y = -8.5 mm. Your part must be at least 8.3 mm thick there, and the slot for the wire goes on to where the wire leaves.
+- In the steps: plug the wire into the board, tuck the board's strip end under the two hooks, press the socket end down until it clicks, then press the strip into its groove, starting at the board.
 - For a longer or curved groove, sweep the outline along the path. Draw it where the path starts, square to it. The outlines (x across, z up, 0 is the surface):
 
 ```
@@ -135,6 +140,7 @@ frame contact = place(origin: [0, 0, -10.4 mm], z: [0, 0, 1], x: [1, 0, 0])
 - KC023 is the control board, the 77 mm transmitter coil, their 100 mm cable and 20 beads. Receivers KC024 (50 mm) and KC025 (15 mm) and the strips KA011-KA017 are sold on their own, and so are the beads.
 - Keep every receiver and bead 10 mm or more above the transmitter coil, parallel to it. The page gives a range of up to 140 mm; light fades with distance.
 - Bambu's limit for everything lit at once is 1 W. Don't let two receivers touch.
+- The coils KC023-B and KC024 snap in: one edge under the two fixed hooks, then press the other side down until the two posts click. No glue. To take a coil out, bend the posts outward.
 - No metal near the coils: no screws, magnets or heat inserts between or beside them.
 - The board needs 5 V, 2 A over USB-C. Leave its port and button in reach, and air above its silver heatsink.
 - A receiver connects to its strip with a 50 mm SH1.0 cable. That short cable decides where the strip can start.
@@ -170,10 +176,41 @@ frame contact = place(origin: [0, 0, -10.4 mm], z: [0, 0, 1], x: [1, 0, 0])
 - The base gets warm. Holes in the bottom and in the side walls, and no plastic against its metal plates.
 - In the steps: the person holds the magnet level above the middle until it is caught. That takes a few tries.
 
-## Clock movement MH011 and watch movement ZC037
+## Clock movement MH011
 
 - MH011: dial 2 mm thick at the hole. The hands reach 47 mm from the middle, so make the dial 100 mm wide or more, and keep marks lower than 3 mm. The back stays open for the knob and the AA cell. A hole near the top of the back hangs it on a screw.
-- ZC037: for a printed watch of 40 mm. Order from the front: crystal, hands, dial, movement, back. Leave 3 mm between dial and crystal for the hands.
+
+## Watch ZC037
+
+One kit makes one wristwatch. In the box: the quartz movement, its stem, a metal hour wheel, 2 dial washers, 2 hour hands, 2 minute hands, a domed crystal 40.5 mm wide, 5 small screws, and a sticky pen that picks up the small parts. Case, dial, crown, the ring around the movement, case back and strap are printed. The sizes come from Bambu's drawings and from its own watch case, the MakerWatch. Nothing of it was test printed for this library yet, so say so, and print the crystal rim and the movement's seat as small tests first.
+
+| Part | File | Holds it |
+|---|---|---|
+| Movement in a soft ring | `ZC037-C` | a printed TPU ring; the case back presses on it. No glue. The usual way for a watch that is worn |
+| Movement straight in the dial | `ZC037-A` | two dots of glue or the case back. For a desk piece or a watch of one hard plastic |
+| Crystal | `ZC037-B --fits=cut_friction` | snaps in. `cut` is the wider seat, for glue |
+| Crown | `ZC037-D` | a drop of glue on the stem |
+| Case back | `ZC037-E --fits=cut,cut_thread` | 4 of the 5 screws, H1.5 hex key |
+| Hands, screws | `add ZC037-HOUR-HAND`, `ZC037-MINUTE-HAND`, `ZC037-SCREW` | hands are pressed on |
+
+**Layers, from the dial side of the movement toward the eye:**
+
+| Distance | What |
+|---|---|
+| 0 to 0.8 mm | dial over the movement, with a 2.2 mm hole. Bambu's is only 0.4 mm there. Never more than 1.5 mm with the washer, or the hour hand touches it |
+| below 1.8 mm | everything on the dial within 12 mm of the middle: the hands sweep above it |
+| 1.95 to 2.4 mm | hour hand, 8.5 mm long |
+| 2.45 to 2.75 mm | minute hand, 11.5 mm long, and the end of the post |
+| 3 mm or more | underside of the crystal's edge. Numbers near the rim may rise to 4.5 mm, more than 13 mm from the middle |
+
+- The case is about 46 mm wide and 11 mm high in Bambu's watch. The movement is only 13.8 x 18.2 mm, so there is room for screws at the corners: Bambu has them 11.7 and 16.2 mm from the middle.
+- The stem runs 1.1 mm behind the dial side and comes out at the side of the 3 or the 12, 24.8 mm from the middle at most. Put the hole of `ZC037-D` on that line. The crown needs 3 mm of the stem, so the outside of the case is 18 to 21.5 mm from the middle there. The crystal's rim is wider than that: cut a notch, 9 mm wide, into the side below the rim, and let the crown sit in it.
+- The case back comes off with the four screws: the coin cell SR626SW behind it lasts about a year. Never glue the back on.
+- It isn't waterproof. Rain is fine, a shower isn't. Say so in the guide.
+- Strap: TPU, for a wrist of 140 to 175 mm. A piece of 1.75 mm filament makes the pivot pin. Leave 0.3 mm of room around it.
+- Small parts: keep them away from small children, and say so in the guide.
+
+**Order of the steps:** movement into the ring; ring into the case from behind, with the washer between movement and dial; stem in from the side, until it clicks; hour hand, then minute hand, pressed on straight from the front, both pointing to 12; turn the crown once around the clock and see that the hands touch nothing; wipe and snap in the crystal; close the back with four screws; cut the stem to length and glue the crown on; strap. The movement lies on something soft with a hole for the battery side while the hands go on. Pick up the hands with the sticky pen, and never press on them from the side.
 
 ## Mouse MH002
 

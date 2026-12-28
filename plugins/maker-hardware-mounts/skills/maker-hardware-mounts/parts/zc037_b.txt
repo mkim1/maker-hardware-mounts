@@ -3,11 +3,11 @@
  "code": "ZC037-B",
  "name": "Domed Watch Crystal 40.5 mm",
  "category": "Motors and motion",
- "about": "Seat in the front of the case: 40.7 mm wide and 1.5 mm deep, with a 37.5 mm opening behind it. The crystal is 40.5 mm wide with a 1.5 mm edge; its dome stands 3.5 mm above the case. Glue it with a thin line of clear glue that does not fog, for example UV glue or silicone; superglue leaves white haze.",
- "files": {"cut": {"part": "zc037_b_cut", "use": "hole for the part", "tested": false}},
+ "about": "From the watch kit ZC037. Sizes from Bambu's drawings and its own watch case, the MakerWatch. Seat in the front of the case, 1.7 mm deep, with a 37.5 mm opening behind it. Two ways. `_cut_friction` is 40.46 mm wide: the crystal snaps in with both thumbs and no glue, and a notch in the rim lets a tweezer lift it out again, to wipe it. Bambu does it this way, so try it first. `_cut` is 40.7 mm wide, for a thin line of clear glue that does not fog, such as UV glue or silicone; superglue leaves white haze. The crystal is 40.5 mm wide and 5 mm high, 3.3 mm of it above the case, and 1.5 mm thick, so there is 3.5 mm of room under its middle. Give the rim around the seat 1.5 mm of plastic or more.",
+ "files": {"cut": {"part": "zc037_b_cut", "use": "seat for gluing the crystal in", "tested": false}, "cut_friction": {"part": "zc037_b_cut_friction", "use": "seat that the crystal snaps into, without glue", "tested": false}},
  "buy": [{"id": "ZC037", "name": "40.5mm Diameter Watch Movement Kit", "part": "zc037_b", "page": "https://us.store.bambulab.com/products/watch-movement-kit"}],
- "outline_mm": {"x": [-20.25, 20.25], "y": [-20.25, 20.25], "z": [-1.5, 3.5]},
- "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
+ "outline_mm": {"x": [-20.25, 20.25], "y": [-20.25, 20.25], "z": [-1.7, 3.3]},
+ "know_first": "The crystal snaps in without glue: `--fits=cut_friction`. Nothing here is test printed yet, so print the rim alone first."
 }
 === zc037_b_cut.part.txt ===
 partdown 3
@@ -16,10 +16,25 @@ partdown 3
 part "ZC037-B hole cutter" {
   material "PLA"
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
-  sketch outline_1 on xy(-1.5 mm) { shape = circle(d: 40.7 mm + fit) }
-  body_2 = extrude(outline_1, 2 mm)
-  sketch outline_3 on xy(-31.4 mm) { shape = circle(d: 37.5 mm + fit) }
+  sketch outline_1 on xy(-1.7 mm) { shape = circle(d: 40.7 mm + fit) }
+  body_2 = extrude(outline_1, 2.2 mm)
+  sketch outline_3 on xy(-31.6 mm) { shape = circle(d: 37.5 mm + fit) }
   body_4 = extrude(outline_3, 30 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc037_b_cut_friction.part.txt ===
+partdown 3
+// ZC037-B Domed Watch Crystal 40.5 mm: friction.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "ZC037-B friction cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.2..0.8 mm "Extra room, across"
+  sketch outline_1 on xy(-1.7 mm) { shape = circle(d: 40.46 mm + fit) }
+  body_2 = extrude(outline_1, 2.2 mm)
+  sketch outline_3 on xy(-31.6 mm) { shape = circle(d: 37.5 mm + fit) }
+  body_4 = extrude(outline_3, 30 mm)
+  sketch outline_5 on xy(-1.85 mm) { shape = rect(3.4 mm + fit, 1.5 mm + fit, center: [20.7 mm, 0]) }
+  body_6 = extrude(outline_5, 2.35 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === zc037_b.part.txt ===
@@ -28,13 +43,9 @@ partdown 3
 part "ZC037-B Domed Watch Crystal 40.5 mm" {
   bought
   designation "Bambu Lab ZC037-B Domed Watch Crystal 40.5 mm"
-  material "Bought part" (density: 2000 kg/m3)
+  material "Clear glass" (density: 2500 kg/m3)
   color "#e4e9ee"
-  sketch outline_1 on xy(-1.5 mm) { shape = circle(d: 40.5 mm) }
-  body_2 = extrude(outline_1, 1.5 mm)
-  sketch section_3 on xz { shape = polygon([[0, -0.05 mm], [19.05 mm, -0.05 mm], [18.25 mm, 2.15 mm], [0, 2.15 mm]]) }
-  body_4 = revolve(section_3, axis: y)
-  sketch section_5 on xz { shape = polygon([[0, 2.1 mm], [18.25 mm, 2.1 mm], [13.5 mm, 3.5 mm], [0, 3.5 mm]]) }
-  body_6 = revolve(section_5, axis: y)
+  sketch section_1 on xz { shape = polygon([[0, 3.3 mm], [0, 1.8 mm], [9 mm, 1.53 mm], [17 mm, 0.85 mm], [18.5 mm, 0.05 mm], [19.05 mm, -1.7 mm], [20.25 mm, -1.7 mm], [20.25 mm, -0.7 mm], [19.3 mm, 1.35 mm], [17.9 mm, 2.25 mm], [9 mm, 3.03 mm]]) }
+  body_2 = revolve(section_1, axis: y)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

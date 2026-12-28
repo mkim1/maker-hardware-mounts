@@ -4,7 +4,7 @@
  "name": "Speaker 24 mm",
  "category": "Boards and modules",
  "about": "A ring on the inside of the front wall. The speaker goes in with its front toward the wall; seven 2.6 mm holes let the sound out. Ring 24.0 mm wide and 7 mm high, with a notch for the two thin wires. A drop of glue at the rim holds it; keep glue off the cone. A closed space behind the speaker makes it louder.",
- "files": {"mount": {"part": "zc007_c_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "zc007_c_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "files": {"mount": {"part": "zc007_c_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "cut": {"part": "zc007_c_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": true}},
  "buy": [{"id": "ZC007", "name": "Motion-Activated Sound and Light Props Kit - 01", "part": "zc007_c", "page": "https://us.store.bambulab.com/products/motion-activated-sound-and-light-props-kit"}],
  "outline_mm": {"x": [-11.8, 11.8], "y": [-11.8, 11.8], "z": [0.0, 10.0]},
  "power": "A kit with its own battery and board: it stays a power system of its own, and nothing else hangs on it. Keep its charging port reachable."

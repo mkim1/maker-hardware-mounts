@@ -4,7 +4,7 @@
  "name": "Momentary Button",
  "category": "Boards and modules",
  "about": "2 x BT2x6 screws. Board sits 6 mm up.",
- "files": {"mount": {"part": "xa008_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "xa008_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "XA008", "name": "Momentary Button", "part": "xa008", "pack": 1, "page": "https://us.store.bambulab.com/products/momentary-button-module-with-2pin-sh1-0-connector-1pcs"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": true},
  "board_height_mm": 6.0,

@@ -4,7 +4,7 @@
  "name": "2510 5V DC Fan",
  "category": "Motors and motion",
  "about": "4 x BT2.5x16 screws. Board sits 7 mm up.",
- "files": {"mount": {"part": "ja001_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "ja001_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "JA001", "name": "2510 5V DC Fan", "part": "ja001", "pack": 1, "page": "https://us.store.bambulab.com/products/2510-5v-dc-fan-with-sh1-0-connector"}],
  "screws": {"size": "BT2.5x16", "count": 4, "ids": {"BHCS": "AA138", "SHCS": "AA103"}, "set": true},
  "board_height_mm": 7.0,

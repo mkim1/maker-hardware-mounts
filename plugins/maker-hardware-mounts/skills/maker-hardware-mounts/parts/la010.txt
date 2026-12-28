@@ -4,7 +4,7 @@
  "name": "25mm Electric Push Rod",
  "category": "Motors and motion",
  "about": "Hinge bracket for either end. BT3x16 screw as the pin. Eyes are 71 mm apart closed and 96 mm open.",
- "files": {"mount": {"part": "la010_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "la010_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "LA010", "name": "25mm Electric Push Rod", "part": "la010", "pack": 1, "page": "https://us.store.bambulab.com/products/electric-push-rod"}],
  "screws": {"size": "BT3x16", "count": 1, "ids": {"BHCS": "AA145", "SHCS": "AA110"}, "set": false},
  "outline_mm": {"x": [-4.5, 99.5], "y": [-4.5, 4.5], "z": [5.0, 14.0]},

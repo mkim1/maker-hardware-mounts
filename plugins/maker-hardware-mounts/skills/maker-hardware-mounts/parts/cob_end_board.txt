@@ -1,0 +1,130 @@
+=== facts.json ===
+{
+ "code": "COB end board",
+ "name": "End board of the COB LED strips KA007 to KA009",
+ "category": "Lights and displays",
+ "about": "Holder for the small board, 13.7 x 9.9 mm, that KA007, KA008 and KA009 have at one end. The board comes with those strips, it is not sold on its own. The strip leaves toward -Y and is level with its groove from Y = -8.5 mm on: start the groove of KA008 or KA009 there. The board lies with its parts and the strip toward the opening and its socket behind. Plug the wire in first. Then tuck the board's strip end under the two hooks and press the socket end down until the two thin posts snap over it. The opening is 10.3 mm wide; your part must be at least 8.3 mm thick there. The wire leaves at the far end through a slot 6.2 mm wide: lead that slot on to where the wire goes. Print it lying along the path of the LED, flat side (the open side) down. The parts on the board near its long sides are too close to the edge for a lip, so only the ends hold it. `_rail` is the same as a separate box.",
+ "files": {"cut": {"part": "cob_end_board_cut", "use": "hole for the part", "tested": false, "expected": true}, "rail": {"part": "cob_end_board_rail", "use": "the same as a print of its own", "tested": false, "expected": true}},
+ "buy": [{"name": "End board of the COB LED strips KA007 to KA009", "part": "end_board_of_the_cob_led_strips_ka007_to_ka009"}],
+ "outline_mm": {"x": [-4.95, 4.95], "y": [-8.4, 13.7], "z": [-6.7, -0.35]},
+ "know_first": "The small board at the end has to be held too: KA007 has groove and holder in one, for KA008 and KA009 there is `add \"COB end board\" FOLDER`. Print groove and holder with the open side, where the light comes out, flat on the bed. Printed and tried that way with a real KA007; the holder in COB end board has the same shape.",
+ "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [0, 13.7, -5.1], "faces": "+y"}]
+}
+=== cob_end_board_cut.part.txt ===
+partdown 3
+// COB end board End board of the COB LED strips KA007 to KA009: hole.
+// Use it with cut(import: ...). Z = 0 is the surface that it goes into.
+part "COB end board hole cutter" {
+  material "PLA"
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
+  frame place_3 = place(origin: [0, 13.95 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_1 on place_3 { shape = offset(polygon([[-5.15 mm, 0.5 mm], [-5.15 mm, -3.6 mm], [-4.35 mm, -4.4 mm], [-4.35 mm, -6.9 mm], [4.35 mm, -6.9 mm], [4.35 mm, -4.4 mm], [5.15 mm, -3.6 mm], [5.15 mm, 0.5 mm]]), fit / 2) }
+  body_2 = extrude(outline_1, 14.1 mm)
+  sketch outline_4 on xy(0.7 mm) { shape = rect(2.8 mm, 1.95 mm, center: [-4.6 mm, -0.025 mm]) }
+  cut_5 = cut(outline_4, depth: 2.25 mm)
+  sketch outline_6 on xy(0.7 mm) { shape = rect(2.8 mm, 1.95 mm, center: [4.6 mm, -0.025 mm]) }
+  cut_7 = cut(outline_6, depth: 1.6 mm)
+  sketch outline_8 on xy(-6.9 mm) { shape = rect(6.2 mm + fit, 10.2 mm + fit, center: [0, 18.9 mm]) }
+  body_9 = extrude(outline_8, 7.4 mm)
+  frame place_12 = place(origin: [-3 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_10 on place_12 { shape = offset(polygon([[0.1 mm, 0.5 mm], [-8.5 mm, 0.5 mm], [-8.5 mm, -1.3 mm], [-3 mm, -2.9 mm], [0.1 mm, -2.9 mm]]), fit / 2) }
+  body_11 = extrude(outline_10, 6 mm)
+  sketch outline_13 on xy(-6.9 mm) { shape = rect(2.15 mm + fit, 2.5 mm + fit, center: [-4.075 mm, 14.75 mm]) }
+  body_14 = extrude(outline_13, 7.4 mm)
+  frame place_17 = place(origin: [-3.35 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_15 on place_17 { shape = polygon([[13.95 mm, -7 mm], [14.85 mm, -7 mm], [14.85 mm, 0.7 mm], [13.95 mm, 0.7 mm], [13.95 mm, -0.1 mm], [13.3 mm, -0.9 mm], [13.3 mm, -1.1 mm], [13.95 mm, -1.75 mm]]) }
+  cut_16 = cut(outline_15, depth: 1.5 mm)
+  sketch outline_18 on xy(-6.9 mm) { shape = rect(2.15 mm + fit, 2.5 mm + fit, center: [4.075 mm, 14.75 mm]) }
+  body_19 = extrude(outline_18, 7.4 mm)
+  frame place_22 = place(origin: [4.85 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_20 on place_22 { shape = polygon([[13.95 mm, -7 mm], [14.85 mm, -7 mm], [14.85 mm, 0.7 mm], [13.95 mm, 0.7 mm], [13.95 mm, -0.1 mm], [13.3 mm, -0.9 mm], [13.3 mm, -1.1 mm], [13.95 mm, -1.75 mm]]) }
+  cut_21 = cut(outline_20, depth: 1.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== cob_end_board_rail.part.txt ===
+partdown 3
+// COB end board End board of the COB LED strips KA007 to KA009: the groove as a thin rail, 50 mm long, for import(...).
+// Print it lying along the path of the LED, with the flat open side down.
+part "COB end board rail" {
+  material "PLA"
+  made by print(walls: 4, infill: 20)
+  sketch outline_1 on xy(-8.3 mm) { shape = rect(13.9 mm, 19.5 mm, center: [0, 7.85 mm]) }
+  body_2 = extrude(outline_1, 8.3 mm)
+  sketch outline_3 on xy(-4.4 mm) { shape = rect(9.2 mm, 7.7 mm, center: [0, -5.65 mm]) }
+  body_4 = extrude(outline_3, 4.4 mm)
+  frame place_7 = place(origin: [0, -0.15 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch outline_5 on place_7 { shape = polygon([[-5.15 mm, 0.5 mm], [-5.15 mm, -3.6 mm], [-4.35 mm, -4.4 mm], [-4.35 mm, -6.9 mm], [4.35 mm, -6.9 mm], [4.35 mm, -4.4 mm], [5.15 mm, -3.6 mm], [5.15 mm, 0.5 mm]]) }
+  cut_6 = cut(outline_5, depth: 14.1 mm)
+  sketch outline_8 on xy(-1.55 mm) { shape = rect(2.8 mm, 1.95 mm, center: [-4.6 mm, -0.025 mm]) }
+  body_9 = extrude(outline_8, 1.55 mm)
+  sketch outline_10 on xy(-0.9 mm) { shape = rect(2.8 mm, 1.95 mm, center: [4.6 mm, -0.025 mm]) }
+  body_11 = extrude(outline_10, 0.9 mm)
+  sketch outline_12 on xy(0.5 mm) { shape = rect(6.2 mm, 10.2 mm, center: [0, 18.9 mm]) }
+  cut_13 = cut(outline_12, depth: 7.4 mm)
+  frame place_16 = place(origin: [3 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_14 on place_16 { shape = polygon([[0.1 mm, 0.5 mm], [-8.5 mm, 0.5 mm], [-8.5 mm, -1.3 mm], [-3 mm, -2.9 mm], [0.1 mm, -2.9 mm]]) }
+  cut_15 = cut(outline_14, depth: 6 mm)
+  sketch outline_17 on xy(0.5 mm) { shape = rect(2.15 mm, 2.5 mm, center: [-4.075 mm, 14.75 mm]) }
+  cut_18 = cut(outline_17, depth: 7.4 mm)
+  frame place_21 = place(origin: [-4.85 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_19 on place_21 { shape = polygon([[13.95 mm, -7 mm], [14.85 mm, -7 mm], [14.85 mm, 0], [13.95 mm, 0], [13.95 mm, -0.1 mm], [13.3 mm, -0.9 mm], [13.3 mm, -1.1 mm], [13.95 mm, -1.75 mm]]) }
+  body_20 = extrude(outline_19, 1.5 mm)
+  sketch outline_22 on xy(0.5 mm) { shape = rect(2.15 mm, 2.5 mm, center: [4.075 mm, 14.75 mm]) }
+  cut_23 = cut(outline_22, depth: 7.4 mm)
+  frame place_26 = place(origin: [3.35 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_24 on place_26 { shape = polygon([[13.95 mm, -7 mm], [14.85 mm, -7 mm], [14.85 mm, 0], [13.95 mm, 0], [13.95 mm, -0.1 mm], [13.3 mm, -0.9 mm], [13.3 mm, -1.1 mm], [13.95 mm, -1.75 mm]]) }
+  body_25 = extrude(outline_24, 1.5 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== end_board_of_the_cob_led_strips_ka007_to_ka009.part.txt ===
+partdown 3
+// Simple stand-in in the colors of the real part: outline and height are right, small details are left out.
+part "End board of the COB LED strips KA007 to KA009" {
+  bought
+  designation "Bambu Lab End board of the COB LED strips KA007 to KA009"
+  material "Bought part" (density: 1300 kg/m3)
+  color "#1f2127"
+  sketch outline_1 on xy(-3.5 mm) { shape = rect(9.9 mm, 13.7 mm, center: [0, 6.85 mm]) }
+  body_2 = extrude(outline_1, 1.7 mm)
+  sketch outline_3 on xy(-6.7 mm) { shape = rect(4.4 mm, 4.35 mm, center: [0, 11.525 mm]) }
+  body_4 = extrude(outline_3, 3.25 mm)
+  sketch outline_5 on xy(-4.1 mm) { shape = rect(3.4 mm, 3 mm, center: [0, 12.5 mm]) }
+  cut_6 = cut(outline_5, depth: 2 mm)
+  sketch outline_7 on xy(-1.85 mm) { shape = rect(3.1 mm, 3.2 mm, center: [2.95 mm, 6.2 mm]) }
+  body_8 = extrude(outline_7, 1.5 mm)
+  sketch outline_9 on xy(-1.85 mm) { shape = rect(2.7 mm, 2.6 mm, center: [-0.75 mm, 6.7 mm]) }
+  body_10 = extrude(outline_9, 1.05 mm)
+  sketch outline_11 on xy(-1.85 mm) { shape = rect(1.4 mm, 4.2 mm, center: [4.1 mm, 2.3 mm]) }
+  body_12 = extrude(outline_11, 0.65 mm)
+  sketch outline_13 on xy(-1.85 mm) { shape = rect(2.7 mm, 1.3 mm, center: [-0.55 mm, 10.25 mm]) }
+  body_14 = extrude(outline_13, 0.85 mm)
+  sketch outline_15 on xy(-1.85 mm) { shape = rect(1.5 mm, 2.9 mm, center: [-2 mm, 1.75 mm]) }
+  body_16 = extrude(outline_15, 0.55 mm)
+  sketch outline_17 on xy(-2.2 mm) { shape = rect(1 mm, 4.2 mm, center: [-2 mm, -0.5 mm]) }
+  body_18 = extrude(outline_17, 1 mm)
+  sketch outline_19 on xy(-2.2 mm) { shape = polygon([[-0.78 mm, -5.5 mm], [0.78 mm, -5.5 mm], [-1.4 mm, -2.5 mm], [-2.5 mm, -2.5 mm]]) }
+  body_20 = extrude(outline_19, 1 mm)
+  sketch outline_21 on xy(-1.85 mm) { shape = rect(1.5 mm, 2.9 mm, center: [2 mm, 1.75 mm]) }
+  body_22 = extrude(outline_21, 0.55 mm)
+  sketch outline_23 on xy(-2.2 mm) { shape = rect(1 mm, 4.2 mm, center: [2 mm, -0.5 mm]) }
+  body_24 = extrude(outline_23, 1 mm)
+  sketch outline_25 on xy(-2.2 mm) { shape = polygon([[-0.78 mm, -5.5 mm], [0.78 mm, -5.5 mm], [2.5 mm, -2.5 mm], [1.4 mm, -2.5 mm]]) }
+  body_26 = extrude(outline_25, 1 mm)
+  frame place_29 = place(origin: [-0.7 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch outline_27 on place_29 { shape = polygon([[-4.9 mm, -1.9 mm], [-4.9 mm, -1.1 mm], [-8.4 mm, -0.4 mm], [-8.4 mm, -1.2 mm]]) }
+  body_28 = extrude(outline_27, 1.4 mm)
+  color body_4 "#efe6cf"
+  color body_8 "#33363d"
+  color body_10 "#1d1e21"
+  color body_12 "#1d1e21"
+  color body_14 "#c98463"
+  color body_16 "#b9b6a6"
+  color body_22 "#b9b6a6"
+  color body_18 "#f2a51f"
+  color body_20 "#f2a51f"
+  color body_24 "#f2a51f"
+  color body_26 "#f2a51f"
+  color body_28 "#f2a51f"
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame socket_1 = place(origin: [0, 13.7 mm, -5.1 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

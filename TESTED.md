@@ -7,11 +7,11 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 
 | Category | Main fit tested | Expected to fit | Entries |
 |---|---|---|---|
-| Boards and modules | 8 | 0 | 25 |
-| Motors and motion | 0 | 0 | 48 |
-| Lights and displays | 14 | 0 | 35 |
-| Batteries and power | 6 | 0 | 19 |
-| Screws | 15 | 0 | 23 |
+| Boards and modules | 21 | 0 | 25 |
+| Motors and motion | 16 | 0 | 51 |
+| Lights and displays | 27 | 1 | 36 |
+| Batteries and power | 10 | 0 | 19 |
+| Screws | 15 | 0 | 24 |
 | Nuts, inserts and washers | 22 | 2 | 24 |
 | Pins, studs and plungers | 14 | 3 | 19 |
 | Magnets | 15 | 16 | 55 |
@@ -19,16 +19,16 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | Springs | 8 | 4 | 18 |
 | Tubes, fittings and seals | 0 | 0 | 24 |
 | Suction caps | 2 | 15 | 17 |
-| **All** | **117** | **40** | **374** |
+| **All** | **163** | **41** | **379** |
 
 ## Boards and modules
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| XA008 | Momentary Button | ⬜ mount |  |
-| XA007 | Power Switch | ⬜ mount |  |
-| XA011 | Dual-Axis Joystick | ⬜ mount |  |
-| XA009 | Single-Axis Joystick | ⬜ mount |  |
+| XA008 | Momentary Button | ✅ mount | 2026-12-27 Photo: approved |
+| XA007 | Power Switch | ✅ mount | 2026-12-27 Photo: approved |
+| XA011 | Dual-Axis Joystick | ✅ mount | 2026-12-27 Photo: approved |
+| XA009 | Single-Axis Joystick | ✅ mount | 2026-12-27 Photo: approved |
 | XA006 | WS2812 LED Hub | ✅ mount | 2026-12-27 Photo, not marked |
 | XA010 | Three-Position Rocker Switch | ✅ mount | 2026-12-27 Photo, not marked |
 | XA004 | Remote Control Receiver Shield | ✅ mount | 2026-12-27 Photo, not marked |
@@ -36,48 +36,49 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | IA007 | Potentiometer Board | ✅ mount | 2026-12-27 Photo, not marked |
 | IA006 | Self-Locking Button Switch | ✅ mount | 2026-12-27 Photo, not marked |
 | IA005 | Power Distribution Board | ✅ mount | 2026-12-27 Photo, not marked |
-| XE003 | 7mm Round Magnetic Connector | ⬜ mount |  |
+| XE003 | 7mm Round Magnetic Connector | ✅ mount | 2026-12-27 Photo: approved |
 | XA015 | Time-lapse Expansion Board | ⬜ mount |  |
-| XA013 | SH1.0 to SH1.0 Adapter Board | 🔁 mount | 2026-12-27 the shape changed after this test |
-| XA014 | SH1.0 to PH2.0 Adapter Board | 🔁 mount | 2026-12-27 the shape changed after this test |
-| XA016 | SH1.0 to Dual SH1.0 Adapter | 🔁 mount | 2026-12-27 the shape changed after this test |
+| XA013 | SH1.0 to SH1.0 Adapter Board | ✅ mount | 2026-12-27 Photo: approved |
+| XA014 | SH1.0 to PH2.0 Adapter Board | ✅ mount | 2026-12-27 Photo: approved |
+| XA018 | SH1.0 to SH1.0 Adapter (3 pin) | ✅ mount | 2026-12-28 Approved, new shape |
+| XA016 | SH1.0 to Dual SH1.0 Adapter | ✅ mount | 2026-12-27 Photo: approved |
 | XA003 | Multi-Function Core Board | ✅ mount | 2026-12-27 Photo, not marked |
-| MH002 | Wireless Mouse Board | ⬜ mount |  |
-| ZC007-A, ZC010 | Sound and Motion Board | ⬜ mount |  |
-| ZC007-B | Button and Charging Board | ⬜ mount |  |
-| ZC007-C | Speaker 24 mm | ⬜ mount |  |
+| MH002 | Wireless Mouse Board | ✅ mount | 2026-12-27 Photo: approved |
+| ZC007-A, ZC010 | Sound and Motion Board | ✅ mount | 2026-12-27 Photo: approved |
+| ZC007-B | Button and Charging Board | ✅ mount | 2026-12-27 Photo: approved |
+| ZC007-C | Speaker 24 mm | ✅ mount | 2026-12-27 Photo: approved |
 | ZC008-C | Touch Switch Board | ⬜ hole |  |
 | ZC011-B | Vacuum Driver Board | ⬜ mount |  |
 | ZC011-C | Vacuum Switch Board | ⬜ mount |  |
-| XA018 | SH1.0 to SH1.0 Adapter (3 pin) | ⬜ hole |  |
 
 ## Motors and motion
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| PG001-PG002 | 9g Servo Motor | ⬜ mount |  |
-| JA001 | 2510 5V DC Fan | ⬜ mount |  |
-| LA001 | TT Motor 59rpm | ⬜ mount |  |
-| XA001 | 1 Wire Slip Ring | ⬜ mount |  |
-| XA002 | 2 Wire Slip Ring | ⬜ mount |  |
-| JB001 | 3004 5V Slim Micro Fan | ⬜ mount |  |
-| LA024 | 030 Micro DC Motor | ⬜ mount |  |
-| LA002-LA004 | N20 Reduction Gear Motor | ⬜ mount |  |
-| LA005-LA007 | N20 M3 Threaded Shaft Motor | ⬜ mount |  |
-| LA008 | N20 Single Shaft Worm Gear Motor | ⬜ mount |  |
-| LA009 | N20 Dual Shaft Worm Gear Motor | ⬜ mount |  |
-| LA010 | 25mm Electric Push Rod | ⬜ mount |  |
-| LA011 | 60mm Electric Push Rod | ⬜ mount |  |
-| PG003 | 25mm Push Rod for CyberBrick | ⬜ mount |  |
-| K014 | Piano Music Box Bottom Winding Movement | ⬜ hole |  |
-| K015 | Piano Music Box Hand Winding Movement | ⬜ hole |  |
+| PG001-PG002 | 9g Servo Motor | ✅ mount | 2026-12-28 Approved, new shape |
+| JA001 | 2510 5V DC Fan | ✅ mount | 2026-12-27 Photo: approved |
+| LA001 | TT Motor 59rpm | ✅ mount | 2026-12-27 Photo: approved |
+| XA001 | 1 Wire Slip Ring | ✅ mount | 2026-12-27 Photo: approved |
+| XA002 | 2 Wire Slip Ring | ✅ mount | 2026-12-27 Photo: approved |
+| JB001 | 3004 5V Slim Micro Fan | ✅ mount | 2026-12-27 Photo: approved |
+| LA024 | 030 Micro DC Motor | ✅ mount | 2026-12-27 Photo: approved |
+| LA002-LA004 | N20 Reduction Gear Motor | ✅ mount | 2026-12-27 Photo: approved |
+| LA005-LA007 | N20 M3 Threaded Shaft Motor | ✅ mount | 2026-12-27 Photo: approved |
+| LA008 | N20 Single Shaft Worm Gear Motor | 🔁 mount | 2026-12-28 the shape changed after this test |
+| LA009 | N20 Dual Shaft Worm Gear Motor | 🔁 mount | 2026-12-28 the shape changed after this test |
+| LA010 | 25mm Electric Push Rod | ✅ mount | 2026-12-27 Photo: approved |
+| LA011 | 60mm Electric Push Rod | ✅ mount | 2026-12-27 Photo: approved |
+| PG003 | 25mm Push Rod for CyberBrick | ✅ mount | 2026-12-27 Photo: approved |
+| K014 | Piano Music Box Bottom Winding Movement | ✅ hole | 2026-12-27 Photo: approved |
+| K015 | Piano Music Box Hand Winding Movement | ✅ hole | 2026-12-27 Photo: approved |
 | MD001 | Wind-Up Walking Mechanism | ⬜ hole |  |
 | PJ001 | M3 Aluminum Rod End Ball Joint | ⬜ mount |  |
 | FC002-FC005 | Universal Joint Shaft Coupling | ⬜ hole |  |
 | LA026 | Plastic Differential Gear Kit | ⬜ mount |  |
-| LA027 | 33.7 x 13.85mm Rubber Tire | ⬜ mount |  |
+| LA027 | 33.7 x 13.85mm Rubber Tire | ✅ mount | 2026-12-27 Photo: approved |
 | MH011 | Quartz Clock Movement | ⬜ hole |  |
 | MH010 | Wind-Up Boat Motor | ⬜ hole |  |
+| ZC003-C | Motor of the Power Kit (N20) | ✅ mount | 2026-12-27 same hole as LA005-LA007 |
 | ZC006-A | Bubble Machine Module | ⬜ hole |  |
 | ZC004-A | Mini Water Pump | ⬜ mount |  |
 | ZC008-A | Magnetic Levitation Base | ⬜ mount |  |
@@ -85,7 +86,9 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | ZC011-A | Vacuum Fan Motor | ⬜ hole |  |
 | ZC011-E | Vacuum Filter | ⬜ hole |  |
 | ZC037-A | Watch Movement | ⬜ hole |  |
-| ZC037-B | Domed Watch Crystal 40.5 mm | ⬜ hole |  |
+| ZC037-B | Domed Watch Crystal 40.5 mm | ⬜ hole · ⬜ friction |  |
+| ZC037-C | Watch Movement in a Soft Ring | ⬜ hole |  |
+| ZC037-D | Watch Crown | ⬜ hole |  |
 | LA012-LA022 | Single-Axis Gear Kit for 030 Motor | ⬜ mount |  |
 | LA013-LA023 | Dual-Axis Gear Kit for 030 Motor | ⬜ mount |  |
 | RD001 | Timing Belt MXL, 53 teeth, 3 mm | ⬜ mount |  |
@@ -109,38 +112,39 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | Code | Part | Fits | Last test |
 |---|---|---|---|
 | KC026-KC027 | LED Mini Spotlight | ✅ mount | 2026-12-27 Photo, not marked |
-| KB001 | 3030 5V LED Board, 4 LEDs | 🔁 mount | 2026-12-27 the shape changed after this test |
-| KB002 | 3030 5V LED Board, 1 LED | 🔁 mount | 2026-12-27 the shape changed after this test |
-| KB003 | WS2812 RGB LED | 🔁 mount | 2026-12-27 the shape changed after this test |
+| KB001 | 3030 5V LED Board, 4 LEDs | ✅ mount | 2026-12-27 Photo: approved |
+| KB002 | 3030 5V LED Board, 1 LED | ✅ mount | 2026-12-28 Approved, new shape |
+| KB003 | WS2812 RGB LED | ✅ mount | 2026-12-27 Photo: SNAP 0.3 of 0.1, 0.2, 0.3 |
 | KC005 | Single LED Magnetic Switch Light | ✅ mount | 2026-12-27 Photo, not marked |
 | KC004 | Ring LED Magnetic Switch Light | ⬜ mount |  |
 | KC012 | Y Shape LED Magnetic Switch Light | ⬜ mount |  |
 | KC007 | RGBW Puck Light | ✅ mount | 2026-12-27 Photo, not marked |
-| KC008, KC017, KC018 | LED Flame Tea Light | ⬜ mount |  |
-| KC020 | Mini Waterproof RGB Tea Light | ⬜ mount |  |
+| KC008, KC017, KC018 | LED Flame Tea Light | ✅ mount | 2026-12-27 Photo: approved |
+| KC020 | Mini Waterproof RGB Tea Light | ✅ mount | 2026-12-27 Photo: approved |
 | KC009-KC010 | Lithophane LED Backlight Board | ✅ mount | 2026-12-27 Photo, not marked |
 | KA003, ZH059 | White CCT COB LED Strip | ⬜ mount |  |
-| KA010 | 256 RGB 5050 LED Strip | 🔁 mount | 2026-12-27 the shape changed after this test |
-| LED strip 10mm, KA001, ZH037 | WS2812B RGB LED Strip | ⬜ mount |  |
+| KA010 | 256 RGB 5050 LED Strip | ✅ mount | 2026-12-27 Photo: approved |
+| LED strip 10mm, KA001, ZH037 | WS2812B RGB LED Strip | ✅ mount | 2026-12-27 same hole as KA010 |
 | LED strip 8mm, KA004 | 6500K White LED Strip | ⬜ mount |  |
-| KA007 | COB LED Strip 1mm, 100 mm | ⬜ mount |  |
 | KA008 | COB LED Strip 1mm, 200 mm | ✅ hole · ⬜ printed rail | 2026-12-25 The channels press-fit these LEDs. Printed flat side down, along the path of the LED |
 | KA009 | COB LED Strip 1mm, 300 mm | ✅ hole · ⬜ printed rail | 2026-12-25 The channels press-fit these LEDs. Printed flat side down, along the path of the LED |
 | KA011-KA017 | COB LED Strip 300 mm, Wireless Lighting Kit | ⬜ hole · ✅ printed rail | 2026-12-25 The rail in Building 3 press-fits the COB LEDs of the Wireless kit. Printed flat side down, along the path of the LED |
+| KA007 | COB LED Strip 1mm, 100 mm | ✅ hole · ✅ printed rail | 2026-12-28 Same cavity as the printed rail |
+| COB end board | End board of the COB LED strips KA007 to KA009 | 👍 hole · 👍 printed rail | 2026-12-28 Same shape as the holder on KA007, which is good |
 | KC023-A | Wireless Lighting Control Board | ✅ mount | 2026-12-27 Photo, not marked |
-| KC023-B | Wireless Lighting Transmitter Coil, 77 mm | ⬜ mount |  |
-| KC024 | Wireless Lighting Receiver Coil, 50 mm | ⬜ mount |  |
+| KC023-B | Wireless Lighting Transmitter Coil, 77 mm | ✅ mount | 2026-12-28 Approved, new shape |
+| KC024 | Wireless Lighting Receiver Coil, 50 mm | ✅ mount | 2026-12-28 Approved, new shape |
 | KC025 | Wireless Lighting Receiver Coil, 15 mm | ✅ mount | 2026-12-27 Photo, not marked |
 | KD001-KD005, KD011 | Wireless LED Bead CD54 | ✅ hole | 2026-12-27 Photo, not marked |
 | KD006-KD010, KD012 | Wireless LED Bead CD43 | ✅ hole | 2026-12-27 Photo, not marked |
 | K012-E | Wireless Charger LED Light | ⬜ mount |  |
 | K012-F | Wireless Charger Light Guide Rod | ⬜ hole |  |
-| XD001 | NFC Tag Sticker 25mm | ⬜ hole |  |
-| XD002 | NFC Tag with Adhesive 25mm | ⬜ hole |  |
+| XD001 | NFC Tag Sticker 25mm | ✅ hole | 2026-12-27 Photo: approved |
+| XD002 | NFC Tag with Adhesive 25mm | ✅ hole | 2026-12-27 Photo: approved |
 | FAZ007 | CMYK LED Backlight Board | ✅ mount | 2026-12-27 Photo, not marked |
 | XF001 | Round Thermometer Hygrometer | ✅ hole | 2026-12-27 Photo, not marked |
 | XF002 | Rectangular Thermometer Hygrometer | ⬜ hole |  |
-| MH001-A | LED Lamp Kit Light Puck, set in | 🔁 hole | 2026-12-27 the shape changed after this test |
+| MH001-A | LED Lamp Kit Light Puck, set in | ✅ hole | 2026-12-27 Cable slot, photo: 3.0 marked green of 3.0, 3.2, 3.4, 3.6 |
 | MH001-C | LED Lamp Kit Light Puck, on a base | ✅ mount | 2026-12-27 Cord fits, perhaps only because the thin walls give way |
 | MH001-B | LED Lamp Kit Cable Switch | ✅ mount | 2026-12-27 Photo, not marked |
 
@@ -149,10 +153,10 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | Code | Part | Fits | Last test |
 |---|---|---|---|
 | PC003 | 14500 7.4V 800mAh Battery | ✅ mount | 2026-12-27 Photo, not marked |
-| IA002 | USB Speed Controller | 🔁 mount | 2026-12-27 the shape changed after this test |
+| IA002 | USB Speed Controller | ✅ mount | 2026-12-27 Photo: approved |
 | IA003 | AA Battery Case | ✅ mount | 2026-12-27 Photo, not marked |
 | IA004 | AAA Battery Case | ✅ mount | 2026-12-27 Photo, not marked |
-| XA012 | CyberBrick Battery Case | 🔁 mount | 2026-12-27 the shape changed after this test |
+| XA012 | CyberBrick Battery Case | ✅ mount | 2026-12-27 Photo: approved |
 | K012-A | Wireless Charger Board | ⬜ mount |  |
 | K012-B | Wireless Charger Coil, 50 mm | ⬜ mount |  |
 | K012-C | Wireless Charger Switch Board | ⬜ mount |  |
@@ -160,8 +164,8 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | K012-G | Wireless Charger Foam Foot Pad | ⬜ hole |  |
 | IA008-A | AAA Battery Contact Plate A | ✅ hole | 2026-12-27 Photo, not marked |
 | IA008-B | AAA Battery Contact Plate B | ✅ hole | 2026-12-27 Photo, not marked |
-| ZC003-A | Charger and Motor Board | ⬜ mount |  |
-| ZC003-B | LiPo Cell 500 mAh, 902525 | ⬜ mount |  |
+| ZC003-A | Charger and Motor Board | ✅ mount | 2026-12-28 Approved, new shape |
+| ZC003-B | LiPo Cell 500 mAh, 902525 | ✅ mount | 2026-12-27 Photo: approved |
 | ZC006-B | Microswitch with Lever | ⬜ mount |  |
 | PC001 | 18650 Cell 3.7V 2600mAh | ✅ mount | 2026-12-27 Photo, not marked |
 | PC002 | 18650 Pack 7.4V 2200mAh | ⬜ mount |  |
@@ -195,6 +199,7 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | AA225 | M6 SHCS | ✅ flush · ✅ inset · ✅ surface | 2026-12-26 Marked green on the photo of the screw block |
 | M2-shoulder | M2 shoulder screw | ⬜ flush · ⬜ thread hole |  |
 | M3-shoulder | M3 shoulder screw | ✅ flush · ✅ thread hole | 2026-12-26 Marked green on the photo of the screw block |
+| ZC037-E | Watch case screw | ⬜ flush · ⬜ thread hole |  |
 
 ## Nuts, inserts and washers
 

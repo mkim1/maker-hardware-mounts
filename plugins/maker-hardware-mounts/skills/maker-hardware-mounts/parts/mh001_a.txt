@@ -3,10 +3,9 @@
  "code": "MH001-A",
  "name": "LED Lamp Kit Light Puck, set in",
  "category": "Lights and displays",
- "about": "The white USB cable is fixed to it: 705 mm to the switch, 1490 mm to the plug. Warm white, 5 V. The seat is 60.0 mm wide and 8 mm deep, as in Bambu's own lamp base, so the ring ends flush. The cable goes into a 3.2 mm slot; under the puck the slot is wider and reaches the middle. Two openings of 18 x 17.5 mm below the puck let its heat out: keep them open to the air, for example with feet or a raised rim. Two ways to hold it: the round tape from the box (40 mm; then 2 mm of floor is enough), or the two BT3x12 screws from the box. For the screws the front of the puck comes off its back plate, they go in from inside, 28 mm apart, and the floor needs 12 mm.",
- "files": {"cut": {"part": "mh001_a_cut", "use": "hole for the part", "tested": false, "changed": true}},
+ "about": "The white USB cable is fixed to it: 705 mm to the switch, 1490 mm to the plug. Warm white, 5 V. The seat is 60.0 mm wide and 8 mm deep, as in Bambu's own lamp base, so the ring ends flush. The cable goes into a 3.0 mm slot; under the puck the slot is wider and reaches the middle. Two openings of 18 x 17.5 mm below the puck let its heat out: keep them open to the air, for example with feet or a raised rim. Two ways to hold it: the round tape from the box (40 mm; then 2 mm of floor is enough), or the two BT3x12 screws from the box. For the screws the front of the puck comes off its back plate, they go in from inside, 28 mm apart, and the floor needs 12 mm.",
+ "files": {"cut": {"part": "mh001_a_cut", "use": "hole for the part", "tested": true}},
  "buy": [{"id": "MH001", "name": "LED Lamp Kit (1PCS)", "part": "mh001_a", "pack": 1, "page": "https://us.store.bambulab.com/products/led-lamp-kit-001"}],
- "needs_retest": ["main"],
  "outline_mm": {"x": [-29.8, 29.8], "y": [-44.0, 29.8], "z": [-8.0, -0.0]},
  "power": "Needs 5 V, draws about 600 mA. TAKES A POWER CORD OF ITS OWN. Its USB cable is fixed. If the lamp also moves or has other lights, light it with KB001 or KA009 on the Power Distribution Board IA005 instead, so that one cord does for all."
 }
@@ -19,7 +18,7 @@ part "MH001-A hole cutter" {
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
   sketch outline_1 on xy(-8 mm) { shape = circle(d: 60 mm + fit) }
   body_2 = extrude(outline_1, 8.5 mm)
-  sketch outline_3 on xy(-11.2 mm) { shape = rect(3.2 mm + fit, 16.5 mm + fit, center: [0, -37.75 mm]) }
+  sketch outline_3 on xy(-11.2 mm) { shape = rect(3 mm + fit, 16.5 mm + fit, center: [0, -37.75 mm]) }
   body_4 = extrude(outline_3, 11.7 mm)
   sketch outline_5 on xy(-11.2 mm) { shape = rect(3.6 mm + fit, 32 mm + fit, center: [0, -14 mm]) }
   body_6 = extrude(outline_5, 3.3 mm)

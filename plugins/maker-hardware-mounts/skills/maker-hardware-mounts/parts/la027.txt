@@ -4,7 +4,7 @@
  "name": "33.7 x 13.85mm Rubber Tire",
  "category": "Motors and motion",
  "about": "Wheel rim that fits inside the tire. The axle hole is 3.4 mm; resize it for your shaft.",
- "files": {"mount": {"part": "la027_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "cut": {"part": "la027_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": false}},
+ "files": {"mount": {"part": "la027_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "cut": {"part": "la027_cut", "use": "openings that go on into your part: cut them after importing the mount", "tested": true}},
  "buy": [{"id": "LA027", "name": "33.7 x 13.85mm Rubber Tire", "part": "la027", "pack": 4, "page": "https://us.store.bambulab.com/products/rubber-tire-4pcs"}],
  "outline_mm": {"x": [-16.8, 16.8], "y": [-16.8, 16.8], "z": [0.0, 13.7]}
 }

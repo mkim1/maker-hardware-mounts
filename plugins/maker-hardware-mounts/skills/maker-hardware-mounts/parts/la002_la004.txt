@@ -4,7 +4,7 @@
  "name": "N20 Reduction Gear Motor",
  "category": "Motors and motion",
  "about": "Cradle plus separate strap, 2 x BT2x6 screws. Same body for 150, 400 and 1000 rpm.",
- "files": {"mount": {"part": "la002_la004_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "strap": {"part": "la002_la004_strap", "use": "strap over the part", "tested": false}},
+ "files": {"mount": {"part": "la002_la004_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "strap": {"part": "la002_la004_strap", "use": "strap over the part", "tested": true}},
  "buy": [{"id": "LA002", "name": "N20 Reduction Gear Motor", "part": "la002", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-reduction-gear-motor"}, {"id": "LA003", "name": "N20 Reduction Gear Motor", "part": "la003", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-reduction-gear-motor"}, {"id": "LA004", "name": "N20 Reduction Gear Motor", "part": "la004", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-reduction-gear-motor"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "outline_mm": {"x": [-6.0, 6.0], "y": [-19.28, 20.0], "z": [1.6, 11.6]},

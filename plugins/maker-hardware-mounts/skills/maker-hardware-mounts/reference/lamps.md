@@ -10,7 +10,7 @@ The usual way to light a printed lamp that has nothing else in it with a cord. I
 | `mh001_c_mount` and `mh001_c_cut` | the puck on a base, in a ring that also holds the shade |
 | `mh001_b_mount` | a holder for the switch, if it should not hang free |
 
-- **The cable can't be unplugged.** The plug never fits through a cable hole. Keep the slot open on one side all the way to the edge of the base, and lay the cable in. The slot is 3.2 mm wide: the cable lies in it without being squeezed, so a pull would reach the solder. Lead the slot around one bend, or put a drop of hot glue in it.
+- **The cable can't be unplugged.** The plug never fits through a cable hole. Keep the slot open on one side all the way to the edge of the base, and lay the cable in. The slot is 3.0 mm wide: the cable lies in it without being squeezed, so a pull would reach the solder. Lead the slot around one bend, or put a drop of hot glue in it.
 - Cable: 705 mm from puck to switch, 45 mm switch, 740 mm to the end of the plug. Plan where it leaves the lamp, and show it at that length.
 - **Let the heat out.** Keep the two openings under the puck free: feet of 3 mm or more, or a raised rim with gaps. Leave an opening at the top of the shade too, or slots near it.
 - **Hold it** with the tape (2 mm of floor is enough) or with the two screws (12 mm of floor). For the screws the person takes the front off the puck; say so in the steps.

@@ -3,11 +3,13 @@
  "code": "ZC037-A",
  "name": "Watch Movement",
  "category": "Motors and motion",
- "about": "Pocket in the back of the dial. Z = 0 is the back: the movement goes in with its hands side first, 3 mm deep, and 0.8 mm of dial stays in front of it, with a 2.2 mm hole for the hands. Make the plate 3.8 mm thick in all. The movement is 13.7 x 18.2 x 3.2 mm. The slot is for the stem, 1 mm thick, which leaves toward +X; cut it to length for your case and put a crown on it. Two small dots of glue or a back plate hold the movement. The hands are pressed on from the front, hour hand first: 8.5 mm (1.30 mm hole) and 11.5 mm (1.00 mm hole). Leave 3 mm between the dial and the crystal. Print the dial with its front face down, with 0.08 mm layers.",
+ "about": "From the watch kit ZC037. Pocket in the back of the dial, for a watch of one hard plastic. Z = 0 is the back: the movement goes in with its hands side first, 3 mm deep, and 0.8 mm of dial stays in front of it, with a 2.2 mm hole for the hands. Make the plate 3.8 mm thick in all. The movement is 13.8 x 18.2 mm and 3.15 mm thick. The slot is for the stem, which leaves toward +X, 1.1 mm behind the dial side. Two small dots of glue or a back plate hold the movement. For a watch that is worn, take ZC037-C: there a soft ring holds it, as in Bambu's own watch. The coin cell, SR626SW, sits on the side that faces the back: keep the back removable. Print the dial with its front face down, with 0.08 mm layers.",
  "files": {"cut": {"part": "zc037_a_cut", "use": "hole for the part", "tested": false}},
  "buy": [{"id": "ZC037", "name": "40.5mm Diameter Watch Movement Kit", "part": "zc037_a", "page": "https://us.store.bambulab.com/products/watch-movement-kit"}],
- "outline_mm": {"x": [-6.26, 24.8], "y": [-9.11, 9.12], "z": [-5.35, 0.15]},
- "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell."
+ "outline_mm": {"x": [-6.26, 24.8], "y": [-9.11, 9.12], "z": [-5.75, 0.15]},
+ "power": "Runs on its own cell, so it goes with anything and adds no cord. Leave a way to change the cell.",
+ "know_first": "In the kit's box: movement, stem, hour wheel, 2 dial washers, 2 hour hands, 2 minute hands, crystal, 5 screws and a sticky pen for picking up the small parts. Crown, ring, case and strap are printed. The hands: `add ZC037-HOUR-HAND FOLDER` and `add ZC037-MINUTE-HAND FOLDER`. The whole watch, layer by layer, and the order of the steps: reference/fits.md, Watch.",
+ "extra": [{"part": "zc037_hour_hand", "count": 1, "name": "hour hand of the watch movement", "say": ["  use hour_hand = part(\"zc037_hour_hand.part\", turn: 60 deg)      // with ZC037-C add deep: 3.2 mm", "  joint hour_hand_on = fixed(watch.surface, hour_hand.surface, same_way: true)      // watch is the movement: zc037_a.part or zc037_c.part", "  It goes on first. Both point to 12 when they are pressed on.", "  In Build it: \"1 × hour hand, from the watch kit\", with \"by\": \"press\". It is not on the shopping list: the kit ZC037 has two of them, so one is a spare."], "id": "ZC037-HOUR-HAND"}, {"part": "zc037_minute_hand", "count": 1, "name": "minute hand of the watch movement", "say": ["  use minute_hand = part(\"zc037_minute_hand.part\", turn: 60 deg)      // with ZC037-C add deep: 3.2 mm", "  joint minute_hand_on = fixed(watch.surface, minute_hand.surface, same_way: true)      // watch is the movement: zc037_a.part or zc037_c.part", "  It goes on after the hour hand. Both point to 12 when they are pressed on.", "  In Build it: \"1 × minute hand, from the watch kit\", with \"by\": \"press\". It is not on the shopping list: the kit ZC037 has two of them, so one is a spare."], "id": "ZC037-MINUTE-HAND"}]
 }
 === zc037_a_cut.part.txt ===
 partdown 3
@@ -18,10 +20,12 @@ part "ZC037-A hole cutter" {
   param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
   sketch outline_1 on xy(-3 mm) { shape = offset(polygon([[-6.321 mm, -3.603 mm], [-6.446 mm, -3.693 mm], [-6.415 mm, -4.294 mm], [-6.221 mm, -4.333 mm], [-6.22 mm, -4.793 mm], [-3.676 mm, -8.703 mm], [-1.681 mm, -9.294 mm], [1.693 mm, -9.292 mm], [3.68 mm, -8.699 mm], [7.025 mm, -3.492 mm], [7.616 mm, -1.881 mm], [7.85 mm, -0.604 mm], [8.05 mm, -0.571 mm], [8.05 mm, 0.6 mm], [7.851 mm, 0.614 mm], [7.617 mm, 1.877 mm], [7.211 mm, 3.085 mm], [6.622 mm, 4.199 mm], [3.667 mm, 8.709 mm], [1.672 mm, 9.295 mm], [-1.676 mm, 9.296 mm], [-3.676 mm, 8.703 mm], [-6.243 mm, 4.751 mm], [-6.225 mm, 4.114 mm], [-6.499 mm, 4.022 mm], [-6.321 mm, 3.648 mm]]), fit / 2) }
   body_2 = extrude(outline_1, 3.5 mm)
-  sketch outline_3 on xy(-5.5 mm) { shape = circle(d: 2.2 mm + fit) }
-  body_4 = extrude(outline_3, 3 mm)
-  sketch outline_5 on xy(-2.7 mm) { shape = rect(34 mm + fit, 1.6 mm + fit, center: [23 mm, 0]) }
-  body_6 = extrude(outline_5, 3.2 mm)
+  sketch outline_3 on xy(-3 mm) { shape = rect(3.5 mm + fit, 4.4 mm + fit, center: [7.75 mm, -1.4 mm]) }
+  body_4 = extrude(outline_3, 3.5 mm)
+  sketch outline_5 on xy(-5.5 mm) { shape = circle(d: 2.2 mm + fit) }
+  body_6 = extrude(outline_5, 3 mm)
+  sketch outline_7 on xy(-2.7 mm) { shape = rect(34 mm + fit, 1.6 mm + fit, center: [23 mm, 0]) }
+  body_8 = extrude(outline_7, 3.2 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === zc037_a.part.txt ===
@@ -40,12 +44,79 @@ part "ZC037-A Watch Movement" {
   body_6 = extrude(outline_5, 0.6 mm)
   frame place_9 = place(origin: [6.5 mm, 0, -1.9 mm], z: [1, 0, 0], x: [0, 0, -1])
   sketch outline_7 on place_9 { shape = circle(d: 1 mm) }
-  body_8 = extrude(outline_7, 18.3 mm)
-  sketch outline_10 on xy(-5.35 mm) { shape = circle(d: 1.2 mm) }
-  body_11 = extrude(outline_10, 2.4 mm)
+  body_8 = extrude(outline_7, 2.2 mm)
+  frame place_12 = place(origin: [8.7 mm, 0, -1.9 mm], z: [1, 0, 0], x: [0, 0, -1])
+  sketch outline_10 on place_12 { shape = circle(d: 0.9 mm) }
+  body_11 = extrude(outline_10, 16.1 mm)
+  sketch outline_13 on xy(-5.4 mm) { shape = circle(d: 1.2 mm) }
+  body_14 = extrude(outline_13, 2.4 mm)
+  sketch outline_15 on xy(-5.75 mm) { shape = circle(d: 0.7 mm) }
+  body_16 = extrude(outline_15, 0.4 mm)
   color body_4 "#b8734a"
   color body_6 "#9ea3aa"
   color body_8 "#9ea3aa"
-  color body_11 "#c8a14a"
+  color body_11 "#9ea3aa"
+  color body_14 "#9ea3aa"
+  color body_16 "#9ea3aa"
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== zc037_hour_hand.part.txt ===
+partdown 3
+// Hour hand out of the box of the watch kit ZC037, drawn from Bambu's drawing: 8.5 mm long, hole 1.2 mm. It is pressed on.
+// Join `surface` to the frame `surface` of the movement. `turn` is where it points, `deep` the depth of the movement: 3 mm for ZC037-A, 3.2 mm for ZC037-C.
+part "Hour hand, from the watch kit (ZC037)" {
+  bought
+  designation ""
+  material "Steel" (density: 7850 kg/m3)
+  color "#c6c9cd"
+  param turn = 0 deg in 0..360 deg "Where the hand points"
+  param deep = 3 mm in 3..3.2 mm "Depth of the movement"
+  sketch s1 on xy(-2.4 mm - deep) { shape = circle(d: 1.4 mm) }
+  body_1 = extrude(s1, 0.45 mm)
+  sketch s2 on xy(-2.4 mm - deep) { shape = circle(d: 2.1 mm) }
+  body_2 = extrude(s2, 0.15 mm)
+  sketch s3 on xy(-2.4 mm - deep) { shape = rect(2.85 mm, 0.5 mm, center: [1.425 mm, 0]) }
+  body_3 = extrude(s3, 0.15 mm)
+  sketch s4 on xy(-2.4 mm - deep) { shape = rect(5.2 mm, 1.3 mm, center: [5.25 mm, 0]) }
+  body_4 = extrude(s4, 0.15 mm)
+  sketch s5 on xy(-2.4 mm - deep) { shape = circle(d: 1.3 mm, center: [2.65 mm, 0]) }
+  body_5 = extrude(s5, 0.15 mm)
+  sketch s6 on xy(-2.4 mm - deep) { shape = circle(d: 1.3 mm, center: [7.85 mm, 0]) }
+  body_6 = extrude(s6, 0.15 mm)
+  sketch s7 on xy(-2.42 mm - deep) { shape = rect(5.2 mm, 0.7 mm, center: [5.25 mm, 0]) }
+  body_7 = extrude(s7, 0.1 mm)
+  color body_7 "#f3f3f0"
+  sketch s8 on xy(-0.95 mm - deep) { shape = circle(d: 1.2 mm) }
+  cut_8 = cut(s8, depth: 3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(turn), -sin(turn), 0])
+}
+=== zc037_minute_hand.part.txt ===
+partdown 3
+// Minute hand out of the box of the watch kit ZC037, drawn from Bambu's drawing: 11.5 mm long, hole 0.7 mm. It is pressed on.
+// Join `surface` to the frame `surface` of the movement. `turn` is where it points, `deep` the depth of the movement: 3 mm for ZC037-A, 3.2 mm for ZC037-C.
+part "Minute hand, from the watch kit (ZC037)" {
+  bought
+  designation ""
+  material "Steel" (density: 7850 kg/m3)
+  color "#c6c9cd"
+  param turn = 0 deg in 0..360 deg "Where the hand points"
+  param deep = 3 mm in 3..3.2 mm "Depth of the movement"
+  sketch s1 on xy(-2.75 mm - deep) { shape = circle(d: 0.9 mm) }
+  body_1 = extrude(s1, 0.3 mm)
+  sketch s2 on xy(-2.75 mm - deep) { shape = circle(d: 1.6 mm) }
+  body_2 = extrude(s2, 0.15 mm)
+  sketch s3 on xy(-2.75 mm - deep) { shape = rect(2.8 mm, 0.4 mm, center: [1.4 mm, 0]) }
+  body_3 = extrude(s3, 0.15 mm)
+  sketch s4 on xy(-2.75 mm - deep) { shape = rect(8.4 mm, 1 mm, center: [6.8 mm, 0]) }
+  body_4 = extrude(s4, 0.15 mm)
+  sketch s5 on xy(-2.75 mm - deep) { shape = circle(d: 1 mm, center: [2.6 mm, 0]) }
+  body_5 = extrude(s5, 0.15 mm)
+  sketch s6 on xy(-2.75 mm - deep) { shape = circle(d: 1 mm, center: [11 mm, 0]) }
+  body_6 = extrude(s6, 0.15 mm)
+  sketch s7 on xy(-2.77 mm - deep) { shape = rect(8.4 mm, 0.4 mm, center: [6.8 mm, 0]) }
+  body_7 = extrude(s7, 0.1 mm)
+  color body_7 "#f3f3f0"
+  sketch s8 on xy(-1.45 mm - deep) { shape = circle(d: 0.7 mm) }
+  cut_8 = cut(s8, depth: 3 mm)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(turn), -sin(turn), 0])
 }

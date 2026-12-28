@@ -4,9 +4,8 @@
  "name": "CyberBrick Battery Case",
  "category": "Batteries and power",
  "about": "Drop-in pocket, 0.02 mm clearance each side.",
- "files": {"mount": {"part": "xa012_mount", "use": "posts, cradle or pocket to add to your part", "tested": false, "changed": true}},
+ "files": {"mount": {"part": "xa012_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "XA012", "name": "CyberBrick Battery Case", "part": "xa012", "pack": 1, "page": "https://us.store.bambulab.com/products/battery-case"}],
- "needs_retest": ["main"],
  "outline_mm": {"x": [-18.5, 18.5], "y": [-31.5, 31.5], "z": [1.6, 17.9]},
  "what_is_where_mm": ["black: x -8.5..-5.5, y 23..26, z 1.6..2.4", "black: x -18.5..18.5, y -31.5..31.5, z 2.4..17.9"],
  "power": "Gives 4.5 V, up to 450 mA. Has a switch. For the transmitter shield XA005, with alkaline or 1.5 V lithium cells. Not with NiMH: 3.6 V is too little for the remote."

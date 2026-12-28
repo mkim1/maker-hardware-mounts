@@ -74,6 +74,22 @@ The core board XA003 often comes already pressed onto its shield, the transmitte
  "moves": [{"add": "core", "on": "radio", "from": "+z", "by": "press"}]}
 ```
 
+Its USB-C port stays out of the guide, unless the person has to load a program: then that is a step of its own before the case is closed. It can't charge the battery.
+
+## LEDs with delicate wires
+
+The four wires of the RGB LED KB003 break off easily where they are soldered to its small board. Every step that handles it warns the person first:
+
+```json
+{"title": "Slide the LED into its holder",
+ "note": "1 × RGB LED (KB003).\nCareful: the thin wires break off easily. Hold the LED by the edges of its small board, never by the wires.\nWires first, until it clicks. Leave them loose behind the LED.",
+ "moves": [{"add": "led", "on": "lamp", "from": "-y", "by": "press"}]}
+```
+
+- Plugging it into the hub XA006: "Hold the plug, not the wires." Plug in only once the LED sits in its holder.
+- Put the LED in late, after screws and boards, so that nobody pulls on it while working.
+- No step winds or folds its wires within 10 mm of the LED.
+
 ## Screws out of the box
 
 The 9g servos PG001 and PG002 come with three small Phillips screws: two for the body, one short one for the horn or the printed arm on the shaft. Use them, or the design's own BT2x6 screws (AA093) for the body if the design has them anyway and a pack leaves two over. Those are easier to drive with a hex key. Never open a pack just for the servo. Say in the step where they come from: "2 × small Phillips screw, from the servo's box". `add PG001-SCREW` and `add PG001-HORN-SCREW` write their models, and print the hole that they need.

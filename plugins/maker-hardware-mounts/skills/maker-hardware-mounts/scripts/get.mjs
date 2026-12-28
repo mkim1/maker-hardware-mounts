@@ -72,6 +72,7 @@ function nice(id) {
   if (m) return `${m[1]} ${{ BHCS: 'button-head screw', SHCS: 'socket-head screw', FHCS: 'flat-head screw', SHSS: 'shoulder screw' }[m[2]]}`;
   const p = /^([\d.]+x[\d.]+ mm) .*Dowel Pin|^(M[\d.]+x[\d.]+) .*Stud/.exec(s);
   if (p) return p[1] ? `${p[1]} steel pin` : `${p[2]} brass stud`;
+  if (/-[A-G]$/.test(index.ids[id] ?? '')) return s;                                    // a kit goes by its own name, not by that of one of its parts
   const name = index.codes[index.ids[id]]?.name;
   if (name && /extension spring/.test(name)) return `${s} extension spring`;
   return name ?? s;
@@ -247,7 +248,7 @@ function info() {
   console.log(JSON.stringify(facts, null, 1));
   const p = Object.entries(parts).filter(([k]) => /_(mount|cut\w*|rail|strap)\.part\.txt$/.test(k));
   for (const [k, t] of p) { const q = [...t.matchAll(/^ {2}param (.*)$/gm)].map((m) => m[1]); if (q.length) console.log(`${k.slice(0, -9)} can be changed: ${q.join(' | ')}`); }
-  for (const l of powerLines(idsOf(code, facts, args[0].toUpperCase()))) console.log(`Power: ${l}`);
+  if (facts.power) for (const l of powerLines(idsOf(code, facts, args[0].toUpperCase()))) console.log(`Power: ${l}`);
   wires(code, facts);
 }
 
@@ -304,11 +305,11 @@ function add() {
   }
   if (buy) say.push(`${buy.part}: the bought part ${[buy.id, buy.name].filter(Boolean).join(' ')}. Its frame "surface" goes on that same spot.`);
   if (facts.know_first) say.push(`   Know first: ${facts.know_first}`);
-  for (const l of powerLines(idsOf(code, facts, id))) say.push(`   Power: ${l}`);
+  if (facts.power) for (const l of powerLines(idsOf(code, facts, id))) say.push(`   Power: ${l}`);
   if (facts.one_piece) say.push(`   ${facts.one_piece}`);
   if (screw) say.push(`${screw.toLowerCase()}: ${facts.screws.count} x ${pack(screw)}. ${facts.screws.set ? `One set: use s = part("${screw.toLowerCase()}.part", copies: ${facts.screws.count}), joint k = fixed(${buy.part}.screws, s.seat, same_way: true)` : `One by one, at the frames screw_1 to screw_${facts.screws.count} of ${F.strap ? 'the strap' : 'the part'}, each to the screw's "seat"`}. Then fit t = threaded(s, your_part).`);
   if (facts.extra?.some((x) => !x.say)) say.push(...jumperUse(buy.part, facts));
-  if (buy?.id) say.push(`In the build steps, call ${screw ? 'them' : 'it'}: "${nice(buy.id)} (${buy.id})"${screw ? `, "${facts.screws.count} × ${nice(screw)} (${screw})"` : ''}`);
+  if (buy?.id) say.push(`In the build steps, call ${screw ? 'them' : 'it'}: "${/-[A-G]$/.test(code) ? facts.name : nice(buy.id)} (${buy.id})"${screw ? `, "${facts.screws.count} × ${nice(screw)} (${screw})"` : ''}`);
   console.log(say.join('\n'));
   wires(code, facts);
 }
@@ -384,6 +385,13 @@ function steps() {
       }
       for (const b of add) { const own = joined.get(b); joined.set(b, g); if (own) for (const [k, v] of joined) if (v === own) joined.set(k, g); }
     }
+  });
+  // The RGB LED KB003 has very delicate wires: the step that adds it, and one that plugs it in or moves it, has to say so.
+  const care = /careful|gentl|delicate|fragile|break (?:off )?easily/i;
+  S.forEach((s, i) => {
+    const text = `${s.title ?? ''}\n${s.note ?? ''}`;
+    const led = list(s.moves).some((m) => [...list(m?.add), ...list(m?.on)].some((b) => /^kb003\./.test(files[b] ?? ''))) || /\bKB003\b/.test(text);
+    if (led && !care.test(text)) out.push(`Step ${i + 1} of "steps", "${s.title}": the wires of the RGB LED (KB003) are very delicate, and the step doesn't say so. Add: "Careful: the thin wires break off easily. Hold the LED by the edges of its small board, never by the wires."`);
   });
   const known = (id) => store[id] || index.ids[id];
   for (const [kind, L] of [['steps', S], ['before', list(tab.before)], ['making', list(tab.making).flatMap((x) => list(x.steps))]]) {

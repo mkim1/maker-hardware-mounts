@@ -3,8 +3,8 @@
  "code": "PG001-PG002",
  "name": "9g Servo Motor",
  "category": "Motors and motion",
- "about": "2 x BT2x6 screws. Board sits 16.5 mm up.",
- "files": {"mount": {"part": "pg001_pg002_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "about": "2 x BT2x6 screws. Board sits 16.5 mm up. The wire comes out low on the short side next to the shaft. Both posts have an opening for it, 5.6 mm wide and 9.7 mm high: push the plug through on edge first. Leave the space in front of it free for the wire.",
+ "files": {"mount": {"part": "pg001_pg002_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "PG001", "name": "9g Servo Motor", "part": "pg001", "pack": 1, "page": "https://us.store.bambulab.com/products/9g-servo-motor-with-clutch-protection"}, {"id": "PG002", "name": "9g Servo Motor", "part": "pg002", "pack": 1, "page": "https://us.store.bambulab.com/products/9g-servo-motor-with-clutch-protection"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": true},
  "board_height_mm": 16.5,
@@ -21,6 +21,7 @@ partdown 3
 part "PG001-PG002 mount" {
   material "PLA"
   made by print(walls: 4, infill: 20)
+  param fit = 0 mm in -0.4..0.8 mm "Extra room, across"
   param thread_d = 1.95 mm in 1.4..2.2 mm "Screw hole, across: 1.95 for BT2x6, 1.6 for the screws in the servo's box"
   param thread_deep = 5 mm in 4.5..10 mm "Screw hole, depth: 5 for BT2x6, 6 for the screws in the servo's box"
   sketch outline_1 on xy(-1 mm) { shape = circle(d: 4.2 mm, center: [-13.9 mm, 0]) }
@@ -35,6 +36,10 @@ part "PG001-PG002 mount" {
   cut_10 = cut(outline_9, depth: thread_deep + 0.5 mm)
   sketch outline_11 on xy(17 mm) { shape = circle(d: thread_d, center: [13.9 mm, 0]) }
   cut_12 = cut(outline_11, depth: thread_deep + 0.5 mm)
+  sketch outline_13 on xy(10 mm) { shape = rect(7.5 mm + fit, 5.6 mm + fit, center: [14.75 mm, 0]) }
+  cut_14 = cut(outline_13, depth: 9.7 mm)
+  sketch outline_15 on xy(10 mm) { shape = rect(7.5 mm + fit, 5.6 mm + fit, center: [-14.75 mm, 0]) }
+  cut_16 = cut(outline_15, depth: 9.7 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 === pg001.part.txt ===

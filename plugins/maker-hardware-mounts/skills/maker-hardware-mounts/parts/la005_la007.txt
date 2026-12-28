@@ -4,7 +4,7 @@
  "name": "N20 M3 Threaded Shaft Motor",
  "category": "Motors and motion",
  "about": "Cradle plus separate strap, 2 x BT2x6 screws. Same body for all three shaft lengths.",
- "files": {"mount": {"part": "la005_la007_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}, "strap": {"part": "la005_la007_strap", "use": "strap over the part", "tested": false}},
+ "files": {"mount": {"part": "la005_la007_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "strap": {"part": "la005_la007_strap", "use": "strap over the part", "tested": true}},
  "buy": [{"id": "LA005", "name": "N20 M3 Threaded Shaft Motor", "part": "la005", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-m3-threaded-shaft-reduction-gear-motor"}, {"id": "LA006", "name": "N20 M3 Threaded Shaft Motor", "part": "la006", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-m3-threaded-shaft-reduction-gear-motor"}, {"id": "LA007", "name": "N20 M3 Threaded Shaft Motor", "part": "la007", "pack": 1, "page": "https://us.store.bambulab.com/products/n20-m3-threaded-shaft-reduction-gear-motor"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": false},
  "outline_mm": {"x": [-6.0, 6.0], "y": [-19.28, 35.0], "z": [1.6, 11.6]},

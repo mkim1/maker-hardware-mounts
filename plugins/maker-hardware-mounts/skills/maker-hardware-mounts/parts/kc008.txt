@@ -4,7 +4,7 @@
  "name": "LED Flame Tea Light",
  "category": "Lights and displays",
  "about": "Drop-in pocket, 0.2 mm clearance each side. Also fits KC017 and KC018.",
- "files": {"mount": {"part": "kc008_mount", "use": "posts, cradle or pocket to add to your part", "tested": false}},
+ "files": {"mount": {"part": "kc008_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
  "buy": [{"id": "KC008", "name": "LED Flame Tea Light", "part": "kc008", "page": "https://us.store.bambulab.com/products/led-flame-tea-light-candle-set-warm-yellow"}],
  "outline_mm": {"x": [-18.44, 18.44], "y": [-18.44, 18.44], "z": [3.8, 36.66]},
  "what_is_where_mm": ["white: x -18.4..18.4, y -18.4..18.4, z 3.8..21.4", "warm: x -4.9..4.9, y -4.1..2, z 22.4..31.7", "warm: x -2..2, y -3.5..0.6, z 33.8..34.7"],
