@@ -4,7 +4,7 @@
  "name": "Momentary Button",
  "category": "Boards and modules",
  "about": "2 x BT2x6 screws. Board sits 6 mm up.",
- "files": {"mount": {"part": "xa008_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}},
+ "files": {"mount": {"part": "xa008_mount", "use": "posts, cradle or pocket to add to your part", "tested": true}, "cap": {"part": "xa008_cap", "use": "printed cap that presses onto the button", "tested": true}},
  "buy": [{"id": "XA008", "name": "Momentary Button", "part": "xa008", "pack": 1, "page": "https://us.store.bambulab.com/products/momentary-button-module-with-2pin-sh1-0-connector-1pcs"}],
  "screws": {"size": "BT2x6", "count": 2, "ids": {"BHCS": "AA128", "SHCS": "AA093"}, "set": true},
  "board_height_mm": 6.0,
@@ -12,6 +12,7 @@
  "outline_mm": {"x": [-14.47, 14.5], "y": [-6.5, 6.5], "z": [2.95, 17.65]},
  "what_is_where_mm": ["socket (ivory): x -2.2..2.1, y -4.4..0, z 3..5.9", "tin: x -7..7, y -3..3, z 4.3..7.8", "gold: x -14.5..14.5, y -2.9..3, z 6..7.7", "board (black): x -11.1..10.8, y -6.5..6.5, z 6..7.7", "black: x -6..6, y -6..6, z 7.8..17.6", "nickel: x -4.7..4.7, y -4.7..4.7, z 8.7..10.6"],
  "power": "Bambu also shows it in an SW socket of the Power Distribution Board IA005, for something that runs only while the button is held. Its current limit is not listed: small loads only.",
+ "know_first": "The cap: keep its hole 5.55 mm deep. A cap with a 6.35 mm deep hole failed in a printed remote: that is as deep as the button is tall, so the cap met the housing and the button could not be pressed. Change `height` and `stem_d` as you like. The open end is 12.1 mm above the surface that carries the posts (seat 6 mm). The housing ends at 11.3 mm in Bambu's model, 0.8 mm below the cap; the stand-in shows it about 0.4 mm too low. To keep the cap from falling out, let a wall stop its collar: inner face 14.4 mm above that surface, hole 0.6 mm wider than the stem. The cap is tested, that wall is not: try it on a small test piece. The board fits its posts turned around too: rule 16.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 2 pins", "at": [-0.0, -4.4, 4.43], "faces": "-y"}],
  "one_piece": "It arrives assembled: the button is part of it. Show it as one piece and add it in one step."
 }
@@ -33,6 +34,25 @@ part "XA008 mount" {
   thread_holes = cut(thread_outline, depth: 5.2 mm)
   frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame board = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+}
+=== xa008_cap.part.txt ===
+partdown 3
+// XA008 Momentary Button: cap that presses onto it. A separate print, in place as it is fitted.
+// Hole, collar and stem are those of a cap that works on the real button. Only its engraved top is left out.
+part "XA008 cap" {
+  material "PLA"
+  made by print(walls: 4, infill: 40)
+  param height = 16 mm in 7..30 mm "Height, from the open end to the top"
+  param stem_d = 11 mm in 10.8..12 mm "Width of the part you press"
+  // The collar and the slope above it stay behind the wall. They print without support.
+  sketch outline_1 on xz { half = polygon([[0, 12.1 mm], [6.95 mm, 12.1 mm], [6.95 mm, 12.9 mm], [stem_d / 2, 14.1 mm], [stem_d / 2, 12.1 mm + height], [0, 12.1 mm + height]]) }
+  body_2 = revolve(outline_1, axis: y)
+  soft_top = fillet(edges(body_2.top, body_2.sides), 1 mm)
+  // 5.55 mm deep, and narrower toward its floor, where it grips the button. Don't make it deeper: the cap then meets the housing.
+  sketch outline_3 on xz { half = polygon([[0, 11 mm], [3.51 mm, 11 mm], [3.51 mm, 12.1 mm], [3.31 mm, 17.49 mm], [3.11 mm, 17.65 mm], [0, 17.65 mm]]) }
+  bore = cut(outline_3, axis: y)
+  frame surface = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body_2.bottom, at: [0, 0])
 }
 === xa008.part.txt ===
 partdown 3

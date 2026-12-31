@@ -71,6 +71,9 @@
 
 - `_mount` gives posts, a cradle or a pocket that becomes part of your print. The screws bite straight into the posts.
 - A motor also has a `_strap`, a separate print held by two screws. Print it lying on its side, so that the layers run along the bend, and tighten the screws only until the motor sits still.
+- The button XA008 has a `_cap`, a separate print that presses onto it. Its hole is tested: 5.55 mm deep, 7.0 mm wide at the mouth and 6.6 mm at the floor. 6.35 mm deep failed: the button is that tall above its housing, so the cap met the housing. For another push-on cap, too: make the hole shallower than the button is tall, by more than its travel. Here the difference is 0.8 mm.
+- Stand-ins don't show the solder joints under a board. Keep 2 mm free there, also from the part in the other half of a case (rule 14 of the skill).
+- Boards go onto their posts the wrong way round too. Add a printed stop (rule 16 of the skill).
 - XA004 and XA005 are shields. The core board XA003 is bought separately and plugs in at the shield's frame `core`: `joint core_on = fixed(shield.core, core.surface, same_way: true)`. In the assembly steps it goes on after the shield is screwed down.
 - Shield and core board often come already pressed together, for example out of a kit. Say so in the step that adds the core board: "The core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on."
 - The USB-C port on the core board loads a program and nothing else. People need it rarely, and it can't charge the battery. So don't give it an opening or a free side, and don't turn or move the board for it: place the board for its sockets, its switch and short wires. Opening the case to load a new program is fine.

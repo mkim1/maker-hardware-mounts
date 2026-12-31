@@ -25,7 +25,7 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 
 | Code | Part | Fits | Last test |
 |---|---|---|---|
-| XA008 | Momentary Button | ✅ mount | 2026-12-27 Photo: approved |
+| XA008 | Momentary Button | ✅ mount · ✅ cap | 2026-12-31 In a printed remote: hole 5.55 mm deep works, 6.35 mm met the housing |
 | XA007 | Power Switch | ✅ mount | 2026-12-27 Photo: approved |
 | XA011 | Dual-Axis Joystick | ✅ mount | 2026-12-27 Photo: approved |
 | XA009 | Single-Axis Joystick | ✅ mount | 2026-12-27 Photo: approved |
@@ -115,9 +115,9 @@ Printed on a Bambu Lab H2C with a 0.4 mm nozzle. Your printer and filament may d
 | KB001 | 3030 5V LED Board, 4 LEDs | ✅ mount | 2026-12-27 Photo: approved |
 | KB002 | 3030 5V LED Board, 1 LED | ✅ mount | 2026-12-28 Approved, new shape |
 | KB003 | WS2812 RGB LED | ✅ mount | 2026-12-27 Photo: SNAP 0.3 of 0.1, 0.2, 0.3 |
-| KC005 | Single LED Magnetic Switch Light | ✅ mount | 2026-12-27 Photo, not marked |
-| KC004 | Ring LED Magnetic Switch Light | ⬜ mount |  |
-| KC012 | Y Shape LED Magnetic Switch Light | ⬜ mount |  |
+| KC005, KC001, KC006, KC015, KC016 | Single LED Magnetic Switch Light | ✅ mount | 2026-12-27 Photo, not marked |
+| KC004, KC002, KC003, KC011, KC014 | Ring LED Magnetic Switch Light | ⬜ mount |  |
+| KC012, KC013 | Y Shape LED Magnetic Switch Light | ⬜ mount |  |
 | KC007 | RGBW Puck Light | ✅ mount | 2026-12-27 Photo, not marked |
 | KC008, KC017, KC018 | LED Flame Tea Light | ✅ mount | 2026-12-27 Photo: approved |
 | KC020 | Mini Waterproof RGB Tea Light | ✅ mount | 2026-12-27 Photo: approved |

@@ -246,7 +246,7 @@ function info() {
   const code = codeOf(args[0]);
   const { facts, parts } = bundle(code);
   console.log(JSON.stringify(facts, null, 1));
-  const p = Object.entries(parts).filter(([k]) => /_(mount|cut\w*|rail|strap)\.part\.txt$/.test(k));
+  const p = Object.entries(parts).filter(([k]) => /_(mount|cut\w*|rail|strap|cap)\.part\.txt$/.test(k));
   for (const [k, t] of p) { const q = [...t.matchAll(/^ {2}param (.*)$/gm)].map((m) => m[1]); if (q.length) console.log(`${k.slice(0, -9)} can be changed: ${q.join(' | ')}`); }
   if (facts.power) for (const l of powerLines(idsOf(code, facts, args[0].toUpperCase()))) console.log(`Power: ${l}`);
   wires(code, facts);
@@ -277,7 +277,7 @@ function add() {
   const holes = Object.keys(F).filter((k) => k.startsWith('cut') || k === 'rail');
   let want = flags.fits ? String(flags.fits).split(',') : F.mount ? holes.filter((k) => k === 'cut') : [F.cut?.tested || F.cut?.expected ? 'cut' : holes.find((k) => F[k].tested) ?? 'cut'];
   for (const k of want) if (!F[k]) stop(`${code} has no "${k}". It has: ${Object.keys(F).join(', ')}`);
-  want = [...(F.mount ? ['mount'] : []), ...(F.strap ? ['strap'] : []), ...want];
+  want = [...(F.mount ? ['mount'] : []), ...(F.strap ? ['strap'] : []), ...(F.cap ? ['cap'] : []), ...want];
   const id = args[0].toUpperCase();
   const buy = facts.buy.find((b) => b.id === id && b.part) ?? facts.buy.find((b) => b.preferred && b.part) ?? facts.buy.find((b) => b.part);
   const files = want.map((k) => F[k].part);
@@ -300,7 +300,7 @@ function add() {
   const tested = holes.filter((k) => F[k].tested);
   for (const k of want) {
     const u = F[k];
-    say.push(k === 'strap' ? `${u.part}: ${u.use}. A separate print: put it in the assembly, joined at its frame "surface" like the stand-in.` : `${u.part}: ${u.use}. In your part: ${k === 'mount' || k === 'rail' ? 'import' : 'cut'}(${k === 'mount' || k === 'rail' ? '' : 'import: '}"${u.part}.part", origin: [-X, -Y, -Z])  // the spot is at X, Y on a surface at height Z`);
+    say.push(k === 'strap' || k === 'cap' ? `${u.part}: ${u.use}. A separate print: put it in the assembly, joined at its frame "surface" like the stand-in.${k === 'cap' ? ' It grips the button, so write that too: fit cap_grip = pressed(CAP, BUTTON), with the names of the two in your assembly.' : ''}` : `${u.part}: ${u.use}. In your part: ${k === 'mount' || k === 'rail' ? 'import' : 'cut'}(${k === 'mount' || k === 'rail' ? '' : 'import: '}"${u.part}.part", origin: [-X, -Y, -Z])  // the spot is at X, Y on a surface at height Z`);
     say.push(`   ${u.tested ? 'Tested with real hardware.' : u.expected ? 'Not printed itself, but expected to fit: the same design as parts that were tested. No test print needed.' : u.changed ? 'An earlier version of this fit failed or was changed after its test. The new one is not printed yet: tell the person, and suggest a small test print.' : u.failed ? `FAILED in a test print: ${u.failed}. ${tested.length ? `Use ${tested.join(' or ')} instead (--fits=${tested[0]}).` : 'Tell the person, and suggest a small test print first.'}` : 'Not tested with real hardware yet: tell the person, and suggest a small test print.'}`);
   }
   if (buy) say.push(`${buy.part}: the bought part ${[buy.id, buy.name].filter(Boolean).join(' ')}. Its frame "surface" goes on that same spot.`);

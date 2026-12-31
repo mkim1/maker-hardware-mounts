@@ -1,6 +1,6 @@
 {
   "name": "maker-hardware-mounts",
-  "version": "0.4.9",
+  "version": "0.4.10",
   "description": "Mounts, holes and look-alike models for Maker's Supply hardware, with tested fits, store IDs, pack sizes and wire lengths, for designing 3D prints.",
   "author": {
     "name": "mkim1",

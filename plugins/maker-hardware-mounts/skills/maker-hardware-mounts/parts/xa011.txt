@@ -11,6 +11,7 @@
  "board_thickness_mm": 1.7,
  "outline_mm": {"x": [-17.0, 17.0], "y": [-11.0, 16.0], "z": [2.91, 26.25]},
  "what_is_where_mm": ["socket (ivory): x 0.6..5.9, y 11.6..16, z 2.9..6", "socket (ivory): x -5.9..-0.6, y 11.6..16, z 2.9..6", "plastic: x -7.9..9.2, y -9.2..7.4, z 4.2..8.8", "gold: x -17..17, y -3..3, z 6..7.7", "board (black): x -13.6..13.6, y -11..16, z 6..7.7", "orange: x -4.8..9.2, y -9.2..4.8, z 8.8..18.9", "nickel: x -7.8..6.7, y -6.7..6.5, z 8.8..18.9", "black: x -6.5..9.2, y -9.2..6.5, z 18.9..19.3", "steel: x -0.9..0.9, y -0.6..0.6, z 19.3..26.2"],
+ "know_first": "The solder joints under the board are missing from the stand-in: keep 2 mm free there, besides the sockets. The board fits its posts turned around too, so give it a printed stop: rule 16.",
  "connectors": [{"frame": "socket_1", "kind": "SH1.0, 3 pins", "at": [3.25, 16.0, 4.48], "faces": "+y"}, {"frame": "socket_2", "kind": "SH1.0, 3 pins", "at": [-3.25, 16.0, 4.48], "faces": "+y"}],
  "one_piece": "It arrives assembled: the metal stick is part of it. Show it as one piece and add it in one step."
 }

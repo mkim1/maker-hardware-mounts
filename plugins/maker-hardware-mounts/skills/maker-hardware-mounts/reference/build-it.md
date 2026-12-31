@@ -18,7 +18,7 @@ The person builds from this tab, and looks up each part in the store. So every b
 
 ```json
 {"title": "Set the joystick on its posts",
- "note": "Joystick (XA011). It comes assembled.\nIts sockets face the back.",
+ "note": "Joystick (XA011). It comes assembled.\nThe metal stick points up, and its two sockets face the back.",
  "moves": [{"on": "tray"}, {"add": "joystick", "on": "tray", "from": "+z"}]},
 {"title": "Screw the joystick down",
  "note": "2 × BT2x6 socket-head screw (AA093).\nThey cut their own thread. Stop when the head touches the board.",
@@ -30,6 +30,24 @@ The person builds from this tab, and looks up each part in the store. So every b
 Someone who reads a step has a handful of parts in front of them. So write what it looks like first, then the ID in brackets: "1 × 3x20 mm steel pin (DA020)", "2 × ball bearing, 3x6x2.5 mm (EA006)", "servo (PG001)". Do so in every step, also when the part was named before. `add` prints a name for each part.
 
 Leave out pack sizes and totals ("one pack has 20", "13 in all"). Pack sizes do their work earlier: they decide how many screws the design gets (rule 3 of the skill). After that they belong in the shopping list of your reply: `packs AA093=13` works it out.
+
+## Which way round
+
+A board fits its posts in several ways, and only one is right. So every step that adds a board says two things:
+
+- **Which side faces the person**, by something that they can see on it: "the core board faces you", "the metal stick points up", "the big white socket is underneath".
+- **Where the USB socket of the core board points**: "with the USB socket on the left". It's only a landmark, the easiest one to see. For a board without one, name its plugs or sockets: "its two sockets point down the handle".
+
+Left, right, up and down are those of the person at the table in that step, with the part lying as the step before left it.
+
+```json
+{"title": "Set the shield on its posts",
+ "note": "Transmitter shield (XA005).\nThe two black strips for the core board face you. The big white socket is underneath, on the left.\nA printed block on the right stops it the other way round. If it doesn't sit flat on all four posts, turn it.",
+ "moves": [{"on": "tray"}, {"add": "radio", "on": "tray", "from": "+z"}]},
+{"title": "Press the core board on",
+ "note": "Core board (XA003), with its USB socket on the left.\nThe core board may already be on the shield. If it isn't, find the symbols printed on both boards, line them up, and press it on.",
+ "moves": [{"add": "core", "on": "radio", "from": "+z", "by": "press"}]}
+```
 
 ## Lay every part down
 

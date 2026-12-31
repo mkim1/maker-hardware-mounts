@@ -15,7 +15,7 @@ Colors are what the photos show. They don't prove polarity. Say so where power i
 
 1. **List the connections** from the sockets: `wires CODE` gives each socket's place and the side it faces. Which socket goes to which is in Bambu's manual. If the person hasn't said and you can't look it up, keep every likely route possible.
 2. **Check the reach.** Add up the way that the cable really takes: out of the socket, along the walls and around posts. Keep at least 10 mm more than that. If the 100 mm cable doesn't reach, move a part, or take the 200 or 300 mm one.
-3. **Leave room at the plug.** Keep about 15 mm free in front of a socket for the plug and the bend in its wires. A plug has to go in with the part in place, or the step that plugs it in has to come first.
+3. **Leave room at the plug.** Keep about 15 mm free in front of a socket for the plug and the bend in its wires. In a small case, go no lower than the table in "Room past the plug". A plug has to go in with the part in place, or the step that plugs it in has to come first.
 4. **Give the wires a way.** A channel, a row of small hooks, or a clear strip along a wall. A channel is a little wider than all its wires side by side: a 3-pin SH1.0 cable has three 1 mm wires, so 4 mm wide and 3 mm deep. Round the edges that wires cross.
 5. **Make openings for the plug, not the wire.** The plug has to fit through. A socket's own size in `info` is a safe guide. Add 1 mm on each side.
 6. **Give the extra length a home.** Real length less the way it takes is what has to go somewhere, and it's often half of the cable. Work it out for each cable, and make the place part of the print:
@@ -25,6 +25,22 @@ Colors are what the photos show. They don't prove polarity. Say so where power i
    - Never plan to cut a cable shorter or to squeeze the rest under a board.
 7. **Hold the wire** near a plug that can be pulled: a hook, a post or a zip-tie slot 20 to 30 mm from the socket. Always do this for wires that leave the case.
 8. **Moving parts** need a loop that never goes tight and never reaches the mechanism. For endless turning, use a slip ring (XA001 or XA002).
+
+### Room past the plug
+
+The wires leave a plug straight and then have to turn. Thin ones turn right behind it. The two thick wires of a battery or power cable are stiffer, and can push a lid open. So the least room depends on the plug:
+
+| Plug | Used by | Stands out of its socket | Least room past the plug | From the mouth of the socket |
+|---|---|---|---|---|
+| SH1.0 | buttons, joysticks, small boards | 2.1 mm | 3 mm | 5 mm |
+| PH2.0 | AA and AAA cases, 18650 packs, power cables | 2.2 mm | 5 mm | 7 mm |
+| XH2.54 | CyberBrick battery PC003, battery case XA012, power switch XA007, power input of the shields | 2.3 mm | 8 mm | 10 mm |
+
+- Measure from the back of the plug, over its whole width, to the nearest wall, board or battery, with the case closed. A corner that comes closer counts too.
+- These are the least, for a case where every millimeter counts. Give more where there's room.
+- With less than about 15 mm, a hand can't push the plug in once the board is screwed down. Make "plug in the cable" the step before the board goes in.
+- Where the numbers come from: the thickness of the wires (1, 1.2 and 1.4 mm) and a photo of one build with SH1.0 and XH2.54 cables. No print has tested the limits yet, so say so when a design goes near them.
+- Not enough room for an XH2.54? Turn the board so that its socket faces along the case, not at a side wall.
 
 ## Power
 

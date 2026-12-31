@@ -46,6 +46,14 @@ These hold for any design that uses bought parts. The list will grow.
 11. **Plug and play.** Maker's Supply projects need no soldering. Connect everything with the store's cables, splitters and boards. Never ask for solder, a cut or stripped wire, heat-shrink, a fuse, a resistor, a multimeter or loose electronic parts. The Power Distribution Board IA005 already cuts the power on overload or a short circuit, so add no protection of your own. Plan the current instead: `reference/power.md`. If an idea can't work without soldering, say so and offer one that can.
 12. **One power cord.** Plan the power of the whole design before you choose a light or a motor, and aim for one cord. Parts with a USB plug soldered on (the TT motor LA001, the light puck MH001, the strip KA004) take a cord each. So when a design has a light on the Power Distribution Board IA005 and something that turns, use an N20 motor (LA002 to LA008) on the same board, not a TT motor. The same goes the other way round: no light puck next to a motor that runs from the board. Run `power` on the parts, sources included: it counts the cords and adds up volts and amps. Sometimes two cords are right, for example for a 24 V strip or a kit with an adapter of its own. Then tell the person how many and why. `reference/power.md` has the rest.
 13. **Read "Know first".** `add` and `info` print it for parts that have a catch, such as the Power Distribution Board IA005 (one side for switches and jumpers, the other for devices), the magnetic power connectors XE003, and the servos PG001 and PG002 (their screws are in the box).
+14. **Leave room for solder and plugs.** Stand-ins show the sockets and some long pins, but not the solder joints under a board. Keep 2 mm free under all of it, and more where `info` lists something lower. Behind each plug the wires need room to bend, and thick battery wires need far more than thin ones: `reference/wires.md`, "Room past the plug".
+15. **Prove that it closes.** "No overlap" in the finished position isn't enough. A printed remote passed that check with 0.6 mm to spare, and didn't close. For a case with hardware in both halves:
+    - Count in what the model leaves out: plugs, the bend of their wires, 2 mm of solder, and the spare cable.
+    - Bring the halves together as a person does, straight and tilted, from 12 mm open, in steps of 1 mm or less at the end. At each step, measure the least gap from the hardware in one half to everything in the other.
+    - Do it again with one half 1 mm off to each side.
+    - Aim for 3 mm between hardware in opposite halves, and 1 mm from hardware to a printed wall. Only the 0.6 mm that failed comes from a print. These two are estimates.
+    - Put the way that works in the closing step, such as "bring them straight together, then slide up".
+16. **One way in.** Every board here with two or four screws has symmetrical holes. It goes onto its posts turned around or face down just as well, and in a tight case that can keep the halves from closing. Add a printed stop beside a corner, a socket or the USB port that lets the board in one way only. Then try every other way on the model: each one has to hit the stop. Say in the step which way is right (`reference/build-it.md`, "Which way round").
 
 ## Place a mount or a hole in 3D Builds
 
@@ -65,7 +73,7 @@ pocket = cut(import: "ea001_cut.part", origin: [30 mm, 0, 0])
 - The warning "The finished part is 2 separate pieces" about a `_mount` file is harmless: its posts join when you import it into your part.
 - Some entries have both a `_mount` and a `_cut`. Import the mount first, then cut.
 - The stand-in has a frame `surface` for the same spot. Give your part a frame there, and join the two: `joint on = fixed(tray.joy_spot, joystick.surface, same_way: true)`. If you changed `seat`, move your frame by the difference.
-- A `_strap` is a separate print over a motor or battery. It has the same frame `surface`.
+- A `_strap` is a separate print over a motor or battery, and a `_cap` one that presses onto a button. Both have the same frame `surface`.
 
 `reference/fits.md` says which hole to choose for screws, magnets, bearings and LEDs, and how to print them.
 
@@ -100,6 +108,7 @@ The person should see every bought part on the table with its ID and name, then 
 Run `wires CODE` for each part with a plug or a lead, and read `reference/wires.md` before you lay out the inside of a case. In short:
 
 - The lengths are real, and you can't cut them. Place parts so that the cable reaches along the way it will really take. Whatever is left over needs a home: a round post to wind it on, or a pocket.
+- Past each plug, leave at least 3 mm for SH1.0, 5 mm for PH2.0 and 8 mm for XH2.54, the plug of the CyberBrick battery.
 - Use the plug the cable has. Board cables have small white plugs and plain wires. Only servos and push rods have the flat orange, red and brown cable with a black servo plug.
 - `cable ID FOLDER A B` draws the cable as one part, at its full length, from socket to socket, and winds the spare length around a post that you name. Run it when the parts at both ends have their final places, and again when one of them moves.
 
@@ -117,4 +126,4 @@ The rules above hold everywhere. For sizes, read the part's section in `parts/`:
 
 ## When you hand over
 
-Tell the person which fits were tested and which weren't, how the design is powered and with how many cords, the store list with packs (from `packs`), and anything that they have to look up in Bambu's manuals.
+Tell the person which fits were tested and which weren't, the smallest gap when a case closes and where it is, how the design is powered and with how many cords, the store list with packs (from `packs`), and anything that they have to look up in Bambu's manuals.
